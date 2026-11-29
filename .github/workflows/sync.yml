@@ -26,7 +26,7 @@ jobs:
         run: npm test
 
       - name: 抓取 Liquipedia 赛程
-        run: npm run fetch
+        run: node scripts/fetch.mjs --tolerant
 
       - name: 有变更才提交
         run: |

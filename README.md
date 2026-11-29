@@ -37,6 +37,8 @@ npm run preview
 - GitHub Actions 每 6 小时执行一次抓取，数据有变化才提交，Pages 自动重新部署。
 - 抓取失败或数据校验不通过时**不会覆盖**旧数据，页面继续使用上一版。
 - 请求遵守 Liquipedia API 条款：自定义 User-Agent、≥2 秒请求间隔、`action=parse` 每次运行仅 1 次。
+- GitHub Actions 的机房 IP 可能被 Liquipedia 限流（HTTP 429）。此时脚本会按 `Retry-After` 与指数退避重试；仍失败则保留旧数据并正常结束，不会让定时任务报红。需要立刻更新时，在本机执行 `npm run fetch` 后提交。
+- 本机 `github.com:443` 偶发不可达时，首次推送使用 GitHub Git Data API 完成（远端为空仓库需先建初始提交）。
 
 ## 参考来源
 

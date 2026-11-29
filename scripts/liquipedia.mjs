@@ -20,7 +20,7 @@ function decodeEntities(text) {
 }
 
 export class LiquipediaClient {
-  constructor({ minIntervalMs = 2100, retries = 3 } = {}) {
+  constructor({ minIntervalMs = 2100, retries = 5 } = {}) {
     this.minIntervalMs = minIntervalMs;
     this.retries = retries;
     this.lastRequestAt = 0;
@@ -43,9 +43,19 @@ export class LiquipediaClient {
         const res = await fetch(url, {
           headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
         });
-        if (res.status === 429 || res.status >= 500) {
+        if (res.status === 429) {
+          // 数据中心 IP 常被限流；优先遵守 Retry-After，否则指数退避。
+          const retryAfter = Number(res.headers.get('retry-after'));
+          const wait = Number.isFinite(retryAfter) && retryAfter > 0
+            ? Math.min(retryAfter * 1000, 120000)
+            : Math.min(90000, 10000 * 2 ** attempt);
+          lastError = new Error(`HTTP 429（${Math.round(wait / 1000)} 秒后重试）`);
+          await sleep(wait);
+          continue;
+        }
+        if (res.status >= 500) {
           lastError = new Error(`HTTP ${res.status}`);
-          await sleep(3000 * (attempt + 1));
+          await sleep(Math.min(30000, 3000 * 2 ** attempt));
           continue;
         }
         if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);

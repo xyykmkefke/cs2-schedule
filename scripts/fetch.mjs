@@ -17,6 +17,8 @@ import { LiquipediaClient, PAGE_BASE } from './liquipedia.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = path.join(ROOT, 'data', 'schedule.json');
 const DRY_RUN = process.argv.includes('--dry-run');
+/** CI 用：抓取失败时保留旧数据并正常退出，避免定时任务每天报红。 */
+const TOLERANT = process.argv.includes('--tolerant');
 
 function slugify(text) {
   return text
@@ -198,6 +200,10 @@ async function main() {
 }
 
 main().catch((error) => {
+  if (TOLERANT) {
+    console.warn(`抓取失败，保留上一次数据：${error.message}`);
+    return;
+  }
   console.error(`抓取失败：${error.message}`);
   process.exitCode = 1;
 });
