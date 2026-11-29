@@ -27,11 +27,23 @@ jobs:
         run: npm test
 
       - name: 自动登记新赛事
-        run: node scripts/auto-add.mjs --apply
-        continue-on-error: true
+        id: auto_add
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
+            node scripts/auto-add.mjs --apply || true
+            echo "auto_added=1" >> "$GITHUB_OUTPUT"
+            echo "已完成赛事发现"
+          else
+            echo "非发现时段（每 6 小时一次），跳过"
+            echo "auto_added=0" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: 抓取 Liquipedia 赛程
-        run: node scripts/fetch.mjs
+        run: |
+          if [ "${{ steps.auto_add.outputs.auto_added }}" = "1" ]; then
+            sleep 30
+          fi
+          node scripts/fetch.mjs
 
       - name: 有变更才提交
         run: |
@@ -53,7 +65,12 @@ jobs:
           body="定时同步失败（$(date -u +%Y-%m-%dT%H:%MZ)），线上保留上一次成功数据。日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           num=$(gh issue list --state open --search "同步失败 in:title" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
-            gh issue comment "$num" --body "$body"
+            last=$(gh issue view "$num" --json comments --jq '.[-1].createdAt // ""')
+            if [ "${last%%T*}" != "$(date -u +%F)" ]; then
+              gh issue comment "$num" --body "$body"
+            else
+              echo "今日已记录过失败，跳过评论"
+            fi
           else
             gh issue create --title "同步失败" --body "$body"
           fi
