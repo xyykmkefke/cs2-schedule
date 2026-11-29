@@ -6,6 +6,8 @@ const TEAMS_URL = 'data/teams.json';
 const FAV_KEY = 'cs2.favTeams';
 const TZ = 'Asia/Shanghai';
 const FINISHED_PAGE = 12;
+const RANGE_PAST_DAYS = 1;
+const RANGE_FUTURE_DAYS = 3;
 const QUALIFICATION_LABELS = {
   eu: '欧洲', am: '美洲', ap: '亚太', cn: '中国', as: '亚洲',
   oce: '大洋洲', me: '中东', af: '非洲', sa: '南美', na: '北美',
@@ -267,6 +269,21 @@ function matchCard(match) {
       </div>
       ${match.maps.length ? `<div class="card-maps">${maps}${mapHalfLine(match)}</div>` : ''}
     </article>`;
+}
+
+/** 默认展示范围：昨天 00:00 到大后天 24:00（北京时间）。 */
+function scheduleWindow() {
+  const now = Date.now();
+  return {
+    start: dayKey(now - RANGE_PAST_DAYS * 86400000),
+    end: dayKey(now + RANGE_FUTURE_DAYS * 86400000),
+  };
+}
+
+function inScheduleWindow(match, window) {
+  if (!match.startUtc) return true;
+  const key = dayKey(Date.parse(match.startUtc));
+  return key >= window.start && key <= window.end;
 }
 
 function matchesFilter(match) {
@@ -773,11 +790,20 @@ function closeDrawer() {
   state.lastFocus = null;
 }
 
+function renderScopeNote(window) {
+  const label = (key) => `${key.slice(5, 7)}/${key.slice(8, 10)}`;
+  $('scope-note').textContent = `显示 ${label(window.start)}–${label(window.end)} 的比赛；时间待定的比赛单独列出。`;
+}
+
 function render() {
   const data = state.data;
   if (!data) return;
-  const filtered = data.matches.filter(matchesFilter);
+  const window = scheduleWindow();
+  const filtered = data.matches.filter((match) => (
+    matchesFilter(match) && inScheduleWindow(match, window)
+  ));
   updateStatusTabs(filtered);
+  renderScopeNote(window);
   renderNext(filtered);
 
   const scoped = state.status === 'all'
@@ -972,7 +998,9 @@ document.addEventListener('visibilitychange', () => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then((registration) => registration.update())
+      .catch(() => {});
   });
 }
 
