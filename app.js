@@ -78,6 +78,12 @@ function formatUsd(value) {
   return `$${Number(value).toLocaleString('en-US')}`;
 }
 
+/** 赛事等级配色：S 金 / A 紫 / B 蓝，兼容 S-Tier 这类写法。 */
+function tierClass(tier) {
+  const key = String(tier ?? '').trim().toUpperCase().charAt(0);
+  return ['S', 'A', 'B'].includes(key) ? `tier-${key.toLowerCase()}` : '';
+}
+
 function qualificationLabel(value) {
   if (!value) return '';
   return QUALIFICATION_LABELS[String(value).toLowerCase()] ?? String(value).toUpperCase();
@@ -205,7 +211,7 @@ function matchSide(team, align) {
 /** 单场比赛的密集行：时间 / 双方 / 比分 / 地图 / 状态 / 赛事。 */
 function matchCard(match) {
   const fav = favorites.has(match.team1.code) || favorites.has(match.team2.code);
-  const tier = match.tier ? `<span class="tier">${esc(match.tier)}</span>` : '';
+  const tier = match.tier ? `<span class="tier ${tierClass(match.tier)}">${esc(match.tier)}</span>` : '';
   const stage = [match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · ');
   const rel = relativeLabel(match);
   const time = match.startUtc
@@ -479,7 +485,7 @@ function renderEvent(event) {
       <div class="event-title-line">
         <h2>${esc(event.name)}</h2>
         ${statusChip}
-        ${event.tier ? `<span class="tier">${esc(event.tier)} 级</span>` : ''}
+        ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
         ${meta.publisherTier ? `<span class="tag">${esc(meta.publisherTier)}</span>` : ''}
         <a class="event-open-link" href="event.html?id=${encodeURIComponent(event.id)}">打开赛事页 →</a>
       </div>

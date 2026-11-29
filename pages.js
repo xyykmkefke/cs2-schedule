@@ -51,6 +51,12 @@ function formatUsd(value) {
   return `$${Number(value).toLocaleString('en-US')}`;
 }
 
+/** 赛事等级配色：S 金 / A 紫 / B 蓝，兼容 S-Tier 这类写法。 */
+function tierClass(tier) {
+  const key = String(tier ?? '').trim().toUpperCase().charAt(0);
+  return ['S', 'A', 'B'].includes(key) ? `tier-${key.toLowerCase()}` : '';
+}
+
 function regionLabel(value) {
   if (!value) return '';
   return REGION_LABELS[String(value).toLowerCase()] ?? value;
@@ -415,7 +421,7 @@ async function initEventsPage() {
       <a class="event-card" href="event.html?id=${encodeURIComponent(summary.id)}">
         <div class="event-card-head">
           <span class="event-status ${status.key}">${status.label}</span>
-          ${summary.tier ? `<span class="tier">${esc(summary.tier)} 级</span>` : ''}
+          ${summary.tier ? `<span class="tier ${tierClass(summary.tier)}">${esc(summary.tier)} 级</span>` : ''}
         </div>
         <h2>${esc(summary.name)}</h2>
         <p class="event-card-dates">${esc(dateRange(meta))}</p>
@@ -449,7 +455,7 @@ async function initEventPage() {
         <div class="event-title-line">
           <h1>${esc(event.name)}</h1>
           ${eventStatusChip(meta)}
-          ${event.tier ? `<span class="tier">${esc(event.tier)} 级</span>` : ''}
+          ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
           ${meta.publisherTier ? `<span class="tag">${esc(meta.publisherTier)}</span>` : ''}
         </div>
         <div class="event-facts">
