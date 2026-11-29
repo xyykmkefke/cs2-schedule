@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:22:07.272Z",
+  "generatedAt": "2026-11-29T23:35:05.911Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 32,
-    "finished": 77,
-    "unknown": 9
+    "upcoming": 31,
+    "finished": 79,
+    "unknown": 8
   },
   "tournaments": [
     {
@@ -358,6 +358,11 @@
     "ex-butterfly": {
       "name": "ex-Butterfly",
       "page": "Ex-Butterfly",
+      "logoPath": null
+    },
+    "Spectre Esports": {
+      "name": "Spectre Esports",
+      "page": "Spectre_Esports",
       "logoPath": null
     },
     "fnc": {
@@ -6163,7 +6168,7 @@
       "stage": "Main Event",
       "round": 3,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-11-29T18:00:00.000Z",
       "dateRaw": "November 29, 2026 - 19:00 {{Abbr/CET}}",
       "timezone": {
@@ -6172,24 +6177,70 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "forze reload",
         "name": "FORZE Reload",
         "page": "FORZE_Reload",
-        "score": 0
+        "score": 2
       },
       "team2": {
-        "code": "lir",
-        "name": "Lir",
-        "page": "Lir",
+        "code": "Spectre Esports",
+        "name": "Spectre Esports",
+        "page": "Spectre_Esports",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 11,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 9,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 3
+          },
+          "overtime": [],
+          "stats": "245256"
+        },
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 7,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 2,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "245260"
+        },
+        {
+          "name": "Mirage",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400672",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
@@ -6315,7 +6366,7 @@
       "stage": "Main Event",
       "round": 3,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-11-29T15:15:00.000Z",
       "dateRaw": "November 29, 2026 - 16:15 {{Abbr/CET}}",
       "timezone": {
@@ -6325,8 +6376,8 @@
       },
       "bestOf": 3,
       "score1": 1,
-      "score2": 0,
-      "winner": 0,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -6339,7 +6390,7 @@
         "code": "drama.rs",
         "name": "Drama Esports",
         "page": "Drama_Esports",
-        "score": 0
+        "score": 2
       },
       "maps": [
         {
@@ -6359,33 +6410,33 @@
         },
         {
           "name": "Nuke",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 7,
+            "t1ct": 2,
+            "t2t": 8,
+            "t2ct": 5
           },
           "overtime": [],
-          "stats": null
+          "stats": "245246"
         },
         {
           "name": "Cache",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 3,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
             "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 4
           },
           "overtime": [],
-          "stats": null
+          "stats": "245251"
         }
       ],
       "hltv": "2400670",

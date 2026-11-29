@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:15:43.910Z",
+  "generatedAt": "2026-11-29T23:35:05.911Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2923,8 +2923,8 @@
     "ex-butterfly": {
       "key": "ex-butterfly",
       "code": "ex-butterfly",
-      "name": "exButterfly",
-      "page": "exButterfly",
+      "name": "ex-Butterfly",
+      "page": "ex-Butterfly",
       "region": "",
       "location": "",
       "location2": "",
@@ -3021,11 +3021,11 @@
         }
       ]
     },
-    "lir": {
-      "key": "lir",
-      "code": "lir",
-      "name": "Lir",
-      "page": "Lir",
+    "Spectre Esports": {
+      "key": "Spectre Esports",
+      "code": "Spectre Esports",
+      "name": "Spectre Esports",
+      "page": "Spectre_Esports",
       "region": "",
       "location": "",
       "location2": "",

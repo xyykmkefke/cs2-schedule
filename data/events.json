@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:22:07.272Z",
+  "generatedAt": "2026-11-29T23:35:05.911Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -4846,8 +4846,8 @@
           "logoPath": "data/logos/baks.png"
         },
         {
-          "name": "Lir",
-          "page": "Lir",
+          "name": "Spectre Esports",
+          "page": "Spectre_Esports",
           "players": [
             {
               "id": "bekker",
@@ -4912,7 +4912,7 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "lir",
+          "code": "Spectre Esports",
           "logoPath": null
         },
         {
@@ -5994,16 +5994,6 @@
           "stage": null
         },
         {
-          "code": "lir",
-          "name": "Lir",
-          "page": "Lir",
-          "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "lunacy team",
           "name": "Lunacy Team",
           "page": "Lunacy_Team",
@@ -6057,6 +6047,16 @@
           "code": null,
           "name": "Nuclear TigeRES",
           "page": "Nuclear_TigeRES",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "Spectre Esports",
+          "name": "Spectre Esports",
+          "page": "Spectre_Esports",
           "logoPath": null,
           "place": null,
           "placeLabel": "待定",
@@ -8468,8 +8468,8 @@
           "logoPath": "data/logos/forze-reload.png"
         },
         {
-          "name": "exButterfly",
-          "page": "exButterfly",
+          "name": "ex-Butterfly",
+          "page": "ex-Butterfly",
           "players": [
             {
               "id": "ayano",
@@ -8887,8 +8887,8 @@
           "logoPath": null
         },
         {
-          "name": "Lir",
-          "page": "Lir",
+          "name": "Spectre Esports",
+          "page": "Spectre_Esports",
           "players": [
             {
               "id": "bekker",
@@ -8953,7 +8953,7 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "lir",
+          "code": "Spectre Esports",
           "logoPath": null
         },
         {
@@ -9486,9 +9486,9 @@
           "stage": null
         },
         {
-          "code": null,
-          "name": "ex-RUSTEC",
-          "page": "ex-RUSTEC",
+          "code": "ex-butterfly",
+          "name": "ex-Butterfly",
+          "page": "ex-Butterfly",
           "logoPath": null,
           "place": null,
           "placeLabel": "待定",
@@ -9496,9 +9496,9 @@
           "stage": null
         },
         {
-          "code": "ex-butterfly",
-          "name": "exButterfly",
-          "page": "exButterfly",
+          "code": null,
+          "name": "ex-RUSTEC",
+          "page": "ex-RUSTEC",
           "logoPath": null,
           "place": null,
           "placeLabel": "待定",
@@ -9566,16 +9566,6 @@
           "stage": null
         },
         {
-          "code": "lir",
-          "name": "Lir",
-          "page": "Lir",
-          "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "metizport",
           "name": "Metizport",
           "page": "Metizport",
@@ -9609,6 +9599,16 @@
           "code": null,
           "name": "Phantom Esports",
           "page": "Phantom_Esports",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "Spectre Esports",
+          "name": "Spectre Esports",
+          "page": "Spectre_Esports",
           "logoPath": null,
           "place": null,
           "placeLabel": "待定",

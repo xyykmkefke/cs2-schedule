@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:50:32.490Z",
+  "generatedAt": "2026-11-29T23:35:05.911Z",
   "names": {
     "33": {
       "name": "33",
@@ -641,6 +641,11 @@
     "BASEMENT BOYS": {
       "name": "BASEMENT BOYS",
       "page": "BASEMENT_BOYS"
+    },
+    "Spectre Esports": {
+      "name": "Spectre Esports",
+      "page": "Spectre_Esports",
+      "logoPath": null
     }
   }
 }
