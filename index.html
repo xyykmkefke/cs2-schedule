@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="app.css?v=1.1.0-2" />
-  <script src="app.js?v=1.1.0-2" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.2.0-2" />
+  <script src="app.js?v=1.2.0-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -32,13 +32,6 @@
   <main class="wrap">
     <section id="event-panel" class="event-panel" aria-label="赛事详情" hidden></section>
 
-    <section class="summary" aria-label="比赛概览">
-      <div class="summary-item"><span class="summary-num" id="stat-live">0</span><span>进行中</span></div>
-      <div class="summary-item"><span class="summary-num" id="stat-upcoming">0</span><span>即将开始</span></div>
-      <div class="summary-item"><span class="summary-num" id="stat-finished">0</span><span>已结束</span></div>
-      <div class="summary-item"><span class="summary-num" id="stat-tbd">0</span><span>时间待定</span></div>
-    </section>
-
     <section class="toolbar" aria-label="筛选">
       <label class="field search">
         <span class="sr-only">搜索队伍或赛事</span>
@@ -59,26 +52,26 @@
 
     <div id="next" class="next-match" hidden></div>
 
-    <section id="live-section" class="group" hidden>
-      <h2 class="group-title"><span class="dot live"></span>进行中</h2>
-      <div id="live-list" class="match-grid"></div>
-    </section>
+    <nav class="status-tabs" aria-label="按比赛状态筛选">
+      <button class="status-tab" type="button" data-status="all" aria-selected="true">
+        全部 <span class="tab-count" data-count="all">0</span>
+      </button>
+      <button class="status-tab" type="button" data-status="live" aria-selected="false">
+        进行中 <span class="tab-count" data-count="live">0</span>
+      </button>
+      <button class="status-tab" type="button" data-status="upcoming" aria-selected="false">
+        未开始 <span class="tab-count" data-count="upcoming">0</span>
+      </button>
+      <button class="status-tab" type="button" data-status="finished" aria-selected="false">
+        已结束 <span class="tab-count" data-count="finished">0</span>
+      </button>
+      <button class="status-tab" type="button" data-status="unknown" aria-selected="false">
+        待定 <span class="tab-count" data-count="unknown">0</span>
+      </button>
+    </nav>
 
-    <section id="upcoming-section" class="group" hidden>
-      <h2 class="group-title">即将开始</h2>
-      <div id="upcoming-list" class="match-grid"></div>
-    </section>
-
-    <section id="finished-section" class="group" hidden>
-      <h2 class="group-title">已结束</h2>
-      <div id="finished-list" class="match-grid"></div>
-      <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
-    </section>
-
-    <section id="tbd-section" class="group" hidden>
-      <h2 class="group-title">时间待定</h2>
-      <div id="tbd-list" class="match-grid"></div>
-    </section>
+    <div id="match-list" class="match-list" aria-live="polite"></div>
+    <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
 
     <p id="empty" class="empty" hidden>没有符合条件的比赛。</p>
     <p id="error" class="error" hidden></p>
