@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:13:58.566Z",
+  "generatedAt": "2026-11-29T17:22:07.272Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,8 +8,8 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 33,
-    "finished": 76,
+    "upcoming": 32,
+    "finished": 77,
     "unknown": 9
   },
   "tournaments": [
@@ -6079,7 +6079,7 @@
       "stage": "Main Event",
       "round": 3,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-11-29T12:00:00.000Z",
       "dateRaw": "November 29, 2026 - 13:00 {{Abbr/CET}}",
       "timezone": {
@@ -6088,68 +6088,68 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 2,
+      "score2": 1,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "ex-butterfly",
         "name": "ex-Butterfly",
         "page": "Ex-Butterfly",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "baks",
         "name": "BAKS Esports",
         "page": "BAKS_Esports",
-        "score": 0
+        "score": 1
       },
       "maps": [
         {
           "name": "Inferno",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 13,
+          "score2": 9,
+          "finished": true,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 3,
+            "t2ct": 6
           },
           "overtime": [],
-          "stats": null
+          "stats": "245228"
         },
         {
           "name": "Cache",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 6,
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 4
           },
           "overtime": [],
-          "stats": null
+          "stats": "245232"
         },
         {
           "name": "Nuke",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 6
           },
           "overtime": [],
-          "stats": null
+          "stats": "245235"
         }
       ],
       "hltv": "2400671",
@@ -6315,25 +6315,25 @@
       "stage": "Main Event",
       "round": 3,
       "tier": "B",
-      "status": "upcoming",
-      "startUtc": "2026-11-29T15:00:00.000Z",
-      "dateRaw": "November 29, 2026 - 16:00 {{Abbr/CET}}",
+      "status": "unknown",
+      "startUtc": "2026-11-29T15:15:00.000Z",
+      "dateRaw": "November 29, 2026 - 16:15 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "npg",
         "name": "Nordic Partners Gaming",
         "page": "Nordic_Partners_Gaming",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "drama.rs",
@@ -6341,7 +6341,53 @@
         "page": "Drama_Esports",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 7,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 2
+          },
+          "overtime": [],
+          "stats": "245241"
+        },
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Cache",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400670",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
