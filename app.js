@@ -8,6 +8,12 @@ const TZ = 'Asia/Shanghai';
 const FINISHED_PAGE = 12;
 const RANGE_PAST_DAYS = 1;
 const RANGE_FUTURE_DAYS = 3;
+/** 赛程时间窗：默认昨天的后 3 天，可切到 7 天或全部。 */
+const RANGE_PRESETS = {
+  3: { past: RANGE_PAST_DAYS, future: RANGE_FUTURE_DAYS },
+  7: { past: RANGE_PAST_DAYS, future: 7 },
+  all: null,
+};
 const QUALIFICATION_LABELS = {
   eu: '欧洲', am: '美洲', ap: '亚太', cn: '中国', as: '亚洲',
   oce: '大洋洲', me: '中东', af: '非洲', sa: '南美', na: '北美',
@@ -23,6 +29,7 @@ const state = {
   tournament: '',
   team: '',
   favOnly: false,
+  range: 3,
   status: 'all',
   finishedLimit: FINISHED_PAGE,
   eventTab: 'standings',
@@ -250,16 +257,19 @@ function matchCard(match) {
     </article>`;
 }
 
-/** 默认展示范围：昨天 00:00 到大后天 24:00（北京时间）。 */
+/** 当前时间窗；「全部」返回 null 表示不按日期过滤。 */
 function scheduleWindow() {
+  if (state.range === 'all') return null;
+  const preset = RANGE_PRESETS[state.range] ?? RANGE_PRESETS[3];
   const now = Date.now();
   return {
-    start: dayKey(now - RANGE_PAST_DAYS * 86400000),
-    end: dayKey(now + RANGE_FUTURE_DAYS * 86400000),
+    start: dayKey(now - preset.past * 86400000),
+    end: dayKey(now + preset.future * 86400000),
   };
 }
 
 function inScheduleWindow(match, window) {
+  if (!window) return true;
   if (!match.startUtc) return true;
   const key = dayKey(Date.parse(match.startUtc));
   return key >= window.start && key <= window.end;
@@ -819,6 +829,10 @@ function closeDrawer() {
 }
 
 function renderScopeNote(window) {
+  if (!window) {
+    $('scope-note').textContent = '显示全部已登记赛事的比赛；时间待定的比赛单独列出。';
+    return;
+  }
   const label = (key) => `${key.slice(5, 7)}/${key.slice(8, 10)}`;
   $('scope-note').textContent = `显示 ${label(window.start)}–${label(window.end)} 的比赛；时间待定的比赛单独列出。`;
 }
@@ -945,6 +959,20 @@ $('fav-only').addEventListener('click', (event) => {
   event.currentTarget.setAttribute('aria-pressed', String(state.favOnly));
   state.finishedLimit = FINISHED_PAGE;
   render();
+});
+
+document.querySelectorAll('[data-range]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const raw = button.dataset.range;
+    const range = raw === 'all' ? 'all' : Number(raw);
+    if (state.range === range) return;
+    state.range = range;
+    document.querySelectorAll('[data-range]').forEach((item) => {
+      item.setAttribute('aria-pressed', String(item.dataset.range === raw));
+    });
+    state.finishedLimit = FINISHED_PAGE;
+    render();
+  });
 });
 
 $('more-finished').addEventListener('click', () => {

@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: sync-schedule
@@ -30,7 +31,7 @@ jobs:
         continue-on-error: true
 
       - name: 抓取 Liquipedia 赛程
-        run: node scripts/fetch.mjs --tolerant
+        run: node scripts/fetch.mjs
 
       - name: 有变更才提交
         run: |
@@ -43,3 +44,25 @@ jobs:
             git commit -m "chore(data): 更新赛程 $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+
+      - name: 失败时告警
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          body="定时同步失败（$(date -u +%Y-%m-%dT%H:%MZ)），线上保留上一次成功数据。日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          num=$(gh issue list --state open --search "同步失败 in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "同步失败" --body "$body"
+          fi
+
+      - name: 恢复后关闭告警
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for num in $(gh issue list --state open --search "同步失败 in:title" --json number --jq '.[].number'); do
+            gh issue close "$num" --comment "同步已恢复（$(date -u +%Y-%m-%dT%H:%MZ)）。"
+          done

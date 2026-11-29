@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:15:43.910Z",
+  "generatedAt": "2026-11-29T13:50:37.886Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2904,38 +2904,21 @@
                 "page": "G2_Esports"
               },
               {
-                "code": "astralis",
-                "wins": 2,
-                "losses": 0,
-                "mapWins": 2,
-                "mapLosses": 0,
-                "played": 2,
-                "opponents": [
-                  "imp",
-                  "navi"
-                ],
-                "buchholz": 2,
-                "mapDiff": 2,
-                "status": "待定",
-                "rank": 2,
-                "name": "Astralis",
-                "page": "Astralis"
-              },
-              {
                 "code": "fut",
-                "wins": 2,
+                "wins": 3,
                 "losses": 0,
-                "mapWins": 2,
+                "mapWins": 4,
                 "mapLosses": 0,
-                "played": 2,
+                "played": 3,
                 "opponents": [
                   "fq",
-                  "100t"
+                  "100t",
+                  "astralis"
                 ],
-                "buchholz": 2,
-                "mapDiff": 2,
-                "status": "待定",
-                "rank": 3,
+                "buchholz": 4,
+                "mapDiff": 4,
+                "status": "晋级",
+                "rank": 2,
                 "name": "FUT Esports",
                 "page": "FUT_Esports"
               },
@@ -2954,7 +2937,7 @@
                 "buchholz": 6,
                 "mapDiff": 1,
                 "status": "待定",
-                "rank": 4,
+                "rank": 3,
                 "name": "Ninjas in Pyjamas",
                 "page": "Ninjas_in_Pyjamas"
               },
@@ -2973,9 +2956,47 @@
                 "buchholz": 6,
                 "mapDiff": 0,
                 "status": "待定",
-                "rank": 5,
+                "rank": 4,
                 "name": "1w Team",
                 "page": "1w_Team"
+              },
+              {
+                "code": "astralis",
+                "wins": 2,
+                "losses": 1,
+                "mapWins": 2,
+                "mapLosses": 2,
+                "played": 3,
+                "opponents": [
+                  "imp",
+                  "navi",
+                  "fut"
+                ],
+                "buchholz": 5,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 5,
+                "name": "Astralis",
+                "page": "Astralis"
+              },
+              {
+                "code": "navi",
+                "wins": 2,
+                "losses": 1,
+                "mapWins": 2,
+                "mapLosses": 1,
+                "played": 3,
+                "opponents": [
+                  "pvision",
+                  "astralis",
+                  "tl"
+                ],
+                "buchholz": 4,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 6,
+                "name": "Natus Vincere",
+                "page": "Natus_Vincere"
               },
               {
                 "code": "mongolz",
@@ -2992,28 +3013,9 @@
                 "buchholz": 3,
                 "mapDiff": 1,
                 "status": "待定",
-                "rank": 6,
+                "rank": 7,
                 "name": "The MongolZ",
                 "page": "The_MongolZ"
-              },
-              {
-                "code": "navi",
-                "wins": 2,
-                "losses": 1,
-                "mapWins": 2,
-                "mapLosses": 1,
-                "played": 3,
-                "opponents": [
-                  "pvision",
-                  "astralis",
-                  "tl"
-                ],
-                "buchholz": 3,
-                "mapDiff": 1,
-                "status": "待定",
-                "rank": 7,
-                "name": "Natus Vincere",
-                "page": "Natus_Vincere"
               },
               {
                 "code": "nemiga",
@@ -3035,25 +3037,6 @@
                 "page": "Nemiga_Gaming"
               },
               {
-                "code": "tl",
-                "wins": 1,
-                "losses": 2,
-                "mapWins": 1,
-                "mapLosses": 2,
-                "played": 3,
-                "opponents": [
-                  "g2",
-                  "ef",
-                  "navi"
-                ],
-                "buchholz": 6,
-                "mapDiff": -1,
-                "status": "待定",
-                "rank": 9,
-                "name": "Team Liquid",
-                "page": "Team_Liquid"
-              },
-              {
                 "code": "100t",
                 "wins": 1,
                 "losses": 2,
@@ -3065,10 +3048,10 @@
                   "fut",
                   "nemiga"
                 ],
-                "buchholz": 5,
+                "buchholz": 6,
                 "mapDiff": -1,
                 "status": "待定",
-                "rank": 10,
+                "rank": 9,
                 "name": "100 Thieves",
                 "page": "100_Thieves"
               },
@@ -3084,12 +3067,31 @@
                   "pvision",
                   "mongolz"
                 ],
-                "buchholz": 4,
+                "buchholz": 6,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 10,
+                "name": "FlyQuest",
+                "page": "FlyQuest"
+              },
+              {
+                "code": "tl",
+                "wins": 1,
+                "losses": 2,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 3,
+                "opponents": [
+                  "g2",
+                  "ef",
+                  "navi"
+                ],
+                "buchholz": 6,
                 "mapDiff": -1,
                 "status": "待定",
                 "rank": 11,
-                "name": "FlyQuest",
-                "page": "FlyQuest"
+                "name": "Team Liquid",
+                "page": "Team_Liquid"
               },
               {
                 "code": "ef",
@@ -3130,38 +3132,21 @@
                 "page": "MIBR"
               },
               {
-                "code": "imp",
-                "wins": 0,
-                "losses": 2,
-                "mapWins": 0,
-                "mapLosses": 2,
-                "played": 2,
-                "opponents": [
-                  "astralis",
-                  "mibr"
-                ],
-                "buchholz": 3,
-                "mapDiff": -2,
-                "status": "待定",
-                "rank": 14,
-                "name": "Imperial Esports",
-                "page": "Imperial_Esports"
-              },
-              {
                 "code": "pvision",
-                "wins": 0,
+                "wins": 1,
                 "losses": 2,
-                "mapWins": 0,
-                "mapLosses": 2,
-                "played": 2,
+                "mapWins": 2,
+                "mapLosses": 3,
+                "played": 3,
                 "opponents": [
                   "navi",
-                  "fq"
+                  "fq",
+                  "imp"
                 ],
                 "buchholz": 3,
-                "mapDiff": -2,
+                "mapDiff": -1,
                 "status": "待定",
-                "rank": 15,
+                "rank": 14,
                 "name": "PARIVISION",
                 "page": "PARIVISION"
               },
@@ -3180,9 +3165,28 @@
                 "buchholz": 5,
                 "mapDiff": -4,
                 "status": "淘汰",
-                "rank": 16,
+                "rank": 15,
                 "name": "Lynn Vision Gaming",
                 "page": "Lynn_Vision_Gaming"
+              },
+              {
+                "code": "imp",
+                "wins": 0,
+                "losses": 3,
+                "mapWins": 1,
+                "mapLosses": 4,
+                "played": 3,
+                "opponents": [
+                  "astralis",
+                  "mibr",
+                  "pvision"
+                ],
+                "buchholz": 4,
+                "mapDiff": -3,
+                "status": "淘汰",
+                "rank": 16,
+                "name": "Imperial Esports",
+                "page": "Imperial_Esports"
               }
             ]
           },

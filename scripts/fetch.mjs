@@ -32,12 +32,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEDULE_OUTPUT = path.join(ROOT, 'data', 'schedule.json');
 const EVENTS_OUTPUT = path.join(ROOT, 'data', 'events.json');
 const TEAMS_OUTPUT = path.join(ROOT, 'data', 'teams.json');
+const TEAM_NAMES_OUTPUT = path.join(ROOT, 'data', 'team-names.json');
 const LOGOS_DIR = path.join(ROOT, 'data', 'logos');
 const DRY_RUN = process.argv.includes('--dry-run');
 /** CI 用：抓取失败时保留旧数据并正常退出，避免定时任务每天报红。 */
 const TOLERANT = process.argv.includes('--tolerant');
 /** 队伍页（地区/阵容）每周刷新一次即可。 */
 const TEAM_CACHE_MS = 7 * 24 * 3600 * 1000;
+/** 队伍短代码到全名的映射变化很少，缓存 30 天，只解析新出现的队伍。 */
+const TEAM_NAMES_TTL_MS = 30 * 24 * 3600 * 1000;
 
 const SOURCE = {
   name: 'Liquipedia',
@@ -200,7 +203,31 @@ async function main() {
   }
 
   // 一次 parse 同时解析赛程短代码与参赛队全名，便于把两者对齐。
-  const resolved = await client.resolveTeamNames([...allCodes, ...participantNames]);
+  // 名称映射命中 data/team-names.json 时只解析新出现的队伍，省掉这里的 parse 等待。
+  const nameCache = await readJson(TEAM_NAMES_OUTPUT);
+  const nameCacheFresh = nameCache?.generatedAt
+    && Date.now() - Date.parse(nameCache.generatedAt) < TEAM_NAMES_TTL_MS;
+  const cachedNames = nameCacheFresh ? { ...(nameCache.names ?? {}) } : {};
+  const wantedNames = [...allCodes, ...participantNames].filter((key) => key && key !== 'tbd' && key !== 'tba');
+  const missingNames = nameCacheFresh
+    ? [...new Set(wantedNames)].filter((key) => !cachedNames[key])
+    : [...new Set(wantedNames)];
+  const resolved = new Map();
+  if (nameCacheFresh) {
+    for (const key of wantedNames) {
+      if (cachedNames[key]) resolved.set(key, cachedNames[key]);
+    }
+  }
+  let teamNamesOut = null;
+  if (missingNames.length) {
+    const fetched = await client.resolveTeamNames(missingNames);
+    for (const [key, info] of fetched) {
+      resolved.set(key, info);
+      cachedNames[key] = info;
+    }
+    teamNamesOut = { generatedAt: new Date().toISOString(), names: cachedNames };
+    console.log(`解析队伍名 ${missingNames.length} 个（缓存命中 ${wantedNames.length - missingNames.length} 个）`);
+  }
   const names = new Map();
   for (const code of allCodes) {
     const info = resolved.get(code);
@@ -495,9 +522,10 @@ async function main() {
     [SCHEDULE_OUTPUT, schedule],
     [EVENTS_OUTPUT, events],
     [TEAMS_OUTPUT, teamsData],
+    ...(teamNamesOut ? [[TEAM_NAMES_OUTPUT, teamNamesOut]] : []),
   ]);
 
-  console.log(`已写入 data/schedule.json、data/events.json、data/teams.json`);
+  console.log(`已写入 data/schedule.json、data/events.json、data/teams.json${teamNamesOut ? '、data/team-names.json' : ''}`);
   console.log(`比赛 ${matches.length} 场：即将开始 ${counts.upcoming}，已结束 ${counts.finished}，状态未知 ${counts.unknown}`);
   if (missingPages.size) console.warn(`未找到页面：${[...missingPages].join('、')}`);
   const unresolved = [...allCodes].filter((code) => !PLACEHOLDER_CODES.has(code) && !names.has(code));

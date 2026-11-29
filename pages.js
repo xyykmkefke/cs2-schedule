@@ -110,6 +110,20 @@ function loadTeams() {
   return cache.teams;
 }
 
+/** 顶栏数据时效：与首页一致，超过 6 小时标记为可能过期。 */
+function markUpdated() {
+  const box = document.querySelector('.meta .updated');
+  const generatedAt = app.schedule?.generatedAt;
+  if (!box || !generatedAt) return;
+  const minutes = Math.max(0, Math.round((Date.now() - Date.parse(generatedAt)) / 60000));
+  let label;
+  if (minutes < 1) label = '刚刚更新';
+  else if (minutes < 60) label = `${minutes} 分钟前更新`;
+  else label = `${Math.round(minutes / 60)} 小时前更新`;
+  if (minutes > 360) label += '（可能已过期）';
+  box.textContent = `${label} · 数据来自 Liquipedia`;
+}
+
 function param(name) {
   return new URLSearchParams(location.search).get(name);
 }
@@ -813,5 +827,5 @@ const pageInitializers = {
 
 const pageName = document.body.dataset.page;
 if (pageInitializers[pageName]) {
-  pageInitializers[pageName]().catch(showError);
+  pageInitializers[pageName]().then(markUpdated).catch(showError);
 }

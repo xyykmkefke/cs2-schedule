@@ -1,0 +1,646 @@
+{
+  "generatedAt": "2026-11-29T13:50:32.490Z",
+  "names": {
+    "33": {
+      "name": "33",
+      "page": "33"
+    },
+    "heroic": {
+      "name": "HEROIC",
+      "page": "HEROIC",
+      "logoPath": "data/logos/heroic.png"
+    },
+    "imp": {
+      "name": "Imperial Esports",
+      "page": "Imperial_Esports",
+      "logoPath": "data/logos/imp.png"
+    },
+    "9z": {
+      "name": "9z Team",
+      "page": "9z_Team",
+      "logoPath": "data/logos/9z.png"
+    },
+    "lvg": {
+      "name": "Lynn Vision Gaming",
+      "page": "Lynn_Vision_Gaming",
+      "logoPath": "data/logos/lvg.png"
+    },
+    "nip": {
+      "name": "Ninjas in Pyjamas",
+      "page": "Ninjas_in_Pyjamas",
+      "logoPath": "data/logos/nip.png"
+    },
+    "m80": {
+      "name": "M80",
+      "page": "M80",
+      "logoPath": "data/logos/m80.png"
+    },
+    "100t": {
+      "name": "100 Thieves",
+      "page": "100_Thieves",
+      "logoPath": "data/logos/100t.png"
+    },
+    "chinggis": {
+      "name": "Chinggis Warriors",
+      "page": "Chinggis_Warriors",
+      "logoPath": "data/logos/chinggis.png"
+    },
+    "pvision": {
+      "name": "PARIVISION",
+      "page": "PARIVISION",
+      "logoPath": "data/logos/pvision.png"
+    },
+    "dendele": {
+      "name": "DENDELE CS",
+      "page": "DENDELE_CS",
+      "logoPath": "data/logos/dendele.png"
+    },
+    "tl": {
+      "name": "Team Liquid",
+      "page": "Team_Liquid",
+      "logoPath": "data/logos/tl.png"
+    },
+    "gosh": {
+      "name": "BC.Game Esports",
+      "page": "BC.Game_Esports",
+      "logoPath": "data/logos/gosh.png"
+    },
+    "faze": {
+      "name": "FaZe Clan",
+      "page": "FaZe_Clan",
+      "logoPath": "data/logos/faze.png"
+    },
+    "wildcard": {
+      "name": "Wildcard",
+      "page": "Wildcard",
+      "logoPath": "data/logos/wildcard.png"
+    },
+    "ef": {
+      "name": "Eternal Fire",
+      "page": "Eternal_Fire",
+      "logoPath": "data/logos/ef.png"
+    },
+    "fq": {
+      "name": "FlyQuest",
+      "page": "FlyQuest",
+      "logoPath": "data/logos/fq.png"
+    },
+    "fut": {
+      "name": "FUT Esports",
+      "page": "FUT_Esports",
+      "logoPath": "data/logos/fut.png"
+    },
+    "mongolz": {
+      "name": "The MongolZ",
+      "page": "The_MongolZ",
+      "logoPath": "data/logos/mongolz.png"
+    },
+    "nemiga": {
+      "name": "Nemiga Gaming",
+      "page": "Nemiga_Gaming",
+      "logoPath": "data/logos/nemiga.png"
+    },
+    "astralis": {
+      "name": "Astralis",
+      "page": "Astralis",
+      "logoPath": "data/logos/astralis.png"
+    },
+    "g2": {
+      "name": "G2 Esports",
+      "page": "G2_Esports",
+      "logoPath": "data/logos/g2.png"
+    },
+    "1w": {
+      "name": "1w Team",
+      "page": "1w_Team",
+      "logoPath": "data/logos/1w.png"
+    },
+    "navi": {
+      "name": "Natus Vincere",
+      "page": "Natus_Vincere",
+      "logoPath": "data/logos/navi.png"
+    },
+    "mibr": {
+      "name": "MIBR",
+      "page": "MIBR",
+      "logoPath": "data/logos/mibr.png"
+    },
+    "mouz": {
+      "name": "MOUZ",
+      "page": "MOUZ",
+      "logoPath": "data/logos/mouz.png"
+    },
+    "vit": {
+      "name": "Team Vitality",
+      "page": "Team_Vitality",
+      "logoPath": "data/logos/vit.png"
+    },
+    "furia": {
+      "name": "FURIA",
+      "page": "FURIA",
+      "logoPath": "data/logos/furia.png"
+    },
+    "aurora": {
+      "name": "Aurora Gaming",
+      "page": "Aurora_Gaming",
+      "logoPath": "data/logos/aurora.png"
+    },
+    "spirit": {
+      "name": "Team Spirit",
+      "page": "Team_Spirit",
+      "logoPath": "data/logos/spirit.png"
+    },
+    "bb team": {
+      "name": "BetBoom Team",
+      "page": "BetBoom_Team",
+      "logoPath": null
+    },
+    "falcons": {
+      "name": "Team Falcons",
+      "page": "Team_Falcons",
+      "logoPath": "data/logos/falcons.png"
+    },
+    "legacy": {
+      "name": "Legacy",
+      "page": "Legacy",
+      "logoPath": "data/logos/legacy.png"
+    },
+    "ex-ence": {
+      "name": "ex-ENCE",
+      "page": "Ex-ENCE",
+      "logoPath": null
+    },
+    "leo team": {
+      "name": "Leo Team",
+      "page": "Leo_Team",
+      "logoPath": "data/logos/leo-team.png"
+    },
+    "butterfly": {
+      "name": "Butterfly",
+      "page": "Butterfly_(Russian_team)",
+      "logoPath": null
+    },
+    "lunacy team": {
+      "name": "Lunacy Team",
+      "page": "Lunacy_Team",
+      "logoPath": null
+    },
+    "team aces": {
+      "name": "Team ACES",
+      "page": "Team_ACES",
+      "logoPath": null
+    },
+    "maybe.ua": {
+      "name": "MAYBE",
+      "page": "MAYBE_(Ukrainian_team)",
+      "logoPath": null
+    },
+    "aimclub.ro": {
+      "name": "Aimclub",
+      "page": "Aimclub_(Romanian_team)",
+      "logoPath": null
+    },
+    "noir verse": {
+      "name": "Noir Verse",
+      "page": "Noir_Verse",
+      "logoPath": null
+    },
+    "forze reload": {
+      "name": "FORZE Reload",
+      "page": "FORZE_Reload",
+      "logoPath": "data/logos/forze-reload.png"
+    },
+    "drama.rs": {
+      "name": "Drama Esports",
+      "page": "Drama_Esports",
+      "logoPath": null
+    },
+    "hype tech": {
+      "name": "Hype Tech",
+      "page": "Hype_Tech",
+      "logoPath": null
+    },
+    "xmeta": {
+      "name": "XMETA",
+      "page": "XMETA",
+      "logoPath": null
+    },
+    "baks": {
+      "name": "BAKS Esports",
+      "page": "BAKS_Esports",
+      "logoPath": "data/logos/baks.png"
+    },
+    "npg": {
+      "name": "Nordic Partners Gaming",
+      "page": "Nordic_Partners_Gaming",
+      "logoPath": null
+    },
+    "lir": {
+      "name": "Lir",
+      "page": "Lir",
+      "logoPath": null
+    },
+    "spirit academy": {
+      "name": "Team Spirit Academy",
+      "page": "Team_Spirit_Academy",
+      "logoPath": "data/logos/spirit-academy.png"
+    },
+    "ex-butterfly": {
+      "name": "ex-Butterfly",
+      "page": "Ex-Butterfly",
+      "logoPath": null
+    },
+    "fnc": {
+      "name": "Fnatic",
+      "page": "Fnatic",
+      "logoPath": "data/logos/fnc.png"
+    },
+    "brute": {
+      "name": "BRUTE",
+      "page": "BRUTE",
+      "logoPath": "data/logos/brute.png"
+    },
+    "apogee": {
+      "name": "Betclic Apogee Esports",
+      "page": "Betclic_Apogee_Esports",
+      "logoPath": "data/logos/apogee.png"
+    },
+    "alliance": {
+      "name": "Alliance",
+      "page": "Alliance",
+      "logoPath": "data/logos/alliance.png"
+    },
+    "b8": {
+      "name": "B8",
+      "page": "B8",
+      "logoPath": "data/logos/b8.png"
+    },
+    "pure": {
+      "name": "PURE",
+      "page": "PURE",
+      "logoPath": null
+    },
+    "sangal": {
+      "name": "Sangal Esports",
+      "page": "Sangal_Esports",
+      "logoPath": "data/logos/sangal.png"
+    },
+    "iberian soul": {
+      "name": "Iberian Soul",
+      "page": "Iberian_Soul",
+      "logoPath": "data/logos/iberian-soul.png"
+    },
+    "ic": {
+      "name": "IC Esports",
+      "page": "IC_Esports",
+      "logoPath": "data/logos/ic.png"
+    },
+    "nexus": {
+      "name": "Nexus Gaming",
+      "page": "Nexus_Gaming",
+      "logoPath": "data/logos/nexus.png"
+    },
+    "nv": {
+      "name": "ENVY",
+      "page": "ENVY",
+      "logoPath": "data/logos/nv.png"
+    },
+    "metizport": {
+      "name": "Metizport",
+      "page": "Metizport",
+      "logoPath": "data/logos/metizport.png"
+    },
+    "big": {
+      "name": "BIG",
+      "page": "BIG",
+      "logoPath": "data/logos/big.png"
+    },
+    "eyeballers": {
+      "name": "EYEBALLERS",
+      "page": "EYEBALLERS",
+      "logoPath": "data/logos/eyeballers.png"
+    },
+    "gl": {
+      "name": "GamerLegion",
+      "page": "GamerLegion",
+      "logoPath": "data/logos/gl.png"
+    },
+    "saw": {
+      "name": "SAW",
+      "page": "SAW",
+      "logoPath": "data/logos/saw.png"
+    },
+    "MOUZ": {
+      "name": "MOUZ",
+      "page": "MOUZ"
+    },
+    "Team Vitality": {
+      "name": "Team Vitality",
+      "page": "Team_Vitality"
+    },
+    "FURIA": {
+      "name": "FURIA",
+      "page": "FURIA"
+    },
+    "Aurora Gaming": {
+      "name": "Aurora Gaming",
+      "page": "Aurora_Gaming"
+    },
+    "Team Spirit": {
+      "name": "Team Spirit",
+      "page": "Team_Spirit"
+    },
+    "BB Team": {
+      "name": "BetBoom Team",
+      "page": "BetBoom_Team"
+    },
+    "Team Falcons": {
+      "name": "Team Falcons",
+      "page": "Team_Falcons"
+    },
+    "Legacy": {
+      "name": "Legacy",
+      "page": "Legacy"
+    },
+    "FUT Esports": {
+      "name": "FUT Esports",
+      "page": "FUT_Esports"
+    },
+    "Nemiga Gaming": {
+      "name": "Nemiga Gaming",
+      "page": "Nemiga_Gaming"
+    },
+    "G2 Esports": {
+      "name": "G2 Esports",
+      "page": "G2_Esports"
+    },
+    "The One": {
+      "name": "1w Team",
+      "page": "1w_Team"
+    },
+    "Natus Vincere": {
+      "name": "Natus Vincere",
+      "page": "Natus_Vincere"
+    },
+    "Astralis": {
+      "name": "Astralis",
+      "page": "Astralis"
+    },
+    "The MongolZ": {
+      "name": "The MongolZ",
+      "page": "The_MongolZ"
+    },
+    "MIBR": {
+      "name": "MIBR",
+      "page": "MIBR"
+    },
+    "Ninjas in Pyjamas": {
+      "name": "Ninjas in Pyjamas",
+      "page": "Ninjas_in_Pyjamas"
+    },
+    "PVISION": {
+      "name": "PARIVISION",
+      "page": "PARIVISION"
+    },
+    "HEROIC": {
+      "name": "HEROIC",
+      "page": "HEROIC"
+    },
+    "FaZe Clan": {
+      "name": "FaZe Clan",
+      "page": "FaZe_Clan"
+    },
+    "Team Liquid": {
+      "name": "Team Liquid",
+      "page": "Team_Liquid"
+    },
+    "Eternal Fire": {
+      "name": "Eternal Fire",
+      "page": "Eternal_Fire"
+    },
+    "100 Thieves": {
+      "name": "100 Thieves",
+      "page": "100_Thieves"
+    },
+    "9z Team": {
+      "name": "9z Team",
+      "page": "9z_Team"
+    },
+    "M80": {
+      "name": "M80",
+      "page": "M80"
+    },
+    "DENDELE CS": {
+      "name": "DENDELE CS",
+      "page": "DENDELE_CS"
+    },
+    "Imperial Esports": {
+      "name": "Imperial Esports",
+      "page": "Imperial_Esports"
+    },
+    "Wildcard": {
+      "name": "Wildcard",
+      "page": "Wildcard"
+    },
+    "GOSH": {
+      "name": "BC.Game Esports",
+      "page": "BC.Game_Esports"
+    },
+    "FlyQuest": {
+      "name": "FlyQuest",
+      "page": "FlyQuest"
+    },
+    "Chinggis Warriors": {
+      "name": "Chinggis Warriors",
+      "page": "Chinggis_Warriors"
+    },
+    "Lynn Vision Gaming": {
+      "name": "Lynn Vision Gaming",
+      "page": "Lynn_Vision_Gaming"
+    },
+    "Nuclear TigeRES": {
+      "name": "Nuclear TigeRES",
+      "page": "Nuclear_TigeRES"
+    },
+    "INFINITE": {
+      "name": "INFINITE",
+      "page": "INFINITE"
+    },
+    "WhiteBIT Team": {
+      "name": "WhiteBIT Team",
+      "page": "WhiteBIT_Team"
+    },
+    "Acend": {
+      "name": "Acend",
+      "page": "Acend"
+    },
+    "GenOne": {
+      "name": "GenOne",
+      "page": "GenOne"
+    },
+    "LUNTIKI": {
+      "name": "LUNTIKI",
+      "page": "LUNTIKI"
+    },
+    "UNiTY esports": {
+      "name": "UNiTY esports",
+      "page": "UNiTY_esports"
+    },
+    "Team ACES": {
+      "name": "Team ACES",
+      "page": "Team_ACES"
+    },
+    "Aimclub (Romanian team)": {
+      "name": "Aimclub",
+      "page": "Aimclub_(Romanian_team)"
+    },
+    "FORZE Reload": {
+      "name": "FORZE Reload",
+      "page": "FORZE_Reload"
+    },
+    "ex-Butterfly": {
+      "name": "ex-Butterfly",
+      "page": "Ex-Butterfly"
+    },
+    "Hype Tech": {
+      "name": "Hype Tech",
+      "page": "Hype_Tech"
+    },
+    "BAKS Esports": {
+      "name": "BAKS Esports",
+      "page": "BAKS_Esports"
+    },
+    "Lir": {
+      "name": "Lir",
+      "page": "Lir"
+    },
+    "ex-ENCE": {
+      "name": "ex-ENCE",
+      "page": "Ex-ENCE"
+    },
+    "Leo Team": {
+      "name": "Leo Team",
+      "page": "Leo_Team"
+    },
+    "Team Spirit Academy": {
+      "name": "Team Spirit Academy",
+      "page": "Team_Spirit_Academy"
+    },
+    "Nordic Partners Gaming": {
+      "name": "Nordic Partners Gaming",
+      "page": "Nordic_Partners_Gaming"
+    },
+    "XMETA": {
+      "name": "XMETA",
+      "page": "XMETA"
+    },
+    "Lunacy Team": {
+      "name": "Lunacy Team",
+      "page": "Lunacy_Team"
+    },
+    "Drama Esports": {
+      "name": "Drama Esports",
+      "page": "Drama_Esports"
+    },
+    "MAYBE.ua": {
+      "name": "MAYBE",
+      "page": "MAYBE_(Ukrainian_team)"
+    },
+    "Noir Verse": {
+      "name": "Noir Verse",
+      "page": "Noir_Verse"
+    },
+    "Alliance": {
+      "name": "Alliance",
+      "page": "Alliance"
+    },
+    "B8": {
+      "name": "B8",
+      "page": "B8"
+    },
+    "Betclic Apogee Esports": {
+      "name": "Betclic Apogee Esports",
+      "page": "Betclic_Apogee_Esports"
+    },
+    "BIG": {
+      "name": "BIG",
+      "page": "BIG"
+    },
+    "BRUTE": {
+      "name": "BRUTE",
+      "page": "BRUTE"
+    },
+    "ENVY": {
+      "name": "ENVY",
+      "page": "ENVY"
+    },
+    "EYEBALLERS": {
+      "name": "EYEBALLERS",
+      "page": "EYEBALLERS"
+    },
+    "Fnatic": {
+      "name": "Fnatic",
+      "page": "Fnatic"
+    },
+    "GamerLegion": {
+      "name": "GamerLegion",
+      "page": "GamerLegion"
+    },
+    "Iberian Soul": {
+      "name": "Iberian Soul",
+      "page": "Iberian_Soul"
+    },
+    "IC Esports": {
+      "name": "IC Esports",
+      "page": "IC_Esports"
+    },
+    "Metizport": {
+      "name": "Metizport",
+      "page": "Metizport"
+    },
+    "Nexus Gaming": {
+      "name": "Nexus Gaming",
+      "page": "Nexus_Gaming"
+    },
+    "PURE": {
+      "name": "PURE",
+      "page": "PURE"
+    },
+    "Sangal Esports": {
+      "name": "Sangal Esports",
+      "page": "Sangal_Esports"
+    },
+    "SAW": {
+      "name": "SAW",
+      "page": "SAW"
+    },
+    "Nice Try": {
+      "name": "Nice Try",
+      "page": "Nice_Try"
+    },
+    "Phantom Esports": {
+      "name": "Phantom Esports",
+      "page": "Phantom_Esports"
+    },
+    "exButterfly": {
+      "name": "EXBUTTERFLY",
+      "page": null
+    },
+    "ASTRAL Esports": {
+      "name": "ASTRAL Esports",
+      "page": "ASTRAL_Esports"
+    },
+    "ex-RUSTEC": {
+      "name": "ex-RUSTEC",
+      "page": "Ex-RUSTEC"
+    },
+    "Johnny Speeds": {
+      "name": "Johnny Speeds",
+      "page": "Johnny_Speeds"
+    },
+    "BASEMENT BOYS": {
+      "name": "BASEMENT BOYS",
+      "page": "BASEMENT_BOYS"
+    }
+  }
+}
