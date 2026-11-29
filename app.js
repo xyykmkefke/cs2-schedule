@@ -144,6 +144,21 @@ function teamNameFor(code, fallback) {
   return state.data?.teams?.[code]?.name ?? fallback ?? (code ? code.toUpperCase() : '待定');
 }
 
+function initials(name) {
+  const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+/** 队伍 Logo：图片加载失败时自动回退为首字母徽标。 */
+function teamLogo(url, name, className = 'team-logo') {
+  const image = url
+    ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+    : '';
+  return `<span class="${className}"><span class="logo-fallback">${esc(initials(name))}</span>${image}</span>`;
+}
+
 function dayKey(ms) {
   return keyFmt.format(new Date(ms));
 }
@@ -194,12 +209,14 @@ function teamRow(match, side) {
   const isWinner = match.winner === side - 1 && match.status === 'finished';
   const isLoser = match.winner != null && match.winner !== side - 1 && match.status === 'finished';
   const fav = favorites.has(team.code);
+  const logo = state.data?.teams?.[team.code]?.logoPath;
   const name = `<button class="team-link" type="button" data-open-team="${esc(team.code)}" data-team-name="${esc(team.name)}">${esc(team.name)}</button>`;
   const scoreText = match.status === 'upcoming' || match.status === 'unknown' ? '–' : String(score);
   return `
     <div class="team-row${isWinner ? ' winner' : ''}${isLoser ? ' loser' : ''}">
       <button class="fav-btn" type="button" data-code="${esc(team.code)}"
         aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">★</button>
+      ${teamLogo(logo, team.name)}
       <span class="team-name">${name}</span>
       <span class="team-score">${scoreText}</span>
     </div>`;
@@ -491,9 +508,12 @@ function renderTeams(event) {
     const extra = players.length > 5 ? ` +${players.length - 5}` : '';
     return `
       <button class="participant-card" type="button" data-open-team="${esc(team.code ?? '')}" data-team-name="${esc(team.name)}">
-        <span class="participant-name">${esc(team.name)}</span>
-        <span class="participant-meta">${team.qualification ? `资格 ${esc(qualificationLabel(team.qualification))}` : '参赛队伍'}</span>
-        <span class="participant-roster">${roster}${extra}</span>
+        ${teamLogo(team.logoPath, team.name, 'participant-logo')}
+        <span class="participant-body">
+          <span class="participant-name">${esc(team.name)}</span>
+          <span class="participant-meta">${team.qualification ? `资格 ${esc(qualificationLabel(team.qualification))}` : '参赛队伍'}</span>
+          <span class="participant-roster">${roster}${extra}</span>
+        </span>
       </button>`;
   }).join('');
   return `<div class="participant-grid">${cards}</div>`;
@@ -529,6 +549,11 @@ function teamRecord(code) {
 function renderDrawer(team, participant) {
   const name = team?.name || participant?.name || '队伍';
   $('drawer-title').textContent = name;
+  $('drawer-logo').innerHTML = teamLogo(
+    participant?.logoPath ?? team?.logoPath,
+    name,
+    'drawer-logo-box',
+  );
 
   const metaParts = [];
   if (team?.region) metaParts.push(team.region);

@@ -588,8 +588,8 @@ h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 }
 .participant-card {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: center;
+  gap: 10px;
   text-align: left;
   font: inherit;
   color: var(--text);
@@ -601,11 +601,43 @@ h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
   transition: border-color 0.18s, background 0.18s;
 }
 .participant-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.participant-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .participant-name { font-weight: 600; font-size: 13.5px; }
 .participant-meta { font-size: 10.5px; color: var(--dim); letter-spacing: 0.04em; }
 .participant-roster { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- team link & badges ---------- */
+.team-logo, .participant-logo, .drawer-logo-box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+.participant-logo { width: 36px; height: 36px; border-radius: 8px; }
+.drawer-logo-box { width: 52px; height: 52px; border-radius: 11px; }
+.team-logo img, .participant-logo img, .drawer-logo-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.logo-fallback {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.participant-logo .logo-fallback { font-size: 12px; }
+.drawer-logo-box .logo-fallback { font-size: 17px; }
+.drawer-logo { margin-bottom: 10px; }
+
 .team-link {
   appearance: none;
   border: 0;

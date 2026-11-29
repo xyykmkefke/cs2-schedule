@@ -671,6 +671,7 @@ export function parseTeamInfo(wikitext) {
     location: cleanWikiValue(n.location),
     location2: cleanWikiValue(n.location2),
     region: cleanWikiValue(n.region),
+    image: cleanWikiValue(n.image) || cleanWikiValue(n.imagedark) || null,
     squad,
   };
 }

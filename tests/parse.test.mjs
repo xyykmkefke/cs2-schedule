@@ -282,6 +282,7 @@ test('parseTeamInfo 与 parseSquad 读取地区与阵容', () => {
 |location=Germany
 |location2=Europe
 |region=Europe
+|image=MOUZ full allmode.png
 }}
 {{Squad|status=active
 |{{Person|flag=hu|id=torzsi|name=Ádám Torzsás|joindate=2022-01-03 <ref name="a"/>}}
@@ -290,6 +291,7 @@ test('parseTeamInfo 与 parseSquad 读取地区与阵容', () => {
   const info = parseTeamInfo(wikitext);
   assert.equal(info.location, 'Germany');
   assert.equal(info.region, 'Europe');
+  assert.equal(info.image, 'MOUZ full allmode.png');
   assert.equal(info.squad.length, 2);
   assert.equal(info.squad[0].fullName, 'Ádám Torzsás');
   assert.equal(info.squad[1].role, 'Coach');

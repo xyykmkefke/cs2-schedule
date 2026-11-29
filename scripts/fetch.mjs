@@ -25,12 +25,13 @@ import {
   validateSchedule,
   validateTeams,
 } from './parse.mjs';
-import { LiquipediaClient, PAGE_BASE } from './liquipedia.mjs';
+import { LiquipediaClient, PAGE_BASE, USER_AGENT } from './liquipedia.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEDULE_OUTPUT = path.join(ROOT, 'data', 'schedule.json');
 const EVENTS_OUTPUT = path.join(ROOT, 'data', 'events.json');
 const TEAMS_OUTPUT = path.join(ROOT, 'data', 'teams.json');
+const LOGOS_DIR = path.join(ROOT, 'data', 'logos');
 const DRY_RUN = process.argv.includes('--dry-run');
 /** CI 用：抓取失败时保留旧数据并正常退出，避免定时任务每天报红。 */
 const TOLERANT = process.argv.includes('--tolerant');
@@ -110,6 +111,17 @@ async function writeAll(files) {
     staged.push([tmp, target]);
   }
   for (const [tmp, target] of staged) await fs.rename(tmp, target);
+}
+
+/** 下载 Logo 到本地（Liquipedia 禁止外站 Referer 热链）。 */
+async function downloadFile(url, target) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'image/*' },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const buffer = Buffer.from(await res.arrayBuffer());
+  if (buffer.length < 100) throw new Error('图片内容过小');
+  await fs.writeFile(target, buffer);
 }
 
 function decorateBracket(bracket, names) {
@@ -375,7 +387,9 @@ async function main() {
   }
   const cacheFresh = cachedTeams?.generatedAt
     && now - Date.parse(cachedTeams.generatedAt) < TEAM_CACHE_MS;
-  const cacheComplete = neededKeys.every((key) => cachedTeams?.teams?.[key]);
+  const cacheComplete = neededKeys.every((key) => (
+    cachedTeams?.teams?.[key] && 'logoPath' in cachedTeams.teams[key]
+  ));
 
   let teamsData;
   if (cachedTeams && cacheFresh && cacheComplete) {
@@ -386,11 +400,13 @@ async function main() {
     try {
       const teamTexts = await client.getWikitexts([...participantNames]);
       const teams = {};
+      const images = [];
       for (const name of participantNames) {
         const text = mapLookup(teamTexts, name);
         const info = text ? parseTeamInfo(text) : { squad: [] };
         const code = participantCode({ name, page: name.replace(/ /g, '_') });
         const key = code ?? `page:${normalizeName(name)}`;
+        if (info.image) images.push(info.image);
         teams[key] = {
           key,
           code,
@@ -399,13 +415,56 @@ async function main() {
           region: info.region || '',
           location: info.location || '',
           location2: info.location2 || '',
+          image: info.image ?? null,
+          logoPath: null,
           squad: info.squad,
         };
+      }
+
+      // Logo 直链：一次 commons 批量请求；再下载到本地，避免 GitHub Pages 被 403 热链拦截。
+      let imageUrls = new Map();
+      if (images.length) {
+        try {
+          imageUrls = await client.getImageUrls(images);
+        } catch (error) {
+          console.warn(`队伍 Logo 地址获取失败，保留文字徽标：${error.message}`);
+        }
+      }
+      if (imageUrls.size) await fs.mkdir(LOGOS_DIR, { recursive: true });
+      for (const [key, team] of Object.entries(teams)) {
+        const url = team.image ? imageUrls.get(team.image) : null;
+        if (!url) {
+          team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
+          continue;
+        }
+        const ext = (url.match(/\.([a-z0-9]+)(?:\?|$)/i)?.[1] ?? 'png').toLowerCase();
+        const filename = `${slugify(key.replace(/^page:/, '')) || 'team'}.${ext}`;
+        const target = path.join(LOGOS_DIR, filename);
+        try {
+          await downloadFile(url, target);
+          team.logoPath = `data/logos/${filename}`;
+          await new Promise((resolve) => setTimeout(resolve, 250));
+        } catch (error) {
+          console.warn(`Logo 下载失败（${team.name}）：${error.message}`);
+          team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
+        }
       }
       teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
     } catch (error) {
       console.warn(`队伍信息刷新失败，沿用旧缓存：${error.message}`);
       teamsData = cachedTeams ?? { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
+    }
+  }
+
+  // 把本地 Logo 路径一并写进首屏与赛事详情，前端无需额外查找。
+  for (const [code, info] of Object.entries(schedule.teams)) {
+    info.logoPath = teamsData.teams[code]?.logoPath ?? null;
+  }
+  for (const event of Object.values(events.tournaments)) {
+    for (const participant of event.participants) {
+      participant.logoPath = participant.code
+        ? teamsData.teams[participant.code]?.logoPath ?? null
+        : null;
     }
   }
 

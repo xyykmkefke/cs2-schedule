@@ -4,8 +4,10 @@
  */
 
 const API_BASE = 'https://liquipedia.net/counterstrike/api.php';
+const COMMONS_API = 'https://liquipedia.net/commons/api.php';
 export const PAGE_BASE = 'https://liquipedia.net/counterstrike/';
 const USER_AGENT = 'CS2ScheduleBot/1.0 (+https://github.com/xyykmkefke/cs2-schedule)';
+export { USER_AGENT };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -32,8 +34,8 @@ export class LiquipediaClient {
     this.lastRequestAt = Date.now();
   }
 
-  async #request(params) {
-    const url = new URL(API_BASE);
+  async #request(params, base = API_BASE) {
+    const url = new URL(base);
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
 
     let lastError;
@@ -148,6 +150,59 @@ export class LiquipediaClient {
       const name = nameMatch ? decodeEntities(nameMatch[1]).trim() : code.toUpperCase();
       const page = hrefMatch ? decodeURIComponent(hrefMatch[1]) : null;
       if (name) result.set(code, { name, page });
+    }
+    return result;
+  }
+
+  /**
+   * 批量取图片直链（commons API，一次最多 40 个文件）。
+   * 返回 Map：请求时传入的文件名 → 图片 URL。
+   * @param {string[]} filenames 例如 "MOUZ full allmode.png"
+   * @returns {Promise<Map<string, string>>}
+   */
+  async getImageUrls(filenames) {
+    const unique = [...new Set(filenames.filter(Boolean))];
+    const result = new Map();
+    if (unique.length === 0) return result;
+
+    const fileKey = (name) => String(name).replace(/^File:/i, '').replace(/_/g, ' ').toLowerCase();
+    for (let i = 0; i < unique.length; i += 40) {
+      const batch = unique.slice(i, i + 40);
+      const json = await this.#request({
+        action: 'query',
+        titles: batch.map((name) => `File:${name}`).join('|'),
+        prop: 'imageinfo',
+        iiprop: 'url',
+        iiurlwidth: '160',
+        redirects: '1',
+        format: 'json',
+        formatversion: '2',
+      }, COMMONS_API);
+      if (json.error) throw new Error(`图片 API 错误：${json.error.info ?? json.error.code}`);
+
+      const byTitle = new Map();
+      for (const page of json.query?.pages ?? []) {
+        const info = page.imageinfo?.[0];
+        const url = info?.thumburl ?? info?.url;
+        if (url) byTitle.set(fileKey(page.title), url);
+      }
+      const redirects = new Map();
+      for (const item of json.query?.redirects ?? []) {
+        redirects.set(fileKey(item.from), fileKey(item.to));
+      }
+      const resolve = (name) => {
+        let key = fileKey(name);
+        const seen = new Set();
+        while (redirects.has(key) && !seen.has(key)) {
+          seen.add(key);
+          key = redirects.get(key);
+        }
+        return byTitle.get(key) ?? null;
+      };
+      for (const name of batch) {
+        const url = resolve(name);
+        if (url) result.set(name, url);
+      }
     }
     return result;
   }

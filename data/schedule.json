@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:14:07.340Z",
+  "generatedAt": "2026-11-29T06:17:51.161Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,8 +8,8 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 11,
-    "live": 0,
+    "upcoming": 9,
+    "live": 2,
     "finished": 49,
     "unknown": 8
   },
@@ -55,131 +55,163 @@
   "teams": {
     "heroic": {
       "name": "HEROIC",
-      "page": "HEROIC"
+      "page": "HEROIC",
+      "logoPath": "data/logos/heroic.png"
     },
     "imp": {
       "name": "Imperial Esports",
-      "page": "Imperial_Esports"
+      "page": "Imperial_Esports",
+      "logoPath": "data/logos/imp.png"
     },
     "9z": {
       "name": "9z Team",
-      "page": "9z_Team"
+      "page": "9z_Team",
+      "logoPath": "data/logos/9z.png"
     },
     "lvg": {
       "name": "Lynn Vision Gaming",
-      "page": "Lynn_Vision_Gaming"
+      "page": "Lynn_Vision_Gaming",
+      "logoPath": "data/logos/lvg.png"
     },
     "nip": {
       "name": "Ninjas in Pyjamas",
-      "page": "Ninjas_in_Pyjamas"
+      "page": "Ninjas_in_Pyjamas",
+      "logoPath": "data/logos/nip.png"
     },
     "m80": {
       "name": "M80",
-      "page": "M80"
+      "page": "M80",
+      "logoPath": "data/logos/m80.png"
     },
     "100t": {
       "name": "100 Thieves",
-      "page": "100_Thieves"
+      "page": "100_Thieves",
+      "logoPath": "data/logos/100t.png"
     },
     "chinggis": {
       "name": "Chinggis Warriors",
-      "page": "Chinggis_Warriors"
+      "page": "Chinggis_Warriors",
+      "logoPath": "data/logos/chinggis.png"
     },
     "pvision": {
       "name": "PARIVISION",
-      "page": "PARIVISION"
+      "page": "PARIVISION",
+      "logoPath": "data/logos/pvision.png"
     },
     "dendele": {
       "name": "DENDELE CS",
-      "page": "DENDELE_CS"
+      "page": "DENDELE_CS",
+      "logoPath": "data/logos/dendele.png"
     },
     "tl": {
       "name": "Team Liquid",
-      "page": "Team_Liquid"
+      "page": "Team_Liquid",
+      "logoPath": "data/logos/tl.png"
     },
     "gosh": {
       "name": "BC.Game Esports",
-      "page": "BC.Game_Esports"
+      "page": "BC.Game_Esports",
+      "logoPath": "data/logos/gosh.png"
     },
     "faze": {
       "name": "FaZe Clan",
-      "page": "FaZe_Clan"
+      "page": "FaZe_Clan",
+      "logoPath": "data/logos/faze.png"
     },
     "wildcard": {
       "name": "Wildcard",
-      "page": "Wildcard"
+      "page": "Wildcard",
+      "logoPath": "data/logos/wildcard.png"
     },
     "ef": {
       "name": "Eternal Fire",
-      "page": "Eternal_Fire"
+      "page": "Eternal_Fire",
+      "logoPath": "data/logos/ef.png"
     },
     "fq": {
       "name": "FlyQuest",
-      "page": "FlyQuest"
+      "page": "FlyQuest",
+      "logoPath": "data/logos/fq.png"
     },
     "fut": {
       "name": "FUT Esports",
-      "page": "FUT_Esports"
+      "page": "FUT_Esports",
+      "logoPath": "data/logos/fut.png"
     },
     "mongolz": {
       "name": "The MongolZ",
-      "page": "The_MongolZ"
+      "page": "The_MongolZ",
+      "logoPath": "data/logos/mongolz.png"
     },
     "nemiga": {
       "name": "Nemiga Gaming",
-      "page": "Nemiga_Gaming"
+      "page": "Nemiga_Gaming",
+      "logoPath": "data/logos/nemiga.png"
     },
     "astralis": {
       "name": "Astralis",
-      "page": "Astralis"
+      "page": "Astralis",
+      "logoPath": "data/logos/astralis.png"
     },
     "g2": {
       "name": "G2 Esports",
-      "page": "G2_Esports"
+      "page": "G2_Esports",
+      "logoPath": "data/logos/g2.png"
     },
     "1w": {
       "name": "1w Team",
-      "page": "1w_Team"
+      "page": "1w_Team",
+      "logoPath": "data/logos/1w.png"
     },
     "navi": {
       "name": "Natus Vincere",
-      "page": "Natus_Vincere"
+      "page": "Natus_Vincere",
+      "logoPath": "data/logos/navi.png"
     },
     "mibr": {
       "name": "MIBR",
-      "page": "MIBR"
+      "page": "MIBR",
+      "logoPath": "data/logos/mibr.png"
     },
     "mouz": {
       "name": "MOUZ",
-      "page": "MOUZ"
+      "page": "MOUZ",
+      "logoPath": "data/logos/mouz.png"
     },
     "vit": {
       "name": "Team Vitality",
-      "page": "Team_Vitality"
+      "page": "Team_Vitality",
+      "logoPath": "data/logos/vit.png"
     },
     "furia": {
       "name": "FURIA",
-      "page": "FURIA"
+      "page": "FURIA",
+      "logoPath": "data/logos/furia.png"
     },
     "aurora": {
       "name": "Aurora Gaming",
-      "page": "Aurora_Gaming"
+      "page": "Aurora_Gaming",
+      "logoPath": "data/logos/aurora.png"
     },
     "spirit": {
       "name": "Team Spirit",
-      "page": "Team_Spirit"
+      "page": "Team_Spirit",
+      "logoPath": "data/logos/spirit.png"
     },
     "bb team": {
       "name": "BetBoom Team",
-      "page": "BetBoom_Team"
+      "page": "BetBoom_Team",
+      "logoPath": null
     },
     "falcons": {
       "name": "Team Falcons",
-      "page": "Team_Falcons"
+      "page": "Team_Falcons",
+      "logoPath": "data/logos/falcons.png"
     },
     "legacy": {
       "name": "Legacy",
-      "page": "Legacy"
+      "page": "Legacy",
+      "logoPath": "data/logos/legacy.png"
     }
   },
   "matches": [
@@ -3224,7 +3256,7 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "upcoming",
+      "status": "live",
       "startUtc": "2026-11-29T06:00:00.000Z",
       "dateRaw": "November 29, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -3249,7 +3281,22 @@
         "page": "MIBR",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
+        }
+      ],
       "hltv": "2400599",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
@@ -3261,7 +3308,7 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "upcoming",
+      "status": "live",
       "startUtc": "2026-11-29T06:00:00.000Z",
       "dateRaw": "November 29, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -3286,7 +3333,22 @@
         "page": "Nemiga_Gaming",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
+        }
+      ],
       "hltv": "2400598",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },

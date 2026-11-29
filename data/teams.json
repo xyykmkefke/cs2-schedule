@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:14:07.340Z",
+  "generatedAt": "2026-11-29T06:17:51.161Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -15,6 +15,8 @@
       "region": "Europe",
       "location": "Germany",
       "location2": "Europe",
+      "image": "MOUZ full allmode.png",
+      "logoPath": "data/logos/mouz.png",
       "squad": [
         {
           "id": "torzsi",
@@ -86,6 +88,8 @@
       "region": "eu",
       "location": "France",
       "location2": "Europe",
+      "image": "Team Vitality 2026 full lightmode.png",
+      "logoPath": "data/logos/vit.png",
       "squad": [
         {
           "id": "apEX",
@@ -157,6 +161,8 @@
       "region": "South America",
       "location": "Brazil",
       "location2": "",
+      "image": "FURIA Esports full lightmode.png",
+      "logoPath": "data/logos/furia.png",
       "squad": [
         {
           "id": "yuurih",
@@ -228,6 +234,8 @@
       "region": "eu",
       "location": "Serbia",
       "location2": "Turkey",
+      "image": "Aurora Gaming 2025 full allmode.png",
+      "logoPath": "data/logos/aurora.png",
       "squad": [
         {
           "id": "XANTARES",
@@ -299,6 +307,8 @@
       "region": "cis",
       "location": "Serbia",
       "location2": "Russia",
+      "image": "Team Spirit 2022 full lightmode.png",
+      "logoPath": "data/logos/spirit.png",
       "squad": [
         {
           "id": "magixx",
@@ -370,6 +380,8 @@
       "region": "",
       "location": "",
       "location2": "",
+      "image": null,
+      "logoPath": null,
       "squad": [
         {
           "id": "s1ren",
@@ -441,6 +453,8 @@
       "region": "Europe",
       "location": "Saudi Arabia",
       "location2": "Europe",
+      "image": "Team Falcons 2022 full lightmode.png",
+      "logoPath": "data/logos/falcons.png",
       "squad": [
         {
           "id": "NiKo",
@@ -512,6 +526,8 @@
       "region": "South America",
       "location": "Brazil",
       "location2": "",
+      "image": "Legacy full lightmode.png",
+      "logoPath": "data/logos/legacy.png",
       "squad": [
         {
           "id": "latto",
@@ -583,6 +599,8 @@
       "region": "Europe",
       "location": "Turkey",
       "location2": "Europe",
+      "image": "Futbolist 2021 lightmode.png",
+      "logoPath": "data/logos/fut.png",
       "squad": [
         {
           "id": "dem0n",
@@ -654,6 +672,8 @@
       "region": "CIS",
       "location": "Cyprus",
       "location2": "Russia",
+      "image": "Nemiga Gaming 2020 red full allmode.png",
+      "logoPath": "data/logos/nemiga.png",
       "squad": [
         {
           "id": "khaN",
@@ -725,6 +745,8 @@
       "region": "Europe",
       "location": "Germany",
       "location2": "Europe",
+      "image": "G2 Esports 2020 full lightmode.png",
+      "logoPath": "data/logos/g2.png",
       "squad": [
         {
           "id": "huNter-",
@@ -796,6 +818,8 @@
       "region": "cis",
       "location": "Russia",
       "location2": "",
+      "image": "1win Team 2024 allmode.png",
+      "logoPath": "data/logos/1w.png",
       "squad": [
         {
           "id": "nafany",
@@ -867,6 +891,8 @@
       "region": "eu",
       "location": "Ukraine",
       "location2": "Europe",
+      "image": "Natus Vincere 2021 lightmode.png",
+      "logoPath": "data/logos/navi.png",
       "squad": [
         {
           "id": "b1t",
@@ -938,6 +964,8 @@
       "region": "eu",
       "location": "Denmark",
       "location2": "",
+      "image": "Astralis 2020 full allmode.png",
+      "logoPath": "data/logos/astralis.png",
       "squad": [
         {
           "id": "Staehr",
@@ -999,6 +1027,8 @@
       "region": "Asia",
       "location": "Mongolia",
       "location2": "",
+      "image": "The MongolZ 2024 03 allmode.png",
+      "logoPath": "data/logos/mongolz.png",
       "squad": [
         {
           "id": "bLitz",
@@ -1070,6 +1100,8 @@
       "region": "sa",
       "location": "Brazil",
       "location2": "",
+      "image": "MIBR 2018 lightmode.png",
+      "logoPath": "data/logos/mibr.png",
       "squad": [
         {
           "id": "insani",
@@ -1141,6 +1173,8 @@
       "region": "Europe",
       "location": "Sweden",
       "location2": "Europe",
+      "image": "Ninjas in Pyjamas 2021 full lightmode.png",
+      "logoPath": "data/logos/nip.png",
       "squad": [
         {
           "id": "sjuush",
@@ -1212,6 +1246,8 @@
       "region": "cis",
       "location": "Serbia",
       "location2": "Russia",
+      "image": "PARIVISION allmode.png",
+      "logoPath": "data/logos/pvision.png",
       "squad": [
         {
           "id": "Jame",
@@ -1283,6 +1319,8 @@
       "region": "Europe",
       "location": "Norway",
       "location2": "Sweden",
+      "image": "HEROIC 2024 full lightmode.png",
+      "logoPath": "data/logos/heroic.png",
       "squad": [
         {
           "id": "nilo",
@@ -1354,6 +1392,8 @@
       "region": "eu",
       "location": "United States",
       "location2": "Europe",
+      "image": "FaZe Esports 2026 full lightmode.png",
+      "logoPath": "data/logos/faze.png",
       "squad": [
         {
           "id": "frozen",
@@ -1425,6 +1465,8 @@
       "region": "North America",
       "location": "Netherlands",
       "location2": "North America",
+      "image": "Team Liquid 2024 full lightmode.png",
+      "logoPath": "data/logos/tl.png",
       "squad": [
         {
           "id": "NAF",
@@ -1496,6 +1538,8 @@
       "region": "eu",
       "location": "Hungary",
       "location2": "Turkey",
+      "image": "Eternal Fire 2023 allmode.png",
+      "logoPath": "data/logos/ef.png",
       "squad": [
         {
           "id": "jottAAA",
@@ -1567,6 +1611,8 @@
       "region": "Europe",
       "location": "United States",
       "location2": "",
+      "image": "100 Thieves full lightmode.png",
+      "logoPath": "data/logos/100t.png",
       "squad": [
         {
           "id": "rain",
@@ -1638,6 +1684,8 @@
       "region": "sa",
       "location": "Argentina",
       "location2": "",
+      "image": "9z Team 2026 lightmode.png",
+      "logoPath": "data/logos/9z.png",
       "squad": [
         {
           "id": "max",
@@ -1699,6 +1747,8 @@
       "region": "North America",
       "location": "United States",
       "location2": "",
+      "image": "M80 2023 allmode.png",
+      "logoPath": "data/logos/m80.png",
       "squad": [
         {
           "id": "Swisher",
@@ -1770,6 +1820,8 @@
       "region": "South America",
       "location": "Portugal",
       "location2": "Brazil",
+      "image": "DENDELE CS allmode.png",
+      "logoPath": "data/logos/dendele.png",
       "squad": [
         {
           "id": "gafolo",
@@ -1841,6 +1893,8 @@
       "region": "South America",
       "location": "Brazil",
       "location2": "",
+      "image": "Imperial Esports 2025 allmode.png",
+      "logoPath": "data/logos/imp.png",
       "squad": [
         {
           "id": "VINI",
@@ -1912,6 +1966,8 @@
       "region": "North America",
       "location": "United States",
       "location2": "",
+      "image": "Wildcard 2024 full lightmode.png",
+      "logoPath": "data/logos/wildcard.png",
       "squad": [
         {
           "id": "reck",
@@ -1983,6 +2039,8 @@
       "region": "Asia",
       "location": "United Arab Emirates",
       "location2": "Asia",
+      "image": "BC.Game Esports 2025 full lightmode.png",
+      "logoPath": "data/logos/gosh.png",
       "squad": [
         {
           "id": "s1mple",
@@ -2054,6 +2112,8 @@
       "region": "Oceania",
       "location": "United States",
       "location2": "Australia",
+      "image": "FlyQuest 2021 full allmode.png",
+      "logoPath": "data/logos/fq.png",
       "squad": [
         {
           "id": "INS",
@@ -2125,6 +2185,8 @@
       "region": "Asia",
       "location": "Mongolia",
       "location2": "",
+      "image": "CW allmode.png",
+      "logoPath": "data/logos/chinggis.png",
       "squad": [
         {
           "id": "ROUX",
@@ -2196,6 +2258,8 @@
       "region": "China",
       "location": "China",
       "location2": "",
+      "image": "Lynn Vision Gaming 2024 full allmode.png",
+      "logoPath": "data/logos/lvg.png",
       "squad": [
         {
           "id": "westmelon",

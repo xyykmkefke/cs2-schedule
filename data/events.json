@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:14:07.340Z",
+  "generatedAt": "2026-11-29T06:17:51.161Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -197,7 +197,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": "20261102",
-          "code": "mouz"
+          "code": "mouz",
+          "logoPath": "data/logos/mouz.png"
         },
         {
           "name": "Team Vitality",
@@ -276,7 +277,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "vit"
+          "code": "vit",
+          "logoPath": "data/logos/vit.png"
         },
         {
           "name": "FURIA",
@@ -345,7 +347,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "furia"
+          "code": "furia",
+          "logoPath": "data/logos/furia.png"
         },
         {
           "name": "Aurora Gaming",
@@ -414,7 +417,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "aurora"
+          "code": "aurora",
+          "logoPath": "data/logos/aurora.png"
         },
         {
           "name": "Team Spirit",
@@ -493,7 +497,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "spirit"
+          "code": "spirit",
+          "logoPath": "data/logos/spirit.png"
         },
         {
           "name": "BB Team",
@@ -572,7 +577,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "bb team"
+          "code": "bb team",
+          "logoPath": null
         },
         {
           "name": "Team Falcons",
@@ -651,7 +657,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "falcons"
+          "code": "falcons",
+          "logoPath": "data/logos/falcons.png"
         },
         {
           "name": "Legacy",
@@ -730,7 +737,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "legacy"
+          "code": "legacy",
+          "logoPath": "data/logos/legacy.png"
         },
         {
           "name": "FUT Esports",
@@ -809,7 +817,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "fut"
+          "code": "fut",
+          "logoPath": "data/logos/fut.png"
         },
         {
           "name": "Nemiga Gaming",
@@ -878,7 +887,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "nemiga"
+          "code": "nemiga",
+          "logoPath": "data/logos/nemiga.png"
         },
         {
           "name": "G2 Esports",
@@ -957,7 +967,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "g2"
+          "code": "g2",
+          "logoPath": "data/logos/g2.png"
         },
         {
           "name": "The One",
@@ -1036,7 +1047,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "1w"
+          "code": "1w",
+          "logoPath": "data/logos/1w.png"
         },
         {
           "name": "Natus Vincere",
@@ -1115,7 +1127,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "navi"
+          "code": "navi",
+          "logoPath": "data/logos/navi.png"
         },
         {
           "name": "Astralis",
@@ -1194,7 +1207,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "astralis"
+          "code": "astralis",
+          "logoPath": "data/logos/astralis.png"
         },
         {
           "name": "The MongolZ",
@@ -1263,7 +1277,8 @@
           ],
           "qualification": "as",
           "qualificationDate": null,
-          "code": "mongolz"
+          "code": "mongolz",
+          "logoPath": "data/logos/mongolz.png"
         },
         {
           "name": "MIBR",
@@ -1332,7 +1347,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "mibr"
+          "code": "mibr",
+          "logoPath": "data/logos/mibr.png"
         },
         {
           "name": "Ninjas in Pyjamas",
@@ -1401,7 +1417,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "nip"
+          "code": "nip",
+          "logoPath": "data/logos/nip.png"
         },
         {
           "name": "PVISION",
@@ -1480,7 +1497,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "pvision"
+          "code": "pvision",
+          "logoPath": "data/logos/pvision.png"
         },
         {
           "name": "HEROIC",
@@ -1549,7 +1567,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "heroic"
+          "code": "heroic",
+          "logoPath": "data/logos/heroic.png"
         },
         {
           "name": "FaZe Clan",
@@ -1628,7 +1647,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "faze"
+          "code": "faze",
+          "logoPath": "data/logos/faze.png"
         },
         {
           "name": "Team Liquid",
@@ -1697,7 +1717,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "tl"
+          "code": "tl",
+          "logoPath": "data/logos/tl.png"
         },
         {
           "name": "Eternal Fire",
@@ -1776,7 +1797,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "ef"
+          "code": "ef",
+          "logoPath": "data/logos/ef.png"
         },
         {
           "name": "100 Thieves",
@@ -1845,7 +1867,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "100t"
+          "code": "100t",
+          "logoPath": "data/logos/100t.png"
         },
         {
           "name": "9z Team",
@@ -1924,7 +1947,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "9z"
+          "code": "9z",
+          "logoPath": "data/logos/9z.png"
         },
         {
           "name": "M80",
@@ -2003,7 +2027,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "m80"
+          "code": "m80",
+          "logoPath": "data/logos/m80.png"
         },
         {
           "name": "DENDELE CS",
@@ -2082,7 +2107,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "dendele"
+          "code": "dendele",
+          "logoPath": "data/logos/dendele.png"
         },
         {
           "name": "Imperial Esports",
@@ -2151,7 +2177,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "imp"
+          "code": "imp",
+          "logoPath": "data/logos/imp.png"
         },
         {
           "name": "Wildcard",
@@ -2220,7 +2247,8 @@
           ],
           "qualification": "am",
           "qualificationDate": null,
-          "code": "wildcard"
+          "code": "wildcard",
+          "logoPath": "data/logos/wildcard.png"
         },
         {
           "name": "GOSH",
@@ -2299,7 +2327,8 @@
           ],
           "qualification": "as",
           "qualificationDate": null,
-          "code": "gosh"
+          "code": "gosh",
+          "logoPath": "data/logos/gosh.png"
         },
         {
           "name": "FlyQuest",
@@ -2368,7 +2397,8 @@
           ],
           "qualification": "as",
           "qualificationDate": null,
-          "code": "fq"
+          "code": "fq",
+          "logoPath": "data/logos/fq.png"
         },
         {
           "name": "Chinggis Warriors",
@@ -2437,7 +2467,8 @@
           ],
           "qualification": "as",
           "qualificationDate": null,
-          "code": "chinggis"
+          "code": "chinggis",
+          "logoPath": "data/logos/chinggis.png"
         },
         {
           "name": "Lynn Vision Gaming",
@@ -2506,7 +2537,8 @@
           ],
           "qualification": "as",
           "qualificationDate": null,
-          "code": "lvg"
+          "code": "lvg",
+          "logoPath": "data/logos/lvg.png"
         }
       ],
       "stages": [

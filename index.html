@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="app.css?v=1.1.0" />
-  <script src="app.js?v=1.1.0" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.1.0-2" />
+  <script src="app.js?v=1.1.0-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -93,7 +93,7 @@
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
         授权使用。时间为北京时间（UTC+8）。
       </p>
-      <p class="fineprint">积分榜依据已结束比赛自动统计，非官方排名。本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
+      <p class="fineprint">积分榜依据已结束比赛自动统计，非官方排名。队伍 Logo 版权归各战队所有，仅用于赛事识别。本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
     </div>
   </footer>
 
@@ -101,6 +101,7 @@
     <div class="drawer-backdrop" data-close-drawer></div>
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
       <button id="drawer-close" class="drawer-close" type="button" aria-label="关闭队伍详情">×</button>
+      <div id="drawer-logo" class="drawer-logo"></div>
       <h2 id="drawer-title" class="drawer-title">队伍</h2>
       <p id="drawer-meta" class="drawer-meta"></p>
       <div id="drawer-body" class="drawer-body"></div>
