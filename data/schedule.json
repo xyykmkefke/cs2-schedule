@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T04:45:28.511Z",
+  "generatedAt": "2026-11-29T05:14:07.340Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -18,11 +18,36 @@
       "id": "pgl-major-singapore-2026",
       "name": "PGL Major Singapore 2026",
       "tier": "S",
-      "pages": [
-        "PGL/2026/Singapore/Stage 1",
-        "PGL/2026/Singapore/Stage 2",
-        "PGL/2026/Singapore/Stage 3",
-        "PGL/2026/Singapore/Playoffs"
+      "eventPage": "PGL/2026/Singapore",
+      "prizePoolUsd": 1250000,
+      "prizePoolCurrency": "USD",
+      "startDate": "2026-11-24",
+      "endDate": "2026-12-13",
+      "country": "Singapore",
+      "city": "Kallang",
+      "venue": "Singapore Indoor Stadium",
+      "teamNumber": 32,
+      "stages": [
+        {
+          "name": "Stage 1",
+          "page": "PGL/2026/Singapore/Stage 1",
+          "format": "swiss"
+        },
+        {
+          "name": "Stage 2",
+          "page": "PGL/2026/Singapore/Stage 2",
+          "format": "swiss"
+        },
+        {
+          "name": "Stage 3",
+          "page": "PGL/2026/Singapore/Stage 3",
+          "format": "swiss"
+        },
+        {
+          "name": "Playoffs",
+          "page": "PGL/2026/Singapore/Playoffs",
+          "format": "bracket"
+        }
       ]
     }
   ],
@@ -159,11 +184,12 @@
   },
   "matches": [
     {
-      "id": "pgl-2026-singapore-stage-1:2400494",
+      "id": "pgl-major-singapore-2026:2400494",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T04:05:00.000Z",
@@ -195,18 +221,27 @@
           "name": "Mirage",
           "score1": 6,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400494",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400495",
+      "id": "pgl-major-singapore-2026:2400495",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T04:05:00.000Z",
@@ -238,18 +273,27 @@
           "name": "Inferno",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400495",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400496",
+      "id": "pgl-major-singapore-2026:2400496",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T05:05:00.000Z",
@@ -281,18 +325,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 3
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400496",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400497",
+      "id": "pgl-major-singapore-2026:2400497",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T05:25:00.000Z",
@@ -324,18 +377,27 @@
           "name": "Dust II",
           "score1": 13,
           "score2": 6,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 1
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400497",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400499",
+      "id": "pgl-major-singapore-2026:2400499",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T06:25:00.000Z",
@@ -367,18 +429,27 @@
           "name": "Ancient",
           "score1": 13,
           "score2": 3,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400499",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400498",
+      "id": "pgl-major-singapore-2026:2400498",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T06:10:00.000Z",
@@ -410,18 +481,27 @@
           "name": "Nuke",
           "score1": 13,
           "score2": 1,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 11,
+            "t2t": 1,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400498",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400500",
+      "id": "pgl-major-singapore-2026:2400500",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T07:00:00.000Z",
@@ -453,18 +533,27 @@
           "name": "Nuke",
           "score1": 9,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400500",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400501",
+      "id": "pgl-major-singapore-2026:2400501",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T07:20:00.000Z",
@@ -496,18 +585,27 @@
           "name": "Dust II",
           "score1": 7,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400501",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400557",
+      "id": "pgl-major-singapore-2026:2400557",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T08:45:00.000Z",
@@ -539,18 +637,27 @@
           "name": "Ancient",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400557",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400559",
+      "id": "pgl-major-singapore-2026:2400559",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T09:50:00.000Z",
@@ -582,18 +689,27 @@
           "name": "Nuke",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 8
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400559",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400561",
+      "id": "pgl-major-singapore-2026:2400561",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T11:00:00.000Z",
@@ -625,18 +741,27 @@
           "name": "Dust II",
           "score1": 9,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400561",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400563",
+      "id": "pgl-major-singapore-2026:2400563",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T11:55:00.000Z",
@@ -668,18 +793,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 8,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 4
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400563",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400558",
+      "id": "pgl-major-singapore-2026:2400558",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T08:45:00.000Z",
@@ -711,18 +845,27 @@
           "name": "Nuke",
           "score1": 13,
           "score2": 3,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 1
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400558",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400560",
+      "id": "pgl-major-singapore-2026:2400560",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T09:40:00.000Z",
@@ -754,18 +897,27 @@
           "name": "Mirage",
           "score1": 8,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 4
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400560",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400562",
+      "id": "pgl-major-singapore-2026:2400562",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T10:45:00.000Z",
@@ -797,18 +949,27 @@
           "name": "Anubis",
           "score1": 13,
           "score2": 8,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 3,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400562",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400564",
+      "id": "pgl-major-singapore-2026:2400564",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-24T12:10:00.000Z",
@@ -840,18 +1001,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 3,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 1
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400564",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400569",
+      "id": "pgl-major-singapore-2026:2400569",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T08:30:00.000Z",
@@ -883,30 +1053,55 @@
           "name": "Dust II",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 8
+          },
+          "overtime": []
         },
         {
           "name": "Cache",
           "score1": 9,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 2,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Inferno",
           "score1": 0,
           "score2": 0,
-          "finished": false
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400569",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400571",
+      "id": "pgl-major-singapore-2026:2400571",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T11:00:00.000Z",
@@ -938,30 +1133,55 @@
           "name": "Inferno",
           "score1": 13,
           "score2": 3,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 0
+          },
+          "overtime": []
         },
         {
           "name": "Ancient",
           "score1": 13,
           "score2": 8,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 4,
+            "t2ct": 4
+          },
+          "overtime": []
         },
         {
           "name": "Nuke",
           "score1": 0,
           "score2": 0,
-          "finished": false
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400571",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400565",
+      "id": "pgl-major-singapore-2026:2400565",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T06:00:00.000Z",
@@ -993,18 +1213,27 @@
           "name": "Inferno",
           "score1": 10,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400565",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400566",
+      "id": "pgl-major-singapore-2026:2400566",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T06:00:00.000Z",
@@ -1036,18 +1265,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 6,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 2
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400566",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400568",
+      "id": "pgl-major-singapore-2026:2400568",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T07:00:00.000Z",
@@ -1079,18 +1317,27 @@
           "name": "Dust II",
           "score1": 8,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400568",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400567",
+      "id": "pgl-major-singapore-2026:2400567",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T07:10:00.000Z",
@@ -1122,18 +1369,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 10,
+            "t1ct": 3,
+            "t2t": 8,
+            "t2ct": 2
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400567",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400570",
+      "id": "pgl-major-singapore-2026:2400570",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T08:05:00.000Z",
@@ -1165,30 +1421,55 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 5,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 11,
+            "t2t": 1,
+            "t2ct": 4
+          },
+          "overtime": []
         },
         {
           "name": "Cache",
           "score1": 13,
           "score2": 7,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 1,
+            "t2ct": 6
+          },
+          "overtime": []
         },
         {
           "name": "Nuke",
           "score1": 0,
           "score2": 0,
-          "finished": false
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400570",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400572",
+      "id": "pgl-major-singapore-2026:2400572",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 3,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-25T10:00:00.000Z",
@@ -1220,30 +1501,55 @@
           "name": "Ancient",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": []
         },
         {
           "name": "Dust II",
           "score1": 13,
           "score2": 6,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 0,
+            "t2ct": 6
+          },
+          "overtime": []
         },
         {
           "name": "Nuke",
           "score1": 10,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 4
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400572",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400573",
+      "id": "pgl-major-singapore-2026:2400573",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 4,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-26T06:00:00.000Z",
@@ -1275,30 +1581,55 @@
           "name": "Dust II",
           "score1": 13,
           "score2": 6,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 4
+          },
+          "overtime": []
         },
         {
           "name": "Anubis",
           "score1": 3,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 4
+          },
+          "overtime": []
         },
         {
           "name": "Cache",
           "score1": 4,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 2,
+            "t2t": 10,
+            "t2ct": 3
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400573",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400575",
+      "id": "pgl-major-singapore-2026:2400575",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 4,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-26T08:50:00.000Z",
@@ -1330,30 +1661,55 @@
           "name": "Ancient",
           "score1": 7,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 1,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": []
         },
         {
           "name": "Dust II",
           "score1": 10,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Inferno",
           "score1": 0,
           "score2": 0,
-          "finished": false
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400575",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400577",
+      "id": "pgl-major-singapore-2026:2400577",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 4,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-26T11:20:00.000Z",
@@ -1385,30 +1741,62 @@
           "name": "Anubis",
           "score1": 7,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 1,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": []
         },
         {
           "name": "Cache",
           "score1": 13,
           "score2": 16,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 6
+          },
+          "overtime": [
+            {
+              "t1t": 0,
+              "t1ct": 1,
+              "t2t": 2,
+              "t2ct": 2
+            }
+          ]
         },
         {
           "name": "Mirage",
           "score1": 0,
           "score2": 0,
-          "finished": false
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400577",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400574",
+      "id": "pgl-major-singapore-2026:2400574",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 4,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-26T06:00:00.000Z",
@@ -1440,30 +1828,55 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 3,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 0
+          },
+          "overtime": []
         },
         {
           "name": "Ancient",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 5,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": []
         },
         {
           "name": "Nuke",
           "score1": 13,
           "score2": 3,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400574",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400576",
+      "id": "pgl-major-singapore-2026:2400576",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 4,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-26T09:00:00.000Z",
@@ -1495,30 +1908,55 @@
           "name": "Nuke",
           "score1": 5,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 1,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Dust II",
           "score1": 13,
           "score2": 6,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 1,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Ancient",
           "score1": 13,
           "score2": 5,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 1
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400576",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400578",
+      "id": "pgl-major-singapore-2026:2400578",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 4,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-26T12:05:00.000Z",
@@ -1550,30 +1988,68 @@
           "name": "Dust II",
           "score1": 13,
           "score2": 7,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 3
+          },
+          "overtime": []
         },
         {
           "name": "Cache",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": []
         },
         {
           "name": "Nuke",
           "score1": 19,
           "score2": 16,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 6
+          },
+          "overtime": [
+            {
+              "t1t": 2,
+              "t1ct": 1,
+              "t2t": 2,
+              "t2ct": 1
+            },
+            {
+              "t1t": 1,
+              "t1ct": 3,
+              "t2t": 0,
+              "t2ct": 1
+            }
+          ]
         }
       ],
       "hltv": "2400578",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400579",
+      "id": "pgl-major-singapore-2026:2400579",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 5,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-27T06:00:00.000Z",
@@ -1605,30 +2081,55 @@
           "name": "Nuke",
           "score1": 13,
           "score2": 11,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 9
+          },
+          "overtime": []
         },
         {
           "name": "Dust II",
           "score1": 13,
           "score2": 6,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 10,
+            "t1ct": 3,
+            "t2t": 4,
+            "t2ct": 2
+          },
+          "overtime": []
         },
         {
           "name": "Ancient",
           "score1": 0,
           "score2": 0,
-          "finished": false
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400579",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400580",
+      "id": "pgl-major-singapore-2026:2400580",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 5,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-27T08:30:00.000Z",
@@ -1660,30 +2161,55 @@
           "name": "Dust II",
           "score1": 13,
           "score2": 11,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Mirage",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 1,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 11
+          },
+          "overtime": []
         },
         {
           "name": "Cache",
           "score1": 13,
           "score2": 8,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 3
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400580",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-1:2400581",
+      "id": "pgl-major-singapore-2026:2400581",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 1",
       "stage": "Stage 1",
+      "round": 5,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-27T12:00:00.000Z",
@@ -1715,30 +2241,55 @@
           "name": "Dust II",
           "score1": 6,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Inferno",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 5,
+            "t2ct": 5
+          },
+          "overtime": []
         },
         {
           "name": "Mirage",
           "score1": 5,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400581",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400582",
+      "id": "pgl-major-singapore-2026:2400582",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T04:00:00.000Z",
@@ -1770,18 +2321,27 @@
           "name": "Cache",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 3
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400582",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400583",
+      "id": "pgl-major-singapore-2026:2400583",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T04:00:00.000Z",
@@ -1813,18 +2373,27 @@
           "name": "Inferno",
           "score1": 13,
           "score2": 9,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 4
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400583",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400585",
+      "id": "pgl-major-singapore-2026:2400585",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T05:10:00.000Z",
@@ -1856,18 +2425,27 @@
           "name": "Mirage",
           "score1": 7,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400585",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400584",
+      "id": "pgl-major-singapore-2026:2400584",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T05:10:00.000Z",
@@ -1899,18 +2477,27 @@
           "name": "Inferno",
           "score1": 13,
           "score2": 9,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 6
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400584",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400586",
+      "id": "pgl-major-singapore-2026:2400586",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T06:15:00.000Z",
@@ -1942,18 +2529,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 8,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400586",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400587",
+      "id": "pgl-major-singapore-2026:2400587",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T06:15:00.000Z",
@@ -1985,18 +2581,27 @@
           "name": "Cache",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 5,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400587",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400588",
+      "id": "pgl-major-singapore-2026:2400588",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T07:20:00.000Z",
@@ -2028,18 +2633,27 @@
           "name": "Ancient",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 7
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400588",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400589",
+      "id": "pgl-major-singapore-2026:2400589",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 1,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T07:25:00.000Z",
@@ -2071,18 +2685,27 @@
           "name": "Cache",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400589",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400590",
+      "id": "pgl-major-singapore-2026:2400590",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T09:25:00.000Z",
@@ -2114,18 +2737,27 @@
           "name": "Ancient",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 6
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400590",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400592",
+      "id": "pgl-major-singapore-2026:2400592",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T10:30:00.000Z",
@@ -2157,18 +2789,27 @@
           "name": "Mirage",
           "score1": 13,
           "score2": 10,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 6
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400592",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400594",
+      "id": "pgl-major-singapore-2026:2400594",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T11:40:00.000Z",
@@ -2200,18 +2841,27 @@
           "name": "Cache",
           "score1": 13,
           "score2": 8,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 1
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400594",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400596",
+      "id": "pgl-major-singapore-2026:2400596",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T12:45:00.000Z",
@@ -2243,18 +2893,27 @@
           "name": "Ancient",
           "score1": 11,
           "score2": 13,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 9,
+            "t1ct": 2,
+            "t2t": 10,
+            "t2ct": 3
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400596",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400591",
+      "id": "pgl-major-singapore-2026:2400591",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T09:25:00.000Z",
@@ -2286,18 +2945,27 @@
           "name": "Ancient",
           "score1": 13,
           "score2": 1,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 11,
+            "t2t": 1,
+            "t2ct": 0
+          },
+          "overtime": []
         }
       ],
       "hltv": "2400591",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400593",
+      "id": "pgl-major-singapore-2026:2400593",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T10:15:00.000Z",
@@ -2329,18 +2997,40 @@
           "name": "Anubis",
           "score1": 19,
           "score2": 17,
-          "finished": true
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 5,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 7
+          },
+          "overtime": [
+            {
+              "t1t": 0,
+              "t1ct": 3,
+              "t2t": 0,
+              "t2ct": 3
+            },
+            {
+              "t1t": 2,
+              "t1ct": 2,
+              "t2t": 1,
+              "t2ct": 1
+            }
+          ]
         }
       ],
       "hltv": "2400593",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400595",
+      "id": "pgl-major-singapore-2026:2400595",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T12:00:00.000Z",
@@ -2372,18 +3062,34 @@
           "name": "Mirage",
           "score1": 16,
           "score2": 14,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 5
+          },
+          "overtime": [
+            {
+              "t1t": 1,
+              "t1ct": 3,
+              "t2t": 0,
+              "t2ct": 2
+            }
+          ]
         }
       ],
       "hltv": "2400595",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400597",
+      "id": "pgl-major-singapore-2026:2400597",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 2,
       "tier": "S",
       "status": "finished",
       "startUtc": "2026-11-28T13:30:00.000Z",
@@ -2415,18 +3121,34 @@
           "name": "Inferno",
           "score1": 16,
           "score2": 14,
-          "finished": true
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 7
+          },
+          "overtime": [
+            {
+              "t1t": 1,
+              "t1ct": 3,
+              "t2t": 0,
+              "t2ct": 2
+            }
+          ]
         }
       ],
       "hltv": "2400597",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400602",
+      "id": "pgl-major-singapore-2026:2400602",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T08:00:00.000Z",
@@ -2458,11 +3180,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400604",
+      "id": "pgl-major-singapore-2026:2400604",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T10:30:00.000Z",
@@ -2494,11 +3217,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400599",
+      "id": "pgl-major-singapore-2026:2400599",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T06:00:00.000Z",
@@ -2530,11 +3254,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400598",
+      "id": "pgl-major-singapore-2026:2400598",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T06:00:00.000Z",
@@ -2566,11 +3291,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400600",
+      "id": "pgl-major-singapore-2026:2400600",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T07:00:00.000Z",
@@ -2602,11 +3328,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400601",
+      "id": "pgl-major-singapore-2026:2400601",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T07:00:00.000Z",
@@ -2638,11 +3365,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400603",
+      "id": "pgl-major-singapore-2026:2400603",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T08:00:00.000Z",
@@ -2674,11 +3402,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400605",
+      "id": "pgl-major-singapore-2026:2400605",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 3,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-11-29T10:30:00.000Z",
@@ -2710,11 +3439,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400612",
+      "id": "pgl-major-singapore-2026:2400612",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 5,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-12-01T06:00:00.000Z",
@@ -2746,11 +3476,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400613",
+      "id": "pgl-major-singapore-2026:2400613",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 5,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-12-01T08:30:00.000Z",
@@ -2782,11 +3513,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-2:2400614",
+      "id": "pgl-major-singapore-2026:2400614",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 2",
       "stage": "Stage 2",
+      "round": 5,
       "tier": "S",
       "status": "upcoming",
       "startUtc": "2026-12-01T11:00:00.000Z",
@@ -2818,11 +3550,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:mouz-:60",
+      "id": "pgl-major-singapore-2026:na:mouz-:60",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -2854,11 +3587,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:vit-:61",
+      "id": "pgl-major-singapore-2026:na:vit-:61",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -2890,11 +3624,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:furia-:62",
+      "id": "pgl-major-singapore-2026:na:furia-:62",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -2926,11 +3661,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:aurora-:63",
+      "id": "pgl-major-singapore-2026:na:aurora-:63",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -2962,11 +3698,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:spirit-:64",
+      "id": "pgl-major-singapore-2026:na:spirit-:64",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -2998,11 +3735,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:bb team-:65",
+      "id": "pgl-major-singapore-2026:na:bb team-:65",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -3034,11 +3772,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:falcons-:66",
+      "id": "pgl-major-singapore-2026:na:falcons-:66",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
@@ -3070,11 +3809,12 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-2026-singapore-stage-3:na:legacy-:67",
+      "id": "pgl-major-singapore-2026:na:legacy-:67",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
+      "round": 1,
       "tier": "S",
       "status": "unknown",
       "startUtc": null,

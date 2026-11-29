@@ -1,0 +1,3380 @@
+{
+  "generatedAt": "2026-11-29T05:14:07.340Z",
+  "source": {
+    "name": "Liquipedia",
+    "url": "https://liquipedia.net/counterstrike",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "tournaments": {
+    "pgl-major-singapore-2026": {
+      "id": "pgl-major-singapore-2026",
+      "name": "PGL Major Singapore 2026",
+      "tier": "S",
+      "eventPage": "PGL/2026/Singapore",
+      "meta": {
+        "name": "PGL Major Singapore 2026",
+        "organizer": "PGL",
+        "type": "Offline",
+        "prizePoolUsd": 1250000,
+        "tier": "S-Tier",
+        "publisherTier": "Major",
+        "country": "Singapore",
+        "city": "Kallang",
+        "venue": "Singapore Indoor Stadium",
+        "venueDesc": "Playoffs",
+        "startDate": "2026-11-24",
+        "endDate": "2026-12-13",
+        "teamNumber": 32,
+        "mapPool": [
+          "Ancient",
+          "Anubis",
+          "Cache",
+          "Dust II",
+          "Inferno",
+          "Mirage",
+          "Nuke"
+        ],
+        "web": "https://www.pglesports.com/cs2/pgl-major-singapore-2026/"
+      },
+      "mapPool": [
+        "Ancient",
+        "Anubis",
+        "Cache",
+        "Dust II",
+        "Inferno",
+        "Mirage",
+        "Nuke"
+      ],
+      "prizes": {
+        "slots": [
+          {
+            "place": "1",
+            "usd": 500000,
+            "count": 1,
+            "team": null
+          },
+          {
+            "place": "2",
+            "usd": 170000,
+            "count": 1,
+            "team": null
+          },
+          {
+            "place": "3",
+            "usd": 100000,
+            "count": 1,
+            "team": null
+          },
+          {
+            "place": "4",
+            "usd": 60000,
+            "count": 1,
+            "team": null
+          },
+          {
+            "place": "5-8",
+            "usd": 45000,
+            "count": 4,
+            "team": null
+          },
+          {
+            "place": "9-11",
+            "usd": 20000,
+            "count": 3,
+            "team": null
+          },
+          {
+            "place": "12-14",
+            "usd": 20000,
+            "count": 3,
+            "team": null
+          },
+          {
+            "place": "15-16",
+            "usd": 20000,
+            "count": 2,
+            "team": null
+          },
+          {
+            "place": "17-19",
+            "usd": 10000,
+            "count": 3,
+            "team": null
+          },
+          {
+            "place": "20-22",
+            "usd": 10000,
+            "count": 3,
+            "team": null
+          },
+          {
+            "place": "23-24",
+            "usd": 10000,
+            "count": 2,
+            "team": null
+          }
+        ],
+        "total": 1250000,
+        "currency": "USD",
+        "consistent": true
+      },
+      "participants": [
+        {
+          "name": "MOUZ",
+          "page": "MOUZ",
+          "players": [
+            {
+              "id": "torzsi",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xertioN",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Spinx",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xelex",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "PR",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "sycrone",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Nikodeon",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": "20261102",
+          "code": "mouz"
+        },
+        {
+          "name": "Team Vitality",
+          "page": "Team_Vitality",
+          "players": [
+            {
+              "id": "ZywOo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "flameZ",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "mezii",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "ropz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "jL",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": false,
+              "team": null
+            },
+            {
+              "id": "apEX",
+              "fullName": null,
+              "flag": null,
+              "role": "sub",
+              "igl": false,
+              "status": null,
+              "played": true,
+              "team": null
+            },
+            {
+              "id": "XTQZZZ",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "vit"
+        },
+        {
+          "name": "FURIA",
+          "page": "FURIA",
+          "players": [
+            {
+              "id": "yuurih",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "KSCERATO",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "FalleN",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "molodoy",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "YEKINDAR",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "sidde",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "furia"
+        },
+        {
+          "name": "Aurora Gaming",
+          "page": "Aurora_Gaming",
+          "players": [
+            {
+              "id": "XANTARES",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Wicadia",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "woxic",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Jimpphat",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "kyxsan",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "ashhh",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "aurora"
+        },
+        {
+          "name": "Team Spirit",
+          "page": "Team_Spirit",
+          "players": [
+            {
+              "id": "magixx",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "zont1x",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "donk",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "sh1ro",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "tN1R",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "hally",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "S0tF1k",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "spirit"
+        },
+        {
+          "name": "BB Team",
+          "page": "BB_Team",
+          "players": [
+            {
+              "id": "s1ren",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "zorte",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Magnojez",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Boombl4",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "d1Ledez",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Fierce",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "dmrr",
+              "fullName": null,
+              "flag": "ru",
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "bb team"
+        },
+        {
+          "name": "Team Falcons",
+          "page": "Team_Falcons",
+          "players": [
+            {
+              "id": "NiKo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "TeSeS",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "m0NESY",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "kyousuke",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "karrigan",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "zonic",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Nucleonz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "falcons"
+        },
+        {
+          "name": "Legacy",
+          "page": "Legacy",
+          "players": [
+            {
+              "id": "latto",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "dumau",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "n1ssim",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": false,
+              "team": null
+            },
+            {
+              "id": "arT",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "try",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "adr",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "ksloks",
+              "fullName": null,
+              "flag": null,
+              "role": "sub",
+              "igl": false,
+              "status": null,
+              "played": true,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "legacy"
+        },
+        {
+          "name": "FUT Esports",
+          "page": "FUT_Esports",
+          "players": [
+            {
+              "id": "dem0n",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Krabeni",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "cmtry",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": false,
+              "team": null
+            },
+            {
+              "id": "dziugss",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xfl0ud",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "coolio",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "SunPayus",
+              "fullName": null,
+              "flag": null,
+              "role": "sub",
+              "igl": false,
+              "status": null,
+              "played": true,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "fut"
+        },
+        {
+          "name": "Nemiga Gaming",
+          "page": "Nemiga_Gaming",
+          "players": [
+            {
+              "id": "khaN",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "SYPH0",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "KaiR0N-",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "robo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Xant3r",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "boX",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "nemiga"
+        },
+        {
+          "name": "G2 Esports",
+          "page": "G2_Esports",
+          "players": [
+            {
+              "id": "huNter-",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "HeavyGod",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "matys",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "NertZ",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "r1nkle",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "sAw",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "tAk",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "g2"
+        },
+        {
+          "name": "The One",
+          "page": "The_One",
+          "players": [
+            {
+              "id": "nafany",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Ax1Le",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "ArtFr0st",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "fame",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "BELCHONOKK",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "groove",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xeedo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": "k27"
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "1w"
+        },
+        {
+          "name": "Natus Vincere",
+          "page": "Natus_Vincere",
+          "players": [
+            {
+              "id": "b1t",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Aleksib",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "iM",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "w0nderful",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "makazze",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "B1ad3",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "FAZERY",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "navi"
+        },
+        {
+          "name": "Astralis",
+          "page": "Astralis",
+          "players": [
+            {
+              "id": "Staehr",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "jabbi",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": false,
+              "team": null
+            },
+            {
+              "id": "phzy",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "ryu",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "siuhy",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "NEO",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Anlelele",
+              "fullName": null,
+              "flag": null,
+              "role": "sub",
+              "igl": false,
+              "status": null,
+              "played": true,
+              "team": "Sashi Esport"
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "astralis"
+        },
+        {
+          "name": "The MongolZ",
+          "page": "The_MongolZ",
+          "players": [
+            {
+              "id": "bLitz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Techno4K",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "910",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "cobrazera",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "nin9",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "maaRaa",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "as",
+          "qualificationDate": null,
+          "code": "mongolz"
+        },
+        {
+          "name": "MIBR",
+          "page": "MIBR",
+          "players": [
+            {
+              "id": "insani",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "LNZ",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "venomzera",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "nqz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "tomaszin",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "LETN1",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "mibr"
+        },
+        {
+          "name": "Ninjas in Pyjamas",
+          "page": "Ninjas_in_Pyjamas",
+          "players": [
+            {
+              "id": "sjuush",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xKacpersky",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "stavn",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Krimbo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "adamb",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Xizt",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "nip"
+        },
+        {
+          "name": "PVISION",
+          "page": "PVISION",
+          "players": [
+            {
+              "id": "Jame",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xiELO",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "zweih",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "FL1T",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "HObbit",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "dastan",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "slaxejezzz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "pvision"
+        },
+        {
+          "name": "HEROIC",
+          "page": "HEROIC",
+          "players": [
+            {
+              "id": "nilo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Chr1zN",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "susp",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Martinez",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Brollan",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Snappi",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "heroic"
+        },
+        {
+          "name": "FaZe Clan",
+          "page": "FaZe_Clan",
+          "players": [
+            {
+              "id": "frozen",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "jcobbb",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Twistzz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "JBOEN",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Neityu",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "enkay J",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "GruBy",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "faze"
+        },
+        {
+          "name": "Team Liquid",
+          "page": "Team_Liquid",
+          "players": [
+            {
+              "id": "NAF",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "EliGE",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "malbsMd",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Jorko",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "JT",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "flashie",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "tl"
+        },
+        {
+          "name": "Eternal Fire",
+          "page": "Eternal_Fire",
+          "players": [
+            {
+              "id": "jottAAA",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "regali",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "MisteM",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Kvem",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "soulfly",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Fabre",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Hydro2K",
+              "fullName": null,
+              "flag": "tr",
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "ef"
+        },
+        {
+          "name": "100 Thieves",
+          "page": "100_Thieves",
+          "players": [
+            {
+              "id": "rain",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "poiii",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "sirah",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "dev1ce",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Gizmy",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "gla1ve",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "eu",
+          "qualificationDate": null,
+          "code": "100t"
+        },
+        {
+          "name": "9z Team",
+          "page": "9z_Team",
+          "players": [
+            {
+              "id": "max",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "HUASOPEEK",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "luchov",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "meyern",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": false,
+              "team": null
+            },
+            {
+              "id": "dgt",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "BIT",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "history",
+              "fullName": null,
+              "flag": null,
+              "role": "sub",
+              "igl": false,
+              "status": null,
+              "played": true,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "9z"
+        },
+        {
+          "name": "M80",
+          "page": "M80",
+          "players": [
+            {
+              "id": "Swisher",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "slaxz-",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "s1n",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Lake",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "JBa",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "dephh",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "M0nstr",
+              "fullName": null,
+              "flag": "us",
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "m80"
+        },
+        {
+          "name": "DENDELE CS",
+          "page": "DENDELE_CS",
+          "players": [
+            {
+              "id": "gafolo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "rdnzao",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "doc",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "koala",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "maxxkor",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "coachi",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "D10S",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "dendele"
+        },
+        {
+          "name": "Imperial Esports",
+          "page": "Imperial_Esports",
+          "players": [
+            {
+              "id": "VINI",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "noway",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "chelo",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "decenty",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "saadzin",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "tacitus",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "imp"
+        },
+        {
+          "name": "Wildcard",
+          "page": "Wildcard",
+          "players": [
+            {
+              "id": "reck",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "HexT",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "nEMANHA",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Cxzi",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "fr3nd",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "splawik",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "am",
+          "qualificationDate": null,
+          "code": "wildcard"
+        },
+        {
+          "name": "GOSH",
+          "page": "GOSH",
+          "players": [
+            {
+              "id": "s1mple",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Senzu",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Magisk",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "mzinho",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "asap",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "TaZ",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "BnTeT",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": false,
+              "team": null
+            }
+          ],
+          "qualification": "as",
+          "qualificationDate": null,
+          "code": "gosh"
+        },
+        {
+          "name": "FlyQuest",
+          "page": "FlyQuest",
+          "players": [
+            {
+              "id": "INS",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Vexite",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "nettik",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "jks",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "aliStair",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "AZR",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "as",
+          "qualificationDate": null,
+          "code": "fq"
+        },
+        {
+          "name": "Chinggis Warriors",
+          "page": "Chinggis_Warriors",
+          "players": [
+            {
+              "id": "ROUX",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "cool4st",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "sk0R",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "fury5k",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "tikuak",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Redka",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "as",
+          "qualificationDate": null,
+          "code": "chinggis"
+        },
+        {
+          "name": "Lynn Vision Gaming",
+          "page": "Lynn_Vision_Gaming",
+          "players": [
+            {
+              "id": "westmelon",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "z4kr",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "EmiliaQAQ",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Starry",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "C4LLM3SU3",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "GUM",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": "as",
+          "qualificationDate": null,
+          "code": "lvg"
+        }
+      ],
+      "stages": [
+        {
+          "name": "Stage 1",
+          "page": "PGL/2026/Singapore/Stage 1",
+          "format": "swiss",
+          "standings": {
+            "winsNeeded": 3,
+            "provisional": true,
+            "rows": [
+              {
+                "code": "fq",
+                "wins": 3,
+                "losses": 0,
+                "mapWins": 4,
+                "mapLosses": 0,
+                "played": 3,
+                "opponents": [
+                  "ef",
+                  "pvision",
+                  "imp"
+                ],
+                "buchholz": 9,
+                "mapDiff": 4,
+                "status": "晋级",
+                "rank": 1,
+                "name": "FlyQuest",
+                "page": "FlyQuest"
+              },
+              {
+                "code": "nip",
+                "wins": 3,
+                "losses": 0,
+                "mapWins": 4,
+                "mapLosses": 0,
+                "played": 3,
+                "opponents": [
+                  "m80",
+                  "lvg",
+                  "tl"
+                ],
+                "buchholz": 8,
+                "mapDiff": 4,
+                "status": "晋级",
+                "rank": 2,
+                "name": "Ninjas in Pyjamas",
+                "page": "Ninjas_in_Pyjamas"
+              },
+              {
+                "code": "ef",
+                "wins": 3,
+                "losses": 1,
+                "mapWins": 4,
+                "mapLosses": 2,
+                "played": 4,
+                "opponents": [
+                  "fq",
+                  "dendele",
+                  "100t",
+                  "m80"
+                ],
+                "buchholz": 8,
+                "mapDiff": 2,
+                "status": "晋级",
+                "rank": 3,
+                "name": "Eternal Fire",
+                "page": "Eternal_Fire"
+              },
+              {
+                "code": "tl",
+                "wins": 3,
+                "losses": 1,
+                "mapWins": 4,
+                "mapLosses": 2,
+                "played": 4,
+                "opponents": [
+                  "gosh",
+                  "wildcard",
+                  "nip",
+                  "imp"
+                ],
+                "buchholz": 8,
+                "mapDiff": 2,
+                "status": "晋级",
+                "rank": 4,
+                "name": "Team Liquid",
+                "page": "Team_Liquid"
+              },
+              {
+                "code": "pvision",
+                "wins": 3,
+                "losses": 1,
+                "mapWins": 4,
+                "mapLosses": 1,
+                "played": 4,
+                "opponents": [
+                  "dendele",
+                  "fq",
+                  "faze",
+                  "lvg"
+                ],
+                "buchholz": 7,
+                "mapDiff": 3,
+                "status": "晋级",
+                "rank": 5,
+                "name": "PARIVISION",
+                "page": "PARIVISION"
+              },
+              {
+                "code": "imp",
+                "wins": 3,
+                "losses": 2,
+                "mapWins": 4,
+                "mapLosses": 5,
+                "played": 5,
+                "opponents": [
+                  "heroic",
+                  "100t",
+                  "fq",
+                  "tl",
+                  "wildcard"
+                ],
+                "buchholz": 13,
+                "mapDiff": -1,
+                "status": "晋级",
+                "rank": 6,
+                "name": "Imperial Esports",
+                "page": "Imperial_Esports"
+              },
+              {
+                "code": "lvg",
+                "wins": 3,
+                "losses": 2,
+                "mapWins": 4,
+                "mapLosses": 3,
+                "played": 5,
+                "opponents": [
+                  "9z",
+                  "nip",
+                  "wildcard",
+                  "pvision",
+                  "heroic"
+                ],
+                "buchholz": 11,
+                "mapDiff": 1,
+                "status": "晋级",
+                "rank": 7,
+                "name": "Lynn Vision Gaming",
+                "page": "Lynn_Vision_Gaming"
+              },
+              {
+                "code": "100t",
+                "wins": 3,
+                "losses": 2,
+                "mapWins": 5,
+                "mapLosses": 4,
+                "played": 5,
+                "opponents": [
+                  "chinggis",
+                  "imp",
+                  "ef",
+                  "9z",
+                  "m80"
+                ],
+                "buchholz": 10,
+                "mapDiff": 1,
+                "status": "晋级",
+                "rank": 8,
+                "name": "100 Thieves",
+                "page": "100_Thieves"
+              },
+              {
+                "code": "m80",
+                "wins": 2,
+                "losses": 3,
+                "mapWins": 4,
+                "mapLosses": 5,
+                "played": 5,
+                "opponents": [
+                  "nip",
+                  "9z",
+                  "heroic",
+                  "ef",
+                  "100t"
+                ],
+                "buchholz": 12,
+                "mapDiff": -1,
+                "status": "淘汰",
+                "rank": 9,
+                "name": "M80",
+                "page": "M80"
+              },
+              {
+                "code": "wildcard",
+                "wins": 2,
+                "losses": 3,
+                "mapWins": 4,
+                "mapLosses": 5,
+                "played": 5,
+                "opponents": [
+                  "faze",
+                  "tl",
+                  "lvg",
+                  "chinggis",
+                  "imp"
+                ],
+                "buchholz": 11,
+                "mapDiff": -1,
+                "status": "淘汰",
+                "rank": 10,
+                "name": "Wildcard",
+                "page": "Wildcard"
+              },
+              {
+                "code": "heroic",
+                "wins": 2,
+                "losses": 3,
+                "mapWins": 3,
+                "mapLosses": 5,
+                "played": 5,
+                "opponents": [
+                  "imp",
+                  "chinggis",
+                  "m80",
+                  "faze",
+                  "lvg"
+                ],
+                "buchholz": 10,
+                "mapDiff": -2,
+                "status": "淘汰",
+                "rank": 11,
+                "name": "HEROIC",
+                "page": "HEROIC"
+              },
+              {
+                "code": "9z",
+                "wins": 1,
+                "losses": 3,
+                "mapWins": 3,
+                "mapLosses": 4,
+                "played": 4,
+                "opponents": [
+                  "lvg",
+                  "m80",
+                  "dendele",
+                  "100t"
+                ],
+                "buchholz": 8,
+                "mapDiff": -1,
+                "status": "淘汰",
+                "rank": 12,
+                "name": "9z Team",
+                "page": "9z_Team"
+              },
+              {
+                "code": "chinggis",
+                "wins": 1,
+                "losses": 3,
+                "mapWins": 3,
+                "mapLosses": 5,
+                "played": 4,
+                "opponents": [
+                  "100t",
+                  "heroic",
+                  "gosh",
+                  "wildcard"
+                ],
+                "buchholz": 7,
+                "mapDiff": -2,
+                "status": "淘汰",
+                "rank": 13,
+                "name": "Chinggis Warriors",
+                "page": "Chinggis_Warriors"
+              },
+              {
+                "code": "faze",
+                "wins": 1,
+                "losses": 3,
+                "mapWins": 2,
+                "mapLosses": 4,
+                "played": 4,
+                "opponents": [
+                  "wildcard",
+                  "gosh",
+                  "pvision",
+                  "heroic"
+                ],
+                "buchholz": 7,
+                "mapDiff": -2,
+                "status": "淘汰",
+                "rank": 14,
+                "name": "FaZe Clan",
+                "page": "FaZe_Clan"
+              },
+              {
+                "code": "dendele",
+                "wins": 0,
+                "losses": 3,
+                "mapWins": 0,
+                "mapLosses": 4,
+                "played": 3,
+                "opponents": [
+                  "pvision",
+                  "ef",
+                  "9z"
+                ],
+                "buchholz": 7,
+                "mapDiff": -4,
+                "status": "淘汰",
+                "rank": 15,
+                "name": "DENDELE CS",
+                "page": "DENDELE_CS"
+              },
+              {
+                "code": "gosh",
+                "wins": 0,
+                "losses": 3,
+                "mapWins": 1,
+                "mapLosses": 4,
+                "played": 3,
+                "opponents": [
+                  "tl",
+                  "faze",
+                  "chinggis"
+                ],
+                "buchholz": 5,
+                "mapDiff": -3,
+                "status": "淘汰",
+                "rank": 16,
+                "name": "BC.Game Esports",
+                "page": "BC.Game_Esports"
+              }
+            ]
+          },
+          "bracket": null
+        },
+        {
+          "name": "Stage 2",
+          "page": "PGL/2026/Singapore/Stage 2",
+          "format": "swiss",
+          "standings": {
+            "winsNeeded": 3,
+            "provisional": true,
+            "rows": [
+              {
+                "code": "fut",
+                "wins": 2,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 2,
+                "opponents": [
+                  "fq",
+                  "100t"
+                ],
+                "buchholz": 2,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 1,
+                "name": "FUT Esports",
+                "page": "FUT_Esports"
+              },
+              {
+                "code": "g2",
+                "wins": 2,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 2,
+                "opponents": [
+                  "tl",
+                  "nip"
+                ],
+                "buchholz": 2,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 2,
+                "name": "G2 Esports",
+                "page": "G2_Esports"
+              },
+              {
+                "code": "1w",
+                "wins": 2,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 2,
+                "opponents": [
+                  "ef",
+                  "mongolz"
+                ],
+                "buchholz": 1,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 3,
+                "name": "1w Team",
+                "page": "1w_Team"
+              },
+              {
+                "code": "astralis",
+                "wins": 2,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 2,
+                "opponents": [
+                  "imp",
+                  "navi"
+                ],
+                "buchholz": 1,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 4,
+                "name": "Astralis",
+                "page": "Astralis"
+              },
+              {
+                "code": "100t",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "mibr",
+                  "fut"
+                ],
+                "buchholz": 3,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 5,
+                "name": "100 Thieves",
+                "page": "100_Thieves"
+              },
+              {
+                "code": "nip",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "nemiga",
+                  "g2"
+                ],
+                "buchholz": 3,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 6,
+                "name": "Ninjas in Pyjamas",
+                "page": "Ninjas_in_Pyjamas"
+              },
+              {
+                "code": "fq",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "fut",
+                  "pvision"
+                ],
+                "buchholz": 2,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 7,
+                "name": "FlyQuest",
+                "page": "FlyQuest"
+              },
+              {
+                "code": "mongolz",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "lvg",
+                  "1w"
+                ],
+                "buchholz": 2,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 8,
+                "name": "The MongolZ",
+                "page": "The_MongolZ"
+              },
+              {
+                "code": "navi",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "pvision",
+                  "astralis"
+                ],
+                "buchholz": 2,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 9,
+                "name": "Natus Vincere",
+                "page": "Natus_Vincere"
+              },
+              {
+                "code": "tl",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "g2",
+                  "ef"
+                ],
+                "buchholz": 2,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 10,
+                "name": "Team Liquid",
+                "page": "Team_Liquid"
+              },
+              {
+                "code": "mibr",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "100t",
+                  "imp"
+                ],
+                "buchholz": 1,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 11,
+                "name": "MIBR",
+                "page": "MIBR"
+              },
+              {
+                "code": "nemiga",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 1,
+                "played": 2,
+                "opponents": [
+                  "nip",
+                  "lvg"
+                ],
+                "buchholz": 1,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 12,
+                "name": "Nemiga Gaming",
+                "page": "Nemiga_Gaming"
+              },
+              {
+                "code": "ef",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 2,
+                "opponents": [
+                  "1w",
+                  "tl"
+                ],
+                "buchholz": 3,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 13,
+                "name": "Eternal Fire",
+                "page": "Eternal_Fire"
+              },
+              {
+                "code": "imp",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 2,
+                "opponents": [
+                  "astralis",
+                  "mibr"
+                ],
+                "buchholz": 3,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 14,
+                "name": "Imperial Esports",
+                "page": "Imperial_Esports"
+              },
+              {
+                "code": "lvg",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 2,
+                "opponents": [
+                  "mongolz",
+                  "nemiga"
+                ],
+                "buchholz": 2,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 15,
+                "name": "Lynn Vision Gaming",
+                "page": "Lynn_Vision_Gaming"
+              },
+              {
+                "code": "pvision",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 2,
+                "opponents": [
+                  "navi",
+                  "fq"
+                ],
+                "buchholz": 2,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 16,
+                "name": "PARIVISION",
+                "page": "PARIVISION"
+              }
+            ]
+          },
+          "bracket": null
+        },
+        {
+          "name": "Stage 3",
+          "page": "PGL/2026/Singapore/Stage 3",
+          "format": "swiss",
+          "standings": {
+            "winsNeeded": 3,
+            "provisional": true,
+            "rows": []
+          },
+          "bracket": null
+        },
+        {
+          "name": "Playoffs",
+          "page": "PGL/2026/Singapore/Playoffs",
+          "format": "bracket",
+          "standings": null,
+          "bracket": {
+            "totalRounds": 3,
+            "rounds": [
+              {
+                "round": 1,
+                "name": "四分之一决赛",
+                "matches": [
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": null,
+                      "raw": "",
+                      "tzAbbr": null,
+                      "offsetHours": null,
+                      "certain": false
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": null,
+                    "walkover": false,
+                    "slot": "R1M1",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  },
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": null,
+                      "raw": "",
+                      "tzAbbr": null,
+                      "offsetHours": null,
+                      "certain": false
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": null,
+                    "walkover": false,
+                    "slot": "R1M2",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  },
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": null,
+                      "raw": "",
+                      "tzAbbr": null,
+                      "offsetHours": null,
+                      "certain": false
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": null,
+                    "walkover": false,
+                    "slot": "R1M3",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  },
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": null,
+                      "raw": "",
+                      "tzAbbr": null,
+                      "offsetHours": null,
+                      "certain": false
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": null,
+                    "walkover": false,
+                    "slot": "R1M4",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  }
+                ]
+              },
+              {
+                "round": 2,
+                "name": "半决赛",
+                "matches": [
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": null,
+                      "raw": "",
+                      "tzAbbr": null,
+                      "offsetHours": null,
+                      "certain": false
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": null,
+                    "walkover": false,
+                    "slot": "R2M1",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  },
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": null,
+                      "raw": "",
+                      "tzAbbr": null,
+                      "offsetHours": null,
+                      "certain": false
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": null,
+                    "walkover": false,
+                    "slot": "R2M2",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  }
+                ]
+              },
+              {
+                "round": 3,
+                "name": "决赛",
+                "matches": [
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": 1797156000000,
+                      "raw": "December 13, 2026 - 18:00 {{Abbr/SGT}}",
+                      "tzAbbr": "SGT",
+                      "offsetHours": 8,
+                      "certain": true
+                    },
+                    "maps": [],
+                    "mapSlots": 5,
+                    "bestOf": 5,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": "2400796",
+                    "walkover": false,
+                    "slot": "R3M1",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  }
+                ]
+              },
+              {
+                "round": "x",
+                "name": "季军赛",
+                "matches": [
+                  {
+                    "team1": "",
+                    "team2": "",
+                    "finished": false,
+                    "date": {
+                      "startUtc": 1797143400000,
+                      "raw": "December 13, 2026 - 14:30 {{Abbr/SGT}}",
+                      "tzAbbr": "SGT",
+                      "offsetHours": 8,
+                      "certain": true
+                    },
+                    "maps": [],
+                    "mapSlots": 3,
+                    "bestOf": 3,
+                    "score1": 0,
+                    "score2": 0,
+                    "winner": null,
+                    "hltv": "2400795",
+                    "walkover": false,
+                    "slot": "RxMTP",
+                    "team1Name": "待定",
+                    "team2Name": "待定"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

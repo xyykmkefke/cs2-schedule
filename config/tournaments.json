@@ -1,30 +1,18 @@
 {
-  "$comment": "登记要跟踪的 Liquipedia 赛事页。新增赛事只需追加一条，page 使用 Liquipedia 页面名（空格或下划线均可）。",
+  "$comment": "登记要跟踪的 Liquipedia 赛事。eventPage 为赛事主页（取奖金/地点/地图池/参赛队），stages 为各阶段子页（取赛程、积分榜、对阵图）。新增赛事追加一个对象即可。",
   "timezoneDefault": "Asia/Shanghai",
   "tournaments": [
     {
-      "page": "PGL/2026/Singapore/Stage 1",
+      "id": "pgl-major-singapore-2026",
       "name": "PGL Major Singapore 2026",
-      "stage": "Stage 1",
-      "tier": "S"
-    },
-    {
-      "page": "PGL/2026/Singapore/Stage 2",
-      "name": "PGL Major Singapore 2026",
-      "stage": "Stage 2",
-      "tier": "S"
-    },
-    {
-      "page": "PGL/2026/Singapore/Stage 3",
-      "name": "PGL Major Singapore 2026",
-      "stage": "Stage 3",
-      "tier": "S"
-    },
-    {
-      "page": "PGL/2026/Singapore/Playoffs",
-      "name": "PGL Major Singapore 2026",
-      "stage": "Playoffs",
-      "tier": "S"
+      "eventPage": "PGL/2026/Singapore",
+      "tier": "S",
+      "stages": [
+        { "page": "PGL/2026/Singapore/Stage 1", "name": "Stage 1", "format": "swiss" },
+        { "page": "PGL/2026/Singapore/Stage 2", "name": "Stage 2", "format": "swiss" },
+        { "page": "PGL/2026/Singapore/Stage 3", "name": "Stage 3", "format": "swiss" },
+        { "page": "PGL/2026/Singapore/Playoffs", "name": "Playoffs", "format": "bracket" }
+      ]
     }
   ]
 }

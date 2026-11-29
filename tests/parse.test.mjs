@@ -1,14 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  cleanWikiValue,
+  computeStandings,
   extractMatches,
   inferStatus,
+  parseBracket,
+  parseInfoboxLeague,
   parseMap,
   parseMatch,
   parseMatchDate,
   parseParams,
+  parseParticipants,
+  parsePrizePool,
+  parseSquad,
+  parseSwissStandingsMeta,
+  parseTeamInfo,
   parseTeamOpponent,
   splitTopLevel,
+  validateEvents,
   validateSchedule,
 } from '../scripts/parse.mjs';
 
@@ -122,4 +132,171 @@ test('validateSchedule 拒绝空数据与重复 id', () => {
     }),
     /重复 id/,
   );
+});
+
+test('cleanWikiValue 去外链与引用并压缩空白', () => {
+  assert.equal(
+    cleanWikiValue('[https://example.com/a Singapore Indoor Stadium]<ref name="x"/>'),
+    'Singapore Indoor Stadium',
+  );
+  assert.equal(cleanWikiValue('[[MOUZ|MOUZ Esports]]'), 'MOUZ Esports');
+  assert.equal(cleanWikiValue('{{Flag|de}} Germany'), 'Germany');
+});
+
+test('parseInfoboxLeague 提取奖金、日期与地图池', () => {
+  const wikitext = `{{Infobox league
+|name=PGL Major Singapore 2026
+|organizer=PGL
+|type=Offline
+|prizepoolusd=1,250,000
+|liquipediatier=S-Tier
+|publishertier=Major
+|country=Singapore
+|city=Kallang
+|venue=[https://example.com Singapore Indoor Stadium]
+|sdate=2026-11-24
+|edate=2026-12-13
+|map1=Ancient|map2=Dust II|map3=Mirage
+|team_number=32
+}}`;
+  const meta = parseInfoboxLeague(wikitext);
+  assert.equal(meta.name, 'PGL Major Singapore 2026');
+  assert.equal(meta.prizePoolUsd, 1250000);
+  assert.equal(meta.tier, 'S-Tier');
+  assert.equal(meta.publisherTier, 'Major');
+  assert.equal(meta.venue, 'Singapore Indoor Stadium');
+  assert.equal(meta.startDate, '2026-11-24');
+  assert.equal(meta.endDate, '2026-12-13');
+  assert.equal(meta.teamNumber, 32);
+  assert.deepEqual(meta.mapPool, ['Ancient', 'Dust II', 'Mirage']);
+});
+
+test('parseParticipants 解析队伍、选手角色、替补与资格', () => {
+  const wikitext = `{{TeamParticipants
+|{{Opponent|MOUZ
+|players={{Persons
+|{{Person|torzsi}}
+|{{Person|role=coach|sycrone}}
+|{{Person|Nikodeon|status=sub|played=false}}
+}}
+|qualification={{VRS|eu|20261102}}
+}}
+|{{Opponent|Team Spirit
+|players={{Persons
+|{{Person|donk}}
+|{{Person|S0tF1k|status=sub|played=false}}
+}}
+|qualification={{VRS|eu}}
+}}
+}}`;
+  const teams = parseParticipants(wikitext);
+  assert.equal(teams.length, 2);
+  assert.equal(teams[0].name, 'MOUZ');
+  assert.equal(teams[0].players.length, 3);
+  assert.equal(teams[0].players[1].role, 'coach');
+  assert.equal(teams[0].players[2].status, 'sub');
+  assert.equal(teams[0].players[2].played, false);
+  assert.equal(teams[0].qualification, 'eu');
+  assert.equal(teams[0].qualificationDate, '20261102');
+});
+
+test('parsePrizePool 按累计人数推导名次并校验总额', () => {
+  const wikitext = `{{TeamPrizePool|prizesummary=true
+|{{Slot|usdprize=500,000}}
+|{{Slot|usdprize=170,000}}
+|{{Slot|usdprize=100,000}}
+|{{Slot|usdprize=60,000}}
+|{{Slot|usdprize=45,000|count=4}}
+|{{Slot|usdprize=20,000|count=3}}
+|{{Slot|usdprize=20,000|count=3}}
+|{{Slot|usdprize=20,000|count=2}}
+|{{Slot|usdprize=10,000|count=3}}
+|{{Slot|usdprize=10,000|count=3}}
+|{{Slot|usdprize=10,000|count=2}}
+}}`;
+  const prize = parsePrizePool(wikitext);
+  assert.equal(prize.slots.length, 11);
+  assert.equal(prize.slots[0].place, '1');
+  assert.equal(prize.slots[4].place, '5-8');
+  assert.equal(prize.slots[10].place, '23-24');
+  assert.equal(prize.total, 1250000);
+});
+
+test('parseMap 保留半场与首发方信息', () => {
+  const map = parseMap('{{Map|map=Mirage|finished=true|t1firstside=ct|t1t=5|t1ct=8|t2t=4|t2ct=7|o1t1t=1|o1t1ct=3|o1t2t=0|o1t2ct=2}}');
+  assert.equal(map.firstSide, 'ct');
+  assert.deepEqual(map.half, { t1t: 5, t1ct: 8, t2t: 4, t2ct: 7 });
+  assert.equal(map.overtime.length, 1);
+  assert.equal(map.overtime[0].t1t, 1);
+});
+
+test('parseSwissStandingsMeta 读取 swiss3 的晋级胜场', () => {
+  const meta = parseSwissStandingsMeta('{{SwissStandings|format=swiss3|placements=1-2;3-5}}');
+  assert.equal(meta.format, 'swiss3');
+  assert.equal(meta.winsNeeded, 3);
+});
+
+test('parseBracket 解析轮次名称与季军赛', () => {
+  const wikitext = `{{Bracket|Bracket/8|id=x
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1
+|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}|hltv=1}}
+|R1M2={{Match|opponent1={{TeamOpponent|c}}|opponent2={{TeamOpponent|d}}|finished=}}
+|R2M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|}}}} 
+|R2M2={{Match|opponent1={{TeamOpponent|c}}|opponent2={{TeamOpponent|d}}}}
+|R3M1={{Match|opponent1={{TeamOpponent|}}|opponent2={{TeamOpponent|}}}}
+|RxMTP={{Match|opponent1={{TeamOpponent|}}|opponent2={{TeamOpponent|}}}}
+}}`;
+  const bracket = parseBracket(wikitext);
+  assert.equal(bracket.totalRounds, 3);
+  assert.deepEqual(bracket.rounds.map((round) => round.name), [
+    '四分之一决赛', '半决赛', '决赛', '季军赛',
+  ]);
+  assert.equal(bracket.rounds[0].matches.length, 2);
+  assert.equal(bracket.rounds[0].matches[0].winner, 0);
+});
+
+test('computeStandings 统计胜负并按 Buchholz 排序', () => {
+  const match = (team1, team2, winner) => ({
+    team1,
+    team2,
+    winner,
+    finished: true,
+    maps: [{ hasAny: true, score1: winner === 0 ? 13 : 5, score2: winner === 0 ? 5 : 13 }],
+  });
+  const rows = computeStandings([
+    match('a', 'b', 0),
+    match('c', 'd', 0),
+    match('a', 'c', 0),
+    match('b', 'd', 1),
+  ], { winsNeeded: 2 });
+  assert.equal(rows[0].code, 'a');
+  assert.equal(rows[0].wins, 2);
+  assert.equal(rows[0].status, '晋级');
+  assert.equal(rows.find((row) => row.code === 'd').wins, 1);
+  assert.equal(rows.find((row) => row.code === 'b').status, '淘汰');
+});
+
+test('parseTeamInfo 与 parseSquad 读取地区与阵容', () => {
+  const wikitext = `{{Infobox team
+|name=MOUZ
+|location=Germany
+|location2=Europe
+|region=Europe
+}}
+{{Squad|status=active
+|{{Person|flag=hu|id=torzsi|name=Ádám Torzsás|joindate=2022-01-03 <ref name="a"/>}}
+|{{Person|flag=dk|id=sycrone|role=Coach|name=Dennis Nielsen}}
+}}`;
+  const info = parseTeamInfo(wikitext);
+  assert.equal(info.location, 'Germany');
+  assert.equal(info.region, 'Europe');
+  assert.equal(info.squad.length, 2);
+  assert.equal(info.squad[0].fullName, 'Ádám Torzsás');
+  assert.equal(info.squad[1].role, 'Coach');
+  assert.deepEqual(parseSquad(wikitext).map((player) => player.id), ['torzsi', 'sycrone']);
+});
+
+test('validateEvents 允许空赛事表但拒绝错误结构', () => {
+  assert.equal(validateEvents({ tournaments: {} }), true);
+  assert.throws(() => validateEvents({ tournaments: [] }), /不是对象/);
 });

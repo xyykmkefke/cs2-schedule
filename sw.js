@@ -1,9 +1,9 @@
-const CACHE = 'cs2-schedule-v1';
+const CACHE = 'cs2-schedule-v1.1.0';
 const SHELL = [
   './',
   './index.html',
-  './app.css',
-  './app.js',
+  './app.css?v=1.1.0',
+  './app.js?v=1.1.0',
   './manifest.webmanifest',
   './icon.svg',
 ];
@@ -26,8 +26,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 赛程数据优先走网络，离线时回退缓存。
-  if (url.pathname.endsWith('/data/schedule.json')) {
+  // 数据文件优先走网络，离线时回退缓存。
+  if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(request)
         .then((response) => {

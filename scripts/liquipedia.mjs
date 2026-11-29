@@ -110,7 +110,8 @@ export class LiquipediaClient {
   }
 
   /**
-   * 一次 action=parse 批量把队伍代码解析成显示名与队伍页 slug。
+   * 一次 action=parse 批量把队伍代码/名称解析成显示名与队伍页 slug。
+   * 同时接受短代码（fut）与完整队名（PVISION），便于把参赛队与赛程代码对齐。
    * @param {string[]} codes
    * @returns {Promise<Map<string, {name: string, page: string|null}>>}
    */
@@ -119,8 +120,12 @@ export class LiquipediaClient {
     const result = new Map();
     if (unique.length === 0) return result;
 
+    const escapeAttr = (value) => String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;');
     const text = unique
-      .map((code) => `<span data-k="${code}">{{Team|${code}}}</span>`)
+      .map((code) => `<span data-k="${escapeAttr(code)}">{{Team|${code}}}</span>`)
       .join('');
     const json = await this.#request({
       action: 'parse',
@@ -136,7 +141,7 @@ export class LiquipediaClient {
     for (const chunk of html.split('<span data-k="').slice(1)) {
       const codeEnd = chunk.indexOf('"');
       if (codeEnd === -1) continue;
-      const code = chunk.slice(0, codeEnd);
+      const code = decodeEntities(chunk.slice(0, codeEnd));
       const after = chunk.slice(chunk.indexOf('>') + 1);
       const nameMatch = after.match(/title="([^"]+)"/);
       const hrefMatch = after.match(/href="\/counterstrike\/([^"#?]+)"/);

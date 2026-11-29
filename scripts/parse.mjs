@@ -167,15 +167,22 @@ export function parseMatchDate(raw) {
   return result;
 }
 
-/** 解析 {{TeamOpponent|fut}} → { code }。 */
+/** 解析 {{TeamOpponent|fut}} → { code, score, win }。 */
 export function parseTeamOpponent(value) {
   const text = (value ?? '').trim();
   const tpl = findTemplates(text, 'TeamOpponent')[0];
   if (!tpl) {
     const plain = text.replace(/[{}]/g, '').trim();
-    return { code: plain || 'tbd' };
+    return { code: plain || 'tbd', score: null, win: null };
   }
-  return { code: (tpl.params.positional[0] ?? tpl.params.named.team ?? 'tbd').trim() };
+  const n = tpl.params.named;
+  const rawScore = n.score;
+  const parsedScore = rawScore === undefined || rawScore === '' ? null : Number(rawScore);
+  return {
+    code: (tpl.params.positional[0] ?? n.team ?? 'tbd').trim(),
+    score: Number.isFinite(parsedScore) ? parsedScore : null,
+    win: n.win === '1' ? true : n.win === '0' ? false : null,
+  };
 }
 
 /** 解析 {{Map|...}}，返回地图名、双方回合数与是否结束。 */
@@ -200,12 +207,31 @@ export function parseMap(value) {
   }
   const mapName = (n.map ?? '').trim();
   const hasAny = mapName !== '' || score1 !== 0 || score2 !== 0;
+  const overtime = [];
+  for (let i = 1; i <= 4; i += 1) {
+    const key = `o${i}`;
+    if (!Object.keys(n).some((k) => k.startsWith(key))) continue;
+    overtime.push({
+      t1t: num(`${key}t1t`),
+      t1ct: num(`${key}t1ct`),
+      t2t: num(`${key}t2t`),
+      t2ct: num(`${key}t2ct`),
+    });
+  }
   return {
     name: mapName,
     score1,
     score2,
     finished: n.finished === 'true',
     hasAny,
+    firstSide: (n.t1firstside ?? '').trim() || null,
+    half: {
+      t1t: num('t1t'),
+      t1ct: num('t1ct'),
+      t2t: num('t2t'),
+      t2ct: num('t2ct'),
+    },
+    overtime,
   };
 }
 
@@ -235,10 +261,19 @@ export function parseMatch(inner) {
     else if (map.score2 > map.score1) wins2 += 1;
   }
 
+  // 淘汰赛对阵有时只给 {{TeamOpponent|...|score=2}}，没有地图明细。
+  let score1 = wins1;
+  let score2 = wins2;
+  if (played.length === 0 && (team1.score != null || team2.score != null)) {
+    score1 = team1.score ?? 0;
+    score2 = team2.score ?? 0;
+  }
+
   let winner = null;
   if (named.winner === '1') winner = 0;
   else if (named.winner === '2') winner = 1;
-  else if (wins1 !== wins2) winner = wins1 > wins2 ? 0 : 1;
+  else if (named.winner === '') winner = null;
+  else if (score1 !== score2) winner = score1 > score2 ? 0 : 1;
 
   return {
     team1: team1.code,
@@ -248,8 +283,8 @@ export function parseMatch(inner) {
     maps: played,
     mapSlots: maps.length,
     bestOf: maps.length || null,
-    score1: wins1,
-    score2: wins2,
+    score1,
+    score2,
     winner,
     hltv: named.hltv ? String(named.hltv) : null,
     walkover: named.walkover === 'true' || named.forfeit === 'true',
@@ -270,6 +305,8 @@ export function extractMatches(wikitext) {
       if (name !== 'Match') continue;
       const match = parseMatch(inner);
       match.section = section;
+      const round = section.match(/Round\s*(\d+)/i);
+      match.round = round ? Number(round[1]) : null;
       out.push(match);
     }
   }
@@ -304,5 +341,367 @@ export function validateSchedule(data) {
     if (m.winner != null && ![0, 1].includes(m.winner)) errors.push(`比赛 ${m.id} winner 非法`);
   }
   if (errors.length) throw new Error(`数据集校验失败：\n- ${errors.join('\n- ')}`);
+  return true;
+}
+
+/* =====================================================================
+ * v1.1 扩展解析：赛事元信息、参赛队、奖金、积分榜、淘汰赛、队伍信息
+ * ===================================================================== */
+
+const PLACEHOLDER_CODES = new Set(['', 'tbd', 'tba']);
+
+/** 清理 wikitext 值：去引用、外链取文本、内链取标签、去残留模板。 */
+export function cleanWikiValue(value) {
+  if (value == null) return '';
+  let text = String(value).trim();
+  text = text.replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, '');
+  text = text.replace(/<ref[^>]*\/>/gi, '');
+  text = text.replace(/<!--[\s\S]*?-->/g, '');
+  text = text.replace(/\[(?:https?:)?\/\/[^\s\]]+\s+([^\]]+)\]/gi, '$1');
+  text = text.replace(/\[(?:https?:)?\/\/[^\s\]]+\]/gi, '');
+  text = text.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
+  text = text.replace(/\[\[([^\]]+)\]\]/g, '$1');
+  text = text.replace(/\{\{!\}\}/g, '|');
+  text = text.replace(/\{\{[^{}]*\}\}/g, '');
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+/** 递归查找模板（会进入其他模板内部），用于 Persons/Squad 内的 Person。 */
+export function findTemplatesDeep(text, name, depth = 0) {
+  const found = [];
+  if (depth > 8) return found;
+  let idx = 0;
+  while (idx < text.length - 1) {
+    const start = text.indexOf('{{', idx);
+    if (start === -1) break;
+    const extracted = extractTemplateAt(text, start);
+    if (!extracted) break;
+    const params = parseParams(extracted.inner);
+    if (params.name === name) {
+      found.push({ params, start, end: extracted.end });
+    } else {
+      found.push(...findTemplatesDeep(extracted.inner, name, depth + 1));
+    }
+    idx = extracted.end;
+  }
+  return found;
+}
+
+function toNumber(value) {
+  if (value == null) return null;
+  const cleaned = String(value).replace(/[^0-9.]/g, '');
+  if (cleaned === '') return null;
+  const num = Number(cleaned);
+  return Number.isFinite(num) ? num : null;
+}
+
+/** 解析赛事主页的 {{Infobox league}}。 */
+export function parseInfoboxLeague(wikitext) {
+  const tpl = findTemplates(wikitext, 'Infobox league')[0];
+  if (!tpl) return null;
+  const n = tpl.params.named;
+  const mapPool = [];
+  for (let i = 1; i <= 12; i += 1) {
+    const map = cleanWikiValue(n[`map${i}`]);
+    if (map) mapPool.push(map);
+  }
+  return {
+    name: cleanWikiValue(n.name),
+    organizer: cleanWikiValue(n.organizer),
+    type: cleanWikiValue(n.type),
+    prizePoolUsd: toNumber(n.prizepoolusd),
+    tier: cleanWikiValue(n.liquipediatier),
+    publisherTier: cleanWikiValue(n.publishertier),
+    country: cleanWikiValue(n.country),
+    city: cleanWikiValue(n.city),
+    venue: cleanWikiValue(n.venue),
+    venueDesc: cleanWikiValue(n.venuedesc),
+    startDate: cleanWikiValue(n.sdate) || null,
+    endDate: cleanWikiValue(n.edate) || null,
+    teamNumber: toNumber(n.team_number),
+    mapPool,
+    web: cleanWikiValue(n.web) || null,
+  };
+}
+
+function parsePersonTemplate(tpl) {
+  const { positional, named } = tpl.params;
+  const id = (named.id ?? positional[0] ?? '').trim();
+  if (!id) return null;
+  return {
+    id,
+    fullName: cleanWikiValue(named.name ?? '') || null,
+    flag: (named.flag ?? '').trim() || null,
+    role: (named.role ?? (named.igl === 'y' ? 'IGL' : '')).trim() || null,
+    igl: named.igl === 'y',
+    status: (named.status ?? '').trim() || null,
+    played: named.played === undefined ? null : named.played !== 'false',
+    team: (named.team ?? '').trim() || null,
+  };
+}
+
+/** 解析赛事主页中全部 {{TeamParticipants}}，按队伍去重合并。 */
+export function parseParticipants(wikitext) {
+  const byName = new Map();
+  for (const tpl of findTemplates(wikitext, 'TeamParticipants')) {
+    for (const entry of tpl.params.positional) {
+      const trimmed = entry.trim();
+      if (!trimmed.startsWith('{{')) continue;
+      const extracted = extractTemplateAt(trimmed, 0);
+      if (!extracted) continue;
+      const opponent = parseParams(extracted.inner);
+      if (opponent.name !== 'Opponent') continue;
+      const name = cleanWikiValue(opponent.positional[0] ?? opponent.named.team ?? '');
+      if (!name) continue;
+      const players = findTemplatesDeep(opponent.named.players ?? '', 'Person')
+        .map(parsePersonTemplate)
+        .filter(Boolean);
+      const vrs = findTemplates(opponent.named.qualification ?? '', 'VRS')[0];
+      const qualification = vrs ? (vrs.params.positional[0] ?? '').trim() || null : null;
+      const qualificationDate = vrs ? (vrs.params.positional[1] ?? '').trim() || null : null;
+      const existing = byName.get(name);
+      if (!existing) {
+        byName.set(name, {
+          name,
+          page: name.replace(/ /g, '_'),
+          players,
+          qualification,
+          qualificationDate,
+        });
+      } else if (players.length > existing.players.length) {
+        existing.players = players;
+        existing.qualification = existing.qualification ?? qualification;
+        existing.qualificationDate = existing.qualificationDate ?? qualificationDate;
+      }
+    }
+  }
+  return [...byName.values()];
+}
+
+/** 解析 {{TeamPrizePool}} 的奖金槽位；无 place 时按累计人数推导名次。 */
+export function parsePrizePool(wikitext) {
+  const tpl = findTemplates(wikitext, 'TeamPrizePool')[0] ?? findTemplates(wikitext, 'PrizePool')[0];
+  if (!tpl) return null;
+  const slots = [];
+  let nextPlace = 1;
+  for (const entry of tpl.params.positional) {
+    const trimmed = entry.trim();
+    if (!trimmed.startsWith('{{')) continue;
+    const extracted = extractTemplateAt(trimmed, 0);
+    if (!extracted) continue;
+    const slot = parseParams(extracted.inner);
+    if (slot.name !== 'Slot') continue;
+    const count = Math.max(1, Number(slot.named.count ?? 1) || 1);
+    const usd = toNumber(slot.named.usdprize ?? slot.named.prize);
+    const explicitPlace = cleanWikiValue(slot.named.place ?? '');
+    let place = explicitPlace;
+    if (!place) {
+      place = count > 1 ? `${nextPlace}-${nextPlace + count - 1}` : String(nextPlace);
+    }
+    if (count > 0) nextPlace += count;
+    slots.push({
+      place,
+      usd,
+      count,
+      team: cleanWikiValue(slot.named.team ?? '') || null,
+    });
+  }
+  if (slots.length === 0) return null;
+  const total = slots.reduce((sum, slot) => sum + (slot.usd ?? 0) * slot.count, 0);
+  return { slots, total, currency: 'USD' };
+}
+
+/** 读取 {{SwissStandings|format=swiss3}} 的赛制信息。 */
+export function parseSwissStandingsMeta(wikitext) {
+  const tpl = findTemplates(wikitext, 'SwissStandings')[0];
+  if (!tpl) return null;
+  const format = (tpl.params.named.format ?? '').trim();
+  const match = format.match(/swiss(\d+)/i);
+  return {
+    format: format || null,
+    winsNeeded: match ? Number(match[1]) : null,
+  };
+}
+
+/** 解析 {{Bracket|Bracket/8}} 的 R{N}M{N} 对阵，轮次名称按总轮数推导。 */
+export function parseBracket(wikitext) {
+  const tpl = findTemplates(wikitext, 'Bracket')[0];
+  if (!tpl) return null;
+  const entries = [];
+  for (const [key, value] of Object.entries(tpl.params.named)) {
+    const keyMatch = key.match(/^R(\d+|x)M(.+)$/i);
+    if (!keyMatch) continue;
+    const round = keyMatch[1].toLowerCase() === 'x' ? 'x' : Number(keyMatch[1]);
+    const extracted = extractTemplateAt(value.trim(), 0);
+    if (!extracted) continue;
+    const params = parseParams(extracted.inner);
+    if (params.name !== 'Match') continue;
+    entries.push({ round, key, match: parseMatch(extracted.inner) });
+  }
+  if (entries.length === 0) return null;
+
+  const numbering = entries.filter((entry) => typeof entry.round === 'number').map((entry) => entry.round);
+  const totalRounds = numbering.length ? Math.max(...numbering) : 0;
+  const roundName = (round) => {
+    if (round === 'x') return '季军赛';
+    if (totalRounds === 0) return `第 ${round} 轮`;
+    const fromFinal = totalRounds - round;
+    if (fromFinal === 0) return '决赛';
+    if (fromFinal === 1 || totalRounds <= 2) return '半决赛';
+    if (fromFinal === 2) return '四分之一决赛';
+    if (fromFinal === 3) return '八分之一决赛';
+    return `第 ${round} 轮`;
+  };
+
+  const grouped = new Map();
+  for (const entry of entries) {
+    if (!grouped.has(entry.round)) {
+      grouped.set(entry.round, { round: entry.round, name: roundName(entry.round), matches: [] });
+    }
+    grouped.get(entry.round).matches.push({ ...entry.match, slot: entry.key });
+  }
+  const rounds = [...grouped.values()].sort((a, b) => {
+    const va = a.round === 'x' ? Number.MAX_SAFE_INTEGER : a.round;
+    const vb = b.round === 'x' ? Number.MAX_SAFE_INTEGER : b.round;
+    return va - vb;
+  });
+  return { totalRounds, rounds };
+}
+
+/**
+ * 按已结束比赛结果统计瑞士轮积分。
+ * 只输出统计口径（胜/负、地图小分、Buchholz），不声称官方排名。
+ */
+export function computeStandings(matches, { winsNeeded = 3 } = {}) {
+  const table = new Map();
+  const ensure = (code) => {
+    if (!table.has(code)) {
+      table.set(code, {
+        code,
+        wins: 0,
+        losses: 0,
+        mapWins: 0,
+        mapLosses: 0,
+        played: 0,
+        opponents: new Set(),
+      });
+    }
+    return table.get(code);
+  };
+
+  for (const match of matches) {
+    if (!match.finished || match.winner == null) continue;
+    if (PLACEHOLDER_CODES.has(match.team1) || PLACEHOLDER_CODES.has(match.team2)) continue;
+    const side1 = ensure(match.team1);
+    const side2 = ensure(match.team2);
+    side1.played += 1;
+    side2.played += 1;
+    side1.opponents.add(match.team2);
+    side2.opponents.add(match.team1);
+    if (match.winner === 0) {
+      side1.wins += 1;
+      side2.losses += 1;
+    } else {
+      side2.wins += 1;
+      side1.losses += 1;
+    }
+    for (const map of match.maps ?? []) {
+      if (!map.hasAny) continue;
+      if (map.score1 > map.score2) {
+        side1.mapWins += 1;
+        side2.mapLosses += 1;
+      } else if (map.score2 > map.score1) {
+        side2.mapWins += 1;
+        side1.mapLosses += 1;
+      }
+    }
+  }
+
+  const rows = [...table.values()].map((row) => {
+    const buchholz = [...row.opponents]
+      .reduce((sum, code) => sum + (table.get(code)?.wins ?? 0), 0);
+    const status = row.wins >= winsNeeded
+      ? '晋级'
+      : row.losses >= winsNeeded
+        ? '淘汰'
+        : '待定';
+    return { ...row, buchholz, mapDiff: row.mapWins - row.mapLosses, status };
+  });
+
+  rows.sort((a, b) => (
+    b.wins - a.wins
+    || a.losses - b.losses
+    || b.buchholz - a.buchholz
+    || b.mapDiff - a.mapDiff
+    || a.code.localeCompare(b.code)
+  ));
+
+  return rows.map((row, index) => ({
+    ...row,
+    rank: index + 1,
+    opponents: [...row.opponents],
+  }));
+}
+
+/** 解析队伍页的 {{Squad|status=active}}（可能是选手阵容，需排除教练组）。 */
+export function parseSquad(wikitext) {
+  const squads = findTemplatesDeep(wikitext, 'Squad')
+    .filter((tpl) => (tpl.params.named.type ?? '').toLowerCase() !== 'staff');
+  const active = squads.find((tpl) => (tpl.params.named.status ?? '').toLowerCase() === 'active')
+    ?? squads[0];
+  if (!active) return [];
+  const players = [];
+  for (const entry of active.params.positional) {
+    const person = findTemplates(entry.trim(), 'Person')[0];
+    if (!person) continue;
+    const parsed = parsePersonTemplate(person);
+    if (parsed) players.push(parsed);
+  }
+  return players;
+}
+
+/** 解析队伍页：地区、国家与当前阵容。 */
+export function parseTeamInfo(wikitext) {
+  const tpl = findTemplates(wikitext, 'Infobox team')[0];
+  const squad = parseSquad(wikitext);
+  if (!tpl) return { squad };
+  const n = tpl.params.named;
+  return {
+    name: cleanWikiValue(n.name),
+    location: cleanWikiValue(n.location),
+    location2: cleanWikiValue(n.location2),
+    region: cleanWikiValue(n.region),
+    squad,
+  };
+}
+
+/** 校验 events.json；允许空赛事表（赛事页暂时抓不到时不阻塞赛程）。 */
+export function validateEvents(data) {
+  const errors = [];
+  if (!data || typeof data !== 'object') errors.push('events 不是对象');
+  const tournaments = data?.tournaments;
+  if (!tournaments || typeof tournaments !== 'object' || Array.isArray(tournaments)) {
+    errors.push('events.tournaments 不是对象');
+  }
+  for (const [id, event] of Object.entries(tournaments ?? {})) {
+    if (!event?.meta) errors.push(`赛事 ${id} 缺少 meta`);
+    if (!Array.isArray(event?.participants)) errors.push(`赛事 ${id} 缺少 participants`);
+    for (const stage of event?.stages ?? []) {
+      if (!stage?.name) errors.push(`赛事 ${id} 存在无名阶段`);
+      if (stage?.standings && !Array.isArray(stage.standings.rows)) {
+        errors.push(`赛事 ${id} 阶段 ${stage.name} 的 standings.rows 非数组`);
+      }
+    }
+  }
+  if (errors.length) throw new Error(`赛事数据校验失败：\n- ${errors.join('\n- ')}`);
+  return true;
+}
+
+/** 校验 teams.json。 */
+export function validateTeams(data) {
+  if (!data || typeof data !== 'object') throw new Error('队伍数据不是对象');
+  if (!data.teams || typeof data.teams !== 'object' || Array.isArray(data.teams)) {
+    throw new Error('teams 字段不是对象');
+  }
   return true;
 }

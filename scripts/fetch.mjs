@@ -1,24 +1,48 @@
 /**
- * 抓取 Liquipedia 赛程并生成 data/schedule.json。
- * 用法：node scripts/fetch.mjs [--dry-run]
- * 退出码：成功 0；抓取或校验失败 1（不写产物，保留上一次数据）。
+ * 抓取 Liquipedia 赛事数据，生成：
+ *   data/schedule.json  首屏赛程（每 6 小时）
+ *   data/events.json    赛事详情、参赛队、奖金、积分榜、对阵图（按需加载）
+ *   data/teams.json     队伍地区与阵容（每周刷新，带本地缓存）
+ *
+ * 用法：node scripts/fetch.mjs [--dry-run] [--tolerant]
+ * 退出码：成功 0；抓取或校验失败 1（不写任何产物，保留上一次数据）。
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  computeStandings,
   extractMatches,
   inferStatus,
+  parseBracket,
+  parseInfoboxLeague,
+  parseParticipants,
+  parsePrizePool,
+  parseSwissStandingsMeta,
+  parseTeamInfo,
+  validateEvents,
   validateSchedule,
+  validateTeams,
 } from './parse.mjs';
 import { LiquipediaClient, PAGE_BASE } from './liquipedia.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUTPUT = path.join(ROOT, 'data', 'schedule.json');
+const SCHEDULE_OUTPUT = path.join(ROOT, 'data', 'schedule.json');
+const EVENTS_OUTPUT = path.join(ROOT, 'data', 'events.json');
+const TEAMS_OUTPUT = path.join(ROOT, 'data', 'teams.json');
 const DRY_RUN = process.argv.includes('--dry-run');
 /** CI 用：抓取失败时保留旧数据并正常退出，避免定时任务每天报红。 */
 const TOLERANT = process.argv.includes('--tolerant');
+/** 队伍页（地区/阵容）每周刷新一次即可。 */
+const TEAM_CACHE_MS = 7 * 24 * 3600 * 1000;
+
+const SOURCE = {
+  name: 'Liquipedia',
+  url: 'https://liquipedia.net/counterstrike',
+  license: 'CC BY-SA 3.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+};
 
 function slugify(text) {
   return text
@@ -32,169 +56,379 @@ const PLACEHOLDER_CODES = new Set(['', 'tbd', 'tba']);
 /** 淘汰未来轮次的空占位：双方都未定、无时间、无 HLTV 编号。 */
 function isPlaceholder(match) {
   return (
-    PLACEHOLDER_CODES.has(match.team1) &&
-    PLACEHOLDER_CODES.has(match.team2) &&
-    match.date.startUtc == null &&
-    !match.hltv
+    PLACEHOLDER_CODES.has(match.team1)
+    && PLACEHOLDER_CODES.has(match.team2)
+    && match.date.startUtc == null
+    && !match.hltv
   );
 }
 
 /** Liquipedia 页面路径：保留斜杠，只转义各段。 */
 function pageUrl(page) {
-  const path = page
+  const target = page
     .split('/')
     .map((segment) => encodeURIComponent(segment.replace(/ /g, '_')))
     .join('/');
-  return PAGE_BASE + path;
+  return PAGE_BASE + target;
+}
+
+function teamLabel(code) {
+  if (code === '' || code === 'tbd') return '待定';
+  if (code === 'tba') return '待宣布';
+  return code.toUpperCase();
 }
 
 function teamObject(code, names) {
   const resolved = names.get(code);
-  if (!resolved) {
-    const label = code === '' || code === 'tbd' ? '待定' : code === 'tba' ? '待宣布' : code.toUpperCase();
-    return { code: code || 'tbd', name: label, page: null };
-  }
+  if (!resolved) return { code: code || 'tbd', name: teamLabel(code), page: null };
   return { code, name: resolved.name, page: resolved.page };
+}
+
+function normalizeName(value) {
+  return String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function mapLookup(map, title) {
+  if (!map) return null;
+  return map.get(title) ?? map.get(title.replace(/ /g, '_')) ?? null;
+}
+
+async function readJson(file) {
+  try {
+    return JSON.parse(await fs.readFile(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/** 全部写临时文件成功后再统一改名，避免半个产物。 */
+async function writeAll(files) {
+  const staged = [];
+  for (const [target, value] of files) {
+    const tmp = `${target}.tmp`;
+    await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+    staged.push([tmp, target]);
+  }
+  for (const [tmp, target] of staged) await fs.rename(tmp, target);
+}
+
+function decorateBracket(bracket, names) {
+  if (!bracket) return null;
+  return {
+    totalRounds: bracket.totalRounds,
+    rounds: bracket.rounds.map((round) => ({
+      ...round,
+      matches: round.matches.map((match) => ({
+        ...match,
+        team1Name: names.get(match.team1)?.name ?? teamLabel(match.team1),
+        team2Name: names.get(match.team2)?.name ?? teamLabel(match.team2),
+      })),
+    })),
+  };
 }
 
 async function main() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config', 'tournaments.json'), 'utf8'));
   const tournaments = config.tournaments ?? [];
   if (tournaments.length === 0) throw new Error('config/tournaments.json 未配置任何赛事');
+  for (const tournament of tournaments) {
+    if (!tournament.eventPage || !Array.isArray(tournament.stages)) {
+      throw new Error(`赛事 ${tournament.name ?? tournament.id} 缺少 eventPage 或 stages，请使用新版配置结构`);
+    }
+  }
 
   const client = new LiquipediaClient();
-  const pages = await client.getWikitexts(tournaments.map((t) => t.page));
-
-  const collected = [];
-  const missingPages = [];
-  let skipped = 0;
+  const titles = new Set();
   for (const tournament of tournaments) {
-    const wikitext = pages.get(tournament.page) ?? pages.get(tournament.page.replace(/ /g, '_'));
-    if (!wikitext) {
-      missingPages.push(tournament.page);
-      continue;
-    }
-    const parsed = extractMatches(wikitext);
-    for (const match of parsed) {
-      if (isPlaceholder(match)) {
-        skipped += 1;
+    titles.add(tournament.eventPage);
+    for (const stage of tournament.stages) titles.add(stage.page);
+  }
+  const pageTexts = await client.getWikitexts([...titles]);
+
+  const missingPages = new Set();
+  const records = [];
+  const allCodes = new Set();
+  let skipped = 0;
+
+  for (const tournament of tournaments) {
+    const eventText = mapLookup(pageTexts, tournament.eventPage);
+    if (!eventText) missingPages.add(tournament.eventPage);
+    const meta = eventText ? parseInfoboxLeague(eventText) : null;
+    const participants = eventText ? parseParticipants(eventText) : [];
+    const prizes = eventText ? parsePrizePool(eventText) : null;
+
+    const stages = [];
+    for (const stage of tournament.stages) {
+      const text = mapLookup(pageTexts, stage.page);
+      if (!text) {
+        missingPages.add(stage.page);
         continue;
       }
-      collected.push({ tournament, match });
+      const parsed = extractMatches(text);
+      const matches = [];
+      for (const match of parsed) {
+        if (isPlaceholder(match)) {
+          skipped += 1;
+          continue;
+        }
+        allCodes.add(match.team1);
+        allCodes.add(match.team2);
+        matches.push(match);
+      }
+      stages.push({ config: stage, text, matches });
     }
+    records.push({ config: tournament, meta, participants, prizes, stages });
   }
   if (skipped) console.log(`已跳过 ${skipped} 条空占位赛程`);
 
-  const allCodes = new Set();
-  for (const { match } of collected) {
-    allCodes.add(match.team1);
-    allCodes.add(match.team2);
+  const participantNames = new Set();
+  for (const record of records) {
+    for (const participant of record.participants) participantNames.add(participant.name);
   }
-  const names = await client.resolveTeamNames([...allCodes]);
+
+  // 一次 parse 同时解析赛程短代码与参赛队全名，便于把两者对齐。
+  const resolved = await client.resolveTeamNames([...allCodes, ...participantNames]);
+  const names = new Map();
+  for (const code of allCodes) {
+    const info = resolved.get(code);
+    if (info) names.set(code, info);
+  }
+
+  const nameToCode = new Map();
+  const pageToCode = new Map();
+  for (const [code, info] of names) {
+    nameToCode.set(normalizeName(info.name), code);
+    if (info.page) pageToCode.set(normalizeName(info.page.replace(/_/g, ' ')), code);
+  }
+  const participantCode = (participant) => {
+    const info = resolved.get(participant.name);
+    if (info) {
+      const byPage = info.page
+        ? pageToCode.get(normalizeName(info.page.replace(/_/g, ' ')))
+        : null;
+      if (byPage) return byPage;
+      const byName = nameToCode.get(normalizeName(info.name));
+      if (byName) return byName;
+    }
+    return nameToCode.get(normalizeName(participant.name))
+      ?? pageToCode.get(normalizeName(participant.page.replace(/_/g, ' ')))
+      ?? null;
+  };
 
   const now = Date.now();
   const usedIds = new Set();
-  const matches = collected.map(({ tournament, match }, index) => {
-    const baseId = match.hltv
-      ? `${slugify(tournament.page)}:${match.hltv}`
-      : `${slugify(tournament.page)}:${match.date.startUtc ?? 'na'}:${match.team1}-${match.team2}:${index}`;
-    let id = baseId;
-    let suffix = 1;
-    while (usedIds.has(id)) {
-      id = `${baseId}-${suffix}`;
-      suffix += 1;
+  const matches = [];
+
+  for (const record of records) {
+    const tournamentId = slugify(record.config.id);
+    for (const stage of record.stages) {
+      for (const match of stage.matches) {
+        const baseId = match.hltv
+          ? `${tournamentId}:${match.hltv}`
+          : `${tournamentId}:${match.date.startUtc ?? 'na'}:${match.team1}-${match.team2}:${matches.length}`;
+        let id = baseId;
+        let suffix = 1;
+        while (usedIds.has(id)) {
+          id = `${baseId}-${suffix}`;
+          suffix += 1;
+        }
+        usedIds.add(id);
+
+        const team1 = teamObject(match.team1, names);
+        const team2 = teamObject(match.team2, names);
+        matches.push({
+          id,
+          tournamentId,
+          tournamentName: record.config.name,
+          tournamentPage: stage.config.page,
+          stage: stage.config.name ?? match.section ?? '',
+          round: match.round ?? null,
+          tier: record.config.tier ?? '',
+          status: inferStatus(match, now),
+          startUtc: match.date.startUtc == null ? null : new Date(match.date.startUtc).toISOString(),
+          dateRaw: match.date.raw,
+          timezone: {
+            abbr: match.date.tzAbbr,
+            offsetHours: match.date.offsetHours,
+            certain: match.date.certain,
+          },
+          bestOf: match.bestOf,
+          score1: match.score1,
+          score2: match.score2,
+          winner: match.winner,
+          walkover: match.walkover,
+          team1: { ...team1, score: match.score1 },
+          team2: { ...team2, score: match.score2 },
+          maps: match.maps.map((map) => ({
+            name: map.name,
+            score1: map.score1,
+            score2: map.score2,
+            finished: map.finished,
+            firstSide: map.firstSide,
+            half: map.half,
+            overtime: map.overtime,
+          })),
+          hltv: match.hltv,
+          pageUrl: pageUrl(stage.config.page),
+        });
+      }
     }
-    usedIds.add(id);
-
-    const team1 = teamObject(match.team1, names);
-    const team2 = teamObject(match.team2, names);
-    const status = inferStatus(match, now);
-
-    return {
-      id,
-      tournamentId: slugify(tournament.name),
-      tournamentName: tournament.name,
-      tournamentPage: tournament.page,
-      stage: tournament.stage ?? match.section ?? '',
-      tier: tournament.tier ?? '',
-      status,
-      startUtc: match.date.startUtc == null ? null : new Date(match.date.startUtc).toISOString(),
-      dateRaw: match.date.raw,
-      timezone: {
-        abbr: match.date.tzAbbr,
-        offsetHours: match.date.offsetHours,
-        certain: match.date.certain,
-      },
-      bestOf: match.bestOf,
-      score1: match.score1,
-      score2: match.score2,
-      winner: match.winner,
-      walkover: match.walkover,
-      team1: { ...team1, score: match.score1 },
-      team2: { ...team2, score: match.score2 },
-      maps: match.maps.map((map) => ({
-        name: map.name,
-        score1: map.score1,
-        score2: map.score2,
-        finished: map.finished,
-      })),
-      hltv: match.hltv,
-      pageUrl: pageUrl(tournament.page),
-    };
-  });
-
-  const tournamentMap = new Map();
-  for (const tournament of tournaments) {
-    if (missingPages.includes(tournament.page)) continue;
-    const key = slugify(tournament.name);
-    if (!tournamentMap.has(key)) {
-      tournamentMap.set(key, {
-        id: key,
-        name: tournament.name,
-        tier: tournament.tier ?? '',
-        pages: [],
-      });
-    }
-    tournamentMap.get(key).pages.push(tournament.page);
   }
 
   const counts = { upcoming: 0, live: 0, finished: 0, unknown: 0 };
   for (const match of matches) counts[match.status] = (counts[match.status] ?? 0) + 1;
 
-  const data = {
+  const tournamentSummaries = records.map((record) => ({
+    id: slugify(record.config.id),
+    name: record.config.name,
+    tier: record.config.tier ?? '',
+    eventPage: record.config.eventPage,
+    prizePoolUsd: record.meta?.prizePoolUsd ?? null,
+    prizePoolCurrency: record.meta?.prizePoolUsd == null ? null : 'USD',
+    startDate: record.meta?.startDate ?? null,
+    endDate: record.meta?.endDate ?? null,
+    country: record.meta?.country ?? '',
+    city: record.meta?.city ?? '',
+    venue: record.meta?.venue ?? '',
+    teamNumber: record.meta?.teamNumber ?? null,
+    stages: record.config.stages.map((stage) => ({
+      name: stage.name,
+      page: stage.page,
+      format: stage.format ?? null,
+    })),
+  }));
+
+  const schedule = {
     generatedAt: new Date(now).toISOString(),
-    source: {
-      name: 'Liquipedia',
-      url: 'https://liquipedia.net/counterstrike',
-      license: 'CC BY-SA 3.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    },
+    source: SOURCE,
     timezoneDefault: config.timezoneDefault ?? 'Asia/Shanghai',
     counts,
-    tournaments: [...tournamentMap.values()],
-    missingPages,
-    teams: Object.fromEntries(
-      [...names.entries()].map(([code, value]) => [code, value]),
-    ),
+    tournaments: tournamentSummaries,
+    missingPages: [...missingPages],
+    teams: Object.fromEntries([...names.entries()]),
     matches,
   };
 
-  validateSchedule(data);
+  const events = {
+    generatedAt: new Date(now).toISOString(),
+    source: SOURCE,
+    tournaments: {},
+  };
+
+  for (const record of records) {
+    const tournamentId = slugify(record.config.id);
+    const meta = record.meta ?? { name: record.config.name, mapPool: [] };
+    const participants = record.participants.map((participant) => ({
+      ...participant,
+      code: participantCode(participant),
+    }));
+
+    const stages = record.stages.map((stage) => {
+      const swissMeta = parseSwissStandingsMeta(stage.text);
+      const bracket = parseBracket(stage.text);
+      const format = stage.config.format
+        ?? (bracket ? 'bracket' : swissMeta ? 'swiss' : 'group');
+      let standings = null;
+      if (format === 'swiss') {
+        const winsNeeded = swissMeta?.winsNeeded ?? 3;
+        const rows = computeStandings(stage.matches, { winsNeeded }).map((row) => ({
+          ...row,
+          name: names.get(row.code)?.name ?? teamLabel(row.code),
+          page: names.get(row.code)?.page ?? null,
+        }));
+        standings = { winsNeeded, provisional: true, rows };
+      }
+      return {
+        name: stage.config.name ?? '',
+        page: stage.config.page,
+        format,
+        standings,
+        bracket: decorateBracket(bracket, names),
+      };
+    });
+
+    events.tournaments[tournamentId] = {
+      id: tournamentId,
+      name: record.config.name,
+      tier: record.config.tier ?? '',
+      eventPage: record.config.eventPage,
+      meta,
+      mapPool: meta.mapPool ?? [],
+      prizes: record.prizes
+        ? {
+          ...record.prizes,
+          consistent: meta.prizePoolUsd == null ? null : record.prizes.total === meta.prizePoolUsd,
+        }
+        : null,
+      participants,
+      stages,
+    };
+  }
+
+  // 队伍地区/阵容：优先用缓存，超过 7 天或缺少新队伍时才批量抓取。
+  const cachedTeams = await readJson(TEAMS_OUTPUT);
+  const neededKeys = [];
+  for (const event of Object.values(events.tournaments)) {
+    for (const participant of event.participants) {
+      neededKeys.push(participant.code ?? `page:${normalizeName(participant.name)}`);
+    }
+  }
+  const cacheFresh = cachedTeams?.generatedAt
+    && now - Date.parse(cachedTeams.generatedAt) < TEAM_CACHE_MS;
+  const cacheComplete = neededKeys.every((key) => cachedTeams?.teams?.[key]);
+
+  let teamsData;
+  if (cachedTeams && cacheFresh && cacheComplete) {
+    teamsData = cachedTeams;
+  } else if (participantNames.size === 0) {
+    teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
+  } else {
+    try {
+      const teamTexts = await client.getWikitexts([...participantNames]);
+      const teams = {};
+      for (const name of participantNames) {
+        const text = mapLookup(teamTexts, name);
+        const info = text ? parseTeamInfo(text) : { squad: [] };
+        const code = participantCode({ name, page: name.replace(/ /g, '_') });
+        const key = code ?? `page:${normalizeName(name)}`;
+        teams[key] = {
+          key,
+          code,
+          name: info.name || name,
+          page: name.replace(/ /g, '_'),
+          region: info.region || '',
+          location: info.location || '',
+          location2: info.location2 || '',
+          squad: info.squad,
+        };
+      }
+      teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
+    } catch (error) {
+      console.warn(`队伍信息刷新失败，沿用旧缓存：${error.message}`);
+      teamsData = cachedTeams ?? { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
+    }
+  }
+
+  validateSchedule(schedule);
+  validateEvents(events);
+  validateTeams(teamsData);
 
   if (DRY_RUN) {
-    console.log(`[dry-run] 解析到 ${matches.length} 场比赛，未写入文件`);
+    console.log(`[dry-run] 比赛 ${matches.length} 场，赛事 ${tournamentSummaries.length} 个，队伍 ${Object.keys(teamsData.teams).length} 支`);
     console.log(JSON.stringify(counts));
     return;
   }
 
-  await fs.mkdir(path.dirname(OUTPUT), { recursive: true });
-  const tmp = `${OUTPUT}.tmp`;
-  await fs.writeFile(tmp, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-  await fs.rename(tmp, OUTPUT);
+  await fs.mkdir(path.dirname(SCHEDULE_OUTPUT), { recursive: true });
+  await writeAll([
+    [SCHEDULE_OUTPUT, schedule],
+    [EVENTS_OUTPUT, events],
+    [TEAMS_OUTPUT, teamsData],
+  ]);
 
-  console.log(`已写入 ${path.relative(ROOT, OUTPUT)}`);
+  console.log(`已写入 data/schedule.json、data/events.json、data/teams.json`);
   console.log(`比赛 ${matches.length} 场：进行中 ${counts.live}，即将开始 ${counts.upcoming}，已结束 ${counts.finished}，状态未知 ${counts.unknown}`);
-  if (missingPages.length) console.warn(`未找到页面：${missingPages.join('、')}`);
+  if (missingPages.size) console.warn(`未找到页面：${[...missingPages].join('、')}`);
   const unresolved = [...allCodes].filter((code) => !PLACEHOLDER_CODES.has(code) && !names.has(code));
   if (unresolved.length) console.warn(`部分队伍名未解析：${unresolved.join('、')}`);
 }

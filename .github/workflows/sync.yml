@@ -30,7 +30,7 @@ jobs:
 
       - name: 有变更才提交
         run: |
-          git add data/schedule.json
+          git add data/
           if git diff --cached --quiet; then
             echo "赛程无变化"
           else

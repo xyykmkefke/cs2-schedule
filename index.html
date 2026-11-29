@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="app.css" />
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.1.0" />
+  <script src="app.js?v=1.1.0" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -30,6 +30,8 @@
   </header>
 
   <main class="wrap">
+    <section id="event-panel" class="event-panel" aria-label="赛事详情" hidden></section>
+
     <section class="summary" aria-label="比赛概览">
       <div class="summary-item"><span class="summary-num" id="stat-live">0</span><span>进行中</span></div>
       <div class="summary-item"><span class="summary-num" id="stat-upcoming">0</span><span>即将开始</span></div>
@@ -91,9 +93,20 @@
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
         授权使用。时间为北京时间（UTC+8）。
       </p>
-      <p class="fineprint">本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
+      <p class="fineprint">积分榜依据已结束比赛自动统计，非官方排名。本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
     </div>
   </footer>
+
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="关闭队伍详情">×</button>
+      <h2 id="drawer-title" class="drawer-title">队伍</h2>
+      <p id="drawer-meta" class="drawer-meta"></p>
+      <div id="drawer-body" class="drawer-body"></div>
+      <a id="drawer-link" class="drawer-link" target="_blank" rel="noopener" hidden>在 Liquipedia 查看</a>
+    </aside>
+  </div>
 
   <noscript><p class="wrap">需要启用 JavaScript 才能查看赛程。</p></noscript>
 </body>
