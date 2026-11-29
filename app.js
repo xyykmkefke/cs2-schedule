@@ -259,6 +259,7 @@ function matchCard(match) {
   const hltv = match.hltv
     ? `<a href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV</a>`
     : '';
+  const detail = `<a href="match.html?id=${encodeURIComponent(match.id)}">详情</a>`;
   const walkover = match.walkover ? '<span class="badge walkover">弃权</span>' : '';
 
   return `
@@ -273,7 +274,7 @@ function matchCard(match) {
       </div>
       <div class="card-foot">
         <div class="card-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${stage}` : ''}</div>
-        <span class="links">${hltv}<a href="${esc(match.pageUrl)}" target="_blank" rel="noopener">Liquipedia</a></span>
+        <span class="links">${detail}${hltv}<a href="${esc(match.pageUrl)}" target="_blank" rel="noopener">Liquipedia</a></span>
       </div>
       ${match.maps.length || comment ? `<div class="card-maps">${maps}${mapHalfLine(match)}${comment}</div>` : ''}
     </article>`;
@@ -516,6 +517,7 @@ function renderEvent(event) {
         ${statusChip}
         ${event.tier ? `<span class="tier">${esc(event.tier)} 级</span>` : ''}
         ${meta.publisherTier ? `<span class="tag">${esc(meta.publisherTier)}</span>` : ''}
+        <a class="event-open-link" href="event.html?id=${encodeURIComponent(event.id)}">打开赛事页 →</a>
       </div>
       <div class="event-facts">${factsHtml}</div>
       ${mapPool}
@@ -799,7 +801,10 @@ function renderDrawer(team, participant, event) {
       </div>`
     : '';
 
-  $('drawer-body').innerHTML = `${overviewHtml}${infoHtml}${recentHtml}<h3 class="drawer-subtitle">阵容</h3>${rosterHtml}`;
+  const teamPageLink = code
+    ? `<a class="drawer-more" href="team.html?id=${encodeURIComponent(code)}">查看完整战队资料 →</a>`
+    : '';
+  $('drawer-body').innerHTML = `${overviewHtml}${infoHtml}${recentHtml}<h3 class="drawer-subtitle">阵容</h3>${rosterHtml}${teamPageLink}`;
 
   const link = $('drawer-link');
   const page = participant?.page || team?.page;

@@ -9,19 +9,24 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="app.css?v=1.3.0-1" />
-  <script src="app.js?v=1.3.0-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.4.0-1" />
+  <script src="app.js?v=1.4.0-1" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <div class="brand">
+      <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">CS2</span>
         <div>
           <p class="eyebrow">COUNTER-STRIKE 2 · MATCH SCHEDULE</p>
           <h1>赛事日程</h1>
         </div>
-      </div>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" class="active" aria-current="page">赛程</a>
+        <a href="events.html">赛事</a>
+        <a href="teams.html">战队</a>
+      </nav>
       <div class="meta">
         <span id="updated" class="updated">正在读取数据…</span>
         <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据">刷新</button>

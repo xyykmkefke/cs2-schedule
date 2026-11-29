@@ -498,6 +498,14 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
   font-size: 10.5px;
   letter-spacing: 0.08em;
 }
+.event-open-link {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.event-open-link:hover { text-decoration: underline; }
 .event-title-line .tag {
   padding: 2px 7px;
   border-radius: 5px;
@@ -711,7 +719,8 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
 .participant-roster { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- team link & badges ---------- */
-.team-logo, .participant-logo, .drawer-logo-box, .strip-logo {
+.team-logo, .participant-logo, .drawer-logo-box, .strip-logo,
+.event-card-logo, .team-card-logo, .team-hero-logo, .score-logo {
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -724,7 +733,8 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
 }
 .participant-logo { width: 36px; height: 36px; border-radius: 8px; }
 .drawer-logo-box { width: 52px; height: 52px; border-radius: 11px; }
-.team-logo img, .participant-logo img, .drawer-logo-box img, .strip-logo img {
+.team-logo img, .participant-logo img, .drawer-logo-box img, .strip-logo img,
+.event-card-logo img, .team-card-logo img, .team-hero-logo img, .score-logo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -874,6 +884,15 @@ body.drawer-open { overflow: hidden; }
 .p-name { color: var(--muted); font-size: 12px; }
 .p-roles { margin-left: auto; color: var(--accent); font-size: 11px; }
 
+.drawer-more {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.drawer-more:hover { text-decoration: underline; }
+
 .drawer-link {
   display: inline-block;
   margin-top: 16px;
@@ -883,6 +902,191 @@ body.drawer-open { overflow: hidden; }
   border-bottom: 1px solid rgba(139, 149, 168, 0.35);
 }
 .drawer-link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- multi-page views ---------- */
+
+.brand { color: inherit; text-decoration: none; }
+
+.site-nav { display: flex; align-items: center; gap: 2px; }
+.site-nav a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s, background 0.16s;
+}
+.site-nav a:hover { color: var(--text); background: var(--bg-soft); }
+.site-nav a.active { color: var(--accent); background: var(--accent-soft); }
+
+.page-head { margin: 26px 0 4px; }
+.page-head h1 { font-size: 26px; }
+.page-sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+.back-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.back-link:hover { color: var(--accent); }
+
+.toolbar.compact { max-width: 620px; margin-top: 16px; }
+
+/* 赛事列表 */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.16s, background 0.16s;
+}
+.event-card:hover { border-color: #4a4a52; background: var(--card-hover); }
+.event-card-head { display: flex; align-items: center; gap: 8px; }
+.event-card h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.event-card-dates { margin: 0; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.event-card-facts { display: flex; flex-wrap: wrap; gap: 5px 14px; color: var(--dim); font-size: 11.5px; }
+.event-card-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-height: 26px; }
+.event-card-logo { width: 26px; height: 26px; border-radius: 5px; }
+.event-card-more { margin-top: auto; color: var(--accent); font-size: 12px; }
+
+/* 详情页布局 */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+.detail-section {
+  padding: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.detail-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.detail-section .detail-title:not(:first-child) { margin-top: 18px; }
+
+/* 比赛行 */
+.match-lines { display: flex; flex-direction: column; gap: 2px; }
+.match-line {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  transition: background 0.14s;
+}
+.match-line:hover { background: rgba(255, 255, 255, 0.04); }
+.ml-when { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ml-teams { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ml-score { color: var(--text); font-weight: 700; padding: 0 4px; }
+.ml-meta { color: var(--dim); font-size: 11px; white-space: nowrap; }
+
+/* 比赛详情 */
+.match-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.match-hero-tags { display: inline-flex; align-items: center; gap: 6px; }
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0 12px;
+}
+.score-team { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.score-logo { width: 58px; height: 58px; border-radius: 12px; }
+.score-team-name { font-size: 16px; font-weight: 700; }
+.score-team-meta { color: var(--dim); font-size: 11.5px; }
+.score-center { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.score-line { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.score-num { font-size: 38px; font-weight: 800; line-height: 1; }
+.score-sep { color: var(--dim); font-size: 22px; }
+.score-vs { color: var(--muted); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; }
+.score-when { color: var(--text); font-size: 12.5px; }
+.score-stage { color: var(--dim); font-size: 11px; }
+
+.map-list { display: flex; flex-direction: column; gap: 5px; }
+.map-row {
+  display: grid;
+  grid-template-columns: 90px 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.map-row-name { font-weight: 600; }
+.map-row-score { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.map-row-score.win1, .map-row-score.win2 { color: var(--text); }
+.map-row-half { color: var(--dim); font-size: 11.5px; }
+.map-row-link { color: var(--accent); font-size: 11.5px; text-decoration: none; white-space: nowrap; }
+.map-row-link:hover { text-decoration: underline; }
+.map-row-link.muted { color: var(--dim); text-decoration: none; }
+
+.record-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.record-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.record-block-head h3 { margin: 0; font-size: 13.5px; }
+.record-block-head span { color: var(--muted); font-size: 11.5px; }
+
+/* 战队列表 */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.16s, background 0.16s;
+}
+.team-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.team-card-logo { width: 38px; height: 38px; border-radius: 8px; }
+.team-card-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.team-card-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-card-meta { color: var(--dim); font-size: 11px; }
+.team-card-record { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* 战队详情 */
+.team-hero { display: flex; align-items: flex-start; gap: 16px; }
+.team-hero-logo { width: 76px; height: 76px; border-radius: 14px; }
+.team-hero-main { min-width: 0; flex: 1 1 auto; }
+.team-hero-meta { margin: 4px 0 10px; color: var(--muted); font-size: 12.5px; }
+.team-hero .event-facts { margin-bottom: 10px; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 640px) {
@@ -913,4 +1117,23 @@ body.drawer-open { overflow: hidden; }
   .bracket-col { flex-basis: 160px; }
   .drawer-panel { width: 100%; border-left: 0; }
   .standings-table th, .standings-table td { padding: 7px 8px; }
+
+  .site-header .wrap { flex-wrap: wrap; row-gap: 8px; }
+  .site-nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .site-nav a { padding: 6px 10px; }
+  .page-head { margin-top: 18px; }
+  .page-head h1 { font-size: 22px; }
+  .event-grid, .team-grid { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: 1fr; gap: 10px; }
+  .scoreboard { gap: 8px; margin: 12px 0 10px; }
+  .score-logo { width: 46px; height: 46px; }
+  .score-team-name { font-size: 14px; }
+  .score-num { font-size: 30px; }
+  .match-line { grid-template-columns: 70px minmax(0, 1fr) auto; gap: 7px; }
+  .ml-meta { display: none; }
+  .map-row { grid-template-columns: 74px 58px minmax(0, 1fr); }
+  .map-row-link { grid-column: 1 / -1; }
+  .team-hero { flex-direction: column; }
+  .team-hero-logo { width: 60px; height: 60px; }
+  .toolbar.compact { max-width: none; }
 }

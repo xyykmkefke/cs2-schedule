@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>战队详情 · CS2 赛事日程</title>
+  <meta name="description" content="CS2 战队详情：地区、教练、阵容、近期战绩与赛事名次。" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="app.css?v=1.4.0-1" />
+  <script src="pages.js?v=1.4.0-1" defer></script>
+</head>
+<body data-page="team">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CS2</span>
+        <div>
+          <p class="eyebrow">COUNTER-STRIKE 2 · MATCH SCHEDULE</p>
+          <h1>赛事日程</h1>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">赛程</a>
+        <a href="events.html">赛事</a>
+        <a href="teams.html" class="active" aria-current="page">战队</a>
+      </nav>
+      <div class="meta"><span class="updated">数据来自 Liquipedia</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="back-link" href="teams.html">← 全部战队</a>
+    <div id="team-hero"></div>
+    <div id="team-body" class="overview-grid"></div>
+    <p id="page-status" class="error" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        数据来源
+        <a href="https://liquipedia.net/counterstrike" target="_blank" rel="noopener">Liquipedia</a>
+        ，依
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
+        授权使用。
+      </p>
+      <p class="fineprint">队伍 Logo 版权归各战队所有，仅用于赛事识别。近期战绩只统计本站已抓取时间范围内的比赛。</p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">需要启用 JavaScript 才能查看战队详情。</p></noscript>
+</body>
+</html>
