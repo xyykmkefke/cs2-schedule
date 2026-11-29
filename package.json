@@ -1,0 +1,16 @@
+{
+  "name": "cs2-schedule",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Counter-Strike 2 赛事赛程与比分 PWA，数据来自 Liquipedia",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "fetch:dry": "node scripts/fetch.mjs --dry-run",
+    "test": "node --test",
+    "preview": "node scripts/serve.mjs"
+  }
+}

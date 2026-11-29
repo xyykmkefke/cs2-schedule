@@ -1,0 +1,19 @@
+{
+  "name": "CS2 赛事日程",
+  "short_name": "CS2 赛程",
+  "description": "Counter-Strike 2 赛事赛程、比分与结果，数据来自 Liquipedia。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$comment": "登记要跟踪的 Liquipedia 赛事页。新增赛事只需追加一条，page 使用 Liquipedia 页面名（空格或下划线均可）。",
+  "timezoneDefault": "Asia/Shanghai",
+  "tournaments": [
+    {
+      "page": "PGL/2026/Singapore/Stage 1",
+      "name": "PGL Major Singapore 2026",
+      "stage": "Stage 1",
+      "tier": "S"
+    },
+    {
+      "page": "PGL/2026/Singapore/Stage 2",
+      "name": "PGL Major Singapore 2026",
+      "stage": "Stage 2",
+      "tier": "S"
+    },
+    {
+      "page": "PGL/2026/Singapore/Stage 3",
+      "name": "PGL Major Singapore 2026",
+      "stage": "Stage 3",
+      "tier": "S"
+    },
+    {
+      "page": "PGL/2026/Singapore/Playoffs",
+      "name": "PGL Major Singapore 2026",
+      "stage": "Playoffs",
+      "tier": "S"
+    }
+  ]
+}

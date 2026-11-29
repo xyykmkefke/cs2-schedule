@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CS2 赛事日程</title>
+  <meta name="description" content="Counter-Strike 2 赛事赛程、比分与结果，数据来自 Liquipedia。" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="app.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CS2</span>
+        <div>
+          <p class="eyebrow">COUNTER-STRIKE 2 · MATCH SCHEDULE</p>
+          <h1>赛事日程</h1>
+        </div>
+      </div>
+      <div class="meta">
+        <span id="updated" class="updated">正在读取数据…</span>
+        <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据">刷新</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-label="比赛概览">
+      <div class="summary-item"><span class="summary-num" id="stat-live">0</span><span>进行中</span></div>
+      <div class="summary-item"><span class="summary-num" id="stat-upcoming">0</span><span>即将开始</span></div>
+      <div class="summary-item"><span class="summary-num" id="stat-finished">0</span><span>已结束</span></div>
+      <div class="summary-item"><span class="summary-num" id="stat-tbd">0</span><span>时间待定</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选">
+      <label class="field search">
+        <span class="sr-only">搜索队伍或赛事</span>
+        <input id="search" type="search" placeholder="搜索队伍 / 赛事…" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span class="sr-only">赛事</span>
+        <select id="tournament"><option value="">全部赛事</option></select>
+      </label>
+      <label class="field">
+        <span class="sr-only">队伍</span>
+        <select id="team"><option value="">全部队伍</option></select>
+      </label>
+      <button id="fav-only" class="toggle-btn" type="button" aria-pressed="false">
+        <span class="star" aria-hidden="true">★</span> 只看关注
+      </button>
+    </section>
+
+    <div id="next" class="next-match" hidden></div>
+
+    <section id="live-section" class="group" hidden>
+      <h2 class="group-title"><span class="dot live"></span>进行中</h2>
+      <div id="live-list" class="match-grid"></div>
+    </section>
+
+    <section id="upcoming-section" class="group" hidden>
+      <h2 class="group-title">即将开始</h2>
+      <div id="upcoming-list" class="match-grid"></div>
+    </section>
+
+    <section id="finished-section" class="group" hidden>
+      <h2 class="group-title">已结束</h2>
+      <div id="finished-list" class="match-grid"></div>
+      <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
+    </section>
+
+    <section id="tbd-section" class="group" hidden>
+      <h2 class="group-title">时间待定</h2>
+      <div id="tbd-list" class="match-grid"></div>
+    </section>
+
+    <p id="empty" class="empty" hidden>没有符合条件的比赛。</p>
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        数据来源
+        <a href="https://liquipedia.net/counterstrike" target="_blank" rel="noopener">Liquipedia</a>
+        ，依
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
+        授权使用。时间为北京时间（UTC+8）。
+      </p>
+      <p class="fineprint">本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap">需要启用 JavaScript 才能查看赛程。</p></noscript>
+</body>
+</html>
