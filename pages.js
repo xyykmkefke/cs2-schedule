@@ -346,11 +346,14 @@ function renderPlacements(event) {
 }
 
 function matchLine(match) {
-  const teams = `${esc(match.team1.name)} <span class="ml-score">${match.status === 'finished' ? `${match.score1} : ${match.score2}` : 'vs'}</span> ${esc(match.team2.name)}`;
+  const teams = `<span class="ml-names">${esc(match.team1.name)} <span class="ml-score">${match.status === 'finished' ? `${match.score1} : ${match.score2}` : 'vs'}</span> ${esc(match.team2.name)}</span>`;
+  const maps = (match.maps ?? []).length
+    ? `<span class="ml-maps">${match.maps.map((map) => `${esc(map.name)} ${map.score1}:${map.score2}`).join(' · ')}</span>`
+    : '';
   return `
     <a class="match-line" href="match.html?id=${encodeURIComponent(match.id)}">
       <span class="ml-when">${esc(matchWhen(match))}</span>
-      <span class="ml-teams">${teams}</span>
+      <span class="ml-teams">${teams}${maps}</span>
       <span class="ml-meta">${match.bestOf ? `BO${match.bestOf}` : ''}${match.stage ? ` · ${esc(match.stage)}` : ''}</span>
       ${statusBadge(match.status)}
     </a>`;
