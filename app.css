@@ -6,7 +6,7 @@
   --line: #3a3a40;
   --text: #eeeeee;
   --muted: #9a9aa3;
-  --dim: #6b6b74;
+  --dim: #8a8a93;
   --accent: #f5a623;
   --accent-soft: rgba(245, 166, 35, 0.13);
   --live: #f35454;
@@ -86,7 +86,7 @@ a:focus-visible,
 
 .eyebrow {
   margin: 0 0 2px;
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.14em;
   color: var(--dim);
 }
@@ -288,8 +288,8 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
 .mr-time { display: flex; flex-direction: column; gap: 0; min-width: 0; font-variant-numeric: tabular-nums; }
 .mr-clock { font-size: 13px; font-weight: 700; line-height: 1.2; }
 .mr-clock.uncertain { color: #a78bfa; font-size: 11px; }
-.mr-sub { display: flex; flex-wrap: wrap; gap: 0 4px; color: var(--dim); font-size: 9.5px; }
-.mr-rel { color: var(--accent); font-size: 9.5px; white-space: nowrap; }
+.mr-sub { display: flex; flex-wrap: wrap; gap: 0 4px; color: var(--dim); font-size: 10.5px; line-height: 1.25; }
+.mr-rel { color: var(--accent); font-size: 10.5px; line-height: 1.25; white-space: nowrap; }
 
 .mr-side { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .mr-side.left { justify-content: flex-end; }
@@ -301,16 +301,16 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
 .mr-series { display: flex; align-items: baseline; justify-content: center; gap: 2px; font-variant-numeric: tabular-nums; }
 .mr-s { font-size: 16px; font-weight: 700; color: var(--muted); line-height: 1; }
 .mr-s.win { color: var(--text); }
-.mr-colon { color: var(--dim); font-size: 10px; }
-.mr-vs { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
+.mr-colon { color: var(--dim); font-size: 10.5px; }
+.mr-vs { color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
 
 .mr-maps { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 3px; min-width: 0; }
-.mr-maps .map-chip { font-size: 9.5px; padding: 0 4px; border-radius: 3px; }
+.mr-maps .map-chip { font-size: 10.5px; line-height: 1.25; padding: 0 4px; border-radius: 3px; }
 .mr-empty { color: var(--dim); font-size: 10.5px; }
-.mr-comment { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a78bfa; font-size: 10px; }
+.mr-comment { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a78bfa; font-size: 10.5px; }
 
 .mr-badges { display: flex; align-items: center; justify-content: flex-end; gap: 3px; white-space: nowrap; }
-.mr-badges .badge { font-size: 9px; padding: 1px 5px; letter-spacing: 0.04em; }
+.mr-badges .badge { font-size: 10px; line-height: 1.25; padding: 1px 5px; letter-spacing: 0.04em; }
 
 .mr-event { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 10.5px; }
 .mr-event .event-name { color: var(--text); font-weight: 600; }
@@ -321,11 +321,11 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
   border-radius: 3px;
   border: 1px solid rgba(245, 166, 35, 0.4);
   color: var(--accent);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.04em;
 }
 
-.mr-detail { color: var(--dim); font-size: 16px; line-height: 1; text-align: center; text-decoration: none; }
+.mr-detail { color: var(--dim); font-size: 16px; line-height: 1; text-align: center; text-decoration: none; padding: 6px 8px; margin: -4px -8px; border-radius: 4px; }
 .mr-detail:hover { color: var(--accent); }
 
 /* ---------- match card ---------- */
@@ -366,7 +366,7 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
   border-radius: 3px;
   border: 1px solid var(--line);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.06em;
 }
 .time-rel { color: var(--accent); font-size: 11px; }
@@ -374,7 +374,7 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
 
 .badge {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.06em;
   padding: 2px 7px;
   border-radius: 999px;
@@ -462,7 +462,7 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
   border-radius: 3px;
   border: 1px solid rgba(245, 166, 35, 0.4);
   color: var(--accent);
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.06em;
 }
 
@@ -597,7 +597,7 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
   gap: 4px 12px;
 }
 .fact { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.fact-label { font-size: 9.5px; letter-spacing: 0.07em; color: var(--dim); text-transform: uppercase; }
+.fact-label { font-size: 10.5px; letter-spacing: 0.07em; color: var(--dim); text-transform: uppercase; }
 .fact-value { font-size: 12.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
 
 .map-pool { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -652,7 +652,7 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
   white-space: nowrap;
 }
 .prize-table th, .standings-table th {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.07em;
   color: var(--dim);
@@ -807,7 +807,7 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
   object-fit: contain;
 }
 .logo-fallback {
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   color: var(--dim);
   letter-spacing: 0.02em;
@@ -944,7 +944,7 @@ body.drawer-open { overflow: hidden; }
   border-radius: 9px;
   font-size: 13px;
 }
-.p-flag { font-size: 10px; letter-spacing: 0.06em; color: var(--dim); min-width: 20px; }
+.p-flag { font-size: 10.5px; letter-spacing: 0.06em; color: var(--dim); min-width: 20px; }
 .p-id { font-weight: 700; }
 .p-name { color: var(--muted); font-size: 12px; }
 .p-roles { margin-left: auto; color: var(--accent); font-size: 11px; }
@@ -1182,7 +1182,7 @@ body.drawer-open { overflow: hidden; }
   .site-header .wrap { padding: 12px 0; align-items: flex-start; }
   .brand-mark { width: 40px; height: 40px; border-radius: 10px; font-size: 13px; }
   h1 { font-size: 18px; }
-  .eyebrow { font-size: 9px; }
+  .eyebrow { font-size: 10px; }
   .meta { flex-direction: column; align-items: flex-end; gap: 6px; }
   .updated { font-size: 11px; }
   :root { --header-h: 64px; }
