@@ -92,7 +92,7 @@ npm run preview
 - 抓取失败或数据校验不通过时**不会覆盖**旧数据，页面继续使用上一版。
 - 请求遵守 Liquipedia API 条款：自定义 User-Agent、≥2 秒请求间隔、`action=parse` 每分钟最多 1 次（发现与抓取同轮运行时脚本会自动等待）。页面按 40 个标题分批请求，长参数自动改用 POST，避免 HTTP 414。队伍页每周刷新一次，并下载 160px Logo 缩略图。
 - 队伍 Logo 版权归各战队所有，仅用于赛事识别；不做商用。
-- GitHub Actions 的机房 IP 可能被 Liquipedia 限流（HTTP 429）。此时脚本会按 `Retry-After` 与指数退避重试；仍失败则保留旧数据，CI 标记失败并开 issue 告警（本地可用 `--tolerant` 忽略失败）。队伍页刷新失败会沿用旧缓存，不影响赛程更新。
+- GitHub Actions 的机房 IP 可能被 Liquipedia 限流（HTTP 429）。此时脚本会按 `Retry-After` 与指数退避重试；仍失败则保留旧数据，并作为「软失败」只开 issue 告警（每天最多一条评论），不标红、不提交；其他错误会标红并告警。队伍页刷新失败会沿用旧缓存，不影响赛程更新。
 - 积分榜由脚本依据已结束比赛自行统计（`format=swiss3` → 3 胜晋级），同战绩按 Buchholz 简单排序；页面明确标注"非官方排名"。
 - 本机 `github.com:443` 偶发不可达时，首次推送使用 GitHub Git Data API 完成（远端为空仓库需先建初始提交）。
 - 自动登记规则：只取未来 30 天内的 S/A/B 级赛事，排除资格赛、公开赛、表演赛、女子赛；通过 `allpages` 前缀列出阶段子页，只保留 Stage/Group/Swiss/Playoffs 等阶段，单页赛事仅在页面含 Matchlist 时登记。每轮最多新增 4 个，避免一次涌入过多赛事。

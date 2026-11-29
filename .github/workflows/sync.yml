@@ -39,13 +39,24 @@ jobs:
           fi
 
       - name: 抓取 Liquipedia 赛程
+        id: fetch
         run: |
           if [ "${{ steps.auto_add.outputs.auto_added }}" = "1" ]; then
             sleep 30
           fi
+          set +e
           node scripts/fetch.mjs
+          code=$?
+          set -e
+          if [ "$code" = "2" ]; then
+            echo "rate_limited=1" >> "$GITHUB_OUTPUT"
+            echo "Liquipedia 限流，保留旧数据并告警"
+            exit 0
+          fi
+          exit "$code"
 
       - name: 有变更才提交
+        if: steps.fetch.outputs.rate_limited != '1'
         run: |
           git add config/ data/
           if git diff --cached --quiet; then
@@ -58,7 +69,7 @@ jobs:
           fi
 
       - name: 失败时告警
-        if: failure()
+        if: failure() || steps.fetch.outputs.rate_limited == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -76,7 +87,7 @@ jobs:
           fi
 
       - name: 恢复后关闭告警
-        if: success()
+        if: success() && steps.fetch.outputs.rate_limited != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -533,8 +533,11 @@ async function main() {
 }
 
 main().catch((error) => {
-  if (TOLERANT) {
+  const rateLimited = /HTTP 429/.test(error.message);
+  if (TOLERANT || rateLimited) {
     console.warn(`抓取失败，保留上一次数据：${error.message}`);
+    // 退出码 2：被 Liquipedia 限流，属于软失败；CI 只告警、不标红、不提交。
+    if (rateLimited) process.exitCode = 2;
     return;
   }
   console.error(`抓取失败：${error.message}`);
