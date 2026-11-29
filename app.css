@@ -308,6 +308,27 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
 .match-row:hover { background: rgba(255, 255, 255, 0.035); }
 .match-row.is-fav { box-shadow: inset 2px 0 0 var(--accent); }
 
+/* 已结束：整体降一档，与未开始/待定拉开层次。 */
+.match-row.is-finished { background: rgba(255, 255, 255, 0.012); }
+.match-row.is-finished .mr-clock { color: var(--muted); font-weight: 600; }
+.match-row.is-finished .mr-name { color: var(--muted); }
+.match-row.is-finished .mr-side .team-logo { filter: grayscale(0.5); opacity: 0.82; }
+.match-row.is-finished:hover .mr-name { color: var(--text); }
+.match-row.is-finished:hover { background: rgba(255, 255, 255, 0.035); }
+
+/* 未结束与已结束之间的分隔条 */
+.list-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 2px;
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.list-divider::before,
+.list-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
 .mr-time { display: flex; flex-direction: column; gap: 0; min-width: 0; font-variant-numeric: tabular-nums; }
 .mr-clock { font-size: 13px; font-weight: 700; line-height: 1.2; }
 .mr-clock.uncertain { color: #a78bfa; font-size: 11px; }
@@ -1097,6 +1118,9 @@ body.drawer-open { overflow: hidden; }
 .ml-maps { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); font-size: 10.5px; }
 .ml-score { color: var(--text); font-weight: 700; padding: 0 4px; }
 .ml-meta { color: var(--dim); font-size: 10.5px; white-space: nowrap; }
+.match-line.is-finished .ml-names { color: var(--muted); }
+.match-line.is-finished .ml-score { color: var(--muted); }
+.match-line.is-finished .ml-when { color: var(--dim); }
 
 /* 比赛详情 */
 .match-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

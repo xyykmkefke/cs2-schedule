@@ -1,4 +1,4 @@
-const CACHE = 'cs2-schedule-v1.6.3-1';
+const CACHE = 'cs2-schedule-v1.6.4-1';
 const SHELL = [
   './',
   './index.html',
@@ -7,9 +7,9 @@ const SHELL = [
   './match.html',
   './teams.html',
   './team.html',
-  './app.css?v=1.6.3-1',
-  './app.js?v=1.6.3-1',
-  './pages.js?v=1.6.3-1',
+  './app.css?v=1.6.4-1',
+  './app.js?v=1.6.4-1',
+  './pages.js?v=1.6.4-1',
   './manifest.webmanifest',
   './icon.svg',
 ];

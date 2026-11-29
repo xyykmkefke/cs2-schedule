@@ -371,7 +371,7 @@ function matchLine(match) {
     ? `<span class="ml-maps">${match.maps.map((map) => `${esc(map.name)} ${map.score1}:${map.score2}`).join(' · ')}</span>`
     : '';
   return `
-    <a class="match-line" href="match.html?id=${encodeURIComponent(match.id)}">
+    <a class="match-line${match.status === 'finished' ? ' is-finished' : ''}" href="match.html?id=${encodeURIComponent(match.id)}">
       <span class="ml-when">${esc(matchWhen(match))}</span>
       <span class="ml-teams">${teams}${maps}</span>
       <span class="ml-meta">${match.bestOf ? `BO${match.bestOf}` : ''}${match.stage ? ` · ${esc(match.stage)}` : ''}</span>

@@ -245,7 +245,7 @@ function matchCard(match) {
   const comment = match.comment ? `<span class="mr-comment" title="${esc(match.comment)}">${esc(match.comment)}</span>` : '';
 
   return `
-    <article class="match-row${fav ? ' is-fav' : ''}">
+    <article class="match-row${fav ? ' is-fav' : ''}${match.status === 'finished' ? ' is-finished' : ''}">
       <div class="mr-time">${time}<span class="mr-sub">${bo}${date ? `<span class="mr-date">${date}</span>` : ''}</span>${rel ? `<span class="mr-rel">${rel}</span>` : ''}</div>
       ${matchSide(match.team1, 'left')}
       <div class="mr-series">${series}</div>
@@ -345,13 +345,8 @@ function groupMatches(matches) {
   return list;
 }
 
-function renderMatchGroups(groups) {
-  const list = $('match-list');
-  if (groups.length === 0) {
-    list.innerHTML = '';
-    return;
-  }
-  list.innerHTML = groups.map((group) => {
+function groupsHtml(groups) {
+  return groups.map((group) => {
     const first = group.matches.find((match) => match.startUtc);
     let title;
     let date = '';
@@ -371,6 +366,17 @@ function renderMatchGroups(groups) {
         <div class="match-rows">${group.matches.map(matchCard).join('')}</div>
       </section>`;
   }).join('');
+}
+
+/** 未结束在前、已结束在后，中间插入更大的分隔条。 */
+function renderMatchGroups(groups, finishedGroups = []) {
+  const chunks = [];
+  if (groups.length) chunks.push(groupsHtml(groups));
+  if (finishedGroups.length) {
+    if (groups.length) chunks.push('<div class="list-divider" role="separator"><span>已结束的比赛</span></div>');
+    chunks.push(groupsHtml(finishedGroups));
+  }
+  $('match-list').innerHTML = chunks.join('');
 }
 
 function renderNext(matches) {
@@ -857,7 +863,7 @@ function render() {
   const shownFinished = finished.slice(0, paged ? state.finishedLimit : finished.length);
   const visible = [...active, ...shownFinished];
 
-  renderMatchGroups(groupMatches(visible));
+  renderMatchGroups(groupMatches(active), groupMatches(shownFinished));
 
   const more = $('more-finished');
   more.hidden = !paged || finished.length <= state.finishedLimit;
