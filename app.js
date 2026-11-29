@@ -136,16 +136,6 @@ function mapHalfHint(map) {
   return `T/CT ${t1t}+${t1ct} : ${t2t}+${t2ct}`;
 }
 
-function mapHalfLine(match) {
-  if (!match.maps?.length) return '';
-  const parts = match.maps
-    .map((map) => ({ map, hint: mapHalfHint(map) }))
-    .filter((item) => item.hint)
-    .map((item) => `${item.map.name || '地图'} ${item.hint}`);
-  if (parts.length === 0) return '';
-  return `<div class="map-halves">半场：${parts.map(esc).join(' · ')}</div>`;
-}
-
 function teamNameFor(code, fallback) {
   return state.data?.teams?.[code]?.name ?? fallback ?? (code ? code.toUpperCase() : '待定');
 }
@@ -189,15 +179,6 @@ function relativeLabel(match) {
   return '';
 }
 
-function sourceTime(match) {
-  if (!match.startUtc || match.timezone?.offsetHours == null) return '';
-  const shifted = new Date(Date.parse(match.startUtc) + match.timezone.offsetHours * 3600000);
-  const hh = String(shifted.getUTCHours()).padStart(2, '0');
-  const mm = String(shifted.getUTCMinutes()).padStart(2, '0');
-  const prefix = match.timezone.certain ? '' : '推定 ';
-  return `${prefix}源 ${match.timezone.abbr ?? 'UTC'} ${hh}:${mm}`;
-}
-
 function statusBadge(match) {
   const map = {
     upcoming: ['upcoming', '即将开始'],
@@ -208,40 +189,35 @@ function statusBadge(match) {
   return `<span class="badge ${cls}">${text}</span>`;
 }
 
-function teamRow(match, side) {
-  const team = side === 1 ? match.team1 : match.team2;
-  const score = side === 1 ? match.score1 : match.score2;
-  const isWinner = match.winner === side - 1 && match.status === 'finished';
-  const isLoser = match.winner != null && match.winner !== side - 1 && match.status === 'finished';
+/** 5E 风格的对阵侧：左队右对齐、右队左对齐，围绕中间比分。 */
+function matchSide(team, align) {
   const fav = favorites.has(team.code);
   const logo = state.data?.teams?.[team.code]?.logoPath;
-  const name = `<button class="team-link" type="button" data-open-team="${esc(team.code)}" data-team-name="${esc(team.name)}">${esc(team.name)}</button>`;
-  const scoreText = match.status === 'upcoming' || match.status === 'unknown' ? '–' : String(score);
-  return `
-    <div class="team-row${isWinner ? ' winner' : ''}${isLoser ? ' loser' : ''}">
-      <button class="fav-btn" type="button" data-code="${esc(team.code)}"
-        aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">★</button>
-      ${teamLogo(logo, team.name)}
-      <span class="team-name">${name}</span>
-      <span class="team-score">${scoreText}</span>
-    </div>`;
+  const star = `<button class="fav-btn" type="button" data-code="${esc(team.code)}"
+      aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">★</button>`;
+  const name = `<button class="team-link mr-name" type="button" data-open-team="${esc(team.code)}" data-team-name="${esc(team.name)}">${esc(team.name)}</button>`;
+  const inner = align === 'left'
+    ? `${star}${name}${teamLogo(logo, team.name)}`
+    : `${teamLogo(logo, team.name)}${name}${star}`;
+  return `<div class="mr-side ${align}">${inner}</div>`;
 }
 
+/** 单场比赛的密集行：时间 / 双方 / 比分 / 地图 / 状态 / 赛事。 */
 function matchCard(match) {
   const fav = favorites.has(match.team1.code) || favorites.has(match.team2.code);
-  const tier = match.tier ? `<span class="tier">${esc(match.tier)} 级</span>` : '';
-  const round = match.round ? ` · 第 ${match.round} 轮` : '';
-  const stage = match.stage ? `${esc(match.stage)}${round}` : '';
-  const bo = match.bestOf ? `<span class="bo-tag">BO${match.bestOf}</span>` : '';
+  const tier = match.tier ? `<span class="tier">${esc(match.tier)}</span>` : '';
+  const stage = [match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · ');
   const rel = relativeLabel(match);
-  const src = sourceTime(match);
   const time = match.startUtc
-    ? `<span class="time-main">${timeFmt.format(new Date(match.startUtc))}</span>${bo}
-       ${rel ? `<span class="time-rel">${rel}</span>` : ''}
-       ${src ? `<span class="time-src">${esc(src)}</span>` : ''}`
-    : `<span class="time-main uncertain">待定</span>${bo}`;
+    ? `<span class="mr-clock">${timeFmt.format(new Date(match.startUtc))}</span>`
+    : '<span class="mr-clock uncertain">待定</span>';
+  const date = match.startUtc ? shortFmt.format(new Date(match.startUtc)) : '';
+  const bo = match.bestOf ? `<span class="mr-bo">BO${match.bestOf}</span>` : '';
+  const series = match.status === 'finished'
+    ? `<span class="mr-s${match.winner === 0 ? ' win' : ''}">${match.score1}</span><span class="mr-colon">:</span><span class="mr-s${match.winner === 1 ? ' win' : ''}">${match.score2}</span>`
+    : '<span class="mr-vs">VS</span>';
   const maps = match.maps.length
-    ? `<span class="maps">${match.maps.map((map) => {
+    ? match.maps.map((map) => {
       const cls = map.score1 > map.score2 ? 'win1' : map.score2 > map.score1 ? 'win2' : '';
       const hint = mapHalfHint(map);
       const label = `${esc(map.name || '地图')} ${map.score1}:${map.score2}`;
@@ -250,33 +226,21 @@ function matchCard(match) {
       return map.stats
         ? `<a class="map-chip ${cls} has-link" href="https://www.hltv.org/?pageid=188&matchid=${encodeURIComponent(map.stats)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ''}>${label}</a>`
         : `<span class="map-chip ${cls}"${hint ? ` title="${esc(hint)}"` : ''}>${label}</span>`;
-    }).join('')}</span>`
+    }).join('')
     : '';
-  const comment = match.comment
-    ? `<p class="match-comment">备注：${esc(match.comment)}</p>`
-    : '';
-
-  const hltv = match.hltv
-    ? `<a href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV</a>`
-    : '';
-  const detail = `<a href="match.html?id=${encodeURIComponent(match.id)}">详情</a>`;
   const walkover = match.walkover ? '<span class="badge walkover">弃权</span>' : '';
+  const comment = match.comment ? `<span class="mr-comment" title="${esc(match.comment)}">${esc(match.comment)}</span>` : '';
 
   return `
-    <article class="match-card${fav ? ' is-fav' : ''}">
-      <div class="card-head">
-        <div class="card-time">${time}</div>
-        <span class="badge-group">${walkover}${statusBadge(match)}</span>
-      </div>
-      <div class="teams">
-        ${teamRow(match, 1)}
-        ${teamRow(match, 2)}
-      </div>
-      <div class="card-foot">
-        <div class="card-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${stage}` : ''}</div>
-        <span class="links">${detail}${hltv}<a href="${esc(match.pageUrl)}" target="_blank" rel="noopener">Liquipedia</a></span>
-      </div>
-      ${match.maps.length || comment ? `<div class="card-maps">${maps}${mapHalfLine(match)}${comment}</div>` : ''}
+    <article class="match-row${fav ? ' is-fav' : ''}">
+      <div class="mr-time">${time}<span class="mr-sub">${bo}${date ? `<span class="mr-date">${date}</span>` : ''}</span>${rel ? `<span class="mr-rel">${rel}</span>` : ''}</div>
+      ${matchSide(match.team1, 'left')}
+      <div class="mr-series">${series}</div>
+      ${matchSide(match.team2, 'right')}
+      <div class="mr-maps">${maps || '<span class="mr-empty">地图待定</span>'}${comment}</div>
+      <div class="mr-badges">${walkover}${statusBadge(match)}</div>
+      <div class="mr-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${esc(stage)}` : ''}</div>
+      <a class="mr-detail" href="match.html?id=${encodeURIComponent(match.id)}" aria-label="查看比赛详情">›</a>
     </article>`;
 }
 
@@ -388,7 +352,7 @@ function renderMatchGroups(groups) {
           ${date ? `<span class="day-date">${esc(date)}</span>` : ''}
           <span class="day-count">${group.matches.length} 场</span>
         </h2>
-        <div class="match-grid">${group.matches.map(matchCard).join('')}</div>
+        <div class="match-rows">${group.matches.map(matchCard).join('')}</div>
       </section>`;
   }).join('');
 }
