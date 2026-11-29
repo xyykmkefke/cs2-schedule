@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T08:16:32.135Z",
+  "generatedAt": "2026-11-29T08:47:54.865Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -3226,6 +3226,7 @@
                     "winner": null,
                     "hltv": null,
                     "walkover": false,
+                    "comment": null,
                     "slot": "R1M1",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3249,6 +3250,7 @@
                     "winner": null,
                     "hltv": null,
                     "walkover": false,
+                    "comment": null,
                     "slot": "R1M2",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3272,6 +3274,7 @@
                     "winner": null,
                     "hltv": null,
                     "walkover": false,
+                    "comment": null,
                     "slot": "R1M3",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3295,6 +3298,7 @@
                     "winner": null,
                     "hltv": null,
                     "walkover": false,
+                    "comment": null,
                     "slot": "R1M4",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3324,6 +3328,7 @@
                     "winner": null,
                     "hltv": null,
                     "walkover": false,
+                    "comment": null,
                     "slot": "R2M1",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3347,6 +3352,7 @@
                     "winner": null,
                     "hltv": null,
                     "walkover": false,
+                    "comment": null,
                     "slot": "R2M2",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3376,6 +3382,7 @@
                     "winner": null,
                     "hltv": "2400796",
                     "walkover": false,
+                    "comment": null,
                     "slot": "R3M1",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3405,6 +3412,7 @@
                     "winner": null,
                     "hltv": "2400795",
                     "walkover": false,
+                    "comment": null,
                     "slot": "RxMTP",
                     "team1Name": "待定",
                     "team2Name": "待定"
@@ -3413,6 +3421,328 @@
               }
             ]
           }
+        }
+      ],
+      "placements": [
+        {
+          "code": "100t",
+          "name": "100 Thieves",
+          "page": "100_Thieves",
+          "logoPath": "data/logos/100t.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "9z",
+          "name": "9z Team",
+          "page": "9z_Team",
+          "logoPath": "data/logos/9z.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "astralis",
+          "name": "Astralis",
+          "page": "Astralis",
+          "logoPath": "data/logos/astralis.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "aurora",
+          "name": "Aurora Gaming",
+          "page": "Aurora_Gaming",
+          "logoPath": "data/logos/aurora.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "bb team",
+          "name": "BB Team",
+          "page": "BB_Team",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "chinggis",
+          "name": "Chinggis Warriors",
+          "page": "Chinggis_Warriors",
+          "logoPath": "data/logos/chinggis.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "dendele",
+          "name": "DENDELE CS",
+          "page": "DENDELE_CS",
+          "logoPath": "data/logos/dendele.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "ef",
+          "name": "Eternal Fire",
+          "page": "Eternal_Fire",
+          "logoPath": "data/logos/ef.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "faze",
+          "name": "FaZe Clan",
+          "page": "FaZe_Clan",
+          "logoPath": "data/logos/faze.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "fq",
+          "name": "FlyQuest",
+          "page": "FlyQuest",
+          "logoPath": "data/logos/fq.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "furia",
+          "name": "FURIA",
+          "page": "FURIA",
+          "logoPath": "data/logos/furia.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "fut",
+          "name": "FUT Esports",
+          "page": "FUT_Esports",
+          "logoPath": "data/logos/fut.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "g2",
+          "name": "G2 Esports",
+          "page": "G2_Esports",
+          "logoPath": "data/logos/g2.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "gosh",
+          "name": "GOSH",
+          "page": "GOSH",
+          "logoPath": "data/logos/gosh.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "heroic",
+          "name": "HEROIC",
+          "page": "HEROIC",
+          "logoPath": "data/logos/heroic.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "imp",
+          "name": "Imperial Esports",
+          "page": "Imperial_Esports",
+          "logoPath": "data/logos/imp.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "legacy",
+          "name": "Legacy",
+          "page": "Legacy",
+          "logoPath": "data/logos/legacy.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "lvg",
+          "name": "Lynn Vision Gaming",
+          "page": "Lynn_Vision_Gaming",
+          "logoPath": "data/logos/lvg.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "m80",
+          "name": "M80",
+          "page": "M80",
+          "logoPath": "data/logos/m80.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "mibr",
+          "name": "MIBR",
+          "page": "MIBR",
+          "logoPath": "data/logos/mibr.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "mouz",
+          "name": "MOUZ",
+          "page": "MOUZ",
+          "logoPath": "data/logos/mouz.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "navi",
+          "name": "Natus Vincere",
+          "page": "Natus_Vincere",
+          "logoPath": "data/logos/navi.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "nemiga",
+          "name": "Nemiga Gaming",
+          "page": "Nemiga_Gaming",
+          "logoPath": "data/logos/nemiga.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "nip",
+          "name": "Ninjas in Pyjamas",
+          "page": "Ninjas_in_Pyjamas",
+          "logoPath": "data/logos/nip.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "pvision",
+          "name": "PVISION",
+          "page": "PVISION",
+          "logoPath": "data/logos/pvision.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "falcons",
+          "name": "Team Falcons",
+          "page": "Team_Falcons",
+          "logoPath": "data/logos/falcons.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "tl",
+          "name": "Team Liquid",
+          "page": "Team_Liquid",
+          "logoPath": "data/logos/tl.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "spirit",
+          "name": "Team Spirit",
+          "page": "Team_Spirit",
+          "logoPath": "data/logos/spirit.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "vit",
+          "name": "Team Vitality",
+          "page": "Team_Vitality",
+          "logoPath": "data/logos/vit.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "mongolz",
+          "name": "The MongolZ",
+          "page": "The_MongolZ",
+          "logoPath": "data/logos/mongolz.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "1w",
+          "name": "The One",
+          "page": "The_One",
+          "logoPath": "data/logos/1w.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "wildcard",
+          "name": "Wildcard",
+          "page": "Wildcard",
+          "logoPath": "data/logos/wildcard.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
         }
       ]
     }

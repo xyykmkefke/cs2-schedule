@@ -244,8 +244,16 @@ function matchCard(match) {
     ? `<span class="maps">${match.maps.map((map) => {
       const cls = map.score1 > map.score2 ? 'win1' : map.score2 > map.score1 ? 'win2' : '';
       const hint = mapHalfHint(map);
-      return `<span class="map-chip ${cls}"${hint ? ` title="${esc(hint)}"` : ''}>${esc(map.name || '地图')} ${map.score1}:${map.score2}</span>`;
+      const label = `${esc(map.name || '地图')} ${map.score1}:${map.score2}`;
+      const title = [hint, map.stats ? '在 HLTV 查看单图选手数据' : ''].filter(Boolean).join(' · ');
+      // Liquipedia 不存单图选手统计，只有 stats 参数指向的 HLTV 单图数据页。
+      return map.stats
+        ? `<a class="map-chip ${cls} has-link" href="https://www.hltv.org/?pageid=188&matchid=${encodeURIComponent(map.stats)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ''}>${label}</a>`
+        : `<span class="map-chip ${cls}"${hint ? ` title="${esc(hint)}"` : ''}>${label}</span>`;
     }).join('')}</span>`
+    : '';
+  const comment = match.comment
+    ? `<p class="match-comment">备注：${esc(match.comment)}</p>`
     : '';
 
   const hltv = match.hltv
@@ -267,7 +275,7 @@ function matchCard(match) {
         <div class="card-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${stage}` : ''}</div>
         <span class="links">${hltv}<a href="${esc(match.pageUrl)}" target="_blank" rel="noopener">Liquipedia</a></span>
       </div>
-      ${match.maps.length ? `<div class="card-maps">${maps}${mapHalfLine(match)}</div>` : ''}
+      ${match.maps.length || comment ? `<div class="card-maps">${maps}${mapHalfLine(match)}${comment}</div>` : ''}
     </article>`;
 }
 
@@ -494,6 +502,7 @@ function renderEvent(event) {
     ['standings', '积分榜'],
     ['bracket', '淘汰赛'],
     ['teams', '参赛队伍'],
+    ['awards', '奖金归属'],
   ];
   const tabsHtml = tabs.map(([key, label]) => `
     <button class="panel-tab" type="button" role="tab" data-event-tab="${key}"
@@ -529,6 +538,8 @@ function renderEventTab() {
     body.innerHTML = renderBracket(event);
   } else if (state.eventTab === 'teams') {
     body.innerHTML = renderTeams(event);
+  } else if (state.eventTab === 'awards') {
+    body.innerHTML = renderAwards(event);
   } else {
     body.innerHTML = renderStandings(event);
   }
@@ -621,6 +632,30 @@ function renderTeams(event) {
       </button>`;
   }).join('');
   return `<div class="participant-grid">${cards}</div>`;
+}
+
+function renderAwards(event) {
+  const rows = event.placements ?? [];
+  if (rows.length === 0) return '<p class="muted">暂无奖金归属数据。</p>';
+  const body = rows.map((row) => {
+    const pending = row.place == null;
+    return `
+      <tr class="${pending ? 'is-pending' : ''}">
+        <td class="award-place">${esc(row.placeLabel)}</td>
+        <td class="standings-team">
+          <button class="team-link" type="button" data-open-team="${esc(row.code ?? '')}" data-team-name="${esc(row.name)}">${esc(row.name)}</button>
+        </td>
+        <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td>
+        <td class="award-stage">${row.stage ? esc(row.stage) : (pending ? '待定' : '')}</td>
+      </tr>`;
+  }).join('');
+  const placed = rows.filter((row) => row.place != null).length;
+  return `
+    <div class="table-wrap"><table class="standings-table awards-table">
+      <thead><tr><th>名次</th><th>队伍</th><th>奖金</th><th>阶段</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table></div>
+    <p class="note">已推导 ${placed} / ${rows.length} 支队伍的名次：依据已结束的淘汰赛对阵反推，再按奖金分配表匹配。瑞士轮阶段被淘汰或比赛尚未结束的队伍显示「待定」。</p>`;
 }
 
 /* ---------- 队伍抽屉 ---------- */
@@ -746,7 +781,25 @@ function renderDrawer(team, participant, event) {
   const overviewHtml = (recordHtml || rankHtml)
     ? `<h3 class="drawer-subtitle">赛事概况</h3>${recordHtml}${rankHtml}`
     : '';
-  $('drawer-body').innerHTML = `${overviewHtml}${recentHtml}<h3 class="drawer-subtitle">阵容</h3>${rosterHtml}`;
+
+  const infoRows = [];
+  if (team?.coaches?.length) infoRows.push(['教练', team.coaches.map(esc).join(' / ')]);
+  if (team?.created) infoRows.push(['成立', esc(team.created)]);
+  const social = [];
+  if (team?.twitter) {
+    social.push(`<a href="${esc(team.twitter)}" target="_blank" rel="noopener">X / Twitter</a>`);
+  }
+  if (team?.website?.url) {
+    social.push(`<a href="${esc(team.website.url)}" target="_blank" rel="noopener">${esc(team.website.label || '官网')}</a>`);
+  }
+  if (social.length) infoRows.push(['链接', social.join(' · ')]);
+  const infoHtml = infoRows.length
+    ? `<h3 class="drawer-subtitle">队伍信息</h3><div class="drawer-info">
+        ${infoRows.map(([label, value]) => `<div class="info-row"><span class="info-label">${esc(label)}</span><span class="info-value">${value}</span></div>`).join('')}
+      </div>`
+    : '';
+
+  $('drawer-body').innerHTML = `${overviewHtml}${infoHtml}${recentHtml}<h3 class="drawer-subtitle">阵容</h3>${rosterHtml}`;
 
   const link = $('drawer-link');
   const page = participant?.page || team?.page;

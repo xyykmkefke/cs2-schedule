@@ -112,6 +112,24 @@ export class LiquipediaClient {
   }
 
   /**
+   * 渲染指定页面的 HTML（action=parse）。遵守 parse 每分钟最多 1 次的限制。
+   * @param {string} page
+   * @returns {Promise<string>}
+   */
+  async parsePage(page) {
+    const json = await this.#request({
+      action: 'parse',
+      page,
+      prop: 'text',
+      redirects: '1',
+      format: 'json',
+      formatversion: '2',
+    });
+    if (json.error) throw new Error(`parse 错误：${json.error.info ?? json.error.code}`);
+    return json.parse?.text ?? '';
+  }
+
+  /**
    * 一次 action=parse 批量把队伍代码/名称解析成显示名与队伍页 slug。
    * 同时接受短代码（fut）与完整队名（PVISION），便于把参赛队与赛程代码对齐。
    * @param {string[]} codes

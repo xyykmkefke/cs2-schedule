@@ -224,6 +224,7 @@ export function parseMap(value) {
     score2,
     finished: n.finished === 'true',
     hasAny,
+    stats: cleanWikiValue(n.stats) || null,
     firstSide: (n.t1firstside ?? '').trim() || null,
     half: {
       t1t: num('t1t'),
@@ -288,6 +289,7 @@ export function parseMatch(inner) {
     winner,
     hltv: named.hltv ? String(named.hltv) : null,
     walkover: named.walkover === 'true' || named.forfeit === 'true',
+    comment: cleanWikiValue(named.comment) || null,
   };
 }
 
@@ -363,7 +365,35 @@ export function cleanWikiValue(value) {
   text = text.replace(/\[\[([^\]]+)\]\]/g, '$1');
   text = text.replace(/\{\{!\}\}/g, '|');
   text = text.replace(/\{\{[^{}]*\}\}/g, '');
+  text = text.replace(/'''?/g, '');
   return text.replace(/\s+/g, ' ').trim();
+}
+
+/** 解析多值人员字段（教练/分析师），按换行或 <br> 拆分并去掉旗标模板。 */
+export function parsePersonNames(value) {
+  const chunks = String(value ?? '')
+    .split(/<br\s*\/?>|\n/i)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean);
+  const names = [];
+  for (const chunk of chunks) {
+    const link = chunk.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+    const raw = link ? (link[2] ?? link[1]) : chunk;
+    const name = cleanWikiValue(raw).replace(/^[\s:·,;]+|[\s:·,;]+$/g, '');
+    if (name) names.push(name);
+  }
+  return names;
+}
+
+/** 解析外链为 { url, label }；支持 wikitext 外链与裸链接。 */
+export function parseExternalLink(value) {
+  const text = String(value ?? '').trim();
+  if (!text) return null;
+  const wiki = text.match(/\[(https?:\/\/[^\s\]]+)\s*([^\]]*)\]/i);
+  if (wiki) return { url: wiki[1], label: (wiki[2] || wiki[1]).trim() };
+  const plain = text.match(/https?:\/\/[^\s\]]+/i);
+  if (plain) return { url: plain[0], label: plain[0] };
+  return null;
 }
 
 /** 递归查找模板（会进入其他模板内部），用于 Persons/Squad 内的 Person。 */
@@ -655,25 +685,138 @@ export function parseSquad(wikitext) {
     const person = findTemplates(entry.trim(), 'Person')[0];
     if (!person) continue;
     const parsed = parsePersonTemplate(person);
-    if (parsed) players.push(parsed);
+    // 教练/分析师等工作人员由 {{Infobox team|coaches=}} 单独展示。
+    if (parsed && !/coach|analyst|manager|assistant|分析师/i.test(parsed.role ?? '')) {
+      players.push(parsed);
+    }
   }
   return players;
 }
 
-/** 解析队伍页：地区、国家与当前阵容。 */
+/** 解析队伍页：地区、成立时间、教练、社交链接与当前阵容。 */
 export function parseTeamInfo(wikitext) {
   const tpl = findTemplates(wikitext, 'Infobox team')[0];
   const squad = parseSquad(wikitext);
   if (!tpl) return { squad };
   const n = tpl.params.named;
+  const createdText = cleanWikiValue(n.created);
+  const created = createdText.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null;
+  const twitterRaw = cleanWikiValue(n.twitter);
+  const twitter = twitterRaw
+    ? (/^https?:\/\//i.test(twitterRaw)
+      ? twitterRaw
+      : `https://x.com/${twitterRaw.replace(/^@/, '')}`)
+    : null;
   return {
     name: cleanWikiValue(n.name),
     location: cleanWikiValue(n.location),
     location2: cleanWikiValue(n.location2),
     region: cleanWikiValue(n.region),
     image: cleanWikiValue(n.image) || cleanWikiValue(n.imagedark) || null,
+    created,
+    coaches: parsePersonNames(n.coaches ?? n.coach ?? ''),
+    twitter,
+    website: parseExternalLink(n.website ?? n.web ?? ''),
     squad,
   };
+}
+
+/** 把 "5-8" / "1" 解析成数值区间，无法解析返回 null。 */
+export function parsePlaceRange(place) {
+  const match = String(place ?? '').match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  if (!match) return null;
+  return { min: Number(match[1]), max: Number(match[2] ?? match[1]) };
+}
+
+/** 按名次数字匹配奖金槽位，返回该名次的单人奖金。 */
+export function prizeForPlace(prizes, placeNumber) {
+  if (placeNumber == null || !prizes?.slots?.length) return null;
+  for (const slot of prizes.slots) {
+    const range = parsePlaceRange(slot.place);
+    if (range && placeNumber >= range.min && placeNumber <= range.max) return slot.usd;
+  }
+  return null;
+}
+
+/** 从淘汰赛对阵推导队伍名次；未打完的比赛不计。 */
+function bracketPlacements(bracket) {
+  const out = new Map();
+  const assign = (code, place, label) => {
+    if (!code || PLACEHOLDER_CODES.has(code)) return;
+    out.set(code, { place, label });
+  };
+  const winnerOf = (match) => (match.winner === 0 ? match.team1 : match.team2);
+  const loserOf = (match) => (match.winner === 0 ? match.team2 : match.team1);
+
+  for (const round of bracket.rounds ?? []) {
+    if (round.round === 'x') continue;
+    const fromFinal = bracket.totalRounds - round.round;
+    if (fromFinal <= 0) {
+      for (const match of round.matches) {
+        if (match.winner == null) continue;
+        assign(winnerOf(match), 1, '1');
+        assign(loserOf(match), 2, '2');
+      }
+      continue;
+    }
+    // 半决赛负者 3-4，四分之一决赛负者 5-8，以此类推。
+    const low = 2 ** fromFinal + 1;
+    const high = 2 ** (fromFinal + 1);
+    const label = low === high ? String(low) : `${low}-${high}`;
+    for (const match of round.matches) {
+      if (match.winner == null) continue;
+      assign(loserOf(match), low, label);
+    }
+  }
+
+  // 季军赛能进一步确定第 3、4 名，放在最后覆盖 3-4 区间。
+  for (const round of bracket.rounds ?? []) {
+    if (round.round !== 'x') continue;
+    for (const match of round.matches) {
+      if (match.winner == null) continue;
+      assign(winnerOf(match), 3, '3');
+      assign(loserOf(match), 4, '4');
+    }
+  }
+  return out;
+}
+
+/**
+ * 推导「队伍 → 名次 → 奖金」。
+ * 只根据已结束的淘汰赛对阵；瑞士轮阶段不推断最终名次，未知标记为「待定」。
+ */
+export function derivePlacements(event) {
+  const placed = new Map();
+  for (const stage of event?.stages ?? []) {
+    if (!stage.bracket) continue;
+    for (const [code, info] of bracketPlacements(stage.bracket)) {
+      const prev = placed.get(code);
+      if (!prev || info.place < prev.place) placed.set(code, { ...info, stage: stage.name ?? null });
+    }
+  }
+
+  const rows = (event?.participants ?? []).map((participant) => {
+    const found = participant.code ? placed.get(participant.code) : null;
+    return {
+      code: participant.code ?? null,
+      name: participant.name,
+      page: participant.page ?? null,
+      logoPath: participant.logoPath ?? null,
+      place: found?.place ?? null,
+      placeLabel: found?.label ?? '待定',
+      prizeUsd: found ? prizeForPlace(event?.prizes, found.place) : null,
+      stage: found?.stage ?? null,
+    };
+  });
+
+  rows.sort((a, b) => {
+    if (a.place == null && b.place == null) return a.name.localeCompare(b.name);
+    if (a.place == null) return 1;
+    if (b.place == null) return -1;
+    if (a.place !== b.place) return a.place - b.place;
+    return a.name.localeCompare(b.name);
+  });
+  return rows;
 }
 
 /** 校验 events.json；允许空赛事表（赛事页暂时抓不到时不阻塞赛程）。 */

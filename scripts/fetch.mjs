@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   computeStandings,
+  derivePlacements,
   extractMatches,
   inferStatus,
   parseBracket,
@@ -269,6 +270,7 @@ async function main() {
           score2: match.score2,
           winner: match.winner,
           walkover: match.walkover,
+          comment: match.comment ?? null,
           team1: { ...team1, score: match.score1 },
           team2: { ...team2, score: match.score2 },
           maps: match.maps.map((map) => ({
@@ -279,6 +281,7 @@ async function main() {
             firstSide: map.firstSide,
             half: map.half,
             overtime: map.overtime,
+            stats: map.stats ?? null,
           })),
           hltv: match.hltv,
           pageUrl: pageUrl(stage.config.page),
@@ -387,8 +390,11 @@ async function main() {
   }
   const cacheFresh = cachedTeams?.generatedAt
     && now - Date.parse(cachedTeams.generatedAt) < TEAM_CACHE_MS;
+  // v1.3 新增教练/成立时间/社交链接，旧缓存缺少这些字段时强制刷新一次。
   const cacheComplete = neededKeys.every((key) => (
-    cachedTeams?.teams?.[key] && 'logoPath' in cachedTeams.teams[key]
+    cachedTeams?.teams?.[key]
+    && 'logoPath' in cachedTeams.teams[key]
+    && 'coaches' in cachedTeams.teams[key]
   ));
 
   let teamsData;
@@ -415,6 +421,10 @@ async function main() {
           region: info.region || '',
           location: info.location || '',
           location2: info.location2 || '',
+          created: info.created ?? null,
+          coaches: info.coaches ?? [],
+          twitter: info.twitter ?? null,
+          website: info.website ?? null,
           image: info.image ?? null,
           logoPath: null,
           squad: info.squad,
@@ -466,6 +476,8 @@ async function main() {
         ? teamsData.teams[participant.code]?.logoPath ?? null
         : null;
     }
+    // 奖金归属依赖参赛队与淘汰赛结果，放在 Logo 回填之后生成。
+    event.placements = derivePlacements(event);
   }
 
   validateSchedule(schedule);

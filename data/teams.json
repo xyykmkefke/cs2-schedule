@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:17:51.161Z",
+  "generatedAt": "2026-11-29T08:47:54.865Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -15,6 +15,16 @@
       "region": "Europe",
       "location": "Germany",
       "location2": "Europe",
+      "created": "2002-03-24",
+      "coaches": [
+        "sycrone",
+        "Xyp9x"
+      ],
+      "twitter": "https://x.com/mousesports",
+      "website": {
+        "url": "http://www.mousesports.com",
+        "label": "http://www.mousesports.com"
+      },
       "image": "MOUZ full allmode.png",
       "logoPath": "data/logos/mouz.png",
       "squad": [
@@ -67,16 +77,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "sycrone",
-          "fullName": "Dennis Nielsen",
-          "flag": "dk",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -88,6 +88,16 @@
       "region": "eu",
       "location": "France",
       "location2": "Europe",
+      "created": "2013-08-05",
+      "coaches": [
+        "XTQZZZ",
+        "MaT"
+      ],
+      "twitter": "https://x.com/TeamVitalityCS",
+      "website": {
+        "url": "https://vitality.gg",
+        "label": "https://vitality.gg"
+      },
       "image": "Team Vitality 2026 full lightmode.png",
       "logoPath": "data/logos/vit.png",
       "squad": [
@@ -140,16 +150,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "XTQZZZ",
-          "fullName": "Rémy Quoniam",
-          "flag": "fr",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -161,6 +161,16 @@
       "region": "South America",
       "location": "Brazil",
       "location2": "",
+      "created": "2017-08-10",
+      "coaches": [
+        "sidde",
+        "KrizzeN"
+      ],
+      "twitter": "https://x.com/furia",
+      "website": {
+        "url": "https://furia.gg",
+        "label": "https://furia.gg"
+      },
       "image": "FURIA Esports full lightmode.png",
       "logoPath": "data/logos/furia.png",
       "squad": [
@@ -213,16 +223,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "sidde",
-          "fullName": "Sidnei Macedo",
-          "flag": "br",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -234,6 +234,12 @@
       "region": "eu",
       "location": "Serbia",
       "location2": "Turkey",
+      "created": "2022-03-01",
+      "coaches": [
+        "ashhh"
+      ],
+      "twitter": "https://x.com/AuroraCS2_GG",
+      "website": null,
       "image": "Aurora Gaming 2025 full allmode.png",
       "logoPath": "data/logos/aurora.png",
       "squad": [
@@ -286,16 +292,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "ashhh",
-          "fullName": "Ashley Battye",
-          "flag": "uk",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -307,6 +303,16 @@
       "region": "cis",
       "location": "Serbia",
       "location2": "Russia",
+      "created": "2015-12-06",
+      "coaches": [
+        "hally",
+        "S0tF1k"
+      ],
+      "twitter": "https://x.com/Team__Spirit",
+      "website": {
+        "url": "https://teamspirit.gg/",
+        "label": "https://teamspirit.gg/"
+      },
       "image": "Team Spirit 2022 full lightmode.png",
       "logoPath": "data/logos/spirit.png",
       "squad": [
@@ -359,16 +365,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "hally",
-          "fullName": "Sergey Shavayev",
-          "flag": "ru",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -380,6 +376,10 @@
       "region": "",
       "location": "",
       "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
       "image": null,
       "logoPath": null,
       "squad": [
@@ -432,16 +432,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "Fierce",
-          "fullName": "Artem Ivanov",
-          "flag": "ru",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -453,6 +443,16 @@
       "region": "Europe",
       "location": "Saudi Arabia",
       "location2": "Europe",
+      "created": "2017-12-28",
+      "coaches": [
+        "zonic",
+        "Aymeinstein"
+      ],
+      "twitter": "https://x.com/TeamFalconsCS2",
+      "website": {
+        "url": "https://www.teamfalcons.sa/",
+        "label": "https://www.teamfalcons.sa/"
+      },
       "image": "Team Falcons 2022 full lightmode.png",
       "logoPath": "data/logos/falcons.png",
       "squad": [
@@ -505,16 +505,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "zonic",
-          "fullName": "Danny Sørensen",
-          "flag": "dk",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -526,6 +516,12 @@
       "region": "South America",
       "location": "Brazil",
       "location2": "",
+      "created": "2023-08-15",
+      "coaches": [
+        "adr"
+      ],
+      "twitter": "https://x.com/legacyggbr",
+      "website": null,
       "image": "Legacy full lightmode.png",
       "logoPath": "data/logos/legacy.png",
       "squad": [
@@ -578,16 +574,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "adr",
-          "fullName": "Alan Riveros",
-          "flag": "br",
-          "role": "Interim Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -599,6 +585,16 @@
       "region": "Europe",
       "location": "Turkey",
       "location2": "Europe",
+      "created": "2025-05-26",
+      "coaches": [
+        "coolio",
+        "trochu"
+      ],
+      "twitter": "https://x.com/futesportsgg",
+      "website": {
+        "url": "https://futesports.gg/",
+        "label": "https://futesports.gg/"
+      },
       "image": "Futbolist 2021 lightmode.png",
       "logoPath": "data/logos/fut.png",
       "squad": [
@@ -651,16 +647,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "coolio",
-          "fullName": "András Fercsák",
-          "flag": "hu",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -672,6 +658,15 @@
       "region": "CIS",
       "location": "Cyprus",
       "location2": "Russia",
+      "created": "2017-06-05",
+      "coaches": [
+        "boX"
+      ],
+      "twitter": "https://x.com/nemigagg",
+      "website": {
+        "url": "https://nemiga.gg",
+        "label": "https://nemiga.gg"
+      },
       "image": "Nemiga Gaming 2020 red full allmode.png",
       "logoPath": "data/logos/nemiga.png",
       "squad": [
@@ -724,16 +719,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "boX",
-          "fullName": "Anton Burko",
-          "flag": "by",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -745,6 +730,16 @@
       "region": "Europe",
       "location": "Germany",
       "location2": "Europe",
+      "created": null,
+      "coaches": [
+        "sAw",
+        "sheddaN"
+      ],
+      "twitter": "https://x.com/G2esports",
+      "website": {
+        "url": "https://g2esports.com",
+        "label": "https://g2esports.com"
+      },
       "image": "G2 Esports 2020 full lightmode.png",
       "logoPath": "data/logos/g2.png",
       "squad": [
@@ -797,16 +792,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "sAw",
-          "fullName": "Eetu Saha",
-          "flag": "fi",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -818,6 +803,12 @@
       "region": "cis",
       "location": "Russia",
       "location2": "",
+      "created": "2020-01-30",
+      "coaches": [
+        "groove"
+      ],
+      "twitter": "https://x.com/1win_cs2",
+      "website": null,
       "image": "1win Team 2024 allmode.png",
       "logoPath": "data/logos/1w.png",
       "squad": [
@@ -870,16 +861,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "groove",
-          "fullName": "Konstantin Pikiner",
-          "flag": "ru",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -891,6 +872,15 @@
       "region": "eu",
       "location": "Ukraine",
       "location2": "Europe",
+      "created": "2009-12-17",
+      "coaches": [
+        "B1ad3"
+      ],
+      "twitter": "https://x.com/natusvincere",
+      "website": {
+        "url": "https://navi.gg",
+        "label": "https://navi.gg"
+      },
       "image": "Natus Vincere 2021 lightmode.png",
       "logoPath": "data/logos/navi.png",
       "squad": [
@@ -943,16 +933,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "B1ad3",
-          "fullName": "Andrii Horodenskyi",
-          "flag": "ua",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -964,6 +944,16 @@
       "region": "eu",
       "location": "Denmark",
       "location2": "",
+      "created": "2016-01-18",
+      "coaches": [
+        "NEO",
+        "MiGHTYMAX"
+      ],
+      "twitter": "https://x.com/AstralisCS",
+      "website": {
+        "url": "https://astralis.gg/",
+        "label": "https://astralis.gg/"
+      },
       "image": "Astralis 2020 full allmode.png",
       "logoPath": "data/logos/astralis.png",
       "squad": [
@@ -1006,16 +996,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "NEO",
-          "fullName": "Filip Kubski",
-          "flag": "pl",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1027,6 +1007,15 @@
       "region": "Asia",
       "location": "Mongolia",
       "location2": "",
+      "created": "2013-08-20",
+      "coaches": [
+        "maaRaa"
+      ],
+      "twitter": "https://x.com/1mongolz",
+      "website": {
+        "url": "https://www.mongolz.world/",
+        "label": "https://www.mongolz.world/"
+      },
       "image": "The MongolZ 2024 03 allmode.png",
       "logoPath": "data/logos/mongolz.png",
       "squad": [
@@ -1079,16 +1068,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "maaRaa",
-          "fullName": "Erdenedalai Bayanbat",
-          "flag": "mn",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1100,6 +1079,17 @@
       "region": "sa",
       "location": "Brazil",
       "location2": "",
+      "created": "2018-06-07",
+      "coaches": [
+        "LETN1",
+        "nak",
+        "righi"
+      ],
+      "twitter": "https://x.com/mibr",
+      "website": {
+        "url": "https://www.mibr.gg",
+        "label": "https://www.mibr.gg"
+      },
       "image": "MIBR 2018 lightmode.png",
       "logoPath": "data/logos/mibr.png",
       "squad": [
@@ -1152,16 +1142,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "LETN1",
-          "fullName": "Nestor Tanić",
-          "flag": "rs",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1173,6 +1153,16 @@
       "region": "Europe",
       "location": "Sweden",
       "location2": "Europe",
+      "created": "2012-08-10",
+      "coaches": [
+        "Xizt",
+        "DuDe"
+      ],
+      "twitter": "https://x.com/NIPCS",
+      "website": {
+        "url": "https://nip.gl/",
+        "label": "https://nip.gl/"
+      },
       "image": "Ninjas in Pyjamas 2021 full lightmode.png",
       "logoPath": "data/logos/nip.png",
       "squad": [
@@ -1225,16 +1215,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "Xizt",
-          "fullName": "Richard Landström",
-          "flag": "se",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1246,6 +1226,12 @@
       "region": "cis",
       "location": "Serbia",
       "location2": "Russia",
+      "created": "2023-09-17",
+      "coaches": [
+        "dastan"
+      ],
+      "twitter": "https://x.com/parivisiongg",
+      "website": null,
       "image": "PARIVISION allmode.png",
       "logoPath": "data/logos/pvision.png",
       "squad": [
@@ -1298,16 +1284,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "dastan",
-          "fullName": "Dastan Akbayev",
-          "flag": "kz",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1319,6 +1295,16 @@
       "region": "Europe",
       "location": "Norway",
       "location2": "Sweden",
+      "created": "2016-08-26",
+      "coaches": [
+        "Snappi",
+        "killazoo"
+      ],
+      "twitter": "https://x.com/heroicgg",
+      "website": {
+        "url": "https://heroic.gg",
+        "label": "https://heroic.gg"
+      },
       "image": "HEROIC 2024 full lightmode.png",
       "logoPath": "data/logos/heroic.png",
       "squad": [
@@ -1371,16 +1357,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "Snappi",
-          "fullName": "Marco Pfeiffer",
-          "flag": "dk",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1392,6 +1368,15 @@
       "region": "eu",
       "location": "United States",
       "location2": "Europe",
+      "created": "2010-05-30",
+      "coaches": [
+        "enkay J"
+      ],
+      "twitter": "https://x.com/FaZeEsports",
+      "website": {
+        "url": "https://fazeclan.com",
+        "label": "https://fazeclan.com"
+      },
       "image": "FaZe Esports 2026 full lightmode.png",
       "logoPath": "data/logos/faze.png",
       "squad": [
@@ -1444,16 +1429,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "enkay J",
-          "fullName": "Niclas Krumhorn",
-          "flag": "de",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1465,6 +1440,15 @@
       "region": "North America",
       "location": "Netherlands",
       "location2": "North America",
+      "created": "2015-01-13",
+      "coaches": [
+        "flashie"
+      ],
+      "twitter": "https://x.com/TeamLiquidCS",
+      "website": {
+        "url": "https://www.teamliquid.com",
+        "label": "https://www.teamliquid.com"
+      },
       "image": "Team Liquid 2024 full lightmode.png",
       "logoPath": "data/logos/tl.png",
       "squad": [
@@ -1517,16 +1501,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "flashie",
-          "fullName": "Viktor Bea",
-          "flag": "hu",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1538,6 +1512,16 @@
       "region": "eu",
       "location": "Hungary",
       "location2": "Turkey",
+      "created": "2021-08-13",
+      "coaches": [
+        "Fabre",
+        "Crystalhand"
+      ],
+      "twitter": "https://x.com/eternalfiregg",
+      "website": {
+        "url": "https://eternalfire.gg",
+        "label": "https://eternalfire.gg"
+      },
       "image": "Eternal Fire 2023 allmode.png",
       "logoPath": "data/logos/ef.png",
       "squad": [
@@ -1590,16 +1574,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "Fabre",
-          "fullName": "Sezgin Kalaycı",
-          "flag": "tr",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1611,6 +1585,16 @@
       "region": "Europe",
       "location": "United States",
       "location2": "",
+      "created": "2016-04-18",
+      "coaches": [
+        "gla1ve",
+        "zander"
+      ],
+      "twitter": "https://x.com/100T_CS",
+      "website": {
+        "url": "https://www.100thieves.com",
+        "label": "https://www.100thieves.com"
+      },
       "image": "100 Thieves full lightmode.png",
       "logoPath": "data/logos/100t.png",
       "squad": [
@@ -1663,16 +1647,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "gla1ve",
-          "fullName": "Lukas Rossander",
-          "flag": "dk",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1684,6 +1658,16 @@
       "region": "sa",
       "location": "Argentina",
       "location2": "",
+      "created": "2018-08-08",
+      "coaches": [
+        "BIT",
+        "exp"
+      ],
+      "twitter": "https://x.com/9zTeam",
+      "website": {
+        "url": "https://todovioleta9z.mitiendanube.com/",
+        "label": "https://todovioleta9z.mitiendanube.com/"
+      },
       "image": "9z Team 2026 lightmode.png",
       "logoPath": "data/logos/9z.png",
       "squad": [
@@ -1726,16 +1710,6 @@
           "status": null,
           "played": null,
           "team": "pain"
-        },
-        {
-          "id": "BIT",
-          "fullName": "Bruno Lima",
-          "flag": "br",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1747,6 +1721,16 @@
       "region": "North America",
       "location": "United States",
       "location2": "",
+      "created": "2022-12-08",
+      "coaches": [
+        "dephh",
+        "Munstur"
+      ],
+      "twitter": "https://x.com/M80gg",
+      "website": {
+        "url": "https://www.m80.gg",
+        "label": "https://www.m80.gg"
+      },
       "image": "M80 2023 allmode.png",
       "logoPath": "data/logos/m80.png",
       "squad": [
@@ -1799,16 +1783,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "dephh",
-          "fullName": "Rory Jackson",
-          "flag": "gb",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1820,6 +1794,16 @@
       "region": "South America",
       "location": "Portugal",
       "location2": "Brazil",
+      "created": "2017-07-10",
+      "coaches": [
+        "coachi",
+        "D10S"
+      ],
+      "twitter": "https://x.com/dendelecs",
+      "website": {
+        "url": "https://www.dendele.com.br/",
+        "label": "https://www.dendele.com.br/"
+      },
       "image": "DENDELE CS allmode.png",
       "logoPath": "data/logos/dendele.png",
       "squad": [
@@ -1872,16 +1856,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "coachi",
-          "fullName": "Hélder Sancho",
-          "flag": "pt",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1893,6 +1867,12 @@
       "region": "South America",
       "location": "Brazil",
       "location2": "",
+      "created": "2018-03-09",
+      "coaches": [
+        "tacitus"
+      ],
+      "twitter": "https://x.com/imperialesports",
+      "website": null,
       "image": "Imperial Esports 2025 allmode.png",
       "logoPath": "data/logos/imp.png",
       "squad": [
@@ -1945,16 +1925,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "tacitus",
-          "fullName": "Marcos Castilho",
-          "flag": "br",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -1966,6 +1936,15 @@
       "region": "North America",
       "location": "United States",
       "location2": "",
+      "created": "2017-04-15",
+      "coaches": [
+        "splawik"
+      ],
+      "twitter": "https://x.com/Wildcard_GG",
+      "website": {
+        "url": "https://www.wildcard.gg/",
+        "label": "https://www.wildcard.gg/"
+      },
       "image": "Wildcard 2024 full lightmode.png",
       "logoPath": "data/logos/wildcard.png",
       "squad": [
@@ -2018,16 +1997,6 @@
           "status": null,
           "played": null,
           "team": "pure"
-        },
-        {
-          "id": "splawik",
-          "fullName": "Łukasz Jahns",
-          "flag": "pl",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -2039,6 +2008,16 @@
       "region": "Asia",
       "location": "United Arab Emirates",
       "location2": "Asia",
+      "created": "2024-06-25",
+      "coaches": [
+        "TaZ",
+        "oskarish"
+      ],
+      "twitter": "https://x.com/BCGameEsports",
+      "website": {
+        "url": "https://www.bcgameesports.com/",
+        "label": "https://www.bcgameesports.com/"
+      },
       "image": "BC.Game Esports 2025 full lightmode.png",
       "logoPath": "data/logos/gosh.png",
       "squad": [
@@ -2091,16 +2070,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "TaZ",
-          "fullName": "Wiktor Wojtas",
-          "flag": "pl",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -2112,6 +2081,15 @@
       "region": "Oceania",
       "location": "United States",
       "location2": "Australia",
+      "created": "2017-01-06",
+      "coaches": [
+        "AZR"
+      ],
+      "twitter": "https://x.com/FlyQuestCS",
+      "website": {
+        "url": "https://flyquest.gg/",
+        "label": "https://flyquest.gg/"
+      },
       "image": "FlyQuest 2021 full allmode.png",
       "logoPath": "data/logos/fq.png",
       "squad": [
@@ -2164,16 +2142,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "AZR",
-          "fullName": "Aaron Ward",
-          "flag": "au",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -2185,6 +2153,10 @@
       "region": "Asia",
       "location": "Mongolia",
       "location2": "",
+      "created": "2023-11-27",
+      "coaches": [],
+      "twitter": "https://x.com/Chinggiswarrior",
+      "website": null,
       "image": "CW allmode.png",
       "logoPath": "data/logos/chinggis.png",
       "squad": [
@@ -2237,16 +2209,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "Redka",
-          "fullName": "Munkh-Ochir Myagmarsuren",
-          "flag": "mn",
-          "role": "Coach",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -2258,6 +2220,13 @@
       "region": "China",
       "location": "China",
       "location2": "",
+      "created": "2017-05-24",
+      "coaches": [
+        "Gum",
+        "XinKoiNg"
+      ],
+      "twitter": "https://x.com/lynnvision_",
+      "website": null,
       "image": "Lynn Vision Gaming 2024 full allmode.png",
       "logoPath": "data/logos/lvg.png",
       "squad": [
@@ -2306,16 +2275,6 @@
           "fullName": "Su Qihao",
           "flag": "cn",
           "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "GUM",
-          "fullName": "Dai Yifei",
-          "flag": "cn",
-          "role": "Coach",
           "igl": false,
           "status": null,
           "played": null,

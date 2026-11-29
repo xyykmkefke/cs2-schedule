@@ -3,24 +3,29 @@ import assert from 'node:assert/strict';
 import {
   cleanWikiValue,
   computeStandings,
+  derivePlacements,
   extractMatches,
   inferStatus,
   parseBracket,
+  parseExternalLink,
   parseInfoboxLeague,
   parseMap,
   parseMatch,
   parseMatchDate,
   parseParams,
   parseParticipants,
+  parsePersonNames,
   parsePrizePool,
   parseSquad,
   parseSwissStandingsMeta,
   parseTeamInfo,
   parseTeamOpponent,
+  prizeForPlace,
   splitTopLevel,
   validateEvents,
   validateSchedule,
 } from '../scripts/parse.mjs';
+import { parseDateRange, parsePortal } from '../scripts/discover.mjs';
 
 test('splitTopLevel 忽略嵌套模板与链接内的分隔符', () => {
   const parts = splitTopLevel('a|{{B|x|y}}|[[c|d]]|e');
@@ -276,13 +281,17 @@ test('computeStandings 统计胜负并按 Buchholz 排序', () => {
   assert.equal(rows.find((row) => row.code === 'b').status, '淘汰');
 });
 
-test('parseTeamInfo 与 parseSquad 读取地区与阵容', () => {
+test('parseTeamInfo 与 parseSquad 读取地区、教练与阵容', () => {
   const wikitext = `{{Infobox team
 |name=MOUZ
 |location=Germany
 |location2=Europe
 |region=Europe
 |image=MOUZ full allmode.png
+|created={{Org}}: 2002-03-24
+|coaches={{Flag|dk}} [[sycrone]]<br>{{Flag|pl}} [[kuben]]
+|twitter=mousesports
+|website=[https://mouz.com MOUZ]
 }}
 {{Squad|status=active
 |{{Person|flag=hu|id=torzsi|name=Ádám Torzsás|joindate=2022-01-03 <ref name="a"/>}}
@@ -292,13 +301,102 @@ test('parseTeamInfo 与 parseSquad 读取地区与阵容', () => {
   assert.equal(info.location, 'Germany');
   assert.equal(info.region, 'Europe');
   assert.equal(info.image, 'MOUZ full allmode.png');
-  assert.equal(info.squad.length, 2);
+  assert.equal(info.created, '2002-03-24');
+  assert.deepEqual(info.coaches, ['sycrone', 'kuben']);
+  assert.equal(info.twitter, 'https://x.com/mousesports');
+  assert.deepEqual(info.website, { url: 'https://mouz.com', label: 'MOUZ' });
+  assert.equal(info.squad.length, 1);
   assert.equal(info.squad[0].fullName, 'Ádám Torzsás');
-  assert.equal(info.squad[1].role, 'Coach');
-  assert.deepEqual(parseSquad(wikitext).map((player) => player.id), ['torzsi', 'sycrone']);
+  // 教练已由 Infobox 单独提供，阵容只保留选手。
+  assert.deepEqual(parseSquad(wikitext).map((player) => player.id), ['torzsi']);
+});
+
+test('parsePersonNames 与 parseExternalLink 处理多值与裸链接', () => {
+  assert.deepEqual(parsePersonNames('{{Flag|dk}} [[sycrone]]<br>{{Flag|pl}} [[kuben]]'), ['sycrone', 'kuben']);
+  assert.deepEqual(parseExternalLink('https://example.com/about'), {
+    url: 'https://example.com/about',
+    label: 'https://example.com/about',
+  });
+  assert.equal(parseExternalLink('MOUZ'), null);
 });
 
 test('validateEvents 允许空赛事表但拒绝错误结构', () => {
   assert.equal(validateEvents({ tournaments: {} }), true);
   assert.throws(() => validateEvents({ tournaments: [] }), /不是对象/);
+});
+
+test('parseMap 保留 HLTV 单图 stats 编号，parseMatch 保留备注', () => {
+  const inner = `Match
+|opponent1={{TeamOpponent|g2}}|opponent2={{TeamOpponent|nip}}
+|date=November 28, 2026 - 17:25 {{Abbr/SGT}}|finished=true
+|comment='''[[JiJieHao]]''' forfeit the match.
+|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0|stats=244965}}`;
+  const match = parseMatch(inner);
+  assert.equal(match.maps[0].stats, '244965');
+  assert.equal(match.comment, 'JiJieHao forfeit the match.');
+});
+
+test('prizeForPlace 按名次区间匹配奖金', () => {
+  const prizes = parsePrizePool(`{{TeamPrizePool
+|{{Slot|usdprize=500,000}}
+|{{Slot|usdprize=170,000}}
+|{{Slot|usdprize=100,000}}
+|{{Slot|usdprize=60,000}}
+|{{Slot|usdprize=45,000|count=4}}
+}}`);
+  assert.equal(prizeForPlace(prizes, 1), 500000);
+  assert.equal(prizeForPlace(prizes, 6), 45000);
+  assert.equal(prizeForPlace(prizes, 99), null);
+});
+
+test('derivePlacements 由淘汰赛推导名次与奖金，未知显示待定', () => {
+  const bracket = parseBracket(`{{Bracket|Bracket/4|id=x
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+|R1M2={{Match|opponent1={{TeamOpponent|c}}|opponent2={{TeamOpponent|d}}|finished=true|winner=2|map1={{Map|map=Mirage|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}}}
+|R2M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|d}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=9|t2ct=0}}}}
+|RxMTP={{Match|opponent1={{TeamOpponent|b}}|opponent2={{TeamOpponent|c}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=9|t2ct=0}}}}
+}}`);
+  const placements = derivePlacements({
+    prizes: { slots: [{ place: '1', usd: 500000 }, { place: '2', usd: 170000 }, { place: '3', usd: 100000 }, { place: '4', usd: 60000 }] },
+    participants: [
+      { code: 'a', name: 'A' }, { code: 'b', name: 'B' },
+      { code: 'c', name: 'C' }, { code: 'd', name: 'D' }, { code: 'e', name: 'E' },
+    ],
+    stages: [{ name: 'Playoffs', bracket }],
+  });
+  assert.deepEqual(placements.map((row) => [row.code, row.placeLabel, row.prizeUsd]), [
+    ['a', '1', 500000],
+    ['d', '2', 170000],
+    ['b', '3', 100000],
+    ['c', '4', 60000],
+    ['e', '待定', null],
+  ]);
+});
+
+test('parseDateRange 解析跨月与跨年日期', () => {
+  const range = parseDateRange('Nov 24 – Dec 13, 2026');
+  assert.equal(range.start, Date.parse('2026-11-24T00:00:00Z'));
+  assert.equal(range.end, Date.parse('2026-12-13T00:00:00Z'));
+  const short = parseDateRange('Dec 01–13, 2026');
+  assert.equal(short.start, Date.parse('2026-12-01T00:00:00Z'));
+  assert.equal(short.end, Date.parse('2026-12-13T00:00:00Z'));
+  assert.equal(parseDateRange('TBD'), null);
+});
+
+test('parsePortal 从渲染表格提取赛事行', () => {
+  const html = `<tr class="table2&#95;&#95;row--body">
+<td><a href="/counterstrike/S-Tier_Tournaments">S-Tier</a></td>
+<td></td><td></td>
+<td class="column&#95;&#95;tournament"><a href="/counterstrike/PGL/2026/Singapore" title="PGL/2026/Singapore">PGL Major Singapore 2026</a></td>
+<td>Nov 24 – Dec 13, 2026</td>
+<td>$1,250,000</td><td>Singapore</td><td>32</td>
+</tr>`;
+  const rows = parsePortal(html);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].name, 'PGL Major Singapore 2026');
+  assert.equal(rows[0].page, 'PGL/2026/Singapore');
+  assert.equal(rows[0].tier, 'S');
+  assert.equal(rows[0].prizeUsd, 1250000);
+  assert.equal(rows[0].teams, 32);
+  assert.equal(rows[0].range.start, Date.parse('2026-11-24T00:00:00Z'));
 });
