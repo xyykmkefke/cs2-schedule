@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildTournament,
+  pickStagePages,
+  pruneAutoTournaments,
+  selectCandidates,
+  slugify,
+  stageName,
+} from '../scripts/auto-add.mjs';
+
+test('stageName 去掉赛事前缀并还原空格', () => {
+  assert.equal(stageName('PGL/2026/Singapore/Stage 1', 'PGL/2026/Singapore'), 'Stage 1');
+  assert.equal(stageName('IEM/2026/Beijing/Playoffs', 'IEM/2026/Beijing'), 'Playoffs');
+});
+
+test('pickStagePages 只保留阶段页并排序', () => {
+  const pages = [
+    'X/Playoffs',
+    'X/Stage 2',
+    'X/Stage 1',
+    'X/Participants',
+    'X/Statistics',
+    'X/Qualifier',
+    'X/Showmatch',
+  ];
+  assert.deepEqual(pickStagePages('X', pages), [
+    { page: 'X/Stage 1', name: 'Stage 1' },
+    { page: 'X/Stage 2', name: 'Stage 2' },
+    { page: 'X/Playoffs', name: 'Playoffs' },
+  ]);
+});
+
+test('selectCandidates 过滤级别、时间、资格赛与已登记赛事', () => {
+  const now = Date.parse('2026-11-29T00:00:00Z');
+  const day = 86400000;
+  const rows = [
+    { name: '未来 S 级', page: 'S/2026', tier: 'S', range: { start: now + day, end: now + 5 * day } },
+    { name: '未来 B 级', page: 'B/2026', tier: 'B', range: { start: now + 2 * day, end: now + 4 * day } },
+    { name: 'C 级', page: 'C/2026', tier: 'C', range: { start: now + day, end: now + 2 * day } },
+    { name: '已结束', page: 'Old/2026', tier: 'A', range: { start: now - 10 * day, end: now - 5 * day } },
+    { name: '太远', page: 'Far/2026', tier: 'A', range: { start: now + 60 * day, end: now + 70 * day } },
+    { name: '欧洲 Qualifier', page: 'Q/2026', tier: 'A', range: { start: now + day, end: now + 2 * day } },
+    { name: '已登记', page: 'S/2026', tier: 'S', range: { start: now + day, end: now + 5 * day } },
+  ];
+  const selected = selectCandidates(rows, { now, days: 30, max: 4, registered: ['S/2026'] });
+  assert.deepEqual(selected.map((row) => row.page), ['B/2026']);
+});
+
+test('buildTournament 生成唯一 id 并保留阶段', () => {
+  const candidate = { name: 'BLAST Rivals 2027', page: 'BLAST/2027/Rivals', tier: 'A' };
+  const stages = [{ page: 'BLAST/2027/Rivals/Playoffs', name: 'Playoffs' }];
+  const tournament = buildTournament(candidate, stages, new Set(['blast-rivals-2027']));
+  assert.equal(tournament.id, 'blast-rivals-2027-2');
+  assert.equal(tournament.tier, 'A');
+  assert.equal(tournament.auto, true);
+  assert.deepEqual(tournament.stages, stages);
+  assert.equal(slugify('PGL Major Singapore 2026'), 'pgl-major-singapore-2026');
+});
+
+test('pruneAutoTournaments 移除结束超过 14 天的自动赛事，保留手动赛事', () => {
+  const now = Date.parse('2026-12-01T00:00:00Z');
+  const tournaments = [
+    { id: 'manual', auto: false },
+    { id: 'old-auto', auto: true },
+    { id: 'fresh-auto', auto: true },
+  ];
+  const schedule = {
+    tournaments: [
+      { id: 'old-auto', endDate: '2026-11-01' },
+      { id: 'fresh-auto', endDate: '2026-11-25' },
+    ],
+  };
+  assert.deepEqual(
+    pruneAutoTournaments(tournaments, schedule, now).map((item) => item.id),
+    ['manual', 'fresh-auto'],
+  );
+});

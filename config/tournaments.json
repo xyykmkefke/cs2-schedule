@@ -8,10 +8,65 @@
       "eventPage": "PGL/2026/Singapore",
       "tier": "S",
       "stages": [
-        { "page": "PGL/2026/Singapore/Stage 1", "name": "Stage 1", "format": "swiss" },
-        { "page": "PGL/2026/Singapore/Stage 2", "name": "Stage 2", "format": "swiss" },
-        { "page": "PGL/2026/Singapore/Stage 3", "name": "Stage 3", "format": "swiss" },
-        { "page": "PGL/2026/Singapore/Playoffs", "name": "Playoffs", "format": "bracket" }
+        {
+          "page": "PGL/2026/Singapore/Stage 1",
+          "name": "Stage 1",
+          "format": "swiss"
+        },
+        {
+          "page": "PGL/2026/Singapore/Stage 2",
+          "name": "Stage 2",
+          "format": "swiss"
+        },
+        {
+          "page": "PGL/2026/Singapore/Stage 3",
+          "name": "Stage 3",
+          "format": "swiss"
+        },
+        {
+          "page": "PGL/2026/Singapore/Playoffs",
+          "name": "Playoffs",
+          "format": "bracket"
+        }
+      ]
+    },
+    {
+      "id": "cct-europe-2026-series-15",
+      "name": "CCT Europe 2026 Series #15",
+      "eventPage": "CCT/2026/Europe/Series_15",
+      "tier": "B",
+      "auto": true,
+      "stages": [
+        {
+          "page": "CCT/2026/Europe/Series_15",
+          "name": "Main Event"
+        }
+      ]
+    },
+    {
+      "id": "journey-winter-2026",
+      "name": "Journey Winter 2026",
+      "eventPage": "Journey/2026/Winter",
+      "tier": "B",
+      "auto": true,
+      "stages": [
+        {
+          "page": "Journey/2026/Winter",
+          "name": "Main Event"
+        }
+      ]
+    },
+    {
+      "id": "cct-europe-2026-series-16",
+      "name": "CCT Europe 2026 Series #16",
+      "eventPage": "CCT/2026/Europe/Series_16",
+      "tier": "B",
+      "auto": true,
+      "stages": [
+        {
+          "page": "CCT/2026/Europe/Series_16",
+          "name": "Main Event"
+        }
       ]
     }
   ]

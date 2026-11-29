@@ -25,12 +25,16 @@ jobs:
       - name: 运行单元测试
         run: npm test
 
+      - name: 自动登记新赛事
+        run: node scripts/auto-add.mjs --apply
+        continue-on-error: true
+
       - name: 抓取 Liquipedia 赛程
         run: node scripts/fetch.mjs --tolerant
 
       - name: 有变更才提交
         run: |
-          git add data/
+          git add config/ data/
           if git diff --cached --quiet; then
             echo "赛程无变化"
           else

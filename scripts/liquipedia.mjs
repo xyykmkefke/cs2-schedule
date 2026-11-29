@@ -26,6 +26,7 @@ export class LiquipediaClient {
     this.minIntervalMs = minIntervalMs;
     this.retries = retries;
     this.lastRequestAt = 0;
+    this.lastParseAt = 0;
   }
 
   async #throttle() {
@@ -35,16 +36,37 @@ export class LiquipediaClient {
   }
 
   async #request(params, base = API_BASE) {
+    const encoded = new URLSearchParams(params).toString();
+    // 长参数（如批量队名 parse）改用 POST，避免 GET 触发 HTTP 414。
+    const usePost = encoded.length > 1500;
     const url = new URL(base);
-    for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+    if (!usePost) {
+      for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+    }
 
     let lastError;
     for (let attempt = 0; attempt <= this.retries; attempt += 1) {
+      // action=parse 限制为每分钟 1 次：发现与抓取在同一轮运行时需要主动等待。
+      if (params.action === 'parse') {
+        const parseWait = this.lastParseAt + 30000 - Date.now();
+        if (parseWait > 0) await sleep(parseWait);
+        this.lastParseAt = Date.now();
+      }
       await this.#throttle();
       try {
-        const res = await fetch(url, {
-          headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
-        });
+        const res = usePost
+          ? await fetch(`${url.origin}${url.pathname}`, {
+            method: 'POST',
+            headers: {
+              'User-Agent': USER_AGENT,
+              Accept: 'application/json',
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: encoded,
+          })
+          : await fetch(url, {
+            headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+          });
         if (res.status === 429) {
           // 数据中心 IP 常被限流；优先遵守 Retry-After，否则指数退避。
           const retryAfter = Number(res.headers.get('retry-after'));
@@ -127,6 +149,33 @@ export class LiquipediaClient {
     });
     if (json.error) throw new Error(`parse 错误：${json.error.info ?? json.error.code}`);
     return json.parse?.text ?? '';
+  }
+
+  /**
+   * 列出某个前缀下的子页面（用于自动发现赛事阶段页）。
+   * @param {string} prefix 例如 "PGL/2026/Singapore"
+   * @returns {Promise<string[]>}
+   */
+  async listSubpages(prefix) {
+    const pages = [];
+    let cont;
+    do {
+      const params = {
+        action: 'query',
+        list: 'allpages',
+        apprefix: `${prefix}/`,
+        apnamespace: '0',
+        aplimit: '50',
+        format: 'json',
+        formatversion: '2',
+      };
+      if (cont) params.apcontinue = cont;
+      const json = await this.#request(params);
+      if (json.error) throw new Error(`API 错误：${json.error.info ?? json.error.code}`);
+      pages.push(...(json.query?.allpages ?? []).map((page) => page.title));
+      cont = json.continue?.apcontinue;
+    } while (cont && pages.length < 100);
+    return pages;
   }
 
   /**

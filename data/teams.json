@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T08:47:54.865Z",
+  "generatedAt": "2026-11-29T10:15:43.910Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2274,6 +2274,2337 @@
           "id": "C4LLM3SU3",
           "fullName": "Su Qihao",
           "flag": "cn",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:nucleartigeres": {
+      "key": "page:nucleartigeres",
+      "code": null,
+      "name": "Nuclear TigeRES",
+      "page": "Nuclear_TigeRES",
+      "region": "CIS",
+      "location": "Russia",
+      "location2": "",
+      "created": "2024-08-08",
+      "coaches": [
+        "RAiLWAY"
+      ],
+      "twitter": null,
+      "website": {
+        "url": "https://ntr.pro/",
+        "label": "https://ntr.pro/"
+      },
+      "image": "Nuclear TigeRES full lightmode.png",
+      "logoPath": "data/logos/nucleartigeres.png",
+      "squad": [
+        {
+          "id": "senka",
+          "fullName": "Arseniy Kozlovsky",
+          "flag": "by",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "flouzer",
+          "fullName": "Ilya Selifonov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "ayuki",
+          "fullName": "Egor Ershov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "tronic",
+          "fullName": "Kamil Shakhov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Djon8",
+          "fullName": "Evgeniy Mudrenov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:infinite": {
+      "key": "page:infinite",
+      "code": null,
+      "name": "INFINITE",
+      "page": "INFINITE",
+      "region": "Europe",
+      "location": "Romania",
+      "location2": "",
+      "created": "2020-08-15",
+      "coaches": [
+        "Tionix"
+      ],
+      "twitter": "https://x.com/infiniteggro",
+      "website": {
+        "url": "http://infinitegg.ro",
+        "label": "http://infinitegg.ro"
+      },
+      "image": "Infinite Gaming allmode.png",
+      "logoPath": "data/logos/infinite.png",
+      "squad": [
+        {
+          "id": "sl3nd",
+          "fullName": "Henrich Hevesi",
+          "flag": "hu",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Blytz",
+          "fullName": "Raul Gligor",
+          "flag": "ro",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "volt",
+          "fullName": "Sebastian Maloș",
+          "flag": "ro",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "kyuubii",
+          "fullName": "Can Ali",
+          "flag": "de",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "ScrunK",
+          "fullName": "Robin Röpke",
+          "flag": "de",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:whitebitteam": {
+      "key": "page:whitebitteam",
+      "code": null,
+      "name": "WhiteBIT Team",
+      "page": "WhiteBIT_Team",
+      "region": "Europe",
+      "location": "Ukraine",
+      "location2": "",
+      "created": null,
+      "coaches": [
+        "kane"
+      ],
+      "twitter": "https://x.com/WBTesports",
+      "website": null,
+      "image": "WBT allmode.png",
+      "logoPath": "data/logos/whitebitteam.png",
+      "squad": [
+        {
+          "id": "DemQQ",
+          "fullName": "Serhii Demchenko",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "s4ltovsk1yy",
+          "fullName": "Kyrylo Lytvynov",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Smash",
+          "fullName": "Oleksandr Turchyn",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "tyr1k",
+          "fullName": "Maksym Tur",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Psycho",
+          "fullName": "Oleksandr Zlobin",
+          "flag": "ua",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:acend": {
+      "key": "page:acend",
+      "code": null,
+      "name": "Acend",
+      "page": "Acend",
+      "region": "Europe",
+      "location": "Austria",
+      "location2": "Bulgaria",
+      "created": "2021-03-10",
+      "coaches": [
+        "milky"
+      ],
+      "twitter": "https://x.com/AcendClub",
+      "website": {
+        "url": "https://www.acendclub.com",
+        "label": "https://www.acendclub.com"
+      },
+      "image": "Acend full lightmode.png",
+      "logoPath": "data/logos/acend.png",
+      "squad": [
+        {
+          "id": "SPELLAN",
+          "fullName": "Teodor Nikolov",
+          "flag": "bg",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Skrimo",
+          "fullName": "Dimitar Yanulov",
+          "flag": "bg",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "REDSTAR",
+          "fullName": "Hristiyan Pironkov",
+          "flag": "bg",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "SHiPZ",
+          "fullName": "Georgi Grigorov",
+          "flag": "bg",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "AwaykeN",
+          "fullName": "Slaven Lyubenov",
+          "flag": "bg",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:genone": {
+      "key": "page:genone",
+      "code": null,
+      "name": "GenOne",
+      "page": "GenOne",
+      "region": "eu",
+      "location": "France",
+      "location2": "",
+      "created": "2021-01-06",
+      "coaches": [],
+      "twitter": "https://x.com/GenOneEsports",
+      "website": {
+        "url": "https://www.krlstream.fr",
+        "label": "https://www.krlstream.fr"
+      },
+      "image": "GenOne full lightmode.png",
+      "logoPath": "data/logos/genone.png",
+      "squad": [
+        {
+          "id": "Brooxsy",
+          "fullName": "Hugo Di Bono",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Djoko",
+          "fullName": "Thomas Pavoni",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Keoz",
+          "fullName": "Nicolas Dgus",
+          "flag": "be",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "bL4SEZ",
+          "fullName": "Elyas Amiar",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:luntiki": {
+      "key": "page:luntiki",
+      "code": null,
+      "name": "LUNTIKI",
+      "page": "LUNTIKI",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "page:unityesports": {
+      "key": "page:unityesports",
+      "code": null,
+      "name": "UNiTY esports",
+      "page": "UNiTY_esports",
+      "region": "eu",
+      "location": "Slovakia",
+      "location2": "",
+      "created": "2023-01-26",
+      "coaches": [
+        "replay"
+      ],
+      "twitter": "https://x.com/UNiTYesports_eu",
+      "website": {
+        "url": "https://www.unityesports.eu",
+        "label": "https://www.unityesports.eu"
+      },
+      "image": "UNiTY esports allmode.png",
+      "logoPath": "data/logos/unityesports.png",
+      "squad": [
+        {
+          "id": "M1key",
+          "fullName": "Jakub Krausko",
+          "flag": "sk",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "KWERTZZ",
+          "fullName": "Simon Horák",
+          "flag": "cz",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "2high",
+          "fullName": "Ahmet Baftijari",
+          "flag": "mk",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Sn0w",
+          "fullName": "Timmy Brun",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Dytor",
+          "fullName": "Martin Handl",
+          "flag": "cz",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:33": {
+      "key": "page:33",
+      "code": null,
+      "name": "33",
+      "page": "33",
+      "region": "CIS",
+      "location": "Russia",
+      "location2": "",
+      "created": null,
+      "coaches": [
+        "Wierd_1k"
+      ],
+      "twitter": null,
+      "website": null,
+      "image": "TPuDCATb TPu orig lightmode.png",
+      "logoPath": "data/logos/33.png",
+      "squad": [
+        {
+          "id": "executor",
+          "fullName": "Ilya Weber",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "z1Nny",
+          "fullName": "Pavel Prokopiev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "bluewh1te",
+          "fullName": "Lubsan Mulonov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Raijin",
+          "fullName": "Konstantin Trubarov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "team aces": {
+      "key": "team aces",
+      "code": "team aces",
+      "name": "Team ACES",
+      "page": "Team_ACES",
+      "region": "Europe",
+      "location": "Russia",
+      "location2": "",
+      "created": "2026-10-16",
+      "coaches": [],
+      "twitter": "https://x.com/team_acesgg",
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": [
+        {
+          "id": "4X1s",
+          "fullName": "Daniils Jaciks",
+          "flag": "lv",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Salazar",
+          "fullName": "Kirill Rautskiy",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "karnez",
+          "fullName": "Ernest Kazakov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "topo-",
+          "fullName": "Evgenii Lopatin",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "MRcreed",
+          "fullName": "Valeriy Khrustalev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "aimclub.ro": {
+      "key": "aimclub.ro",
+      "code": "aimclub.ro",
+      "name": "Aimclub (Romanian team)",
+      "page": "Aimclub_(Romanian_team)",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "forze reload": {
+      "key": "forze reload",
+      "code": "forze reload",
+      "name": "FORZE Reload",
+      "page": "FORZE_Reload",
+      "region": "cis",
+      "location": "Russia",
+      "location2": "",
+      "created": "2024-06-02",
+      "coaches": [
+        "PASHANOJ",
+        "alexR"
+      ],
+      "twitter": "https://x.com/forzegg",
+      "website": {
+        "url": "https://forze.gg",
+        "label": "https://forze.gg"
+      },
+      "image": "FORZE Reload allmode.png",
+      "logoPath": "data/logos/forze-reload.png",
+      "squad": [
+        {
+          "id": "KusMe",
+          "fullName": "Vladislav Dmitriev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "HeCkBNk",
+          "fullName": "Kirill Nikolaevich",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "YumsaN",
+          "fullName": "Vadim Toropynin",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Lack1",
+          "fullName": "Viktor Boldyrev",
+          "flag": "kz",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "ex-butterfly": {
+      "key": "ex-butterfly",
+      "code": "ex-butterfly",
+      "name": "exButterfly",
+      "page": "exButterfly",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "hype tech": {
+      "key": "hype tech",
+      "code": "hype tech",
+      "name": "Hype Tech",
+      "page": "Hype_Tech",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "baks": {
+      "key": "baks",
+      "code": "baks",
+      "name": "BAKS Esports",
+      "page": "BAKS_Esports",
+      "region": "cis",
+      "location": "Russia",
+      "location2": "",
+      "created": "2021-10-20",
+      "coaches": [
+        "XomA"
+      ],
+      "twitter": "https://x.com/baks_esports",
+      "website": null,
+      "image": "BAKS Esports 2025 lightmode.png",
+      "logoPath": "data/logos/baks.png",
+      "squad": [
+        {
+          "id": "turbo",
+          "fullName": "Artyom Dobryshev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "whisper",
+          "fullName": "Gadel Galimullin",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "danistzz",
+          "fullName": "Danil Roslyakov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Norwi",
+          "fullName": "Evgeniy Ermolin",
+          "flag": "ru",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "glowiing",
+          "fullName": "Aleksandr Matsiyevich",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "lir": {
+      "key": "lir",
+      "code": "lir",
+      "name": "Lir",
+      "page": "Lir",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "ex-ence": {
+      "key": "ex-ence",
+      "code": "ex-ence",
+      "name": "ex-ENCE",
+      "page": "ex-ENCE",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "leo team": {
+      "key": "leo team",
+      "code": "leo team",
+      "name": "Leo Team",
+      "page": "Leo_Team",
+      "region": "Europe",
+      "location": "Ukraine",
+      "location2": "",
+      "created": "2021-11-08",
+      "coaches": [
+        "rjy"
+      ],
+      "twitter": "https://x.com/Leo_team_cs2_",
+      "website": {
+        "url": "https://lngcybersport.com/",
+        "label": "https://lngcybersport.com/"
+      },
+      "image": "L&G 2023 allmode.png",
+      "logoPath": "data/logos/leo-team.png",
+      "squad": [
+        {
+          "id": "leen",
+          "fullName": "Vladyslav Stepanov",
+          "flag": "ua",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "next1me",
+          "fullName": "Kacper Parakowski",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "aimy",
+          "fullName": "Jakub Kleczkowski",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Tarkky",
+          "fullName": "Julien Buzogany",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "drac",
+          "fullName": "Etienne Salaün",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "spirit academy": {
+      "key": "spirit academy",
+      "code": "spirit academy",
+      "name": "Team Spirit Academy",
+      "page": "Team_Spirit_Academy",
+      "region": "cis",
+      "location": "Serbia",
+      "location2": "CIS",
+      "created": "2017-05-09",
+      "coaches": [
+        "Qikert"
+      ],
+      "twitter": "https://x.com/Team__Spirit",
+      "website": {
+        "url": "http://teamspirit.ru/",
+        "label": "http://teamspirit.ru/"
+      },
+      "image": "Team Spirit Academy 2021 full lightmode.png",
+      "logoPath": "data/logos/spirit-academy.png",
+      "squad": [
+        {
+          "id": "Kiryasoo",
+          "fullName": "Kirill Solovkov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "VILBy",
+          "fullName": "Vitaly Zakharyuta",
+          "flag": "ru",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "s1nside",
+          "fullName": "Nikita Besedin",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Netrix",
+          "fullName": "David Kudziev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "npg": {
+      "key": "npg",
+      "code": "npg",
+      "name": "Nordic Partners Gaming",
+      "page": "Nordic_Partners_Gaming",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "xmeta": {
+      "key": "xmeta",
+      "code": "xmeta",
+      "name": "XMETA",
+      "page": "XMETA",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "lunacy team": {
+      "key": "lunacy team",
+      "code": "lunacy team",
+      "name": "Lunacy Team",
+      "page": "Lunacy_Team",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "drama.rs": {
+      "key": "drama.rs",
+      "code": "drama.rs",
+      "name": "Drama Esports",
+      "page": "Drama_Esports",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "maybe.ua": {
+      "key": "maybe.ua",
+      "code": "maybe.ua",
+      "name": "MAYBE.ua",
+      "page": "MAYBE.ua",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "noir verse": {
+      "key": "noir verse",
+      "code": "noir verse",
+      "name": "Noir Verse",
+      "page": "Noir_Verse",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "alliance": {
+      "key": "alliance",
+      "code": "alliance",
+      "name": "Alliance",
+      "page": "Alliance",
+      "region": "Europe",
+      "location": "Sweden",
+      "location2": "",
+      "created": "2013-04-12",
+      "coaches": [],
+      "twitter": "https://x.com/thealliancegg",
+      "website": {
+        "url": "https://thealliance.gg/",
+        "label": "https://thealliance.gg/"
+      },
+      "image": "Alliance 2024 full allmode.png",
+      "logoPath": "data/logos/alliance.png",
+      "squad": [
+        {
+          "id": "avid",
+          "fullName": "Arvid Åberg",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "twist",
+          "fullName": "Simon Eliasson",
+          "flag": "se",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "upE",
+          "fullName": "Markus Johansson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "eraa",
+          "fullName": "Sean Knutsson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "bobeksde",
+          "fullName": "Jonatan Persson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "b8": {
+      "key": "b8",
+      "code": "b8",
+      "name": "B8",
+      "page": "B8",
+      "region": "Europe",
+      "location": "United Kingdom",
+      "location2": "Ukraine",
+      "created": "2020-01-27",
+      "coaches": [
+        "Maddened"
+      ],
+      "twitter": "https://x.com/B8esportsGG",
+      "website": {
+        "url": "https://www.b8esports.gg/",
+        "label": "https://www.b8esports.gg/"
+      },
+      "image": "B8 lightmode.png",
+      "logoPath": "data/logos/b8.png",
+      "squad": [
+        {
+          "id": "npl",
+          "fullName": "Andrii Kukharskyi",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "esenthial",
+          "fullName": "Dmytro Tsvir",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "alex666",
+          "fullName": "Oleksii Yarmoshchuk",
+          "flag": "ua",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "kensizor",
+          "fullName": "Artem Kapran",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "s1zzi",
+          "fullName": "Danylo Vinnyk",
+          "flag": "ua",
+          "role": "Loan",
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": "spirit black"
+        }
+      ]
+    },
+    "apogee": {
+      "key": "apogee",
+      "code": "apogee",
+      "name": "Betclic Apogee Esports",
+      "page": "Betclic_Apogee_Esports",
+      "region": "Europe",
+      "location": "Portugal",
+      "location2": "Poland",
+      "created": "2017-12-01",
+      "coaches": [
+        "SZPERO",
+        "nawrot"
+      ],
+      "twitter": "https://x.com/BetclicApogee",
+      "website": {
+        "url": "https://betclicapogee.gg",
+        "label": "https://betclicapogee.gg"
+      },
+      "image": "Betclic Apogee Esports full lightmode.png",
+      "logoPath": "data/logos/apogee.png",
+      "squad": [
+        {
+          "id": "Prism",
+          "fullName": "Wojciech Zięba",
+          "flag": "pl",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Demho",
+          "fullName": "Patryk Tomaszewski",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Qlocuu",
+          "fullName": "Konrad Klocek",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Ex1st",
+          "fullName": "Mateusz Witman",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Brain",
+          "fullName": "Oliwier Dychus",
+          "flag": "pl",
+          "role": "Loan",
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": "phantom academy"
+        }
+      ]
+    },
+    "big": {
+      "key": "big",
+      "code": "big",
+      "name": "BIG",
+      "page": "BIG",
+      "region": "eu",
+      "location": "Germany",
+      "location2": "",
+      "created": "2017-01-02",
+      "coaches": [
+        "xenn",
+        "sprayxd"
+      ],
+      "twitter": "https://x.com/BIGCLANgg",
+      "website": {
+        "url": "https://bigclan.gg",
+        "label": "https://bigclan.gg"
+      },
+      "image": "BIG 2020 full lightmode.png",
+      "logoPath": "data/logos/big.png",
+      "squad": [
+        {
+          "id": "tabseN",
+          "fullName": "Johannes Wodarz",
+          "flag": "de",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "JDC",
+          "fullName": "Jon de Castro",
+          "flag": "de",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "gr1ks",
+          "fullName": "Gleb Gazin",
+          "flag": "by",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "blameF",
+          "fullName": "Benjamin Bremer",
+          "flag": "dk",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "faveN",
+          "fullName": "Josef Baumann",
+          "flag": "de",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "brute": {
+      "key": "brute",
+      "code": "brute",
+      "name": "BRUTE",
+      "page": "BRUTE",
+      "region": "eu",
+      "location": "Czech Republic",
+      "location2": "",
+      "created": "2017-09-17",
+      "coaches": [
+        "BARBARR",
+        "The eLiVe"
+      ],
+      "twitter": "https://x.com/brute_gg1",
+      "website": {
+        "url": "http://www.brute.gg",
+        "label": "http://www.brute.gg"
+      },
+      "image": "Team Brute 2020 lightmode.png",
+      "logoPath": "data/logos/brute.png",
+      "squad": [
+        {
+          "id": "hfah",
+          "fullName": "Oskar Wroński",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "nbqq",
+          "fullName": "Vít Pohlot",
+          "flag": "cz",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "aidKiT",
+          "fullName": "Jane Apostoloski",
+          "flag": "mk",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "ZEDKO",
+          "fullName": "Jindřich Chyba",
+          "flag": "cz",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "tAk",
+          "fullName": "Vilius Keserauskas",
+          "flag": "lt",
+          "role": "Loan",
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": "g2 ares"
+        }
+      ]
+    },
+    "nv": {
+      "key": "nv",
+      "code": "nv",
+      "name": "ENVY",
+      "page": "ENVY",
+      "region": "eu",
+      "location": "United States",
+      "location2": "France",
+      "created": "2007-11-19",
+      "coaches": [
+        "wasiNk",
+        "AlexTopGoal"
+      ],
+      "twitter": "https://x.com/Envy",
+      "website": {
+        "url": "https://envy.gg",
+        "label": "https://envy.gg"
+      },
+      "image": "ENVY 2025 full lightmode.png",
+      "logoPath": "data/logos/nv.png",
+      "squad": [
+        {
+          "id": "Lucky",
+          "fullName": "Lucas Chastang",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Maka",
+          "fullName": "Bryan Canda",
+          "flag": "fr",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Graviti",
+          "fullName": "Filip Branković",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "misutaaa",
+          "fullName": "Kévin Rabier",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Kursy",
+          "fullName": "Jeremy Gast",
+          "flag": "fr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "eyeballers": {
+      "key": "eyeballers",
+      "code": "eyeballers",
+      "name": "EYEBALLERS",
+      "page": "EYEBALLERS",
+      "region": "Europe",
+      "location": "Sweden",
+      "location2": "",
+      "created": "2022-06-09",
+      "coaches": [
+        "pita"
+      ],
+      "twitter": "https://x.com/EYEBALLERS",
+      "website": {
+        "url": "https://www.eyeballers.net",
+        "label": "https://www.eyeballers.net"
+      },
+      "image": "EYEBALLERS 2023 full allmode.png",
+      "logoPath": "data/logos/eyeballers.png",
+      "squad": [
+        {
+          "id": "JW",
+          "fullName": "Jesper Wecksell",
+          "flag": "se",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Ro1f",
+          "fullName": "Kalle Johansson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "maxster",
+          "fullName": "Max Jansson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "KRIMZ",
+          "fullName": "Freddy Johansson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "fnc": {
+      "key": "fnc",
+      "code": "fnc",
+      "name": "Fnatic",
+      "page": "Fnatic",
+      "region": "eu",
+      "location": "United Kingdom",
+      "location2": "Ukraine",
+      "created": "2004-07-23",
+      "coaches": [
+        "Independent"
+      ],
+      "twitter": "https://x.com/FNATICCS2",
+      "website": {
+        "url": "https://fnatic.com",
+        "label": "https://fnatic.com"
+      },
+      "image": "Fnatic 2020 full lightmode.png",
+      "logoPath": "data/logos/fnc.png",
+      "squad": [
+        {
+          "id": "fear",
+          "fullName": "Rodion Smyk",
+          "flag": "ua",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "jambo",
+          "fullName": "Dmytro Semera",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "jackasmo",
+          "fullName": "Mykyta Skyba",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "cairne",
+          "fullName": "Artem Mushynskyi",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "mazay",
+          "fullName": "Volodymyr Iorhachov",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "gl": {
+      "key": "gl",
+      "code": "gl",
+      "name": "GamerLegion",
+      "page": "GamerLegion",
+      "region": "eu",
+      "location": "Germany",
+      "location2": "Europe",
+      "created": "2017-04-13",
+      "coaches": [
+        "imd",
+        "Grashog"
+      ],
+      "twitter": "https://x.com/GamerLegion",
+      "website": {
+        "url": "https://gamerlegion.gg",
+        "label": "https://gamerlegion.gg"
+      },
+      "image": "GamerLegion 2026 allmode.png",
+      "logoPath": "data/logos/gl.png",
+      "squad": [
+        {
+          "id": "Tauson",
+          "fullName": "Sebastian Lindelof",
+          "flag": "dk",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "REZ",
+          "fullName": "Fredrik Sterner",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "hypex",
+          "fullName": "Milan Polowiec",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "FL4MUS",
+          "fullName": "Timur Maryev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "shalfey",
+          "fullName": "Aleksandr Marenov",
+          "flag": "ru",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "iberian soul": {
+      "key": "iberian soul",
+      "code": "iberian soul",
+      "name": "Iberian Soul",
+      "page": "Iberian_Soul",
+      "region": "Europe",
+      "location": "Spain",
+      "location2": "",
+      "created": "2025-01-10",
+      "coaches": [
+        "djL",
+        "repk3ys"
+      ],
+      "twitter": "https://x.com/IberianSoul",
+      "website": null,
+      "image": "Iberian Soul allmode.png",
+      "logoPath": "data/logos/iberian-soul.png",
+      "squad": [
+        {
+          "id": "mopoz",
+          "fullName": "Alejandro Fernández",
+          "flag": "es",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "dav1g",
+          "fullName": "David Granado",
+          "flag": "es",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "sausol",
+          "fullName": "Pere Solsona",
+          "flag": "es",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "alex",
+          "fullName": "Alejandro Masanet",
+          "flag": "es",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "ic": {
+      "key": "ic",
+      "code": "ic",
+      "name": "IC Esports",
+      "page": "IC_Esports",
+      "region": "eu",
+      "location": "United Kingdom",
+      "location2": "Ukraine",
+      "created": "2025-01-17",
+      "coaches": [
+        "stikle-"
+      ],
+      "twitter": "https://x.com/InCircleEsports",
+      "website": {
+        "url": "https://www.innercircle.gg/",
+        "label": "https://www.innercircle.gg/"
+      },
+      "image": "Inner Circle 2025 allmode.png",
+      "logoPath": "data/logos/ic.png",
+      "squad": [
+        {
+          "id": "Dawy",
+          "fullName": "Davyd Bibik",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "zeRRoFIX",
+          "fullName": "Eduard Petrovskyi",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "cptkurtka023",
+          "fullName": "Arsenyi Derevynskyi",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "headtr1ck",
+          "fullName": "Danyyl Valitov",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "metizport": {
+      "key": "metizport",
+      "code": "metizport",
+      "name": "Metizport",
+      "page": "Metizport",
+      "region": "Europe",
+      "location": "Estonia",
+      "location2": "Europe",
+      "created": "2018-11-27",
+      "coaches": [
+        "vinS",
+        "POP0V"
+      ],
+      "twitter": "https://x.com/MetizportCS",
+      "website": {
+        "url": "https://www.metizport.com",
+        "label": "https://www.metizport.com"
+      },
+      "image": "Metizport 2025 allmode.png",
+      "logoPath": "data/logos/metizport.png",
+      "squad": [
+        {
+          "id": "Plopski",
+          "fullName": "Nicolas Gonzalez",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "MaiL09",
+          "fullName": "Liam Tügel",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "forsyy",
+          "fullName": "David Bílý",
+          "flag": "cz",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "stanislaw",
+          "fullName": "Peter Jarguz",
+          "flag": "ca",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "F1KU",
+          "fullName": "Maciej Miklas",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "nexus": {
+      "key": "nexus",
+      "code": "nexus",
+      "name": "Nexus Gaming",
+      "page": "Nexus_Gaming",
+      "region": "Europe",
+      "location": "Romania",
+      "location2": "",
+      "created": "2015-05-23",
+      "coaches": [
+        "H4rder"
+      ],
+      "twitter": "https://x.com/NexusGamingRo",
+      "website": {
+        "url": "https://nexus-media.ro/",
+        "label": "https://nexus-media.ro/"
+      },
+      "image": "Nexus Gaming 2020 allmode.png",
+      "logoPath": "data/logos/nexus.png",
+      "squad": [
+        {
+          "id": "s0und",
+          "fullName": "Alexandru Ștefan",
+          "flag": "ro",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "fNk",
+          "fullName": "Mihai Costache",
+          "flag": "ro",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Nexius",
+          "fullName": "Bram Campana",
+          "flag": "be",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "shield",
+          "fullName": "Roberts Tipsis",
+          "flag": "lv",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "HOLY",
+          "fullName": "Radu Vrânceanu",
+          "flag": "ro",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "pure": {
+      "key": "pure",
+      "code": "pure",
+      "name": "PURE",
+      "page": "PURE",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "sangal": {
+      "key": "sangal",
+      "code": "sangal",
+      "name": "Sangal Esports",
+      "page": "Sangal_Esports",
+      "region": "Europe",
+      "location": "Netherlands",
+      "location2": "Turkey",
+      "created": "2017-06-13",
+      "coaches": [
+        "Jumpy",
+        "TuGuX"
+      ],
+      "twitter": "https://x.com/sangalgg",
+      "website": {
+        "url": "https://sangal.gg/",
+        "label": "https://sangal.gg/"
+      },
+      "image": "Sangal Esports 2020 allmode.png",
+      "logoPath": "data/logos/sangal.png",
+      "squad": [
+        {
+          "id": "R4DYX",
+          "fullName": "Selman Ozan",
+          "flag": "tr",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Joey",
+          "fullName": "Yeray Perez",
+          "flag": "es",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "puuha",
+          "fullName": "Luka Eklund",
+          "flag": "fi",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "adamS",
+          "fullName": "Adam Marian",
+          "flag": "ro",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "bnox",
+          "fullName": "Bartosz Niebisz",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "saw": {
+      "key": "saw",
+      "code": "saw",
+      "name": "SAW",
+      "page": "SAW",
+      "region": "eu",
+      "location": "Portugal",
+      "location2": "",
+      "created": "2020-01-01",
+      "coaches": [],
+      "twitter": "https://x.com/sawggofficial",
+      "website": {
+        "url": "https://saw.gg/",
+        "label": "https://saw.gg/"
+      },
+      "image": "SAW 2023 full lightmode.png",
+      "logoPath": "data/logos/saw.png",
+      "squad": [
+        {
+          "id": "ewjerkz",
+          "fullName": "Michel Magalhães",
+          "flag": "pt",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "MUTiRiS",
+          "fullName": "Christopher Fernandes",
+          "flag": "pt",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "krazy",
+          "fullName": "Adones Nobre",
+          "flag": "pt",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "story",
+          "fullName": "João Vieira",
+          "flag": "pt",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Jayy2s",
+          "fullName": "Gonçalo Machado",
+          "flag": "pt",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:nicetry": {
+      "key": "page:nicetry",
+      "code": null,
+      "name": "Nice Try",
+      "page": "Nice_Try",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "page:phantomesports": {
+      "key": "page:phantomesports",
+      "code": null,
+      "name": "Phantom Esports",
+      "page": "Phantom_Esports",
+      "region": "eu",
+      "location": "Poland",
+      "location2": "",
+      "created": "2025-01-20",
+      "coaches": [
+        "NBK-",
+        "bubble"
+      ],
+      "twitter": "https://x.com/phnt_esports",
+      "website": {
+        "url": "https://phantomesports.com/",
+        "label": "https://phantomesports.com/"
+      },
+      "image": "Phantom Esports full lightmode.png",
+      "logoPath": "data/logos/phantomesports.png",
+      "squad": [
+        {
+          "id": "Kylar",
+          "fullName": "Kacper Walukiewicz",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "KEi",
+          "fullName": "Kamil Pietkun",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "TMB",
+          "fullName": "Thomas Bundsbæk",
+          "flag": "dk",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "nicoodoz",
+          "fullName": "Nico Tamjidi",
+          "flag": "dk",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Kunai",
+          "fullName": "Jakub Gieremek",
+          "flag": "pl",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:astralesports": {
+      "key": "page:astralesports",
+      "code": null,
+      "name": "ASTRAL Esports",
+      "page": "ASTRAL_Esports",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "page:exrustec": {
+      "key": "page:exrustec",
+      "code": null,
+      "name": "ex-RUSTEC",
+      "page": "ex-RUSTEC",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "page:johnnyspeeds": {
+      "key": "page:johnnyspeeds",
+      "code": null,
+      "name": "Johnny Speeds",
+      "page": "Johnny_Speeds",
+      "region": "Europe",
+      "location": "Sweden",
+      "location2": "",
+      "created": "2024-02-16",
+      "coaches": [
+        "Hype"
+      ],
+      "twitter": "https://x.com/JohnnySpeedsCS",
+      "website": {
+        "url": "https://johnnyspeeds.se/",
+        "label": "https://johnnyspeeds.se/"
+      },
+      "image": null,
+      "logoPath": null,
+      "squad": [
+        {
+          "id": "draken",
+          "fullName": "William Sundin",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "hampus",
+          "fullName": "Hampus Poser",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "bsover",
+          "fullName": "Oliwer Ekbäck",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Svedjehed",
+          "fullName": "Leo Svedjehed",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "dex",
+          "fullName": "Sebastian Samuelsson",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
+    "page:basementboys": {
+      "key": "page:basementboys",
+      "code": null,
+      "name": "BASEMENT BOYS",
+      "page": "BASEMENT_BOYS",
+      "region": "Europe",
+      "location": "Ukraine",
+      "location2": "",
+      "created": "2024-12-15",
+      "coaches": [],
+      "twitter": "https://x.com/BasementBoysCS2",
+      "website": {
+        "url": "https://tbboys.com/",
+        "label": "https://tbboys.com/"
+      },
+      "image": "BASEMENT BOYS lightmode.png",
+      "logoPath": "data/logos/basementboys.png",
+      "squad": [
+        {
+          "id": "Tr0ublE",
+          "fullName": "Egor Bulavin",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "OWNER",
+          "fullName": "Mykhailo Lymar",
+          "flag": "ua",
+          "role": "IGL",
+          "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "maggent",
+          "fullName": "Denis Kapinus",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "kr1vda",
+          "fullName": "Bohdan Kryvda",
+          "flag": "ua",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "kAlash",
+          "fullName": "Altair Asqarov",
+          "flag": "kz",
           "role": null,
           "igl": false,
           "status": null,

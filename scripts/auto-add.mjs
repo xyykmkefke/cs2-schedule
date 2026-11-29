@@ -1,0 +1,191 @@
+/**
+ * 自动发现并登记新赛事。
+ *
+ * 流程：Portal:Tournaments → 过滤近期 S/A/B 级赛事 → 列出赛事子页作为阶段
+ * → 追加到 config/tournaments.json。默认只预览，加 --apply 才写入。
+ *
+ * 用法：node scripts/auto-add.mjs [--apply] [--days=30] [--max=4] [--tiers=S,A,B]
+ */
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { LiquipediaClient } from './liquipedia.mjs';
+import { parsePortal } from './discover.mjs';
+import { extractMatches } from './parse.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CONFIG_PATH = path.join(ROOT, 'config', 'tournaments.json');
+const DAY = 86400000;
+
+const STAGE_INCLUDE = /(stage|group|swiss|playoff|play-off|bracket|knockout|main event|finals|play-?in|regular season|contenders)/i;
+const STAGE_EXCLUDE = /(qualifier|open|closed|showmatch|women|female|academy|participants|statistics|results|overview|talent|broadcast|format|prize|vrs|ranking|team|roster)/i;
+const EVENT_EXCLUDE = /(qualifier|open|closed|showmatch|women|female|academy)/i;
+
+function argValue(name, fallback) {
+  const prefix = `--${name}=`;
+  const found = process.argv.find((arg) => arg.startsWith(prefix));
+  return found ? found.slice(prefix.length) : fallback;
+}
+
+export function slugify(text) {
+  return String(text ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** "PGL/2026/Singapore/Stage 1" → "Stage 1" */
+export function stageName(page, eventPage) {
+  return String(page).slice(String(eventPage).length + 1).replace(/_/g, ' ').trim();
+}
+
+function stageRank(name) {
+  if (/play-?in/i.test(name)) return 0;
+  if (/group|swiss|regular season/i.test(name)) return 10;
+  const numeric = name.match(/stage\s*(\d+)/i);
+  if (numeric) return 100 + Number(numeric[1]);
+  if (/playoff|play-off|bracket|knockout|final/i.test(name)) return 900;
+  return 500;
+}
+
+/** 从子页列表里挑出阶段页，并给出去重排序后的配置项。 */
+export function pickStagePages(eventPage, subpages) {
+  return subpages
+    .filter((page) => page.startsWith(`${eventPage}/`))
+    .map((page) => ({ page, name: stageName(page, eventPage) }))
+    .filter((stage) => STAGE_INCLUDE.test(stage.name) && !STAGE_EXCLUDE.test(stage.name))
+    .sort((a, b) => stageRank(a.name) - stageRank(b.name) || a.page.localeCompare(b.page));
+}
+
+/** 过滤 Portal 行，保留近期可登记的新赛事。 */
+export function selectCandidates(rows, {
+  now = Date.now(),
+  days = 30,
+  max = 4,
+  tiers = ['S', 'A', 'B'],
+  registered = [],
+} = {}) {
+  const tierSet = new Set(tiers);
+  const registeredPages = registered.filter(Boolean);
+  const minutes = now - DAY;
+  const deadline = now + days * DAY;
+  return rows
+    .filter((row) => tierSet.has(row.tier))
+    .filter((row) => row.range && row.range.end >= minutes && row.range.start <= deadline)
+    .filter((row) => !EVENT_EXCLUDE.test(row.name))
+    .filter((row) => !registeredPages.some((page) => (
+      row.page === page || row.page.startsWith(`${page}/`) || page.startsWith(`${row.page}/`)
+    )))
+    .sort((a, b) => (a.range?.start ?? Infinity) - (b.range?.start ?? Infinity))
+    .slice(0, max);
+}
+
+/** 生成配置对象；id 冲突时追加序号。 */
+export function buildTournament(candidate, stages, existingIds = new Set()) {
+  const base = slugify(candidate.name) || slugify(candidate.page) || 'tournament';
+  let id = base;
+  let index = 2;
+  while (existingIds.has(id)) {
+    id = `${base}-${index}`;
+    index += 1;
+  }
+  return {
+    id,
+    name: candidate.name,
+    eventPage: candidate.page,
+    tier: candidate.tier,
+    auto: true,
+    stages,
+  };
+}
+
+/** 自动登记的赛事在结束后保留 14 天，之后从配置移除，避免无限增长。 */
+export function pruneAutoTournaments(tournaments, schedule, now) {
+  const cutoff = new Date(now - 14 * DAY).toISOString().slice(0, 10);
+  return tournaments.filter((item) => {
+    if (!item.auto) return true;
+    const summary = schedule?.tournaments?.find((entry) => entry.id === item.id);
+    return !(summary?.endDate && summary.endDate < cutoff);
+  });
+}
+
+async function main() {
+  const apply = process.argv.includes('--apply');
+  const days = Number(argValue('days', 30));
+  const max = Number(argValue('max', 4));
+  const tiers = argValue('tiers', 'S,A,B').split(',').map((tier) => tier.trim().toUpperCase()).filter(Boolean);
+
+  const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
+  const schedule = await fs.readFile(path.join(ROOT, 'data', 'schedule.json'), 'utf8')
+    .then((text) => JSON.parse(text))
+    .catch(() => null);
+  const before = config.tournaments ?? [];
+  const existing = pruneAutoTournaments(before, schedule, Date.now());
+  const pruned = existing.length !== before.length;
+  if (pruned) {
+    console.log(`移除 ${before.length - existing.length} 个已结束超过 14 天的自动赛事。`);
+  }
+  const registered = existing.map((item) => item.eventPage);
+  const ids = new Set(existing.map((item) => item.id));
+
+  const client = new LiquipediaClient();
+  const rows = parsePortal(await client.parsePage('Portal:Tournaments'));
+  const candidates = selectCandidates(rows, { days, max, tiers, registered });
+
+  if (candidates.length === 0) {
+    console.log(`没有需要新增的赛事（${tiers.join('/')} 级，未来 ${days} 天）。`);
+    if (apply && pruned) await writeConfig(config, existing);
+    return;
+  }
+
+  const added = [];
+  for (const candidate of candidates) {
+    const subpages = await client.listSubpages(candidate.page);
+    let stages = pickStagePages(candidate.page, subpages);
+    if (stages.length === 0) {
+      // 单页赛事：只有赛事页本身含 Matchlist 时才作为「Main Event」阶段。
+      const texts = await client.getWikitexts([candidate.page]);
+      const text = texts.get(candidate.page) ?? texts.get(candidate.page.replace(/ /g, '_')) ?? '';
+      if (extractMatches(text).length > 0) {
+        stages = [{ page: candidate.page, name: 'Main Event' }];
+      }
+    }
+    if (stages.length === 0) {
+      console.log(`跳过 ${candidate.name}：未找到阶段子页。`);
+      continue;
+    }
+    const tournament = buildTournament(candidate, stages, ids);
+    ids.add(tournament.id);
+    added.push(tournament);
+    console.log(`新增 ${tournament.name}（${tournament.tier} 级）：${stages.map((stage) => stage.name).join('、')}`);
+  }
+
+  if (added.length === 0) {
+    console.log('没有可登记的新赛事。');
+    if (apply && pruned) await writeConfig(config, existing);
+    return;
+  }
+  if (!apply) {
+    console.log('预览模式，未写入配置；加 --apply 执行写入。');
+    console.log(JSON.stringify(added, null, 2));
+    return;
+  }
+
+  await writeConfig(config, [...existing, ...added]);
+  console.log(`已写入 config/tournaments.json，共新增 ${added.length} 个赛事。`);
+}
+
+async function writeConfig(config, tournaments) {
+  config.tournaments = tournaments;
+  const tmp = `${CONFIG_PATH}.tmp`;
+  await fs.writeFile(tmp, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
+  await fs.rename(tmp, CONFIG_PATH);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(`自动登记失败：${error.message}`);
+    process.exitCode = 1;
+  });
+}

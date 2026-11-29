@@ -1,6 +1,6 @@
 {
   "name": "cs2-schedule",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "description": "Counter-Strike 2 赛事赛程与比分 PWA，数据来自 Liquipedia",
@@ -11,6 +11,7 @@
     "fetch": "node scripts/fetch.mjs",
     "fetch:dry": "node scripts/fetch.mjs --dry-run",
     "discover": "node scripts/discover.mjs",
+    "auto-add": "node scripts/auto-add.mjs",
     "test": "node --test",
     "preview": "node scripts/serve.mjs"
   }
