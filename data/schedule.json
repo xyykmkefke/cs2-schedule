@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:17:51.161Z",
+  "generatedAt": "2026-11-29T08:16:32.135Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,10 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 9,
-    "live": 2,
-    "finished": 49,
-    "unknown": 8
+    "upcoming": 5,
+    "finished": 53,
+    "unknown": 10
   },
   "tournaments": [
     {
@@ -3182,7 +3181,7 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-11-29T08:00:00.000Z",
       "dateRaw": "November 29, 2026 - 16:00 {{Abbr/SGT}}",
       "timezone": {
@@ -3256,7 +3255,7 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "live",
+      "status": "finished",
       "startUtc": "2026-11-29T06:00:00.000Z",
       "dateRaw": "November 29, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -3265,15 +3264,15 @@
         "certain": true
       },
       "bestOf": 1,
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "team1": {
         "code": "nip",
         "name": "Ninjas in Pyjamas",
         "page": "Ninjas_in_Pyjamas",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "mibr",
@@ -3284,15 +3283,15 @@
       "maps": [
         {
           "name": "Nuke",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
           "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 3
           },
           "overtime": []
         }
@@ -3308,7 +3307,7 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "live",
+      "status": "finished",
       "startUtc": "2026-11-29T06:00:00.000Z",
       "dateRaw": "November 29, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -3318,8 +3317,8 @@
       },
       "bestOf": 1,
       "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score2": 1,
+      "winner": 1,
       "walkover": false,
       "team1": {
         "code": "100t",
@@ -3331,20 +3330,20 @@
         "code": "nemiga",
         "name": "Nemiga Gaming",
         "page": "Nemiga_Gaming",
-        "score": 0
+        "score": 1
       },
       "maps": [
         {
           "name": "Nuke",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
+          "score1": 11,
+          "score2": 13,
+          "finished": true,
           "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 4,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 8
           },
           "overtime": []
         }
@@ -3360,24 +3359,24 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "upcoming",
-      "startUtc": "2026-11-29T07:00:00.000Z",
-      "dateRaw": "November 29, 2026 - 15:00 {{Abbr/SGT}}",
+      "status": "finished",
+      "startUtc": "2026-11-29T07:10:00.000Z",
+      "dateRaw": "November 29, 2026 - 15:10 {{Abbr/SGT}}",
       "timezone": {
         "abbr": "SGT",
         "offsetHours": 8,
         "certain": true
       },
       "bestOf": 1,
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "team1": {
         "code": "navi",
         "name": "Natus Vincere",
         "page": "Natus_Vincere",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "tl",
@@ -3385,7 +3384,22 @@
         "page": "Team_Liquid",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Mirage",
+          "score1": 13,
+          "score2": 2,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 0
+          },
+          "overtime": []
+        }
+      ],
       "hltv": "2400600",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
@@ -3397,24 +3411,24 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "upcoming",
-      "startUtc": "2026-11-29T07:00:00.000Z",
-      "dateRaw": "November 29, 2026 - 15:00 {{Abbr/SGT}}",
+      "status": "finished",
+      "startUtc": "2026-11-29T07:10:00.000Z",
+      "dateRaw": "November 29, 2026 - 15:10 {{Abbr/SGT}}",
       "timezone": {
         "abbr": "SGT",
         "offsetHours": 8,
         "certain": true
       },
       "bestOf": 1,
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "team1": {
         "code": "mongolz",
         "name": "The MongolZ",
         "page": "The_MongolZ",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "fq",
@@ -3422,7 +3436,22 @@
         "page": "FlyQuest",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Inferno",
+          "score1": 13,
+          "score2": 8,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 5
+          },
+          "overtime": []
+        }
+      ],
       "hltv": "2400601",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
@@ -3434,7 +3463,7 @@
       "stage": "Stage 2",
       "round": 3,
       "tier": "S",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-11-29T08:00:00.000Z",
       "dateRaw": "November 29, 2026 - 16:00 {{Abbr/SGT}}",
       "timezone": {

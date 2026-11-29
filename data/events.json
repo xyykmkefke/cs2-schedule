@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:17:51.161Z",
+  "generatedAt": "2026-11-29T08:16:32.135Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2885,24 +2885,6 @@
             "provisional": true,
             "rows": [
               {
-                "code": "fut",
-                "wins": 2,
-                "losses": 0,
-                "mapWins": 2,
-                "mapLosses": 0,
-                "played": 2,
-                "opponents": [
-                  "fq",
-                  "100t"
-                ],
-                "buchholz": 2,
-                "mapDiff": 2,
-                "status": "待定",
-                "rank": 1,
-                "name": "FUT Esports",
-                "page": "FUT_Esports"
-              },
-              {
                 "code": "g2",
                 "wins": 2,
                 "losses": 0,
@@ -2913,10 +2895,10 @@
                   "tl",
                   "nip"
                 ],
-                "buchholz": 2,
+                "buchholz": 3,
                 "mapDiff": 2,
                 "status": "待定",
-                "rank": 2,
+                "rank": 1,
                 "name": "G2 Esports",
                 "page": "G2_Esports"
               },
@@ -2931,10 +2913,10 @@
                   "ef",
                   "mongolz"
                 ],
-                "buchholz": 1,
+                "buchholz": 2,
                 "mapDiff": 2,
                 "status": "待定",
-                "rank": 3,
+                "rank": 2,
                 "name": "1w Team",
                 "page": "1w_Team"
               },
@@ -2949,156 +2931,200 @@
                   "imp",
                   "navi"
                 ],
-                "buchholz": 1,
+                "buchholz": 2,
                 "mapDiff": 2,
                 "status": "待定",
-                "rank": 4,
+                "rank": 3,
                 "name": "Astralis",
                 "page": "Astralis"
               },
               {
-                "code": "100t",
-                "wins": 1,
-                "losses": 1,
-                "mapWins": 1,
-                "mapLosses": 1,
+                "code": "fut",
+                "wins": 2,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
                 "played": 2,
                 "opponents": [
-                  "mibr",
-                  "fut"
+                  "fq",
+                  "100t"
                 ],
-                "buchholz": 3,
-                "mapDiff": 0,
+                "buchholz": 2,
+                "mapDiff": 2,
                 "status": "待定",
-                "rank": 5,
-                "name": "100 Thieves",
-                "page": "100_Thieves"
+                "rank": 4,
+                "name": "FUT Esports",
+                "page": "FUT_Esports"
               },
               {
                 "code": "nip",
-                "wins": 1,
+                "wins": 2,
                 "losses": 1,
-                "mapWins": 1,
+                "mapWins": 2,
                 "mapLosses": 1,
-                "played": 2,
+                "played": 3,
                 "opponents": [
                   "nemiga",
-                  "g2"
+                  "g2",
+                  "mibr"
                 ],
-                "buchholz": 3,
-                "mapDiff": 0,
+                "buchholz": 5,
+                "mapDiff": 1,
                 "status": "待定",
-                "rank": 6,
+                "rank": 5,
                 "name": "Ninjas in Pyjamas",
                 "page": "Ninjas_in_Pyjamas"
               },
               {
-                "code": "fq",
-                "wins": 1,
-                "losses": 1,
-                "mapWins": 1,
-                "mapLosses": 1,
-                "played": 2,
-                "opponents": [
-                  "fut",
-                  "pvision"
-                ],
-                "buchholz": 2,
-                "mapDiff": 0,
-                "status": "待定",
-                "rank": 7,
-                "name": "FlyQuest",
-                "page": "FlyQuest"
-              },
-              {
                 "code": "mongolz",
-                "wins": 1,
+                "wins": 2,
                 "losses": 1,
-                "mapWins": 1,
+                "mapWins": 2,
                 "mapLosses": 1,
-                "played": 2,
+                "played": 3,
                 "opponents": [
                   "lvg",
-                  "1w"
+                  "1w",
+                  "fq"
                 ],
-                "buchholz": 2,
-                "mapDiff": 0,
+                "buchholz": 3,
+                "mapDiff": 1,
                 "status": "待定",
-                "rank": 8,
+                "rank": 6,
                 "name": "The MongolZ",
                 "page": "The_MongolZ"
               },
               {
                 "code": "navi",
-                "wins": 1,
+                "wins": 2,
                 "losses": 1,
-                "mapWins": 1,
+                "mapWins": 2,
                 "mapLosses": 1,
-                "played": 2,
+                "played": 3,
                 "opponents": [
                   "pvision",
-                  "astralis"
+                  "astralis",
+                  "tl"
                 ],
-                "buchholz": 2,
-                "mapDiff": 0,
+                "buchholz": 3,
+                "mapDiff": 1,
                 "status": "待定",
-                "rank": 9,
+                "rank": 7,
                 "name": "Natus Vincere",
                 "page": "Natus_Vincere"
               },
               {
-                "code": "tl",
-                "wins": 1,
+                "code": "nemiga",
+                "wins": 2,
                 "losses": 1,
-                "mapWins": 1,
+                "mapWins": 2,
                 "mapLosses": 1,
-                "played": 2,
+                "played": 3,
                 "opponents": [
-                  "g2",
-                  "ef"
+                  "nip",
+                  "lvg",
+                  "100t"
                 ],
-                "buchholz": 2,
-                "mapDiff": 0,
+                "buchholz": 3,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 8,
+                "name": "Nemiga Gaming",
+                "page": "Nemiga_Gaming"
+              },
+              {
+                "code": "100t",
+                "wins": 1,
+                "losses": 2,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 3,
+                "opponents": [
+                  "mibr",
+                  "fut",
+                  "nemiga"
+                ],
+                "buchholz": 5,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 9,
+                "name": "100 Thieves",
+                "page": "100_Thieves"
+              },
+              {
+                "code": "fq",
+                "wins": 1,
+                "losses": 2,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 3,
+                "opponents": [
+                  "fut",
+                  "pvision",
+                  "mongolz"
+                ],
+                "buchholz": 4,
+                "mapDiff": -1,
                 "status": "待定",
                 "rank": 10,
+                "name": "FlyQuest",
+                "page": "FlyQuest"
+              },
+              {
+                "code": "tl",
+                "wins": 1,
+                "losses": 2,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 3,
+                "opponents": [
+                  "g2",
+                  "ef",
+                  "navi"
+                ],
+                "buchholz": 4,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 11,
                 "name": "Team Liquid",
                 "page": "Team_Liquid"
               },
               {
                 "code": "mibr",
                 "wins": 1,
-                "losses": 1,
+                "losses": 2,
                 "mapWins": 1,
-                "mapLosses": 1,
-                "played": 2,
+                "mapLosses": 2,
+                "played": 3,
                 "opponents": [
                   "100t",
-                  "imp"
+                  "imp",
+                  "nip"
                 ],
-                "buchholz": 1,
-                "mapDiff": 0,
+                "buchholz": 3,
+                "mapDiff": -1,
                 "status": "待定",
-                "rank": 11,
+                "rank": 12,
                 "name": "MIBR",
                 "page": "MIBR"
               },
               {
-                "code": "nemiga",
-                "wins": 1,
-                "losses": 1,
-                "mapWins": 1,
-                "mapLosses": 1,
+                "code": "lvg",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 0,
+                "mapLosses": 2,
                 "played": 2,
                 "opponents": [
-                  "nip",
-                  "lvg"
+                  "mongolz",
+                  "nemiga"
                 ],
-                "buchholz": 1,
-                "mapDiff": 0,
+                "buchholz": 4,
+                "mapDiff": -2,
                 "status": "待定",
-                "rank": 12,
-                "name": "Nemiga Gaming",
-                "page": "Nemiga_Gaming"
+                "rank": 13,
+                "name": "Lynn Vision Gaming",
+                "page": "Lynn_Vision_Gaming"
               },
               {
                 "code": "ef",
@@ -3114,7 +3140,7 @@
                 "buchholz": 3,
                 "mapDiff": -2,
                 "status": "待定",
-                "rank": 13,
+                "rank": 14,
                 "name": "Eternal Fire",
                 "page": "Eternal_Fire"
               },
@@ -3132,27 +3158,9 @@
                 "buchholz": 3,
                 "mapDiff": -2,
                 "status": "待定",
-                "rank": 14,
+                "rank": 15,
                 "name": "Imperial Esports",
                 "page": "Imperial_Esports"
-              },
-              {
-                "code": "lvg",
-                "wins": 0,
-                "losses": 2,
-                "mapWins": 0,
-                "mapLosses": 2,
-                "played": 2,
-                "opponents": [
-                  "mongolz",
-                  "nemiga"
-                ],
-                "buchholz": 2,
-                "mapDiff": -2,
-                "status": "待定",
-                "rank": 15,
-                "name": "Lynn Vision Gaming",
-                "page": "Lynn_Vision_Gaming"
               },
               {
                 "code": "pvision",
@@ -3165,7 +3173,7 @@
                   "navi",
                   "fq"
                 ],
-                "buchholz": 2,
+                "buchholz": 3,
                 "mapDiff": -2,
                 "status": "待定",
                 "rank": 16,
