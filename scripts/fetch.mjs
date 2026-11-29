@@ -287,7 +287,7 @@ async function main() {
     }
   }
 
-  const counts = { upcoming: 0, live: 0, finished: 0, unknown: 0 };
+  const counts = { upcoming: 0, finished: 0, unknown: 0 };
   for (const match of matches) counts[match.status] = (counts[match.status] ?? 0) + 1;
 
   const tournamentSummaries = records.map((record) => ({
@@ -486,7 +486,7 @@ async function main() {
   ]);
 
   console.log(`已写入 data/schedule.json、data/events.json、data/teams.json`);
-  console.log(`比赛 ${matches.length} 场：进行中 ${counts.live}，即将开始 ${counts.upcoming}，已结束 ${counts.finished}，状态未知 ${counts.unknown}`);
+  console.log(`比赛 ${matches.length} 场：即将开始 ${counts.upcoming}，已结束 ${counts.finished}，状态未知 ${counts.unknown}`);
   if (missingPages.size) console.warn(`未找到页面：${[...missingPages].join('、')}`);
   const unresolved = [...allCodes].filter((code) => !PLACEHOLDER_CODES.has(code) && !names.has(code));
   if (unresolved.length) console.warn(`部分队伍名未解析：${unresolved.join('、')}`);

@@ -313,14 +313,14 @@ export function extractMatches(wikitext) {
   return out;
 }
 
-/** 用当前时间推断比赛状态。 */
+/**
+ * 用当前时间推断比赛状态。
+ * 没有真实直播数据，不推断「进行中」：已过开赛时间但还没有结果的比赛记为未知。
+ */
 export function inferStatus(match, nowMs) {
   if (match.finished) return 'finished';
   if (match.date.startUtc == null) return 'unknown';
-  const start = match.date.startUtc;
-  if (nowMs >= start && nowMs <= start + 5 * 3600 * 1000) return 'live';
-  if (nowMs > start + 5 * 3600 * 1000) return 'unknown';
-  return 'upcoming';
+  return nowMs >= match.date.startUtc ? 'unknown' : 'upcoming';
 }
 
 /** 校验生成的数据集，失败抛出错误（用于「门禁失败不写产物」）。 */

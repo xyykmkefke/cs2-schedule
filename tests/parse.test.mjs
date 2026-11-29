@@ -111,10 +111,10 @@ test('extractMatches 从 Matchlist 中提取全部比赛并带上分区', () => 
   assert.equal(matches[1].score1, 0);
 });
 
-test('inferStatus 区分已结束、进行中、即将开始与未知', () => {
+test('inferStatus 区分已结束、即将开始与未知', () => {
   const base = { finished: false, date: { startUtc: Date.parse('2026-11-29T08:00:00Z') } };
   assert.equal(inferStatus({ finished: true, date: { startUtc: 0 } }, Date.now()), 'finished');
-  assert.equal(inferStatus(base, Date.parse('2026-11-29T09:00:00Z')), 'live');
+  assert.equal(inferStatus(base, Date.parse('2026-11-29T09:00:00Z')), 'unknown');
   assert.equal(inferStatus(base, Date.parse('2026-11-29T07:00:00Z')), 'upcoming');
   assert.equal(inferStatus(base, Date.parse('2026-11-29T20:00:00Z')), 'unknown');
   assert.equal(inferStatus({ finished: false, date: { startUtc: null } }, Date.now()), 'unknown');

@@ -198,10 +198,9 @@ function sourceTime(match) {
 
 function statusBadge(match) {
   const map = {
-    live: ['live', '进行中'],
     upcoming: ['upcoming', '即将开始'],
     finished: ['finished', '已结束'],
-    unknown: ['unknown', '时间待定'],
+    unknown: ['unknown', '待定'],
   };
   const [cls, text] = map[match.status] ?? map.unknown;
   return `<span class="badge ${cls}">${text}</span>`;
@@ -253,7 +252,7 @@ function matchCard(match) {
   const walkover = match.walkover ? '<span class="badge walkover">弃权</span>' : '';
 
   return `
-    <article class="match-card${fav ? ' is-fav' : ''}${match.status === 'live' ? ' is-live' : ''}">
+    <article class="match-card${fav ? ' is-fav' : ''}">
       <div class="card-head">
         <div class="card-time">${time}</div>
         <span class="badge-group">${walkover}${statusBadge(match)}</span>
@@ -284,7 +283,7 @@ function matchesFilter(match) {
 }
 
 function sortMatches(matches) {
-  const rank = { live: 0, upcoming: 1, unknown: 2, finished: 3 };
+  const rank = { upcoming: 0, unknown: 1, finished: 2 };
   return [...matches].sort((a, b) => {
     if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
     if (a.status === 'finished') {
@@ -298,7 +297,7 @@ function sortMatches(matches) {
 }
 
 function updateStatusTabs(matches) {
-  const counts = { all: matches.length, live: 0, upcoming: 0, finished: 0, unknown: 0 };
+  const counts = { all: matches.length, upcoming: 0, finished: 0, unknown: 0 };
   for (const match of matches) counts[match.status] = (counts[match.status] ?? 0) + 1;
   document.querySelectorAll('.status-tab').forEach((tab) => {
     const key = tab.dataset.status;
@@ -330,7 +329,7 @@ function groupMatches(matches) {
     if (aFuture !== bFuture) return aFuture ? -1 : 1;
     return aFuture ? a.key.localeCompare(b.key) : b.key.localeCompare(a.key);
   });
-  const rank = { live: 0, upcoming: 1, unknown: 2, finished: 3 };
+  const rank = { upcoming: 0, unknown: 1, finished: 2 };
   for (const group of list) {
     group.matches.sort((a, b) => {
       if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
@@ -348,9 +347,6 @@ function renderMatchGroups(groups) {
   }
   list.innerHTML = groups.map((group) => {
     const first = group.matches.find((match) => match.startUtc);
-    const live = group.matches.some((match) => match.status === 'live')
-      ? '<span class="dot live" aria-hidden="true"></span>'
-      : '';
     let title;
     let date = '';
     if (group.key === 'tbd' || !first) {
@@ -362,7 +358,7 @@ function renderMatchGroups(groups) {
     }
     return `
       <section class="day-group">
-        <h2 class="day-header">${live}<span class="day-title">${esc(title)}</span>
+        <h2 class="day-header"><span class="day-title">${esc(title)}</span>
           ${date ? `<span class="day-date">${esc(date)}</span>` : ''}
           <span class="day-count">${group.matches.length} 场</span>
         </h2>
@@ -843,6 +839,10 @@ async function load(bustCache = false) {
     const res = await fetch(`${DATA_URL}${bustCache ? `?t=${Date.now()}` : ''}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    // 兼容旧数据：不再展示按时间推断的「进行中」，统一归入「待定」。
+    for (const match of data.matches ?? []) {
+      if (match.status === 'live') match.status = 'unknown';
+    }
     state.data = data;
     errorBox.hidden = true;
     buildOptions(data);

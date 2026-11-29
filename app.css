@@ -256,19 +256,6 @@ h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 .day-date { color: var(--muted); font-size: 12px; }
 .day-count { margin-left: auto; color: var(--dim); font-size: 11.5px; font-variant-numeric: tabular-nums; }
 
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.dot.live { background: var(--live); box-shadow: 0 0 0 0 rgba(243, 84, 84, 0.55); animation: pulse 1.8s infinite; }
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(243, 84, 84, 0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(243, 84, 84, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(243, 84, 84, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot.live { animation: none; }
-}
-
 .match-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -290,7 +277,6 @@ h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 }
 .match-card:hover { border-color: #4a4a52; background: var(--card-hover); }
 .match-card.is-fav { border-color: rgba(245, 166, 35, 0.5); }
-.match-card.is-live { border-left: 3px solid var(--live); padding-left: 12px; }
 
 .card-head {
   display: flex;
@@ -330,7 +316,6 @@ h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
   color: var(--muted);
   white-space: nowrap;
 }
-.badge.live { color: var(--live); border-color: rgba(243, 84, 84, 0.45); background: rgba(243, 84, 84, 0.08); }
 .badge.upcoming { color: var(--accent); border-color: rgba(245, 166, 35, 0.4); }
 .badge.finished { color: var(--dim); }
 .badge.unknown { color: #a78bfa; border-color: rgba(167, 139, 250, 0.35); }
