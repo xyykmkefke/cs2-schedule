@@ -1,4 +1,4 @@
-const CACHE = 'cs2-schedule-v1.6.4-1';
+const CACHE = 'cs2-schedule-v1.6.5-1';
 const SHELL = [
   './',
   './index.html',
@@ -7,9 +7,9 @@ const SHELL = [
   './match.html',
   './teams.html',
   './team.html',
-  './app.css?v=1.6.4-1',
-  './app.js?v=1.6.4-1',
-  './pages.js?v=1.6.4-1',
+  './app.css?v=1.6.5-1',
+  './app.js?v=1.6.5-1',
+  './pages.js?v=1.6.5-1',
   './manifest.webmanifest',
   './icon.svg',
 ];
@@ -21,7 +21,10 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      // 同源还部署着番剧、轻小说、galgame 等项目，只清理本项目前缀的旧缓存。
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith('cs2-schedule-') && key !== CACHE).map((key) => caches.delete(key)),
+      ))
       .then(() => self.clients.claim()),
   );
 });
