@@ -59,6 +59,40 @@ test('parseMatchDate 支持无时区与 ISO 格式', () => {
   assert.equal(parseMatchDate('').startUtc, null);
 });
 
+test('parseMatchDate 处理半小时时区与跨日换算', () => {
+  // IST(+5:30)：12:00 → 06:30Z
+  assert.equal(
+    parseMatchDate('November 28, 2026 - 12:00 {{Abbr/IST}}').startUtc,
+    Date.parse('2026-11-28T06:30:00Z'),
+  );
+  // SGT(+8)：00:30 → 前一天 16:30Z
+  assert.equal(
+    parseMatchDate('November 28, 2026 - 00:30 {{Abbr/SGT}}').startUtc,
+    Date.parse('2026-11-27T16:30:00Z'),
+  );
+  // EST(-5)：23:30 → 次日 04:30Z
+  assert.equal(
+    parseMatchDate('November 28, 2026 - 23:30 {{Abbr/EST}}').startUtc,
+    Date.parse('2026-11-29T04:30:00Z'),
+  );
+});
+
+test('parseMatchDate 歧义时区按推定偏移换算并标记不确定', () => {
+  const cet = parseMatchDate('November 28, 2026 - 12:00 {{Abbr/CET}}');
+  assert.equal(cet.startUtc, Date.parse('2026-11-28T11:00:00Z'));
+  assert.equal(cet.offsetHours, 1);
+  assert.equal(cet.certain, false);
+  const cst = parseMatchDate('November 28, 2026 - 12:00 {{Abbr/CST}}');
+  assert.equal(cst.startUtc, Date.parse('2026-11-28T04:00:00Z'));
+  assert.equal(cst.certain, false);
+});
+
+test('parseMatchDate 兼容小写月份与未补零的时间', () => {
+  const d = parseMatchDate('december 1, 2026 - 9:05 {{Abbr/CEST}}');
+  assert.equal(d.startUtc, Date.parse('2026-12-01T07:05:00Z'));
+  assert.equal(d.certain, true);
+});
+
 test('parseTeamOpponent 取短代码', () => {
   assert.equal(parseTeamOpponent('{{TeamOpponent|fut}}').code, 'fut');
   assert.equal(parseTeamOpponent('{{TeamOpponent|tbd}}').code, 'tbd');
