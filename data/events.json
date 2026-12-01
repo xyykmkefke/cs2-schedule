@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:52:22.323Z",
+  "generatedAt": "2026-12-01T17:26:11.349Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2935,7 +2935,7 @@
                   "mibr",
                   "navi"
                 ],
-                "buchholz": 10,
+                "buchholz": 11,
                 "mapDiff": 2,
                 "status": "晋级",
                 "rank": 3,
@@ -2975,7 +2975,7 @@
                   "fut",
                   "mongolz"
                 ],
-                "buchholz": 7,
+                "buchholz": 8,
                 "mapDiff": 1,
                 "status": "晋级",
                 "rank": 5,
@@ -3025,44 +3025,46 @@
                 "page": "Nemiga_Gaming"
               },
               {
-                "code": "mongolz",
-                "wins": 2,
-                "losses": 2,
-                "mapWins": 3,
-                "mapLosses": 3,
-                "played": 4,
-                "opponents": [
-                  "lvg",
-                  "1w",
-                  "fq",
-                  "astralis"
-                ],
-                "buchholz": 8,
-                "mapDiff": 0,
-                "status": "待定",
-                "rank": 8,
-                "name": "The MongolZ",
-                "page": "The_MongolZ"
-              },
-              {
                 "code": "navi",
-                "wins": 2,
+                "wins": 3,
                 "losses": 2,
-                "mapWins": 3,
-                "mapLosses": 3,
-                "played": 4,
+                "mapWins": 5,
+                "mapLosses": 4,
+                "played": 5,
                 "opponents": [
                   "pvision",
                   "astralis",
                   "tl",
-                  "nip"
+                  "nip",
+                  "mongolz"
                 ],
-                "buchholz": 8,
-                "mapDiff": 0,
-                "status": "待定",
-                "rank": 9,
+                "buchholz": 10,
+                "mapDiff": 1,
+                "status": "晋级",
+                "rank": 8,
                 "name": "Natus Vincere",
                 "page": "Natus_Vincere"
+              },
+              {
+                "code": "mongolz",
+                "wins": 2,
+                "losses": 3,
+                "mapWins": 4,
+                "mapLosses": 5,
+                "played": 5,
+                "opponents": [
+                  "lvg",
+                  "1w",
+                  "fq",
+                  "astralis",
+                  "navi"
+                ],
+                "buchholz": 11,
+                "mapDiff": -1,
+                "status": "淘汰",
+                "rank": 9,
+                "name": "The MongolZ",
+                "page": "The_MongolZ"
               },
               {
                 "code": "fq",
@@ -3119,7 +3121,7 @@
                   "navi",
                   "mibr"
                 ],
-                "buchholz": 8,
+                "buchholz": 9,
                 "mapDiff": -3,
                 "status": "淘汰",
                 "rank": 12,
@@ -3139,7 +3141,7 @@
                   "imp",
                   "100t"
                 ],
-                "buchholz": 7,
+                "buchholz": 8,
                 "mapDiff": -3,
                 "status": "淘汰",
                 "rank": 13,

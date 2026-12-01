@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:52:22.323Z",
+  "generatedAt": "2026-12-01T17:26:11.349Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 22,
-    "finished": 98,
-    "unknown": 12
+    "upcoming": 30,
+    "finished": 100,
+    "unknown": 5
   },
   "tournaments": [
     {
@@ -235,31 +235,6 @@
       "page": "MIBR",
       "logoPath": "data/logos/mibr.png"
     },
-    "mouz": {
-      "name": "MOUZ",
-      "page": "MOUZ",
-      "logoPath": "data/logos/mouz.png"
-    },
-    "vit": {
-      "name": "Team Vitality",
-      "page": "Team_Vitality",
-      "logoPath": "data/logos/vit.png"
-    },
-    "furia": {
-      "name": "FURIA",
-      "page": "FURIA",
-      "logoPath": "data/logos/furia.png"
-    },
-    "aurora": {
-      "name": "Aurora Gaming",
-      "page": "Aurora_Gaming",
-      "logoPath": "data/logos/aurora.png"
-    },
-    "spirit": {
-      "name": "Team Spirit",
-      "page": "Team_Spirit",
-      "logoPath": "data/logos/spirit.png"
-    },
     "bb team": {
       "name": "BetBoom Team",
       "page": "BetBoom_Team",
@@ -270,10 +245,35 @@
       "page": "Team_Falcons",
       "logoPath": "data/logos/falcons.png"
     },
+    "mouz": {
+      "name": "MOUZ",
+      "page": "MOUZ",
+      "logoPath": "data/logos/mouz.png"
+    },
+    "spirit": {
+      "name": "Team Spirit",
+      "page": "Team_Spirit",
+      "logoPath": "data/logos/spirit.png"
+    },
+    "vit": {
+      "name": "Team Vitality",
+      "page": "Team_Vitality",
+      "logoPath": "data/logos/vit.png"
+    },
     "legacy": {
       "name": "Legacy",
       "page": "Legacy",
       "logoPath": "data/logos/legacy.png"
+    },
+    "furia": {
+      "name": "FURIA",
+      "page": "FURIA",
+      "logoPath": "data/logos/furia.png"
+    },
+    "aurora": {
+      "name": "Aurora Gaming",
+      "page": "Aurora_Gaming",
+      "logoPath": "data/logos/aurora.png"
     },
     "ex-ence": {
       "name": "ex-ENCE",
@@ -4816,7 +4816,7 @@
       "stage": "Stage 2",
       "round": 5,
       "tier": "S",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T11:20:00.000Z",
       "dateRaw": "December 1, 2026 - 19:20 {{Abbr/SGT}}",
       "timezone": {
@@ -4826,8 +4826,8 @@
       },
       "bestOf": 3,
       "score1": 1,
-      "score2": 1,
-      "winner": null,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -4840,7 +4840,7 @@
         "code": "navi",
         "name": "Natus Vincere",
         "page": "Natus_Vincere",
-        "score": 1
+        "score": 2
       },
       "maps": [
         {
@@ -4888,228 +4888,38 @@
         },
         {
           "name": "Inferno",
-          "score1": 6,
-          "score2": 6,
-          "finished": false,
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
           "firstSide": "ct",
           "half": {
-            "t1t": 0,
+            "t1t": 3,
             "t1ct": 6,
             "t2t": 6,
-            "t2ct": 0
+            "t2ct": 7
           },
           "overtime": [],
-          "stats": null
+          "stats": "245359"
         }
       ],
       "hltv": "2400614",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
     {
-      "id": "pgl-major-singapore-2026:na:mouz-fut:66",
+      "id": "pgl-major-singapore-2026:2400757",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
       "round": 1,
       "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T04:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 12:00 {{Abbr/SGT}}",
       "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "mouz",
-        "name": "MOUZ",
-        "page": "MOUZ",
-        "score": 0
-      },
-      "team2": {
-        "code": "fut",
-        "name": "FUT Esports",
-        "page": "FUT_Esports",
-        "score": 0
-      },
-      "maps": [],
-      "hltv": null,
-      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
-    },
-    {
-      "id": "pgl-major-singapore-2026:na:vit-g2:67",
-      "tournamentId": "pgl-major-singapore-2026",
-      "tournamentName": "PGL Major Singapore 2026",
-      "tournamentPage": "PGL/2026/Singapore/Stage 3",
-      "stage": "Stage 3",
-      "round": 1,
-      "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
-      "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "vit",
-        "name": "Team Vitality",
-        "page": "Team_Vitality",
-        "score": 0
-      },
-      "team2": {
-        "code": "g2",
-        "name": "G2 Esports",
-        "page": "G2_Esports",
-        "score": 0
-      },
-      "maps": [],
-      "hltv": null,
-      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
-    },
-    {
-      "id": "pgl-major-singapore-2026:na:furia-:68",
-      "tournamentId": "pgl-major-singapore-2026",
-      "tournamentName": "PGL Major Singapore 2026",
-      "tournamentPage": "PGL/2026/Singapore/Stage 3",
-      "stage": "Stage 3",
-      "round": 1,
-      "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
-      "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "furia",
-        "name": "FURIA",
-        "page": "FURIA",
-        "score": 0
-      },
-      "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
-        "score": 0
-      },
-      "maps": [],
-      "hltv": null,
-      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
-    },
-    {
-      "id": "pgl-major-singapore-2026:na:aurora-:69",
-      "tournamentId": "pgl-major-singapore-2026",
-      "tournamentName": "PGL Major Singapore 2026",
-      "tournamentPage": "PGL/2026/Singapore/Stage 3",
-      "stage": "Stage 3",
-      "round": 1,
-      "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
-      "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "aurora",
-        "name": "Aurora Gaming",
-        "page": "Aurora_Gaming",
-        "score": 0
-      },
-      "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
-        "score": 0
-      },
-      "maps": [],
-      "hltv": null,
-      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
-    },
-    {
-      "id": "pgl-major-singapore-2026:na:spirit-astralis:70",
-      "tournamentId": "pgl-major-singapore-2026",
-      "tournamentName": "PGL Major Singapore 2026",
-      "tournamentPage": "PGL/2026/Singapore/Stage 3",
-      "stage": "Stage 3",
-      "round": 1,
-      "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
-      "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "spirit",
-        "name": "Team Spirit",
-        "page": "Team_Spirit",
-        "score": 0
-      },
-      "team2": {
-        "code": "astralis",
-        "name": "Astralis",
-        "page": "Astralis",
-        "score": 0
-      },
-      "maps": [],
-      "hltv": null,
-      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
-    },
-    {
-      "id": "pgl-major-singapore-2026:na:bb team-nemiga:71",
-      "tournamentId": "pgl-major-singapore-2026",
-      "tournamentName": "PGL Major Singapore 2026",
-      "tournamentPage": "PGL/2026/Singapore/Stage 3",
-      "stage": "Stage 3",
-      "round": 1,
-      "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
-      "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
       },
       "bestOf": 3,
       "score1": 0,
@@ -5130,24 +4940,24 @@
         "score": 0
       },
       "maps": [],
-      "hltv": null,
+      "hltv": "2400757",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-major-singapore-2026:na:falcons-100t:72",
+      "id": "pgl-major-singapore-2026:2400756",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
       "round": 1,
       "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T04:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 12:00 {{Abbr/SGT}}",
       "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
       },
       "bestOf": 3,
       "score1": 0,
@@ -5168,24 +4978,138 @@
         "score": 0
       },
       "maps": [],
-      "hltv": null,
+      "hltv": "2400756",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-major-singapore-2026:na:legacy-:73",
+      "id": "pgl-major-singapore-2026:2400759",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
       "stage": "Stage 3",
       "round": 1,
       "tier": "S",
-      "status": "unknown",
-      "startUtc": null,
-      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T06:30:00.000Z",
+      "dateRaw": "December 2, 2026 - 14:30 {{Abbr/SGT}}",
       "timezone": {
-        "abbr": null,
-        "offsetHours": null,
-        "certain": false
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "mouz",
+        "name": "MOUZ",
+        "page": "MOUZ",
+        "score": 0
+      },
+      "team2": {
+        "code": "fut",
+        "name": "FUT Esports",
+        "page": "FUT_Esports",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400759",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400758",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 1,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T06:30:00.000Z",
+      "dateRaw": "December 2, 2026 - 14:30 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "spirit",
+        "name": "Team Spirit",
+        "page": "Team_Spirit",
+        "score": 0
+      },
+      "team2": {
+        "code": "astralis",
+        "name": "Astralis",
+        "page": "Astralis",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400758",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400760",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 1,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T09:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 17:00 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "vit",
+        "name": "Team Vitality",
+        "page": "Team_Vitality",
+        "score": 0
+      },
+      "team2": {
+        "code": "g2",
+        "name": "G2 Esports",
+        "page": "G2_Esports",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400760",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400761",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 1,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T09:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 17:00 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
       },
       "bestOf": 3,
       "score1": 0,
@@ -5200,13 +5124,203 @@
         "score": 0
       },
       "team2": {
+        "code": "navi",
+        "name": "Natus Vincere",
+        "page": "Natus_Vincere",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400761",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400762",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 1,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T11:30:00.000Z",
+      "dateRaw": "December 2, 2026 - 19:30 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "furia",
+        "name": "FURIA",
+        "page": "FURIA",
+        "score": 0
+      },
+      "team2": {
+        "code": "nip",
+        "name": "Ninjas in Pyjamas",
+        "page": "Ninjas_in_Pyjamas",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400762",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400763",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 1,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T11:30:00.000Z",
+      "dateRaw": "December 2, 2026 - 19:30 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "aurora",
+        "name": "Aurora Gaming",
+        "page": "Aurora_Gaming",
+        "score": 0
+      },
+      "team2": {
+        "code": "1w",
+        "name": "1w Team",
+        "page": "1w_Team",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400763",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400786",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 5,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-06T06:00:00.000Z",
+      "dateRaw": "December 6, 2026 - 14:00 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "team2": {
         "code": "tbd",
         "name": "待定",
         "page": null,
         "score": 0
       },
       "maps": [],
-      "hltv": null,
+      "hltv": "2400786",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400787",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 5,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-06T08:30:00.000Z",
+      "dateRaw": "December 6, 2026 - 16:30 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "team2": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400787",
+      "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
+    },
+    {
+      "id": "pgl-major-singapore-2026:2400788",
+      "tournamentId": "pgl-major-singapore-2026",
+      "tournamentName": "PGL Major Singapore 2026",
+      "tournamentPage": "PGL/2026/Singapore/Stage 3",
+      "stage": "Stage 3",
+      "round": 5,
+      "tier": "S",
+      "status": "upcoming",
+      "startUtc": "2026-12-06T11:00:00.000Z",
+      "dateRaw": "December 6, 2026 - 19:00 {{Abbr/SGT}}",
+      "timezone": {
+        "abbr": "SGT",
+        "offsetHours": 8,
+        "certain": true
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "team2": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400788",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
@@ -7313,7 +7427,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-01T15:00:00.000Z",
       "dateRaw": "December 1, 2026 - 16:00 {{Abbr/CET}}",
       "timezone": {
@@ -7322,16 +7436,16 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "aimclub.ro",
         "name": "Aimclub",
         "page": "Aimclub_(Romanian_team)",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "maybe.ua",
@@ -7339,7 +7453,53 @@
         "page": "MAYBE_(Ukrainian_team)",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 4,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 10,
+            "t1ct": 3,
+            "t2t": 2,
+            "t2ct": 2
+          },
+          "overtime": [],
+          "stats": "245362"
+        },
+        {
+          "name": "Mirage",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Ancient",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400678",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
@@ -7893,8 +8053,8 @@
       "round": null,
       "tier": "B",
       "status": "unknown",
-      "startUtc": "2026-12-01T14:00:00.000Z",
-      "dateRaw": "December 1, 2026 - 15:00 {{Abbr/CET}}",
+      "startUtc": "2026-12-01T14:15:00.000Z",
+      "dateRaw": "December 1, 2026 - 15:15 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
@@ -7902,8 +8062,8 @@
       },
       "bestOf": 3,
       "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score2": 1,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -7916,20 +8076,20 @@
         "code": "iberian soul",
         "name": "Iberian Soul",
         "page": "Iberian_Soul",
-        "score": 0
+        "score": 1
       },
       "maps": [
         {
           "name": "Inferno",
-          "score1": 0,
-          "score2": 0,
+          "score1": 5,
+          "score2": 7,
           "finished": false,
-          "firstSide": null,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
+            "t1t": 5,
             "t1ct": 0,
             "t2t": 0,
-            "t2ct": 0
+            "t2ct": 7
           },
           "overtime": [],
           "stats": null
@@ -7977,8 +8137,8 @@
       "round": null,
       "tier": "B",
       "status": "unknown",
-      "startUtc": "2026-12-01T14:00:00.000Z",
-      "dateRaw": "December 1, 2026 - 15:00 {{Abbr/CET}}",
+      "startUtc": "2026-12-01T14:15:00.000Z",
+      "dateRaw": "December 1, 2026 - 15:15 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
@@ -7986,8 +8146,8 @@
       },
       "bestOf": 3,
       "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score2": 1,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -8000,19 +8160,19 @@
         "code": "sangal",
         "name": "Sangal Esports",
         "page": "Sangal_Esports",
-        "score": 0
+        "score": 1
       },
       "maps": [
         {
           "name": "Anubis",
-          "score1": 0,
-          "score2": 0,
+          "score1": 5,
+          "score2": 7,
           "finished": false,
-          "firstSide": null,
+          "firstSide": "ct",
           "half": {
             "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
+            "t1ct": 5,
+            "t2t": 7,
             "t2ct": 0
           },
           "overtime": [],
@@ -8060,7 +8220,7 @@
       "stage": "Main Event",
       "round": null,
       "tier": "B",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-01T17:00:00.000Z",
       "dateRaw": "December 1, 2026 - 18:00 {{Abbr/CET}}",
       "timezone": {
@@ -8562,7 +8722,7 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T12:00:00.000Z",
       "dateRaw": "December 1, 2026 - 13:00 {{Abbr/CET}}",
       "timezone": {
@@ -8572,8 +8732,8 @@
       },
       "bestOf": 3,
       "score1": 1,
-      "score2": 1,
-      "winner": null,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -8586,7 +8746,7 @@
         "code": "leo team",
         "name": "Leo Team",
         "page": "Leo_Team",
-        "score": 1
+        "score": 2
       },
       "maps": [
         {
@@ -8621,18 +8781,18 @@
         },
         {
           "name": "Dust II",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 2,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
+            "t1t": 2,
             "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t2t": 3,
+            "t2ct": 10
           },
           "overtime": [],
-          "stats": null
+          "stats": "245358"
         }
       ],
       "hltv": "2400823",
@@ -8646,7 +8806,7 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-01T15:00:00.000Z",
       "dateRaw": "December 1, 2026 - 16:00 {{Abbr/CET}}",
       "timezone": {
@@ -8672,7 +8832,53 @@
         "page": "Spectre_Esports",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Anubis",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Mirage",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400824",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
