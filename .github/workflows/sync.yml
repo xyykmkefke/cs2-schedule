@@ -2,7 +2,9 @@ name: sync-schedule
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    # 每小时 :17（UTC）。整点 :00 是 GitHub 调度最拥塞的时段，实测多次延迟 20–60 分钟、
+    # 甚至整轮丢失（2026-12-01 出现 6–14 小时间隔），挪到低峰分钟降低丢跑概率。
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
