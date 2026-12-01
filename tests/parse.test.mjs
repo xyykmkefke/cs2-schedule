@@ -125,6 +125,18 @@ test('inferStatus 区分已结束、即将开始与未知', () => {
   assert.equal(inferStatus({ finished: false, date: { startUtc: null } }, Date.now()), 'unknown');
 });
 
+test('inferStatus 在系列赛打到决胜比分时判为已结束（上游 finished 滞后）', () => {
+  const start = Date.parse('2026-12-01T06:00:00Z');
+  const after = Date.parse('2026-12-01T08:20:00Z');
+  const bo3 = { finished: false, bestOf: 3, winner: 0, date: { startUtc: start } };
+  assert.equal(inferStatus({ ...bo3, score1: 2, score2: 0 }, after), 'finished');
+  assert.equal(inferStatus({ ...bo3, score1: 2, score2: 1 }, after), 'finished');
+  // 未到决胜分（BO3 1-0）仍按时间判断，不能提前判结束。
+  assert.equal(inferStatus({ ...bo3, score1: 1, score2: 0 }, after), 'unknown');
+  // 没有 bestOf / winner 时不推断。
+  assert.equal(inferStatus({ finished: false, winner: null, date: { startUtc: start } }, after), 'unknown');
+});
+
 test('validateSchedule 拒绝空数据与重复 id', () => {
   assert.throws(() => validateSchedule({ matches: [], tournaments: [] }), /matches 为空/);
   assert.throws(

@@ -318,9 +318,14 @@ export function extractMatches(wikitext) {
 /**
  * 用当前时间推断比赛状态。
  * 没有真实直播数据，不推断「进行中」：已过开赛时间但还没有结果的比赛记为未知。
+ * 例外：系列赛已打到决胜比分（如 BO3 的 2-0）即视为结束——上游 finished 标记可能滞后数小时。
  */
 export function inferStatus(match, nowMs) {
   if (match.finished) return 'finished';
+  if (match.winner != null && Number.isFinite(match.bestOf) && match.bestOf > 0) {
+    const need = Math.floor(match.bestOf / 2) + 1;
+    if (match.score1 === need || match.score2 === need) return 'finished';
+  }
   if (match.date.startUtc == null) return 'unknown';
   return nowMs >= match.date.startUtc ? 'unknown' : 'upcoming';
 }
