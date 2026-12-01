@@ -149,10 +149,6 @@ function mapHalfHint(map) {
   return `T/CT ${t1t}+${t1ct} : ${t2t}+${t2ct}`;
 }
 
-function teamNameFor(code, fallback) {
-  return state.data?.teams?.[code]?.name ?? fallback ?? (code ? code.toUpperCase() : '待定');
-}
-
 function initials(name) {
   const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '?';

@@ -81,10 +81,6 @@ function teamAnchor(code, name) {
   return `<a class="team-link" href="team.html?id=${encodeURIComponent(code)}">${esc(name)}</a>`;
 }
 
-function teamName(code, fallback) {
-  return app.schedule?.teams?.[code]?.name ?? fallback ?? (code ? code.toUpperCase() : '待定');
-}
-
 function teamLogoFor(code) {
   return app.schedule?.teams?.[code]?.logoPath ?? app.teams?.teams?.[code]?.logoPath ?? null;
 }
