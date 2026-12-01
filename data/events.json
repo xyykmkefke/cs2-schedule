@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:57:06.950Z",
+  "generatedAt": "2026-12-01T08:20:06.014Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -9037,6 +9037,286 @@
           "qualificationDate": null,
           "code": "leo team",
           "logoPath": "data/logos/leo-team.png"
+        },
+        {
+          "name": "Lunacy Team",
+          "page": "Lunacy_Team",
+          "players": [
+            {
+              "id": "1NVISIBLEE",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "xm1nd",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "k4nfuz",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "z3ndeR",
+              "fullName": null,
+              "flag": "ru",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "saizius",
+              "fullName": null,
+              "flag": "ru",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "NMV",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": null,
+          "qualificationDate": null,
+          "code": "lunacy team",
+          "logoPath": null
+        },
+        {
+          "name": "DONSTU Esports",
+          "page": "DONSTU_Esports",
+          "players": [
+            {
+              "id": "gleb86rus",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "NeoLife",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Due1yant",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "phorate",
+              "fullName": null,
+              "flag": "ru",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "redzed",
+              "fullName": null,
+              "flag": "ru",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "fenvicious",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": null,
+          "qualificationDate": null,
+          "code": null,
+          "logoPath": null
+        },
+        {
+          "name": "MOUZ NXT",
+          "page": "MOUZ_NXT",
+          "players": [
+            {
+              "id": "ay0k",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Nikodeon",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "eSx-",
+              "fullName": null,
+              "flag": "fr",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "deeN",
+              "fullName": null,
+              "flag": "lv",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Sifty",
+              "fullName": null,
+              "flag": "be",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "TOBIZ",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": null,
+          "qualificationDate": null,
+          "code": null,
+          "logoPath": null
+        },
+        {
+          "name": "MAYBE.ua",
+          "page": "MAYBE.ua",
+          "players": [
+            {
+              "id": "Awi4",
+              "fullName": null,
+              "flag": "ua",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "shallthing",
+              "fullName": null,
+              "flag": "ua",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "thirtythird",
+              "fullName": null,
+              "flag": "ua",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "edixenn",
+              "fullName": null,
+              "flag": "ua",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "m4d4ra",
+              "fullName": null,
+              "flag": "ua",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "BORSCHETSKIY",
+              "fullName": null,
+              "flag": "ua",
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
+          "qualification": null,
+          "qualificationDate": null,
+          "code": "maybe.ua",
+          "logoPath": null
         }
       ],
       "stages": [
@@ -9488,6 +9768,16 @@
           "stage": null
         },
         {
+          "code": null,
+          "name": "DONSTU Esports",
+          "page": "DONSTU_Esports",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
           "code": "nv",
           "name": "ENVY",
           "page": "ENVY",
@@ -9578,10 +9868,40 @@
           "stage": null
         },
         {
+          "code": "lunacy team",
+          "name": "Lunacy Team",
+          "page": "Lunacy_Team",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": "maybe.ua",
+          "name": "MAYBE.ua",
+          "page": "MAYBE.ua",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
           "code": "metizport",
           "name": "Metizport",
           "page": "Metizport",
           "logoPath": "data/logos/metizport.png",
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
+          "code": null,
+          "name": "MOUZ NXT",
+          "page": "MOUZ_NXT",
+          "logoPath": null,
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,

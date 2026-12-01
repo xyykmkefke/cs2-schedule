@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:57:06.950Z",
+  "generatedAt": "2026-12-01T08:20:06.014Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,8 +8,8 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 20,
-    "finished": 89,
+    "upcoming": 17,
+    "finished": 92,
     "unknown": 9
   },
   "tournaments": [
@@ -4601,7 +4601,7 @@
       "stage": "Stage 2",
       "round": 5,
       "tier": "S",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-01T06:00:00.000Z",
       "dateRaw": "December 1, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -4610,16 +4610,16 @@
         "certain": true
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "nemiga",
         "name": "Nemiga Gaming",
         "page": "Nemiga_Gaming",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "mibr",
@@ -4627,7 +4627,60 @@
         "page": "MIBR",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Anubis",
+          "score1": 13,
+          "score2": 7,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 1,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245337"
+        },
+        {
+          "name": "Ancient",
+          "score1": 14,
+          "score2": 13,
+          "finished": false,
+          "firstSide": "t",
+          "half": {
+            "t1t": 4,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 8
+          },
+          "overtime": [
+            {
+              "t1t": 0,
+              "t1ct": 2,
+              "t2t": 1,
+              "t2ct": 0
+            }
+          ],
+          "stats": null
+        },
+        {
+          "name": "Cache",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400612",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
@@ -6291,7 +6344,7 @@
       "stage": "Main Event",
       "round": 3,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-11-30T16:00:00.000Z",
       "dateRaw": "November 30, 2026 - 17:00 {{Abbr/CET}}",
       "timezone": {
@@ -6300,24 +6353,70 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 1,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "leo team",
         "name": "Leo Team",
         "page": "Leo_Team",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "spirit academy",
         "name": "Team Spirit Academy",
         "page": "Team_Spirit_Academy",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Dust II",
+          "score1": 10,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 8
+          },
+          "overtime": [],
+          "stats": "245301"
+        },
+        {
+          "name": "Nuke",
+          "score1": 13,
+          "score2": 7,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 2,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "245303"
+        },
+        {
+          "name": "Ancient",
+          "score1": 7,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 5,
+            "t1ct": 2,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "245305"
+        }
+      ],
       "hltv": "2400675",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
@@ -6329,7 +6428,7 @@
       "stage": "Main Event",
       "round": 3,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-11-30T19:00:00.000Z",
       "dateRaw": "November 30, 2026 - 20:00 {{Abbr/CET}}",
       "timezone": {
@@ -6338,16 +6437,16 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "hype tech",
         "name": "Hype Tech",
         "page": "Hype_Tech",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "lunacy team",
@@ -6355,7 +6454,53 @@
         "page": "Lunacy_Team",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Inferno",
+          "score1": 11,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 5,
+            "t1ct": 6,
+            "t2t": 3,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "245311"
+        },
+        {
+          "name": "Mirage",
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245321"
+        },
+        {
+          "name": "Dust II",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400676",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
@@ -7076,7 +7221,7 @@
       "stage": "Main Event",
       "round": null,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-11-30T18:00:00.000Z",
       "dateRaw": "November 30, 2026 - 19:00 {{Abbr/CET}}",
       "timezone": {
@@ -7085,24 +7230,70 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 1,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "alliance",
         "name": "Alliance",
         "page": "Alliance",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "apogee",
         "name": "Betclic Apogee Esports",
         "page": "Betclic_Apogee_Esports",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 9,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 3,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245304"
+        },
+        {
+          "name": "Dust 2",
+          "score1": 4,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 1,
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245310"
+        },
+        {
+          "name": "Mirage",
+          "score1": 4,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 1,
+            "t2t": 11,
+            "t2ct": 2
+          },
+          "overtime": [],
+          "stats": "245315"
+        }
+      ],
       "hltv": "2400705",
       "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
     },

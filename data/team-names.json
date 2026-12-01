@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:57:06.949Z",
+  "generatedAt": "2026-12-01T08:20:06.013Z",
   "names": {
     "33": {
       "name": "33",
@@ -651,6 +651,14 @@
       "name": "Spectre Esports",
       "page": "Spectre_Esports",
       "logoPath": null
+    },
+    "DONSTU Esports": {
+      "name": "DONSTU Esports",
+      "page": "DONSTU_Esports"
+    },
+    "MOUZ NXT": {
+      "name": "MOUZ NXT",
+      "page": "MOUZ_NXT"
     }
   }
 }
