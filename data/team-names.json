@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:20:06.013Z",
+  "generatedAt": "2026-12-01T14:52:22.322Z",
   "names": {
     "33": {
       "name": "33",
@@ -659,6 +659,50 @@
     "MOUZ NXT": {
       "name": "MOUZ NXT",
       "page": "MOUZ_NXT"
+    },
+    "basement boys": {
+      "name": "BASEMENT BOYS",
+      "page": "BASEMENT_BOYS",
+      "logoPath": "data/logos/basement-boys.png"
+    },
+    "ex-astral": {
+      "name": "ex-ASTRAL Esports",
+      "page": "Ex-ASTRAL_Esports",
+      "logoPath": null
+    },
+    "ex-rustec": {
+      "name": "ex-RUSTEC",
+      "page": "Ex-RUSTEC",
+      "logoPath": null
+    },
+    "nice try": {
+      "name": "Nice Try",
+      "page": "Nice_Try",
+      "logoPath": null
+    },
+    "donstu": {
+      "name": "DONSTU Esports",
+      "page": "DONSTU_Esports",
+      "logoPath": "data/logos/donstu.png"
+    },
+    "johnny speeds": {
+      "name": "Johnny Speeds",
+      "page": "Johnny_Speeds",
+      "logoPath": null
+    },
+    "phantom": {
+      "name": "Phantom Esports",
+      "page": "Phantom_Esports",
+      "logoPath": "data/logos/phantom.png"
+    },
+    "mnxt": {
+      "name": "MOUZ NXT",
+      "page": "MOUZ_NXT",
+      "logoPath": "data/logos/mnxt.png"
+    },
+    "ex-ASTRAL Esports": {
+      "name": "ex-ASTRAL Esports",
+      "page": "Ex-ASTRAL_Esports"
     }
   }
 }

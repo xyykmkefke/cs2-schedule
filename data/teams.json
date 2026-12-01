@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:20:06.014Z",
+  "generatedAt": "2026-12-01T14:52:22.323Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -4350,9 +4350,9 @@
         }
       ]
     },
-    "page:nicetry": {
-      "key": "page:nicetry",
-      "code": null,
+    "nice try": {
+      "key": "nice try",
+      "code": "nice try",
       "name": "Nice Try",
       "page": "Nice_Try",
       "region": "",
@@ -4366,9 +4366,9 @@
       "logoPath": null,
       "squad": []
     },
-    "page:phantomesports": {
-      "key": "page:phantomesports",
-      "code": null,
+    "phantom": {
+      "key": "phantom",
+      "code": "phantom",
       "name": "Phantom Esports",
       "page": "Phantom_Esports",
       "region": "eu",
@@ -4385,7 +4385,7 @@
         "label": "https://phantomesports.com/"
       },
       "image": "Phantom Esports full lightmode.png",
-      "logoPath": "data/logos/phantomesports.png",
+      "logoPath": "data/logos/phantom.png",
       "squad": [
         {
           "id": "Kylar",
@@ -4439,11 +4439,11 @@
         }
       ]
     },
-    "page:astralesports": {
-      "key": "page:astralesports",
-      "code": null,
-      "name": "ASTRAL Esports",
-      "page": "ASTRAL_Esports",
+    "ex-astral": {
+      "key": "ex-astral",
+      "code": "ex-astral",
+      "name": "ex-ASTRAL Esports",
+      "page": "ex-ASTRAL_Esports",
       "region": "",
       "location": "",
       "location2": "",
@@ -4455,9 +4455,9 @@
       "logoPath": null,
       "squad": []
     },
-    "page:exrustec": {
-      "key": "page:exrustec",
-      "code": null,
+    "ex-rustec": {
+      "key": "ex-rustec",
+      "code": "ex-rustec",
       "name": "ex-RUSTEC",
       "page": "ex-RUSTEC",
       "region": "",
@@ -4471,9 +4471,9 @@
       "logoPath": null,
       "squad": []
     },
-    "page:johnnyspeeds": {
-      "key": "page:johnnyspeeds",
-      "code": null,
+    "johnny speeds": {
+      "key": "johnny speeds",
+      "code": "johnny speeds",
       "name": "Johnny Speeds",
       "page": "Johnny_Speeds",
       "region": "Europe",
@@ -4543,9 +4543,9 @@
         }
       ]
     },
-    "page:basementboys": {
-      "key": "page:basementboys",
-      "code": null,
+    "basement boys": {
+      "key": "basement boys",
+      "code": "basement boys",
       "name": "BASEMENT BOYS",
       "page": "BASEMENT_BOYS",
       "region": "Europe",
@@ -4559,7 +4559,7 @@
         "label": "https://tbboys.com/"
       },
       "image": "BASEMENT BOYS lightmode.png",
-      "logoPath": "data/logos/basementboys.png",
+      "logoPath": "data/logos/basement-boys.png",
       "squad": [
         {
           "id": "Tr0ublE",
@@ -4613,9 +4613,9 @@
         }
       ]
     },
-    "page:donstuesports": {
-      "key": "page:donstuesports",
-      "code": null,
+    "donstu": {
+      "key": "donstu",
+      "code": "donstu",
       "name": "DONSTU Esports",
       "page": "DONSTU_Esports",
       "region": "CIS",
@@ -4628,7 +4628,7 @@
       "twitter": null,
       "website": null,
       "image": "Donstu Esports lightmode.png",
-      "logoPath": "data/logos/donstuesports.png",
+      "logoPath": "data/logos/donstu.png",
       "squad": [
         {
           "id": "gleb86rus",
@@ -4682,9 +4682,9 @@
         }
       ]
     },
-    "page:mouznxt": {
-      "key": "page:mouznxt",
-      "code": null,
+    "mnxt": {
+      "key": "mnxt",
+      "code": "mnxt",
       "name": "MOUZ NXT",
       "page": "MOUZ_NXT",
       "region": "Europe",
@@ -4698,7 +4698,7 @@
         "label": "http://www.mousesports.com"
       },
       "image": "MOUZ full allmode.png",
-      "logoPath": "data/logos/mouznxt.png",
+      "logoPath": "data/logos/mnxt.png",
       "squad": [
         {
           "id": "ay0k",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:20:06.014Z",
+  "generatedAt": "2026-12-01T14:52:22.323Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2896,7 +2896,7 @@
                   "100t",
                   "astralis"
                 ],
-                "buchholz": 7,
+                "buchholz": 8,
                 "mapDiff": 4,
                 "status": "晋级",
                 "rank": 1,
@@ -2935,7 +2935,7 @@
                   "mibr",
                   "navi"
                 ],
-                "buchholz": 9,
+                "buchholz": 10,
                 "mapDiff": 2,
                 "status": "晋级",
                 "rank": 3,
@@ -2955,7 +2955,7 @@
                   "g2",
                   "nemiga"
                 ],
-                "buchholz": 8,
+                "buchholz": 9,
                 "mapDiff": 1,
                 "status": "晋级",
                 "rank": 4,
@@ -2984,23 +2984,45 @@
               },
               {
                 "code": "100t",
-                "wins": 2,
+                "wins": 3,
                 "losses": 2,
-                "mapWins": 3,
-                "mapLosses": 2,
-                "played": 4,
+                "mapWins": 5,
+                "mapLosses": 3,
+                "played": 5,
                 "opponents": [
                   "mibr",
                   "fut",
                   "nemiga",
-                  "pvision"
+                  "pvision",
+                  "fq"
                 ],
-                "buchholz": 8,
-                "mapDiff": 1,
-                "status": "待定",
+                "buchholz": 11,
+                "mapDiff": 2,
+                "status": "晋级",
                 "rank": 6,
                 "name": "100 Thieves",
                 "page": "100_Thieves"
+              },
+              {
+                "code": "nemiga",
+                "wins": 3,
+                "losses": 2,
+                "mapWins": 5,
+                "mapLosses": 3,
+                "played": 5,
+                "opponents": [
+                  "nip",
+                  "lvg",
+                  "100t",
+                  "1w",
+                  "mibr"
+                ],
+                "buchholz": 11,
+                "mapDiff": 2,
+                "status": "晋级",
+                "rank": 7,
+                "name": "Nemiga Gaming",
+                "page": "Nemiga_Gaming"
               },
               {
                 "code": "mongolz",
@@ -3018,7 +3040,7 @@
                 "buchholz": 8,
                 "mapDiff": 0,
                 "status": "待定",
-                "rank": 7,
+                "rank": 8,
                 "name": "The MongolZ",
                 "page": "The_MongolZ"
               },
@@ -3038,46 +3060,27 @@
                 "buchholz": 8,
                 "mapDiff": 0,
                 "status": "待定",
-                "rank": 8,
+                "rank": 9,
                 "name": "Natus Vincere",
                 "page": "Natus_Vincere"
               },
               {
-                "code": "nemiga",
-                "wins": 2,
-                "losses": 2,
-                "mapWins": 3,
-                "mapLosses": 3,
-                "played": 4,
-                "opponents": [
-                  "nip",
-                  "lvg",
-                  "100t",
-                  "1w"
-                ],
-                "buchholz": 8,
-                "mapDiff": 0,
-                "status": "待定",
-                "rank": 9,
-                "name": "Nemiga Gaming",
-                "page": "Nemiga_Gaming"
-              },
-              {
                 "code": "fq",
                 "wins": 2,
-                "losses": 2,
-                "mapWins": 3,
-                "mapLosses": 3,
-                "played": 4,
+                "losses": 3,
+                "mapWins": 4,
+                "mapLosses": 5,
+                "played": 5,
                 "opponents": [
                   "fut",
                   "pvision",
                   "mongolz",
-                  "ef"
+                  "ef",
+                  "100t"
                 ],
-                "buchholz": 7,
-                "mapDiff": 0,
-                "status": "待定",
+                "buchholz": 10,
+                "mapDiff": -1,
+                "status": "淘汰",
                 "rank": 10,
                 "name": "FlyQuest",
                 "page": "FlyQuest"
@@ -3085,19 +3088,20 @@
               {
                 "code": "mibr",
                 "wins": 2,
-                "losses": 2,
+                "losses": 3,
                 "mapWins": 3,
-                "mapLosses": 2,
-                "played": 4,
+                "mapLosses": 4,
+                "played": 5,
                 "opponents": [
                   "100t",
                   "imp",
                   "nip",
-                  "tl"
+                  "tl",
+                  "nemiga"
                 ],
-                "buchholz": 6,
-                "mapDiff": 1,
-                "status": "待定",
+                "buchholz": 10,
+                "mapDiff": -1,
+                "status": "淘汰",
                 "rank": 11,
                 "name": "MIBR",
                 "page": "MIBR"
@@ -3123,6 +3127,26 @@
                 "page": "Team_Liquid"
               },
               {
+                "code": "pvision",
+                "wins": 1,
+                "losses": 3,
+                "mapWins": 2,
+                "mapLosses": 5,
+                "played": 4,
+                "opponents": [
+                  "navi",
+                  "fq",
+                  "imp",
+                  "100t"
+                ],
+                "buchholz": 7,
+                "mapDiff": -3,
+                "status": "淘汰",
+                "rank": 13,
+                "name": "PARIVISION",
+                "page": "PARIVISION"
+              },
+              {
                 "code": "ef",
                 "wins": 1,
                 "losses": 3,
@@ -3138,29 +3162,9 @@
                 "buchholz": 6,
                 "mapDiff": -1,
                 "status": "淘汰",
-                "rank": 13,
+                "rank": 14,
                 "name": "Eternal Fire",
                 "page": "Eternal_Fire"
-              },
-              {
-                "code": "pvision",
-                "wins": 1,
-                "losses": 3,
-                "mapWins": 2,
-                "mapLosses": 5,
-                "played": 4,
-                "opponents": [
-                  "navi",
-                  "fq",
-                  "imp",
-                  "100t"
-                ],
-                "buchholz": 6,
-                "mapDiff": -3,
-                "status": "淘汰",
-                "rank": 14,
-                "name": "PARIVISION",
-                "page": "PARIVISION"
               },
               {
                 "code": "imp",
@@ -3193,7 +3197,7 @@
                   "nemiga",
                   "ef"
                 ],
-                "buchholz": 5,
+                "buchholz": 6,
                 "mapDiff": -4,
                 "status": "淘汰",
                 "rank": 16,
@@ -8336,7 +8340,7 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": null,
+          "code": "nice try",
           "logoPath": null
         },
         {
@@ -8406,8 +8410,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": null,
-          "logoPath": null
+          "code": "phantom",
+          "logoPath": "data/logos/phantom.png"
         },
         {
           "name": "FORZE Reload",
@@ -8550,12 +8554,63 @@
           "logoPath": null
         },
         {
-          "name": "ASTRAL Esports",
-          "page": "ASTRAL_Esports",
-          "players": [],
+          "name": "ex-ASTRAL Esports",
+          "page": "ex-ASTRAL_Esports",
+          "players": [
+            {
+              "id": "meowpop",
+              "fullName": null,
+              "flag": "lv",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "Neqy",
+              "fullName": null,
+              "flag": "ee",
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "RaY5ive",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "supra",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "desl3bio",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            }
+          ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": null,
+          "code": "ex-astral",
           "logoPath": null
         },
         {
@@ -8603,7 +8658,7 @@
               "team": null
             },
             {
-              "id": "rehard",
+              "id": "cartilag",
               "fullName": null,
               "flag": "ru",
               "role": null,
@@ -8625,7 +8680,7 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": null,
+          "code": "ex-rustec",
           "logoPath": null
         },
         {
@@ -8751,11 +8806,21 @@
               "status": null,
               "played": null,
               "team": null
+            },
+            {
+              "id": "Hype",
+              "fullName": null,
+              "flag": null,
+              "role": "coach",
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
             }
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": null,
+          "code": "johnny speeds",
           "logoPath": null
         },
         {
@@ -8895,8 +8960,8 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": null,
-          "logoPath": null
+          "code": "basement boys",
+          "logoPath": "data/logos/basement-boys.png"
         },
         {
           "name": "Spectre Esports",
@@ -9175,8 +9240,8 @@
           ],
           "qualification": null,
           "qualificationDate": null,
-          "code": null,
-          "logoPath": null
+          "code": "donstu",
+          "logoPath": "data/logos/donstu.png"
         },
         {
           "name": "MOUZ NXT",
@@ -9245,8 +9310,8 @@
           ],
           "qualification": null,
           "qualificationDate": null,
-          "code": null,
-          "logoPath": null
+          "code": "mnxt",
+          "logoPath": "data/logos/mnxt.png"
         },
         {
           "name": "MAYBE.ua",
@@ -9728,16 +9793,6 @@
           "stage": null
         },
         {
-          "code": null,
-          "name": "ASTRAL Esports",
-          "page": "ASTRAL_Esports",
-          "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "baks",
           "name": "BAKS Esports",
           "page": "BAKS_Esports",
@@ -9748,10 +9803,10 @@
           "stage": null
         },
         {
-          "code": null,
+          "code": "basement boys",
           "name": "BASEMENT BOYS",
           "page": "BASEMENT_BOYS",
-          "logoPath": null,
+          "logoPath": "data/logos/basement-boys.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -9768,10 +9823,10 @@
           "stage": null
         },
         {
-          "code": null,
+          "code": "donstu",
           "name": "DONSTU Esports",
           "page": "DONSTU_Esports",
-          "logoPath": null,
+          "logoPath": "data/logos/donstu.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -9788,6 +9843,16 @@
           "stage": null
         },
         {
+          "code": "ex-astral",
+          "name": "ex-ASTRAL Esports",
+          "page": "ex-ASTRAL_Esports",
+          "logoPath": null,
+          "place": null,
+          "placeLabel": "待定",
+          "prizeUsd": null,
+          "stage": null
+        },
+        {
           "code": "ex-butterfly",
           "name": "ex-Butterfly",
           "page": "ex-Butterfly",
@@ -9798,7 +9863,7 @@
           "stage": null
         },
         {
-          "code": null,
+          "code": "ex-rustec",
           "name": "ex-RUSTEC",
           "page": "ex-RUSTEC",
           "logoPath": null,
@@ -9848,7 +9913,7 @@
           "stage": null
         },
         {
-          "code": null,
+          "code": "johnny speeds",
           "name": "Johnny Speeds",
           "page": "Johnny_Speeds",
           "logoPath": null,
@@ -9898,17 +9963,17 @@
           "stage": null
         },
         {
-          "code": null,
+          "code": "mnxt",
           "name": "MOUZ NXT",
           "page": "MOUZ_NXT",
-          "logoPath": null,
+          "logoPath": "data/logos/mnxt.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
           "stage": null
         },
         {
-          "code": null,
+          "code": "nice try",
           "name": "Nice Try",
           "page": "Nice_Try",
           "logoPath": null,
@@ -9928,10 +9993,10 @@
           "stage": null
         },
         {
-          "code": null,
+          "code": "phantom",
           "name": "Phantom Esports",
           "page": "Phantom_Esports",
-          "logoPath": null,
+          "logoPath": "data/logos/phantom.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,

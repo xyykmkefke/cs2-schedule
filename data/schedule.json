@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:20:06.014Z",
+  "generatedAt": "2026-12-01T14:52:22.323Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 17,
-    "finished": 92,
-    "unknown": 9
+    "upcoming": 22,
+    "finished": 98,
+    "unknown": 12
   },
   "tournaments": [
     {
@@ -444,6 +444,46 @@
       "name": "SAW",
       "page": "SAW",
       "logoPath": "data/logos/saw.png"
+    },
+    "basement boys": {
+      "name": "BASEMENT BOYS",
+      "page": "BASEMENT_BOYS",
+      "logoPath": "data/logos/basement-boys.png"
+    },
+    "ex-astral": {
+      "name": "ex-ASTRAL Esports",
+      "page": "Ex-ASTRAL_Esports",
+      "logoPath": null
+    },
+    "ex-rustec": {
+      "name": "ex-RUSTEC",
+      "page": "Ex-RUSTEC",
+      "logoPath": null
+    },
+    "nice try": {
+      "name": "Nice Try",
+      "page": "Nice_Try",
+      "logoPath": null
+    },
+    "donstu": {
+      "name": "DONSTU Esports",
+      "page": "DONSTU_Esports",
+      "logoPath": "data/logos/donstu.png"
+    },
+    "johnny speeds": {
+      "name": "Johnny Speeds",
+      "page": "Johnny_Speeds",
+      "logoPath": null
+    },
+    "phantom": {
+      "name": "Phantom Esports",
+      "page": "Phantom_Esports",
+      "logoPath": "data/logos/phantom.png"
+    },
+    "mnxt": {
+      "name": "MOUZ NXT",
+      "page": "MOUZ_NXT",
+      "logoPath": "data/logos/mnxt.png"
     }
   },
   "matches": [
@@ -4601,7 +4641,7 @@
       "stage": "Stage 2",
       "round": 5,
       "tier": "S",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T06:00:00.000Z",
       "dateRaw": "December 1, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -4645,9 +4685,9 @@
         },
         {
           "name": "Ancient",
-          "score1": 14,
-          "score2": 13,
-          "finished": false,
+          "score1": 16,
+          "score2": 14,
+          "finished": true,
           "firstSide": "t",
           "half": {
             "t1t": 4,
@@ -4657,20 +4697,20 @@
           },
           "overtime": [
             {
-              "t1t": 0,
+              "t1t": 2,
               "t1ct": 2,
               "t2t": 1,
-              "t2ct": 0
+              "t2ct": 1
             }
           ],
-          "stats": null
+          "stats": "245338"
         },
         {
           "name": "Cache",
           "score1": 0,
           "score2": 0,
           "finished": false,
-          "firstSide": "ct",
+          "firstSide": null,
           "half": {
             "t1t": 0,
             "t1ct": 0,
@@ -4692,33 +4732,79 @@
       "stage": "Stage 2",
       "round": 5,
       "tier": "S",
-      "status": "upcoming",
-      "startUtc": "2026-12-01T08:30:00.000Z",
-      "dateRaw": "December 1, 2026 - 16:30 {{Abbr/SGT}}",
+      "status": "finished",
+      "startUtc": "2026-12-01T08:20:00.000Z",
+      "dateRaw": "December 1, 2026 - 16:20 {{Abbr/SGT}}",
       "timezone": {
         "abbr": "SGT",
         "offsetHours": 8,
         "certain": true
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 2,
+      "score2": 1,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "100t",
         "name": "100 Thieves",
         "page": "100_Thieves",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "fq",
         "name": "FlyQuest",
         "page": "FlyQuest",
-        "score": 0
+        "score": 1
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 5,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 2
+          },
+          "overtime": [],
+          "stats": "245340"
+        },
+        {
+          "name": "Dust II",
+          "score1": 10,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 4,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245342"
+        },
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 1,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 11,
+            "t2t": 1,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": "245343"
+        }
+      ],
       "hltv": "2400613",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
@@ -4730,17 +4816,17 @@
       "stage": "Stage 2",
       "round": 5,
       "tier": "S",
-      "status": "upcoming",
-      "startUtc": "2026-12-01T11:00:00.000Z",
-      "dateRaw": "December 1, 2026 - 19:00 {{Abbr/SGT}}",
+      "status": "unknown",
+      "startUtc": "2026-12-01T11:20:00.000Z",
+      "dateRaw": "December 1, 2026 - 19:20 {{Abbr/SGT}}",
       "timezone": {
         "abbr": "SGT",
         "offsetHours": 8,
         "certain": true
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
+      "score1": 1,
+      "score2": 1,
       "winner": null,
       "walkover": false,
       "comment": null,
@@ -4748,15 +4834,74 @@
         "code": "mongolz",
         "name": "The MongolZ",
         "page": "The_MongolZ",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "navi",
         "name": "Natus Vincere",
         "page": "Natus_Vincere",
-        "score": 0
+        "score": 1
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 6,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 1,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "245347"
+        },
+        {
+          "name": "Nuke",
+          "score1": 17,
+          "score2": 19,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 6,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 6
+          },
+          "overtime": [
+            {
+              "t1t": 2,
+              "t1ct": 1,
+              "t2t": 2,
+              "t2ct": 1
+            },
+            {
+              "t1t": 1,
+              "t1ct": 1,
+              "t2t": 2,
+              "t2ct": 2
+            }
+          ],
+          "stats": "245352"
+        },
+        {
+          "name": "Inferno",
+          "score1": 6,
+          "score2": 6,
+          "finished": false,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400614",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2"
     },
@@ -4770,7 +4915,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -4808,7 +4953,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -4846,7 +4991,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -4884,7 +5029,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -4913,7 +5058,7 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-major-singapore-2026:na:spirit-:70",
+      "id": "pgl-major-singapore-2026:na:spirit-astralis:70",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
@@ -4922,7 +5067,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -4941,9 +5086,9 @@
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "astralis",
+        "name": "Astralis",
+        "page": "Astralis",
         "score": 0
       },
       "maps": [],
@@ -4951,7 +5096,7 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-major-singapore-2026:na:bb team-:71",
+      "id": "pgl-major-singapore-2026:na:bb team-nemiga:71",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
@@ -4960,7 +5105,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -4979,9 +5124,9 @@
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "nemiga",
+        "name": "Nemiga Gaming",
+        "page": "Nemiga_Gaming",
         "score": 0
       },
       "maps": [],
@@ -4989,7 +5134,7 @@
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
     {
-      "id": "pgl-major-singapore-2026:na:falcons-:72",
+      "id": "pgl-major-singapore-2026:na:falcons-100t:72",
       "tournamentId": "pgl-major-singapore-2026",
       "tournamentName": "PGL Major Singapore 2026",
       "tournamentPage": "PGL/2026/Singapore/Stage 3",
@@ -4998,7 +5143,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -5017,9 +5162,9 @@
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "100t",
+        "name": "100 Thieves",
+        "page": "100_Thieves",
         "score": 0
       },
       "maps": [],
@@ -5036,7 +5181,7 @@
       "tier": "S",
       "status": "unknown",
       "startUtc": null,
-      "dateRaw": "",
+      "dateRaw": "December 2, 2026<!-- - 1:00 {{Abbr/SGT}}-->",
       "timezone": {
         "abbr": null,
         "offsetHours": null,
@@ -6457,13 +6602,13 @@
       "maps": [
         {
           "name": "Inferno",
-          "score1": 11,
+          "score1": 13,
           "score2": 10,
           "finished": true,
           "firstSide": "t",
           "half": {
             "t1t": 5,
-            "t1ct": 6,
+            "t1ct": 8,
             "t2t": 3,
             "t2ct": 7
           },
@@ -6963,6 +7108,280 @@
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
     {
+      "id": "cct-europe-2026-series-15:2400680",
+      "tournamentId": "cct-europe-2026-series-15",
+      "tournamentName": "CCT Europe 2026 Series #15",
+      "tournamentPage": "CCT/2026/Europe/Series_15",
+      "stage": "Main Event",
+      "round": 4,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T12:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 13:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "ex-butterfly",
+        "name": "ex-Butterfly",
+        "page": "Ex-Butterfly",
+        "score": 0
+      },
+      "team2": {
+        "code": "xmeta",
+        "name": "XMETA",
+        "page": "XMETA",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400680",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
+    },
+    {
+      "id": "cct-europe-2026-series-15:2400681",
+      "tournamentId": "cct-europe-2026-series-15",
+      "tournamentName": "CCT Europe 2026 Series #15",
+      "tournamentPage": "CCT/2026/Europe/Series_15",
+      "stage": "Main Event",
+      "round": 4,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T15:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 16:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "forze reload",
+        "name": "FORZE Reload",
+        "page": "FORZE_Reload",
+        "score": 0
+      },
+      "team2": {
+        "code": "noir verse",
+        "name": "Noir Verse",
+        "page": "Noir_Verse",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400681",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
+    },
+    {
+      "id": "cct-europe-2026-series-15:2400682",
+      "tournamentId": "cct-europe-2026-series-15",
+      "tournamentName": "CCT Europe 2026 Series #15",
+      "tournamentPage": "CCT/2026/Europe/Series_15",
+      "stage": "Main Event",
+      "round": 4,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T18:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 19:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "leo team",
+        "name": "Leo Team",
+        "page": "Leo_Team",
+        "score": 0
+      },
+      "team2": {
+        "code": "lunacy team",
+        "name": "Lunacy Team",
+        "page": "Lunacy_Team",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400682",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
+    },
+    {
+      "id": "cct-europe-2026-series-15:2400677",
+      "tournamentId": "cct-europe-2026-series-15",
+      "tournamentName": "CCT Europe 2026 Series #15",
+      "tournamentPage": "CCT/2026/Europe/Series_15",
+      "stage": "Main Event",
+      "round": 4,
+      "tier": "B",
+      "status": "finished",
+      "startUtc": "2026-12-01T12:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 13:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 2,
+      "winner": 1,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "team aces",
+        "name": "Team ACES",
+        "page": "Team_ACES",
+        "score": 0
+      },
+      "team2": {
+        "code": "drama.rs",
+        "name": "Drama Esports",
+        "page": "Drama_Esports",
+        "score": 2
+      },
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 6,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 2,
+            "t2t": 10,
+            "t2ct": 3
+          },
+          "overtime": [],
+          "stats": "245350"
+        },
+        {
+          "name": "Dust II",
+          "score1": 1,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 1,
+            "t1ct": 0,
+            "t2t": 2,
+            "t2ct": 11
+          },
+          "overtime": [],
+          "stats": "245353"
+        },
+        {
+          "name": "Mirage",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
+      "hltv": "2400677",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
+    },
+    {
+      "id": "cct-europe-2026-series-15:2400678",
+      "tournamentId": "cct-europe-2026-series-15",
+      "tournamentName": "CCT Europe 2026 Series #15",
+      "tournamentPage": "CCT/2026/Europe/Series_15",
+      "stage": "Main Event",
+      "round": 4,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-01T15:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 16:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "aimclub.ro",
+        "name": "Aimclub",
+        "page": "Aimclub_(Romanian_team)",
+        "score": 0
+      },
+      "team2": {
+        "code": "maybe.ua",
+        "name": "MAYBE",
+        "page": "MAYBE_(Ukrainian_team)",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400678",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
+    },
+    {
+      "id": "cct-europe-2026-series-15:2400679",
+      "tournamentId": "cct-europe-2026-series-15",
+      "tournamentName": "CCT Europe 2026 Series #15",
+      "tournamentPage": "CCT/2026/Europe/Series_15",
+      "stage": "Main Event",
+      "round": 4,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-01T18:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 19:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "baks",
+        "name": "BAKS Esports",
+        "page": "BAKS_Esports",
+        "score": 0
+      },
+      "team2": {
+        "code": "spectre esports",
+        "name": "Spectre Esports",
+        "page": "Spectre_Esports",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400679",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
+    },
+    {
       "id": "journey-winter-2026:2400701",
       "tournamentId": "journey-winter-2026",
       "tournamentName": "Journey Winter 2026",
@@ -7264,7 +7683,7 @@
           "stats": "245304"
         },
         {
-          "name": "Dust 2",
+          "name": "Dust II",
           "score1": 4,
           "score2": 13,
           "finished": true,
@@ -7305,9 +7724,177 @@
       "stage": "Main Event",
       "round": null,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-12-01T11:00:00.000Z",
       "dateRaw": "December 1, 2026 - 12:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 2,
+      "score2": 1,
+      "winner": 0,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "b8",
+        "name": "B8",
+        "page": "B8",
+        "score": 2
+      },
+      "team2": {
+        "code": "pure",
+        "name": "PURE",
+        "page": "PURE",
+        "score": 1
+      },
+      "maps": [
+        {
+          "name": "Nuke",
+          "score1": 13,
+          "score2": 11,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245346"
+        },
+        {
+          "name": "Dust II",
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 4,
+            "t1ct": 5,
+            "t2t": 5,
+            "t2ct": 8
+          },
+          "overtime": [],
+          "stats": "245351"
+        },
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 5,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 0,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "245355"
+        }
+      ],
+      "hltv": "2400706",
+      "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
+    },
+    {
+      "id": "journey-winter-2026:2400707",
+      "tournamentId": "journey-winter-2026",
+      "tournamentName": "Journey Winter 2026",
+      "tournamentPage": "Journey/2026/Winter",
+      "stage": "Main Event",
+      "round": null,
+      "tier": "B",
+      "status": "finished",
+      "startUtc": "2026-12-01T11:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 12:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 2,
+      "winner": 1,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "sangal",
+        "name": "Sangal Esports",
+        "page": "Sangal_Esports",
+        "score": 0
+      },
+      "team2": {
+        "code": "iberian soul",
+        "name": "Iberian Soul",
+        "page": "Iberian_Soul",
+        "score": 2
+      },
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 4,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "245345"
+        },
+        {
+          "name": "Anubis",
+          "score1": 11,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 3,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 9
+          },
+          "overtime": [],
+          "stats": "245348"
+        },
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
+      "hltv": "2400707",
+      "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
+    },
+    {
+      "id": "journey-winter-2026:2400708",
+      "tournamentId": "journey-winter-2026",
+      "tournamentName": "Journey Winter 2026",
+      "tournamentPage": "Journey/2026/Winter",
+      "stage": "Main Event",
+      "round": null,
+      "tier": "B",
+      "status": "unknown",
+      "startUtc": "2026-12-01T14:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 15:00 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
@@ -7326,88 +7913,58 @@
         "score": 0
       },
       "team2": {
-        "code": "pure",
-        "name": "PURE",
-        "page": "PURE",
-        "score": 0
-      },
-      "maps": [],
-      "hltv": "2400706",
-      "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
-    },
-    {
-      "id": "journey-winter-2026:2400707",
-      "tournamentId": "journey-winter-2026",
-      "tournamentName": "Journey Winter 2026",
-      "tournamentPage": "Journey/2026/Winter",
-      "stage": "Main Event",
-      "round": null,
-      "tier": "B",
-      "status": "upcoming",
-      "startUtc": "2026-12-01T11:00:00.000Z",
-      "dateRaw": "December 1, 2026 - 12:00 {{Abbr/CET}}",
-      "timezone": {
-        "abbr": "CET",
-        "offsetHours": 1,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "sangal",
-        "name": "Sangal Esports",
-        "page": "Sangal_Esports",
-        "score": 0
-      },
-      "team2": {
         "code": "iberian soul",
         "name": "Iberian Soul",
         "page": "Iberian_Soul",
         "score": 0
       },
-      "maps": [],
-      "hltv": "2400707",
-      "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
-    },
-    {
-      "id": "journey-winter-2026:2400708",
-      "tournamentId": "journey-winter-2026",
-      "tournamentName": "Journey Winter 2026",
-      "tournamentPage": "Journey/2026/Winter",
-      "stage": "Main Event",
-      "round": null,
-      "tier": "B",
-      "status": "upcoming",
-      "startUtc": "2026-12-01T14:00:00.000Z",
-      "dateRaw": "December 1, 2026 - 15:00 {{Abbr/CET}}",
-      "timezone": {
-        "abbr": "CET",
-        "offsetHours": 1,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
-        "score": 0
-      },
-      "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
-        "score": 0
-      },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Inferno",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Mirage",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Cache",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400708",
       "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
     },
@@ -7419,7 +7976,7 @@
       "stage": "Main Event",
       "round": null,
       "tier": "B",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-01T14:00:00.000Z",
       "dateRaw": "December 1, 2026 - 15:00 {{Abbr/CET}}",
       "timezone": {
@@ -7434,18 +7991,64 @@
       "walkover": false,
       "comment": null,
       "team1": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "pure",
+        "name": "PURE",
+        "page": "PURE",
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "sangal",
+        "name": "Sangal Esports",
+        "page": "Sangal_Esports",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Anubis",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Ancient",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400709",
       "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
     },
@@ -7866,6 +8469,402 @@
       "maps": [],
       "hltv": "2400720",
       "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400822",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "finished",
+      "startUtc": "2026-12-01T09:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 10:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 2,
+      "score2": 0,
+      "winner": 0,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "hype tech",
+        "name": "Hype Tech",
+        "page": "Hype_Tech",
+        "score": 2
+      },
+      "team2": {
+        "code": "basement boys",
+        "name": "BASEMENT BOYS",
+        "page": "BASEMENT_BOYS",
+        "score": 0
+      },
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 4,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 0,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245341"
+        },
+        {
+          "name": "Mirage",
+          "score1": 13,
+          "score2": 11,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245344"
+        },
+        {
+          "name": "Dust II",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
+      "hltv": "2400822",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400823",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "unknown",
+      "startUtc": "2026-12-01T12:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 13:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 1,
+      "score2": 1,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "ex-astral",
+        "name": "ex-ASTRAL Esports",
+        "page": "Ex-ASTRAL_Esports",
+        "score": 1
+      },
+      "team2": {
+        "code": "leo team",
+        "name": "Leo Team",
+        "page": "Leo_Team",
+        "score": 1
+      },
+      "maps": [
+        {
+          "name": "Mirage",
+          "score1": 13,
+          "score2": 6,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 2,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245349"
+        },
+        {
+          "name": "Ancient",
+          "score1": 6,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 2,
+            "t2t": 10,
+            "t2ct": 3
+          },
+          "overtime": [],
+          "stats": "245356"
+        },
+        {
+          "name": "Dust II",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
+      "hltv": "2400823",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400824",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-01T15:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 16:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "ex-rustec",
+        "name": "ex-RUSTEC",
+        "page": "Ex-RUSTEC",
+        "score": 0
+      },
+      "team2": {
+        "code": "spectre esports",
+        "name": "Spectre Esports",
+        "page": "Spectre_Esports",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400824",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400825",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-01T18:00:00.000Z",
+      "dateRaw": "December 1, 2026 - 19:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "nice try",
+        "name": "Nice Try",
+        "page": "Nice_Try",
+        "score": 0
+      },
+      "team2": {
+        "code": "donstu",
+        "name": "DONSTU Esports",
+        "page": "DONSTU_Esports",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400825",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400826",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T09:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 10:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "forze reload",
+        "name": "FORZE Reload",
+        "page": "FORZE_Reload",
+        "score": 0
+      },
+      "team2": {
+        "code": "lunacy team",
+        "name": "Lunacy Team",
+        "page": "Lunacy_Team",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400826",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400827",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T12:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 13:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "johnny speeds",
+        "name": "Johnny Speeds",
+        "page": "Johnny_Speeds",
+        "score": 0
+      },
+      "team2": {
+        "code": "baks",
+        "name": "BAKS Esports",
+        "page": "BAKS_Esports",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400827",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400828",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T15:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 16:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "phantom",
+        "name": "Phantom Esports",
+        "page": "Phantom_Esports",
+        "score": 0
+      },
+      "team2": {
+        "code": "maybe.ua",
+        "name": "MAYBE",
+        "page": "MAYBE_(Ukrainian_team)",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400828",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:2400829",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 1,
+      "tier": "B",
+      "status": "upcoming",
+      "startUtc": "2026-12-02T18:00:00.000Z",
+      "dateRaw": "December 2, 2026 - 19:00 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "ex-butterfly",
+        "name": "ex-Butterfly",
+        "page": "Ex-Butterfly",
+        "score": 0
+      },
+      "team2": {
+        "code": "mnxt",
+        "name": "MOUZ NXT",
+        "page": "MOUZ_NXT",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": "2400829",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     }
   ]
 }
