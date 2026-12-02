@@ -32,3 +32,19 @@ test('页面引用的 ?v= 与当前版本一致', () => {
     for (const value of refs) assert.equal(value, version, `${page} 的 ?v= 与 package.json 版本不一致`);
   }
 });
+
+test('SW 预缓存与 manifest 图标指向的文件都存在', () => {
+  const shell = sw.slice(sw.indexOf('const SHELL = ['), sw.indexOf('];', sw.indexOf('const SHELL = [')));
+  const entries = [...shell.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1].split('?')[0]).filter(Boolean);
+  assert.ok(entries.length >= 7, `SHELL 条目过少：${entries.length}`);
+  for (const entry of entries) {
+    const target = entry.endsWith('/') ? path.join(root, 'index.html') : path.join(root, entry);
+    assert.ok(fs.existsSync(target), `SHELL 条目不存在：${entry}`);
+  }
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  for (const icon of manifest.icons ?? []) {
+    assert.ok(fs.existsSync(path.join(root, icon.src)), `manifest 图标不存在：${icon.src}`);
+  }
+});
