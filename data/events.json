@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:46:11.460Z",
+  "generatedAt": "2026-12-02T13:55:40.311Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -3217,7 +3217,212 @@
           "standings": {
             "winsNeeded": 3,
             "provisional": true,
-            "rows": []
+            "rows": [
+              {
+                "code": "fut",
+                "wins": 1,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 1,
+                "opponents": [
+                  "mouz"
+                ],
+                "buchholz": 0,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 1,
+                "name": "FUT Esports",
+                "page": "FUT_Esports"
+              },
+              {
+                "code": "navi",
+                "wins": 1,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 1,
+                "opponents": [
+                  "legacy"
+                ],
+                "buchholz": 0,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 2,
+                "name": "Natus Vincere",
+                "page": "Natus_Vincere"
+              },
+              {
+                "code": "spirit",
+                "wins": 1,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 0,
+                "played": 1,
+                "opponents": [
+                  "astralis"
+                ],
+                "buchholz": 0,
+                "mapDiff": 2,
+                "status": "待定",
+                "rank": 3,
+                "name": "Team Spirit",
+                "page": "Team_Spirit"
+              },
+              {
+                "code": "falcons",
+                "wins": 1,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 1,
+                "played": 1,
+                "opponents": [
+                  "100t"
+                ],
+                "buchholz": 0,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 4,
+                "name": "Team Falcons",
+                "page": "Team_Falcons"
+              },
+              {
+                "code": "g2",
+                "wins": 1,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 1,
+                "played": 1,
+                "opponents": [
+                  "vit"
+                ],
+                "buchholz": 0,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 5,
+                "name": "G2 Esports",
+                "page": "G2_Esports"
+              },
+              {
+                "code": "nemiga",
+                "wins": 1,
+                "losses": 0,
+                "mapWins": 2,
+                "mapLosses": 1,
+                "played": 1,
+                "opponents": [
+                  "bb team"
+                ],
+                "buchholz": 0,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 6,
+                "name": "Nemiga Gaming",
+                "page": "Nemiga_Gaming"
+              },
+              {
+                "code": "100t",
+                "wins": 0,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 1,
+                "opponents": [
+                  "falcons"
+                ],
+                "buchholz": 1,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 7,
+                "name": "100 Thieves",
+                "page": "100_Thieves"
+              },
+              {
+                "code": "bb team",
+                "wins": 0,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 1,
+                "opponents": [
+                  "nemiga"
+                ],
+                "buchholz": 1,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 8,
+                "name": "BetBoom Team",
+                "page": "BetBoom_Team"
+              },
+              {
+                "code": "vit",
+                "wins": 0,
+                "losses": 1,
+                "mapWins": 1,
+                "mapLosses": 2,
+                "played": 1,
+                "opponents": [
+                  "g2"
+                ],
+                "buchholz": 1,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 9,
+                "name": "Team Vitality",
+                "page": "Team_Vitality"
+              },
+              {
+                "code": "astralis",
+                "wins": 0,
+                "losses": 1,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 1,
+                "opponents": [
+                  "spirit"
+                ],
+                "buchholz": 1,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 10,
+                "name": "Astralis",
+                "page": "Astralis"
+              },
+              {
+                "code": "legacy",
+                "wins": 0,
+                "losses": 1,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 1,
+                "opponents": [
+                  "navi"
+                ],
+                "buchholz": 1,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 11,
+                "name": "Legacy",
+                "page": "Legacy"
+              },
+              {
+                "code": "mouz",
+                "wins": 0,
+                "losses": 1,
+                "mapWins": 0,
+                "mapLosses": 2,
+                "played": 1,
+                "opponents": [
+                  "fut"
+                ],
+                "buchholz": 1,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 12,
+                "name": "MOUZ",
+                "page": "MOUZ"
+              }
+            ]
           },
           "bracket": null
         },
