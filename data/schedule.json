@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T17:26:11.349Z",
+  "generatedAt": "2026-12-02T01:48:46.121Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 30,
-    "finished": 100,
-    "unknown": 5
+    "upcoming": 28,
+    "finished": 107,
+    "unknown": 0
   },
   "tournaments": [
     {
@@ -7427,7 +7427,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T15:00:00.000Z",
       "dateRaw": "December 1, 2026 - 16:00 {{Abbr/CET}}",
       "timezone": {
@@ -7437,8 +7437,8 @@
       },
       "bestOf": 3,
       "score1": 1,
-      "score2": 0,
-      "winner": 0,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -7451,7 +7451,7 @@
         "code": "maybe.ua",
         "name": "MAYBE",
         "page": "MAYBE_(Ukrainian_team)",
-        "score": 0
+        "score": 2
       },
       "maps": [
         {
@@ -7471,33 +7471,33 @@
         },
         {
           "name": "Mirage",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 8,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 4,
+            "t1ct": 4,
+            "t2t": 8,
+            "t2ct": 5
           },
           "overtime": [],
-          "stats": null
+          "stats": "245367"
         },
         {
           "name": "Ancient",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 11,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 4,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 8
           },
           "overtime": [],
-          "stats": null
+          "stats": "245370"
         }
       ],
       "hltv": "2400678",
@@ -7511,7 +7511,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-12-01T18:00:00.000Z",
       "dateRaw": "December 1, 2026 - 19:00 {{Abbr/CET}}",
       "timezone": {
@@ -7520,24 +7520,83 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 1,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "baks",
         "name": "BAKS Esports",
         "page": "BAKS_Esports",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "spectre esports",
         "name": "Spectre Esports",
         "page": "Spectre_Esports",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 6,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 1,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245373"
+        },
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 5,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 1,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "245375"
+        },
+        {
+          "name": "Mirage",
+          "score1": 16,
+          "score2": 19,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 5
+          },
+          "overtime": [
+            {
+              "t1t": 1,
+              "t1ct": 2,
+              "t2t": 1,
+              "t2ct": 2
+            },
+            {
+              "t1t": 1,
+              "t1ct": 0,
+              "t2t": 2,
+              "t2ct": 2
+            }
+          ],
+          "stats": "245377"
+        }
+      ],
       "hltv": "2400679",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_15"
     },
@@ -8052,7 +8111,7 @@
       "stage": "Main Event",
       "round": null,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T14:15:00.000Z",
       "dateRaw": "December 1, 2026 - 15:15 {{Abbr/CET}}",
       "timezone": {
@@ -8061,16 +8120,16 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 1,
-      "winner": 1,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "b8",
         "name": "B8",
         "page": "B8",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "iberian soul",
@@ -8081,48 +8140,48 @@
       "maps": [
         {
           "name": "Inferno",
-          "score1": 5,
-          "score2": 7,
-          "finished": false,
+          "score1": 10,
+          "score2": 13,
+          "finished": true,
           "firstSide": "t",
           "half": {
             "t1t": 5,
-            "t1ct": 0,
-            "t2t": 0,
+            "t1ct": 5,
+            "t2t": 6,
             "t2ct": 7
           },
           "overtime": [],
-          "stats": null
+          "stats": "245361"
         },
         {
           "name": "Mirage",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 13,
+          "score2": 6,
+          "finished": true,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 9,
+            "t1ct": 4,
+            "t2t": 3,
+            "t2ct": 3
           },
           "overtime": [],
-          "stats": null
+          "stats": "245365"
         },
         {
           "name": "Cache",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 13,
+          "score2": 6,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 3,
+            "t2ct": 3
           },
           "overtime": [],
-          "stats": null
+          "stats": "245369"
         }
       ],
       "hltv": "2400708",
@@ -8136,7 +8195,7 @@
       "stage": "Main Event",
       "round": null,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T14:15:00.000Z",
       "dateRaw": "December 1, 2026 - 15:15 {{Abbr/CET}}",
       "timezone": {
@@ -8145,8 +8204,8 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 1,
+      "score1": 1,
+      "score2": 2,
       "winner": 1,
       "walkover": false,
       "comment": null,
@@ -8154,29 +8213,128 @@
         "code": "pure",
         "name": "PURE",
         "page": "PURE",
+        "score": 1
+      },
+      "team2": {
+        "code": "sangal",
+        "name": "Sangal Esports",
+        "page": "Sangal_Esports",
+        "score": 2
+      },
+      "maps": [
+        {
+          "name": "Anubis",
+          "score1": 7,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 2,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245360"
+        },
+        {
+          "name": "Nuke",
+          "score1": 13,
+          "score2": 2,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": "245363"
+        },
+        {
+          "name": "Ancient",
+          "score1": 10,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245368"
+        }
+      ],
+      "hltv": "2400709",
+      "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
+    },
+    {
+      "id": "journey-winter-2026:2400710",
+      "tournamentId": "journey-winter-2026",
+      "tournamentName": "Journey Winter 2026",
+      "tournamentPage": "Journey/2026/Winter",
+      "stage": "Main Event",
+      "round": null,
+      "tier": "B",
+      "status": "finished",
+      "startUtc": "2026-12-01T17:30:00.000Z",
+      "dateRaw": "December 1, 2026 - 18:30 {{Abbr/CET}}",
+      "timezone": {
+        "abbr": "CET",
+        "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 2,
+      "winner": 1,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "iberian soul",
+        "name": "Iberian Soul",
+        "page": "Iberian_Soul",
         "score": 0
       },
       "team2": {
         "code": "sangal",
         "name": "Sangal Esports",
         "page": "Sangal_Esports",
-        "score": 1
+        "score": 2
       },
       "maps": [
         {
-          "name": "Anubis",
-          "score1": 5,
-          "score2": 7,
-          "finished": false,
-          "firstSide": "ct",
+          "name": "Ancient",
+          "score1": 3,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
           "half": {
-            "t1t": 0,
-            "t1ct": 5,
-            "t2t": 7,
-            "t2ct": 0
+            "t1t": 2,
+            "t1ct": 1,
+            "t2t": 3,
+            "t2ct": 10
           },
           "overtime": [],
-          "stats": null
+          "stats": "245371"
+        },
+        {
+          "name": "Anubis",
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 4,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245374"
         },
         {
           "name": "Nuke",
@@ -8192,61 +8350,8 @@
           },
           "overtime": [],
           "stats": null
-        },
-        {
-          "name": "Ancient",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
-          "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
-          },
-          "overtime": [],
-          "stats": null
         }
       ],
-      "hltv": "2400709",
-      "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
-    },
-    {
-      "id": "journey-winter-2026:2400710",
-      "tournamentId": "journey-winter-2026",
-      "tournamentName": "Journey Winter 2026",
-      "tournamentPage": "Journey/2026/Winter",
-      "stage": "Main Event",
-      "round": null,
-      "tier": "B",
-      "status": "unknown",
-      "startUtc": "2026-12-01T17:00:00.000Z",
-      "dateRaw": "December 1, 2026 - 18:00 {{Abbr/CET}}",
-      "timezone": {
-        "abbr": "CET",
-        "offsetHours": 1,
-        "certain": false
-      },
-      "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
-      "walkover": false,
-      "comment": null,
-      "team1": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
-        "score": 0
-      },
-      "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
-        "score": 0
-      },
-      "maps": [],
       "hltv": "2400710",
       "pageUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter"
     },
@@ -8806,7 +8911,7 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-01T15:00:00.000Z",
       "dateRaw": "December 1, 2026 - 16:00 {{Abbr/CET}}",
       "timezone": {
@@ -8815,16 +8920,16 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "ex-rustec",
         "name": "ex-RUSTEC",
         "page": "Ex-RUSTEC",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "spectre esports",
@@ -8835,33 +8940,33 @@
       "maps": [
         {
           "name": "Anubis",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
-            "t2ct": 0
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 4
           },
           "overtime": [],
-          "stats": null
+          "stats": "245364"
         },
         {
           "name": "Mirage",
-          "score1": 0,
-          "score2": 0,
-          "finished": false,
-          "firstSide": null,
+          "score1": 13,
+          "score2": 2,
+          "finished": true,
+          "firstSide": "ct",
           "half": {
-            "t1t": 0,
-            "t1ct": 0,
-            "t2t": 0,
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
             "t2ct": 0
           },
           "overtime": [],
-          "stats": null
+          "stats": "245366"
         },
         {
           "name": "Nuke",
@@ -8890,7 +8995,7 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-12-01T18:00:00.000Z",
       "dateRaw": "December 1, 2026 - 19:00 {{Abbr/CET}}",
       "timezone": {
@@ -8900,8 +9005,8 @@
       },
       "bestOf": 3,
       "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -8914,9 +9019,55 @@
         "code": "donstu",
         "name": "DONSTU Esports",
         "page": "DONSTU_Esports",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Anubis",
+          "score1": 10,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245372"
+        },
+        {
+          "name": "Ancient",
+          "score1": 11,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 3,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 9
+          },
+          "overtime": [],
+          "stats": "245376"
+        },
+        {
+          "name": "Dust II",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400825",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
