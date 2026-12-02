@@ -270,11 +270,18 @@ export function parseMatch(inner) {
     score2 = team2.score ?? 0;
   }
 
+  // 系列赛打到决胜分才算有胜者：否则 BO3 打到 1-0 时会被误判出赢家，
+  // 进而让进行中的淘汰赛提前推出「负者名次」与奖金。
+  const bestOfSlots = maps.length || null;
+  const decided = named.finished === 'true'
+    || maps.length === 0
+    || (bestOfSlots != null && (score1 >= Math.floor(bestOfSlots / 2) + 1 || score2 >= Math.floor(bestOfSlots / 2) + 1));
+
   let winner = null;
   if (named.winner === '1') winner = 0;
   else if (named.winner === '2') winner = 1;
   else if (named.winner === '') winner = null;
-  else if (score1 !== score2) winner = score1 > score2 ? 0 : 1;
+  else if (decided && score1 !== score2) winner = score1 > score2 ? 0 : 1;
 
   return {
     team1: team1.code,

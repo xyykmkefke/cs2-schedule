@@ -129,6 +129,39 @@ test('parseMatch 计算系列赛比分与胜者', () => {
   assert.equal(match.finished, true);
 });
 
+test('parseMatch 未打到决胜分不推断胜者（进行中的系列赛）', () => {
+  // 上游 Matchlist 常态：BO3 只打完第 1 张图，其余槽位只有图名、无比分。
+  const live = parseMatch(`Match
+|opponent1={{TeamOpponent|navi}}|opponent2={{TeamOpponent|faze}}
+|date=December 2, 2026 - 21:00 {{Abbr/SGT}}|finished=
+|map1={{Map|map=Ancient|finished=true|t1t=7|t1ct=6|t2t=6|t2ct=5}}
+|map2={{Map|map=Inferno|finished=|t1t=|t1ct=|t2t=|t2ct=}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
+  assert.equal(live.score1, 1);
+  assert.equal(live.score2, 0);
+  assert.equal(live.finished, false);
+  // 1-0 不是决胜分，不能判出赢家，否则下游会提前推出负者名次与奖金。
+  assert.equal(live.winner, null);
+
+  // 1-1 同样未决。
+  const tied = parseMatch(`Match
+|opponent1={{TeamOpponent|navi}}|opponent2={{TeamOpponent|faze}}
+|map1={{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}
+|map2={{Map|map=Inferno|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
+  assert.equal(tied.score1, 1);
+  assert.equal(tied.score2, 1);
+  assert.equal(tied.winner, null);
+
+  // 打到 2-0 才算决出，正常判胜者。
+  const won = parseMatch(`Match
+|opponent1={{TeamOpponent|navi}}|opponent2={{TeamOpponent|faze}}
+|map1={{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}
+|map2={{Map|map=Inferno|finished=true|t1t=13|t1ct=0|t2t=7|t2ct=0}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
+  assert.equal(won.winner, 0);
+});
+
 test('extractMatches 从 Matchlist 中提取全部比赛并带上分区', () => {
   const wikitext = String.raw`{{Matchlist|id=x|title=Round 2 High Matches|matchsection=Round 2
 |{{Match
