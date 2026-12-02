@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:48:46.121Z",
+  "generatedAt": "2026-12-02T04:46:11.460Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 28,
+    "upcoming": 26,
     "finished": 107,
-    "unknown": 0
+    "unknown": 2
   },
   "tournaments": [
     {
@@ -4913,7 +4913,7 @@
       "stage": "Stage 3",
       "round": 1,
       "tier": "S",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-02T04:00:00.000Z",
       "dateRaw": "December 2, 2026 - 12:00 {{Abbr/SGT}}",
       "timezone": {
@@ -4939,7 +4939,53 @@
         "page": "Nemiga_Gaming",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Inferno",
+          "score1": 6,
+          "score2": 6,
+          "finished": false,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Dust II",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400757",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
@@ -4951,7 +4997,7 @@
       "stage": "Stage 3",
       "round": 1,
       "tier": "S",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-02T04:00:00.000Z",
       "dateRaw": "December 2, 2026 - 12:00 {{Abbr/SGT}}",
       "timezone": {
@@ -4960,16 +5006,16 @@
         "certain": true
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "falcons",
         "name": "Team Falcons",
         "page": "Team_Falcons",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "100t",
@@ -4977,7 +5023,53 @@
         "page": "100_Thieves",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 10,
+          "score2": 2,
+          "finished": false,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Mirage",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        },
+        {
+          "name": "Nuke",
+          "score1": 0,
+          "score2": 0,
+          "finished": false,
+          "firstSide": null,
+          "half": {
+            "t1t": 0,
+            "t1ct": 0,
+            "t2t": 0,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": null
+        }
+      ],
       "hltv": "2400756",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
