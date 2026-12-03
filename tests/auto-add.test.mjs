@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildTournament,
+  hasSchedule,
   pickStagePages,
   pruneAutoTournaments,
   selectCandidates,
   slugify,
   stageName,
+  withRootStage,
 } from '../scripts/auto-add.mjs';
 
 test('stageName 去掉赛事前缀并还原空格', () => {
@@ -56,6 +58,24 @@ test('pickStagePages 识别单数 Final 与 Cup/Week 阶段并按轮次排序', 
   assert.deepEqual(pickStagePages('X/2026', pages).map((stage) => stage.name), [
     'Play-In', 'Cup 1', 'Cup 2', 'Quarterfinals', 'Semifinal', 'Grand Final',
   ]);
+});
+
+test('withRootStage 把根页赛程并入 Main Event', () => {
+  const root = `{{Matchlist|id=x
+|{{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|date=November 28, 2026 - 17:25 {{Abbr/SGT}}|finished=true|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+}}`;
+  const stages = [{ page: 'X/2026/Playoffs', name: 'Playoffs' }];
+  assert.deepEqual(withRootStage(stages, root, 'X/2026'), [
+    { page: 'X/2026', name: 'Main Event' },
+    { page: 'X/2026/Playoffs', name: 'Playoffs' },
+  ]);
+  assert.deepEqual(withRootStage(stages, '', 'X/2026'), stages);
+});
+
+test('hasSchedule 识别纯 Bracket 页', () => {
+  const bracket = '{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1}}}}';
+  assert.equal(hasSchedule(bracket), true);
+  assert.equal(hasSchedule('{{Infobox league|name=X}}'), false);
 });
 
 test('selectCandidates 过滤级别、时间、资格赛与已登记赛事', () => {

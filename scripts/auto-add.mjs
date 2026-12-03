@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LiquipediaClient } from './liquipedia.mjs';
 import { parsePortal } from './discover.mjs';
-import { extractMatches } from './parse.mjs';
+import { extractMatches, parseBracket } from './parse.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG_PATH = path.join(ROOT, 'config', 'tournaments.json');
@@ -71,6 +71,18 @@ export function pickStagePages(eventPage, subpages) {
     .filter((stage) => stage.name && !stage.name.includes('/'))
     .filter((stage) => STAGE_INCLUDE.test(stage.name) && !STAGE_EXCLUDE.test(stage.name))
     .sort((a, b) => stageRank(a.name) - stageRank(b.name) || a.page.localeCompare(b.page));
+}
+
+/** 赛事根页本身是否带赛程（Matchlist 或 Bracket）。 */
+export function hasSchedule(text) {
+  return extractMatches(text).length > 0 || Boolean(parseBracket(text));
+}
+
+/** 根页有赛程时并入 Main Event 阶段；纯 Bracket 单页赛事也靠它兜底。 */
+export function withRootStage(stages, rootText, page) {
+  if (!hasSchedule(rootText)) return stages;
+  if (stages.some((stage) => stage.page === page)) return stages;
+  return [{ page, name: 'Main Event' }, ...stages];
 }
 
 /** 过滤 Portal 行，保留近期可登记的新赛事。 */
@@ -162,14 +174,10 @@ async function main() {
   for (const candidate of candidates) {
     const subpages = await client.listSubpages(candidate.page);
     let stages = pickStagePages(candidate.page, subpages);
-    if (stages.length === 0) {
-      // 单页赛事：只有赛事页本身含 Matchlist 时才作为「Main Event」阶段。
-      const texts = await client.getWikitexts([candidate.page]);
-      const text = texts.get(candidate.page) ?? texts.get(candidate.page.replace(/ /g, '_')) ?? '';
-      if (extractMatches(text).length > 0) {
-        stages = [{ page: candidate.page, name: 'Main Event' }];
-      }
-    }
+    // 单页赛事或根页另带赛程时，把根页作为 Main Event 阶段；纯 Bracket 页也算有赛程。
+    const texts = await client.getWikitexts([candidate.page]);
+    const rootText = texts.get(candidate.page) ?? texts.get(candidate.page.replace(/ /g, '_')) ?? '';
+    stages = withRootStage(stages, rootText, candidate.page);
     if (stages.length === 0) {
       console.log(`跳过 ${candidate.name}：未找到阶段子页。`);
       continue;

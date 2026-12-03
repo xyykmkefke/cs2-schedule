@@ -109,6 +109,8 @@ async function main() {
   const client = new LiquipediaClient();
   const html = await client.parsePage('Portal:Tournaments');
   const rows = parsePortal(html);
+  // 结构变化时宁可报错，也不要用空候选覆盖上一次有效输出。
+  if (rows.length === 0) throw new Error('Portal 解析到 0 行，拒绝覆盖候选文件');
 
   const now = Date.now();
   const from = now - 86400000;
