@@ -755,6 +755,19 @@ export function prizeForPlace(prizes, placeNumber) {
   return null;
 }
 
+/**
+ * winner 是否可用于名次推导：上游会给进行中的比赛写入 winner，
+ * 只有比赛已结束、或系列赛已达到决胜比分时，胜负才算确定。
+ */
+function isDecided(match) {
+  if (match.finished) return true;
+  if (match.winner == null) return false;
+  const need = match.bestOf ? Math.floor(match.bestOf / 2) + 1 : null;
+  // 没有地图槽位时无法从比分判断，只能沿用上游 winner。
+  if (!need) return true;
+  return match.score1 >= need || match.score2 >= need;
+}
+
 /** 从淘汰赛对阵推导队伍名次；未打完的比赛不计。 */
 function bracketPlacements(bracket) {
   const out = new Map();
@@ -770,7 +783,7 @@ function bracketPlacements(bracket) {
     const fromFinal = bracket.totalRounds - round.round;
     if (fromFinal <= 0) {
       for (const match of round.matches) {
-        if (match.winner == null) continue;
+        if (!isDecided(match)) continue;
         assign(winnerOf(match), 1, '1');
         assign(loserOf(match), 2, '2');
       }
@@ -781,7 +794,7 @@ function bracketPlacements(bracket) {
     const high = 2 ** (fromFinal + 1);
     const label = low === high ? String(low) : `${low}-${high}`;
     for (const match of round.matches) {
-      if (match.winner == null) continue;
+      if (!isDecided(match)) continue;
       assign(loserOf(match), low, label);
     }
   }
@@ -790,7 +803,7 @@ function bracketPlacements(bracket) {
   for (const round of bracket.rounds ?? []) {
     if (round.round !== 'x') continue;
     for (const match of round.matches) {
-      if (match.winner == null) continue;
+      if (!isDecided(match)) continue;
       assign(winnerOf(match), 3, '3');
       assign(loserOf(match), 4, '4');
     }

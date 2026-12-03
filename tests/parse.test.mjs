@@ -472,6 +472,37 @@ test('derivePlacements 由淘汰赛推导名次与奖金，未知显示待定', 
   ]);
 });
 
+test('derivePlacements 不采用进行中比赛的显式 winner', () => {
+  // 上游会给进行中的淘汰赛写入 winner：BO3 只打完 1 张图、比分 1-0，
+  // 仍不能据此推出负者名次与奖金。
+  const bracket = parseBracket(`{{Bracket|Bracket/4|id=x
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+|R1M2={{Match|opponent1={{TeamOpponent|c}}|opponent2={{TeamOpponent|d}}|finished=|winner=2
+|map1={{Map|map=Mirage|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}
+|map2={{Map|map=Inferno|finished=|t1t=|t1ct=|t2t=|t2ct=}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}}}
+|R2M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|}}}} 
+}}`);
+  const placements = derivePlacements({
+    prizes: { slots: [{ place: '1', usd: 500000 }, { place: '2', usd: 170000 }, { place: '3-4', usd: 100000 }] },
+    participants: [
+      { code: 'a', name: 'A' }, { code: 'b', name: 'B' },
+      { code: 'c', name: 'C' }, { code: 'd', name: 'D' },
+    ],
+    stages: [{ name: 'Playoffs', bracket }],
+  });
+  const byCode = Object.fromEntries(placements.map((row) => [row.code, row]));
+  // b 所在的半决赛已结束，可以确认 3-4。
+  assert.equal(byCode.b.placeLabel, '3-4');
+  // c 是进行中半决赛的负者（1-0），即便上游给了 winner 也不能确认名次。
+  assert.equal(byCode.c.placeLabel, '待定');
+  assert.equal(byCode.c.prizeUsd, null);
+  assert.equal(byCode.d.placeLabel, '待定');
+  assert.equal(byCode.d.prizeUsd, null);
+  // 决赛未打完，a 也不能提前定为冠军。
+  assert.equal(byCode.a.placeLabel, '待定');
+});
+
 test('parseDateRange 解析跨月与跨年日期', () => {
   const range = parseDateRange('Nov 24 – Dec 13, 2026');
   assert.equal(range.start, Date.parse('2026-11-24T00:00:00Z'));
