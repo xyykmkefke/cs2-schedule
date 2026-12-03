@@ -21,6 +21,9 @@ const MONTHS = {
   jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
 };
 
+/** MediaWiki 标题在 URL 里用下划线、API 返回空格，比较前统一。 */
+const normPage = (page) => String(page ?? '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+
 function decode(text) {
   return String(text ?? '')
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
@@ -34,19 +37,25 @@ function textOf(html) {
   return decode(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** `Nov 24 – Dec 13, 2026` / `Dec 01–13, 2026` → { start, end }（UTC 日期）。 */
+/** `Nov 24 – Dec 13, 2026` / `Dec 01–13, 2026` / `Dec 28, 2025 – Jan 5, 2026` → { start, end }（UTC 日期）。 */
 export function parseDateRange(raw) {
   const match = String(raw ?? '').match(
-    /^([A-Za-z]{3})[a-z]*\s+(\d{1,2})\s*(?:[–-]\s*(?:([A-Za-z]{3})[a-z]*\s*)?(\d{1,2}))?,\s*(\d{4})/,
+    /^([A-Za-z]{3})[a-z]*\s+(\d{1,2})(?:,\s*(\d{4}))?\s*(?:[–-]\s*(?:([A-Za-z]{3})[a-z]*\s*)?(\d{1,2})(?:,\s*(\d{4}))?)?/,
   );
   if (!match) return null;
   const startMonth = MONTHS[match[1].toLowerCase()];
   const startDay = Number(match[2]);
-  const endMonth = match[3] ? MONTHS[match[3].toLowerCase()] : startMonth;
-  const endDay = match[4] ? Number(match[4]) : startDay;
-  const endYear = Number(match[5]);
+  const explicitStartYear = match[3] ? Number(match[3]) : null;
+  const endMonth = match[4] ? MONTHS[match[4].toLowerCase()] : startMonth;
+  const endDay = match[5] ? Number(match[5]) : startDay;
+  const explicitEndYear = match[6] ? Number(match[6]) : null;
   if (!startMonth || !endMonth) return null;
-  const startYear = startMonth > endMonth ? endYear - 1 : endYear;
+  let startYear = explicitStartYear ?? explicitEndYear;
+  let endYear = explicitEndYear ?? explicitStartYear;
+  if (startYear == null || endYear == null) return null;
+  // 只写一个年份时，跨年区间按月份回推/顺延。
+  if (explicitStartYear == null) startYear = startMonth > endMonth ? endYear - 1 : endYear;
+  if (explicitEndYear == null) endYear = endMonth < startMonth ? startYear + 1 : startYear;
   const start = Date.UTC(startYear, startMonth - 1, startDay);
   const end = Date.UTC(endYear, endMonth - 1, endDay);
   return Number.isFinite(start) && Number.isFinite(end) ? { start, end } : null;
@@ -78,7 +87,7 @@ export function parsePortal(html) {
       tier: tierMatch ? `${tierMatch[1].toUpperCase()}` : '',
       dateText,
       range: parseDateRange(dateText),
-      prizeUsd: Number(prizeText.replace(/[^0-9]/g, '')) || null,
+      prizeUsd: Number(prizeText.replace(/[^0-9.]/g, '')) || null,
       location,
       teams: Number(teamsText.replace(/[^0-9]/g, '')) || null,
     });
@@ -94,7 +103,8 @@ function formatDay(ms) {
 async function main() {
   const allTiers = process.argv.includes('--all');
   const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config', 'tournaments.json'), 'utf8'));
-  const registered = new Set((config.tournaments ?? []).map((item) => item.eventPage));
+  // Portal 链接用下划线、config 里可能用空格：归一后再比较。
+  const registered = new Set((config.tournaments ?? []).map((item) => normPage(item.eventPage)));
 
   const client = new LiquipediaClient();
   const html = await client.parsePage('Portal:Tournaments');
@@ -105,7 +115,7 @@ async function main() {
   const to = now + WINDOW_DAYS * 86400000;
   const candidates = rows
     .filter((row) => (allTiers ? true : ['S', 'A'].includes(row.tier)))
-    .filter((row) => !registered.has(row.page))
+    .filter((row) => !registered.has(normPage(row.page)))
     .filter((row) => (row.range ? row.range.end >= from && row.range.start <= to : false))
     .sort((a, b) => (a.range?.start ?? Infinity) - (b.range?.start ?? Infinity));
 

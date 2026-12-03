@@ -610,6 +610,10 @@ test('parseDateRange 解析跨月与跨年日期', () => {
   const short = parseDateRange('Dec 01–13, 2026');
   assert.equal(short.start, Date.parse('2026-12-01T00:00:00Z'));
   assert.equal(short.end, Date.parse('2026-12-13T00:00:00Z'));
+  // 首尾都写年份时不能把结束日退化成开始日。
+  const crossYear = parseDateRange('Dec 28, 2025 – Jan 5, 2026');
+  assert.equal(crossYear.start, Date.parse('2025-12-28T00:00:00Z'));
+  assert.equal(crossYear.end, Date.parse('2026-01-05T00:00:00Z'));
   assert.equal(parseDateRange('TBD'), null);
 });
 
@@ -629,4 +633,16 @@ test('parsePortal 从渲染表格提取赛事行', () => {
   assert.equal(rows[0].prizeUsd, 1250000);
   assert.equal(rows[0].teams, 32);
   assert.equal(rows[0].range.start, Date.parse('2026-11-24T00:00:00Z'));
+});
+
+test('parsePortal 保留奖金小数', () => {
+  const html = `<tr class="table2&#95;&#95;row--body">
+<td><a href="/counterstrike/S-Tier_Tournaments">S-Tier</a></td>
+<td></td><td></td>
+<td class="column&#95;&#95;tournament"><a href="/counterstrike/Svenska_Cupen/2026">Svenska Cupen 2026</a></td>
+<td>Nov 24 – Dec 13, 2026</td>
+<td>$28,303.48</td><td>Sweden</td><td>16</td>
+</tr>`;
+  const rows = parsePortal(html);
+  assert.equal(rows[0].prizeUsd, 28303.48);
 });

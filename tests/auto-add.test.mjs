@@ -31,6 +31,33 @@ test('pickStagePages 只保留阶段页并排序', () => {
   ]);
 });
 
+test('pickStagePages 归一化下划线/空格并排除嵌套子页', () => {
+  const pages = [
+    'CCT/2026/Europe/Series 15/Group Stage',
+    'CCT/2026/Europe/Series 15/Group Stage/Scoreboard',
+    'CCT/2026/Europe/Series 15/Playoffs',
+    'CCT/2026/Europe/Series 15/Playoffs/Match History',
+  ];
+  assert.deepEqual(
+    pickStagePages('CCT/2026/Europe/Series_15', pages).map((stage) => stage.page),
+    ['CCT/2026/Europe/Series 15/Group Stage', 'CCT/2026/Europe/Series 15/Playoffs'],
+  );
+});
+
+test('pickStagePages 识别单数 Final 与 Cup/Week 阶段并按轮次排序', () => {
+  const pages = [
+    'X/2026/Quarterfinals',
+    'X/2026/Semifinal',
+    'X/2026/Grand Final',
+    'X/2026/Play-In',
+    'X/2026/Cup 2',
+    'X/2026/Cup 1',
+  ];
+  assert.deepEqual(pickStagePages('X/2026', pages).map((stage) => stage.name), [
+    'Play-In', 'Cup 1', 'Cup 2', 'Quarterfinals', 'Semifinal', 'Grand Final',
+  ]);
+});
+
 test('selectCandidates 过滤级别、时间、资格赛与已登记赛事', () => {
   const now = Date.parse('2026-11-29T00:00:00Z');
   const day = 86400000;
@@ -45,6 +72,22 @@ test('selectCandidates 过滤级别、时间、资格赛与已登记赛事', () 
   ];
   const selected = selectCandidates(rows, { now, days: 30, max: 4, registered: ['S/2026'] });
   assert.deepEqual(selected.map((row) => row.page), ['B/2026']);
+});
+
+test('selectCandidates 归一化已登记页面，并保留 Open 正赛', () => {
+  const now = Date.parse('2026-11-29T00:00:00Z');
+  const day = 86400000;
+  const rows = [
+    { name: 'BLAST Open 2027', page: 'BLAST/2027/Open', tier: 'S', range: { start: now + day, end: now + 5 * day } },
+    { name: '已有联赛', page: 'ESL/2026/Pro_League_Season_21', tier: 'S', range: { start: now + day, end: now + 3 * day } },
+  ];
+  const selected = selectCandidates(rows, {
+    now,
+    days: 30,
+    max: 4,
+    registered: ['ESL/2026/Pro League Season 21'],
+  });
+  assert.deepEqual(selected.map((row) => row.page), ['BLAST/2027/Open']);
 });
 
 test('buildTournament 生成唯一 id 并保留阶段', () => {

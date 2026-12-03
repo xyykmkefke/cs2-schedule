@@ -18,9 +18,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG_PATH = path.join(ROOT, 'config', 'tournaments.json');
 const DAY = 86400000;
 
-const STAGE_INCLUDE = /(stage|group|swiss|playoff|play-off|bracket|knockout|main event|finals|play-?in|regular season|contenders)/i;
+const STAGE_INCLUDE = /(stage|group|swiss|playoff|play-off|bracket|knockout|main event|final|play-?in|regular season|contenders|cup\s*\d+|week\s*\d+)/i;
 const STAGE_EXCLUDE = /(qualifier|open|closed|showmatch|women|female|academy|participants|statistics|results|overview|talent|broadcast|format|prize|vrs|ranking|team|roster)/i;
-const EVENT_EXCLUDE = /(qualifier|open|closed|showmatch|women|female|academy)/i;
+// 只排除资格赛/表演赛等，不能用裸 open/closed：会误杀 BLAST Open、Copenhagen 等正赛。
+const EVENT_EXCLUDE = /(qualifier|showmatch|women|female|academy)/i;
+
+/** MediaWiki 标题在 URL 里用下划线、API 返回空格，比较前统一。 */
+const normPage = (page) => String(page ?? '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+
 
 function argValue(name, fallback) {
   const prefix = `--${name}=`;
@@ -37,23 +42,33 @@ export function slugify(text) {
 
 /** "PGL/2026/Singapore/Stage 1" → "Stage 1" */
 export function stageName(page, eventPage) {
-  return String(page).slice(String(eventPage).length + 1).replace(/_/g, ' ').trim();
+  const normalized = normPage(page);
+  return normalized.slice(normPage(eventPage).length + 1).trim();
 }
 
 function stageRank(name) {
   if (/play-?in/i.test(name)) return 0;
   if (/group|swiss|regular season/i.test(name)) return 10;
+  const cup = name.match(/(?:cup|week)\s*(\d+)/i);
+  if (cup) return 20 + Number(cup[1]);
   const numeric = name.match(/stage\s*(\d+)/i);
   if (numeric) return 100 + Number(numeric[1]);
-  if (/playoff|play-off|bracket|knockout|final/i.test(name)) return 900;
+  if (/grand\s*final/i.test(name)) return 1300;
+  if (/semi-?final/i.test(name)) return 1100;
+  if (/quarter-?final/i.test(name)) return 1000;
+  if (/playoff|play-off|bracket|knockout/i.test(name)) return 900;
+  if (/final/i.test(name)) return 1200;
   return 500;
 }
 
-/** 从子页列表里挑出阶段页，并给出去重排序后的配置项。 */
+/** 从子页列表里挑出直接子页形式的阶段页，并给出排序后的配置项。 */
 export function pickStagePages(eventPage, subpages) {
+  const target = `${normPage(eventPage)}/`;
   return subpages
-    .filter((page) => page.startsWith(`${eventPage}/`))
+    .filter((page) => normPage(page).startsWith(target))
     .map((page) => ({ page, name: stageName(page, eventPage) }))
+    // 只收直接子页：Stage 1/Scoreboard 这类嵌套页不是独立阶段。
+    .filter((stage) => stage.name && !stage.name.includes('/'))
     .filter((stage) => STAGE_INCLUDE.test(stage.name) && !STAGE_EXCLUDE.test(stage.name))
     .sort((a, b) => stageRank(a.name) - stageRank(b.name) || a.page.localeCompare(b.page));
 }
@@ -67,16 +82,20 @@ export function selectCandidates(rows, {
   registered = [],
 } = {}) {
   const tierSet = new Set(tiers);
-  const registeredPages = registered.filter(Boolean);
+  // Portal 链接带下划线、config 里可能用空格：归一后再比较，避免重复登记。
+  const registeredPages = registered.filter(Boolean).map(normPage);
   const minutes = now - DAY;
   const deadline = now + days * DAY;
   return rows
     .filter((row) => tierSet.has(row.tier))
     .filter((row) => row.range && row.range.end >= minutes && row.range.start <= deadline)
     .filter((row) => !EVENT_EXCLUDE.test(row.name))
-    .filter((row) => !registeredPages.some((page) => (
-      row.page === page || row.page.startsWith(`${page}/`) || page.startsWith(`${row.page}/`)
-    )))
+    .filter((row) => {
+      const rowPage = normPage(row.page);
+      return !registeredPages.some((page) => (
+        rowPage === page || rowPage.startsWith(`${page}/`) || page.startsWith(`${rowPage}/`)
+      ));
+    })
     .sort((a, b) => (a.range?.start ?? Infinity) - (b.range?.start ?? Infinity))
     .slice(0, max);
 }
