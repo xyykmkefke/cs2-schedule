@@ -193,6 +193,14 @@ test('sw.js 其他资源保持 ?v= 精确匹配，不命中旧版本', async () 
   await assert.rejects(dispatchFetch(harness, `${origin}/app.js?v=1.6.4-1`));
 });
 
+test('sw.js 运行时缓存非 data 静态资源', async () => {
+  const harness = createSwHarness(async () => new Response('js-body'));
+  const response = await dispatchFetch(harness, `${origin}/app.js?v=1.6.5-2`);
+  await flush(harness);
+  assert.equal(await response.text(), 'js-body');
+  assert.ok(harness.stores.get(cacheName)?.has(`${origin}/app.js?v=1.6.5-2`));
+});
+
 test('sw.js install 单项失败不阻断整次安装', async () => {
   const harness = createSwHarness(async (url) => (
     String(url).includes('icon.svg')

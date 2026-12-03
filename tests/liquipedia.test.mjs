@@ -89,10 +89,16 @@ test('resolveTeamNames 不把未解析的队伍写成已解析', async (t) => {
 });
 
 test('listSubpages 达到上限时告警并返回已取到的子页', async (t) => {
-  const restore = stubFetch(async () => jsonResponse({
-    query: { allpages: Array.from({ length: 50 }, (_, i) => ({ title: `P/${i}` })) },
-    continue: { apcontinue: 'next' },
-  }));
+  const urls = [];
+  let pageNo = 0;
+  const restore = stubFetch(async (url) => {
+    urls.push(String(url));
+    pageNo += 1;
+    return jsonResponse({
+      query: { allpages: Array.from({ length: 50 }, (_, i) => ({ title: `P/${pageNo}/${i}` })) },
+      continue: { apcontinue: `next-${pageNo}` },
+    });
+  });
   t.after(restore);
   const client = new LiquipediaClient({ minIntervalMs: 0, retries: 0 });
   const warnings = [];
@@ -102,6 +108,8 @@ test('listSubpages 达到上限时告警并返回已取到的子页', async (t) 
   const pages = await client.listSubpages('P');
   assert.equal(pages.length, 500);
   assert.match(warnings[0] ?? '', /已截断/);
+  // 第二页必须带上一页返回的 continuation。
+  assert.equal(new URL(urls[1]).searchParams.get('apcontinue'), 'next-1');
 });
 
 test('getImageUrls 请求 128px 缩略图', async (t) => {
@@ -117,4 +125,48 @@ test('getImageUrls 请求 128px 缩略图', async (t) => {
   const urls = await client.getImageUrls(['A.png']);
   assert.equal(new URL(requested).searchParams.get('iiurlwidth'), '128');
   assert.equal(urls.get('A.png'), 'https://img/x.png');
+});
+
+test('getImageUrls 解析文件重定向', async (t) => {
+  const restore = stubFetch(async () => jsonResponse({
+    query: {
+      pages: [{ title: 'File:B.png', imageinfo: [{ thumburl: 'https://img/b.png' }] }],
+      redirects: [{ from: 'File:A.png', to: 'File:B.png' }],
+    },
+  }));
+  t.after(restore);
+  const client = new LiquipediaClient({ minIntervalMs: 0, retries: 0 });
+  const urls = await client.getImageUrls(['A.png']);
+  assert.equal(urls.get('A.png'), 'https://img/b.png');
+});
+
+test('#request 对 429 重试后成功', async (t) => {
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    calls += 1;
+    if (calls <= 2) {
+      return new Response('rate limited', { status: 429, headers: { 'retry-after': '0.01' } });
+    }
+    return jsonResponse({ query: { pages: [] } });
+  });
+  t.after(restore);
+  const client = new LiquipediaClient({ minIntervalMs: 0, retries: 2 });
+  const map = await client.getWikitexts(['x']);
+  assert.equal(calls, 3);
+  assert.ok(map instanceof Map);
+});
+
+test('长参数批量解析改走 POST', async (t) => {
+  let captured;
+  const restore = stubFetch(async (url, init) => {
+    captured = { url: String(url), init };
+    return jsonResponse({ parse: { text: '' } });
+  });
+  t.after(restore);
+  const codes = Array.from({ length: 60 }, (_, i) => `verylongteamcode${i}x`);
+  const client = new LiquipediaClient({ minIntervalMs: 0, retries: 0 });
+  await client.resolveTeamNames(codes);
+  assert.equal(captured.init.method, 'POST');
+  assert.match(String(captured.init.body), /action=parse/);
+  assert.equal(new URL(captured.url).searchParams.get('titles'), null);
 });

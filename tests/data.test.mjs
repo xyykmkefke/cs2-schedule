@@ -19,3 +19,14 @@ test('仓库内 data/events.json 通过校验', () => {
 test('仓库内 data/teams.json 通过校验', () => {
   assert.equal(validateTeams(read('teams.json')), true);
 });
+
+test('teams.json 的 logoPath 都指向存在的文件', () => {
+  const teams = read('teams.json').teams;
+  for (const [key, team] of Object.entries(teams)) {
+    if (!team.logoPath) continue;
+    assert.ok(
+      fs.existsSync(path.join(root, team.logoPath)),
+      `队伍 ${key} 的 logoPath 不存在：${team.logoPath}`,
+    );
+  }
+});
