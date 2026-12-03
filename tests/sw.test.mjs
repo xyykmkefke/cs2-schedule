@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,4 +48,98 @@ test('SW 预缓存与 manifest 图标指向的文件都存在', () => {
   for (const icon of manifest.icons ?? []) {
     assert.ok(fs.existsSync(path.join(root, icon.src)), `manifest 图标不存在：${icon.src}`);
   }
+});
+
+/** 在 vm 里加载 sw.js，用内存 Cache 与可控 fetch 观察真实行为。 */
+function createSwHarness(network) {
+  const store = new Map();
+  const keyUrl = (key) => (typeof key === 'string' ? key : key.url);
+  const cache = {
+    put: async (key, response) => { store.set(keyUrl(key), response); },
+    keys: async () => [...store.keys()].map((url) => ({ url })),
+    delete: async (key) => store.delete(keyUrl(key)),
+    addAll: async () => {},
+  };
+  const caches = {
+    open: async () => cache,
+    match: async (key) => store.get(keyUrl(key)),
+    keys: async () => ['cs2-schedule-v1.6.5-1'],
+    delete: async () => true,
+  };
+  const listeners = {};
+  const self = {
+    location: { origin: 'https://example.test' },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} },
+  };
+  const sandbox = {
+    self,
+    caches,
+    URL,
+    Response,
+    console,
+    fetch: (...args) => network(...args),
+  };
+  vm.runInNewContext(sw, sandbox);
+  return {
+    listeners,
+    store,
+    setNetwork(fn) { sandbox.fetch = (...args) => fn(...args); },
+  };
+}
+
+function dispatchFetch(handler, url, mode = 'cors') {
+  let response;
+  handler({
+    request: { method: 'GET', url, mode },
+    respondWith(promise) { response = promise; },
+  });
+  return response;
+}
+
+test('sw.js 数据请求用去查询串的键缓存，只保留一条', async () => {
+  const harness = createSwHarness(async () => new Response('{"v":1}', { status: 200 }));
+  const handler = harness.listeners.fetch;
+  await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=1');
+  await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=2');
+  assert.deepEqual([...harness.store.keys()], ['https://example.test/data/schedule.json']);
+});
+
+test('sw.js 离线时用去查询串的键回退数据', async () => {
+  const harness = createSwHarness(async () => new Response('{"cached":true}', { status: 200 }));
+  const handler = harness.listeners.fetch;
+  await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=1');
+  harness.setNetwork(async () => { throw new Error('offline'); });
+  const response = await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=999');
+  assert.equal(await response.text(), '{"cached":true}');
+});
+
+test('sw.js 离线导航按 pathname 命中预缓存页面', async () => {
+  const harness = createSwHarness(async () => { throw new Error('offline'); });
+  harness.store.set('https://example.test/event.html', new Response('<html>shell</html>'));
+  const response = await dispatchFetch(
+    harness.listeners.fetch,
+    'https://example.test/event.html?id=pgl-major-singapore-2026',
+    'navigate',
+  );
+  assert.equal(await response.text(), '<html>shell</html>');
+});
+
+test('sw.js 不缓存非 2xx 响应', async () => {
+  const harness = createSwHarness(async () => new Response('missing', { status: 404 }));
+  const handler = harness.listeners.fetch;
+  const response = await dispatchFetch(handler, 'https://example.test/data/schedule.json');
+  assert.equal(response.status, 404);
+  assert.equal(harness.store.size, 0);
+});
+
+test('sw.js activate 清理旧版本遗留的带查询串数据缓存', async () => {
+  const harness = createSwHarness(async () => new Response('x'));
+  harness.store.set('https://example.test/data/schedule.json?t=1', new Response('old'));
+  harness.store.set('https://example.test/data/schedule.json', new Response('new'));
+  let pending;
+  harness.listeners.activate({ waitUntil: (promise) => { pending = promise; } });
+  await pending;
+  assert.deepEqual([...harness.store.keys()], ['https://example.test/data/schedule.json']);
 });
