@@ -66,24 +66,33 @@ export function parsePortal(html) {
   const rows = [];
   for (const chunk of String(html ?? '').split(/<tr[^>]*>/i).slice(1)) {
     const row = chunk.split(/<\/tr>/i)[0] ?? '';
-    const tournament = row.match(
-      /<td[^>]*class="[^"]*tournament[^"]*"[^>]*>\s*<a[^>]+href="\/counterstrike\/([^"#?]+)"[^>]*>([\s\S]*?)<\/a>/i,
-    );
-    if (!tournament) continue;
+    // 赛事名格可能先放国旗/包装 span，再放链接：先取整格，再找第一个赛事锚点。
+    const cellMatch = row.match(/<td[^>]*class="[^"]*tournament[^"]*"[^>]*>([\s\S]*?)<\/td>/i);
+    if (!cellMatch) continue;
+    const cellHtml = cellMatch[1];
+    const link = cellHtml.match(/<a[^>]+href="\/counterstrike\/([^"#?]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!link) {
+      console.warn('Portal 行缺少赛事链接，已跳过');
+      continue;
+    }
+    const href = link[1];
+    // 名字里可能带引用角标 [1]，去掉后再作为展示名。
+    const name = textOf(link[2]).replace(/\s*\[\d+\]\s*$/, '').trim();
 
     const tierMatch = row.match(/href="\/counterstrike\/([SABC])-Tier_Tournaments"/i);
-    const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => textOf(cell[1]));
-    const index = cells.findIndex((cell) => cell === textOf(tournament[2]));
-    const after = index >= 0 ? cells.slice(index + 1) : [];
+    // 按单元格原始 HTML 是否包含该赛事链接定位列，名字格带角标/图标也不会错位。
+    const cellsHtml = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => cell[1]);
+    const index = cellsHtml.findIndex((cell) => cell.includes(href));
+    const after = index >= 0 ? cellsHtml.slice(index + 1).map((cell) => textOf(cell)) : [];
     const dateText = after[0] ?? '';
     const prizeText = after[1] ?? '';
     const location = after[2] ?? '';
     const teamsText = after[3] ?? '';
 
     rows.push({
-      name: textOf(tournament[2]),
-      page: decodeURIComponent(tournament[1]),
-      url: PAGE_BASE + tournament[1],
+      name,
+      page: decodeURIComponent(href),
+      url: PAGE_BASE + href,
       tier: tierMatch ? `${tierMatch[1].toUpperCase()}` : '',
       dateText,
       range: parseDateRange(dateText),

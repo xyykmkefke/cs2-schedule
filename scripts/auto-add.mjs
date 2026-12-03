@@ -137,7 +137,16 @@ export function pruneAutoTournaments(tournaments, schedule, now) {
   return tournaments.filter((item) => {
     if (!item.auto) return true;
     const summary = schedule?.tournaments?.find((entry) => entry.id === item.id);
-    return !(summary?.endDate && summary.endDate < cutoff);
+    // endDate 缺失（赛事页没 edate）时退回该赛事最后一场比赛日期。
+    let lastDate = summary?.endDate ?? null;
+    if (!lastDate) {
+      const lastMatch = (schedule?.matches ?? [])
+        .filter((match) => match.tournamentId === item.id && match.startUtc)
+        .reduce((max, match) => Math.max(max, Date.parse(match.startUtc)), 0);
+      if (lastMatch) lastDate = new Date(lastMatch).toISOString().slice(0, 10);
+    }
+    // 完全没有日期信息时保留，避免误删进行中的自动赛事。
+    return !(lastDate && lastDate < cutoff);
   });
 }
 
@@ -145,12 +154,17 @@ async function main() {
   const apply = process.argv.includes('--apply');
   const days = Number(argValue('days', 30));
   const max = Number(argValue('max', 4));
+  const limit = Number.isFinite(max) && max > 0 ? max : 4;
   const tiers = argValue('tiers', 'S,A,B').split(',').map((tier) => tier.trim().toUpperCase()).filter(Boolean);
 
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const schedule = await fs.readFile(path.join(ROOT, 'data', 'schedule.json'), 'utf8')
     .then((text) => JSON.parse(text))
-    .catch(() => null);
+    .catch((error) => {
+      // 读不到 schedule 时无法判断自动赛事是否过期，安静跳过修剪会让人误以为已清理。
+      console.warn(`schedule.json 读取失败，本轮跳过自动清理：${error.message}`);
+      return null;
+    });
   const before = config.tournaments ?? [];
   const existing = pruneAutoTournaments(before, schedule, Date.now());
   const pruned = existing.length !== before.length;
@@ -162,7 +176,7 @@ async function main() {
 
   const client = new LiquipediaClient();
   const rows = parsePortal(await client.parsePage('Portal:Tournaments'));
-  const candidates = selectCandidates(rows, { days, max, tiers, registered });
+  const candidates = selectCandidates(rows, { days, max: Number.POSITIVE_INFINITY, tiers, registered });
 
   if (candidates.length === 0) {
     console.log(`没有需要新增的赛事（${tiers.join('/')} 级，未来 ${days} 天）。`);
@@ -172,6 +186,8 @@ async function main() {
 
   const added = [];
   for (const candidate of candidates) {
+    // 先探测再计数：探测失败的候选不能每轮都占满 max 名额饿死后面的赛事。
+    if (added.length >= limit) break;
     const subpages = await client.listSubpages(candidate.page);
     let stages = pickStagePages(candidate.page, subpages);
     // 单页赛事或根页另带赛程时，把根页作为 Main Event 阶段；纯 Bracket 页也算有赛程。

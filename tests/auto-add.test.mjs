@@ -130,6 +130,8 @@ test('pruneAutoTournaments 移除结束超过 14 天的自动赛事，保留手�
   ];
   const schedule = {
     tournaments: [
+      // 手动赛事即使早就结束也不能被自动清理。
+      { id: 'manual', endDate: '2026-01-01' },
       { id: 'old-auto', endDate: '2026-11-01' },
       { id: 'fresh-auto', endDate: '2026-11-25' },
     ],
@@ -138,4 +140,15 @@ test('pruneAutoTournaments 移除结束超过 14 天的自动赛事，保留手�
     pruneAutoTournaments(tournaments, schedule, now).map((item) => item.id),
     ['manual', 'fresh-auto'],
   );
+
+  // endDate 缺失时退回最后一场比赛日期；无任何日期信息则保留。
+  const fallback = pruneAutoTournaments(
+    [{ id: 'no-end-auto', auto: true }, { id: 'no-date-auto', auto: true }],
+    {
+      tournaments: [{ id: 'no-end-auto' }, { id: 'no-date-auto' }],
+      matches: [{ tournamentId: 'no-end-auto', startUtc: '2026-11-01T00:00:00Z' }],
+    },
+    now,
+  );
+  assert.deepEqual(fallback.map((item) => item.id), ['no-date-auto']);
 });

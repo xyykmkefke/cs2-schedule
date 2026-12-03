@@ -765,3 +765,17 @@ test('parsePortal 保留奖金小数', () => {
   const rows = parsePortal(html);
   assert.equal(rows[0].prizeUsd, 28303.48);
 });
+
+test('parsePortal 容忍赛事名格里的国旗/包装与角标', () => {
+  const html = `<tr class="r">
+<td><a href="/counterstrike/S-Tier_Tournaments">S-Tier</a></td><td></td><td></td>
+<td class="column&#95;&#95;tournament"><span class="flag"><img src="x.svg"/></span><a href="/counterstrike/Elisa_Open/2026">Elisa Open<sup>[1]</sup></a></td>
+<td>Nov 24 – Dec 13, 2026</td><td>$28,303.48</td><td>Finland</td><td>16</td>
+</tr>`;
+  const rows = parsePortal(html);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].name, 'Elisa Open');
+  assert.equal(rows[0].page, 'Elisa_Open/2026');
+  assert.equal(rows[0].prizeUsd, 28303.48);
+  assert.equal(rows[0].location, 'Finland');
+});
