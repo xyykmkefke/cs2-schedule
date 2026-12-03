@@ -114,9 +114,12 @@ test('parseMap 空比分占位图不参与比分', () => {
   const named = parseMap('{{Map|map=Inferno|finished=|t1t=|t1ct=|t2t=|t2ct=}}');
   assert.equal(named.name, 'Inferno');
   assert.equal(named.hasAny, false);
-  // 明确写出 0 分仍算有比分数据（刚开打的 0-0）。
-  const started = parseMap('{{Map|map=Inferno|finished=|t1t=0|t1ct=0|t2t=0|t2ct=0}}');
-  assert.equal(started.hasAny, true);
+  // Liquipedia 对未开打槽位常写 0 值，不能当成已打地图。
+  const zeros = parseMap('{{Map|map=Inferno|finished=|t1t=0|t1ct=0|t2t=0|t2ct=0}}');
+  assert.equal(zeros.hasAny, false);
+  // 但上游标了 finished 的 0:0 仍保留（弃权/判负等）。
+  const finished = parseMap('{{Map|map=Inferno|finished=true|t1t=0|t1ct=0|t2t=0|t2ct=0}}');
+  assert.equal(finished.hasAny, true);
 });
 
 test('parseMatch 计算系列赛比分与胜者', () => {
@@ -167,6 +170,27 @@ test('parseMatch 未打到决胜分不推断胜者（进行中的系列赛）', 
 |map2={{Map|map=Inferno|finished=true|t1t=13|t1ct=0|t2t=7|t2ct=0}}
 |map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
   assert.equal(won.winner, 0);
+});
+
+test('parseMatch 未决时忽略上游显式 winner，winner= 空值继续按比分推导', () => {
+  // 上游会给进行中的比赛写 winner，1-0 时不能采信。
+  const live = parseMatch(`Match
+|opponent1={{TeamOpponent|navi}}|opponent2={{TeamOpponent|faze}}
+|winner=1|finished=
+|map1={{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}
+|map2={{Map|map=Inferno|finished=|t1t=|t1ct=|t2t=|t2ct=}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
+  assert.equal(live.score1, 1);
+  assert.equal(live.winner, null);
+
+  // winner= 为空串时仍应按已达决胜分的比分推出胜者。
+  const done = parseMatch(`Match
+|opponent1={{TeamOpponent|navi}}|opponent2={{TeamOpponent|faze}}
+|winner=|finished=
+|map1={{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}
+|map2={{Map|map=Inferno|finished=true|t1t=13|t1ct=0|t2t=7|t2ct=0}}`);
+  assert.equal(done.score1, 2);
+  assert.equal(done.winner, 0);
 });
 
 test('parseMatch 只输出已开打的地图，未开打槽位仅用于判断 BO', () => {
@@ -561,6 +585,22 @@ test('derivePlacements 不采用进行中比赛的显式 winner', () => {
   assert.equal(byCode.d.prizeUsd, null);
   // 决赛未打完，a 也不能提前定为冠军。
   assert.equal(byCode.a.placeLabel, '待定');
+});
+
+test('derivePlacements 不把 finished 但无 winner 的比赛判给 team2', () => {
+  // 弃权/判负等场次上游会写 finished=true 但没有 winner，不能默认 team2 赢。
+  const bracket = parseBracket(`{{Bracket|Bracket/2|id=x
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=|map1={{Map|map=Mirage|finished=|t1t=|t1ct=|t2t=|t2ct=}}}}
+}}`);
+  const placements = derivePlacements({
+    prizes: { slots: [{ place: '1', usd: 500000 }, { place: '2', usd: 170000 }] },
+    participants: [{ code: 'a', name: 'A' }, { code: 'b', name: 'B' }],
+    stages: [{ name: 'Playoffs', bracket }],
+  });
+  assert.deepEqual(placements.map((row) => [row.code, row.placeLabel, row.prizeUsd]), [
+    ['a', '待定', null],
+    ['b', '待定', null],
+  ]);
 });
 
 test('parseDateRange 解析跨月与跨年日期', () => {

@@ -206,12 +206,9 @@ export function parseMap(value) {
     }
   }
   const mapName = (n.map ?? '').trim();
-  // 只有图名（比图已 veto、尚未开打）的槽位不算已打地图：否则进行中的
-  // 系列赛会把未打的 0-0 地图当成已结束，比赛卡与详情页显示成 0:0。
-  const hasScore = ['t1t', 't1ct', 't2t', 't2ct']
-    .some((key) => (n[key] ?? '') !== '')
-    || Object.keys(n).some((key) => /^o\d+t[12](t|ct)$/.test(key) && (n[key] ?? '') !== '');
-  const hasAny = hasScore;
+  // 只有真的打出回合、或上游标了 finished 才算已打地图。Liquipedia 对未开打
+  // 的槽位常写 t1t=0|t1ct=0 等零值，不能仅凭字段存在就当成已打地图。
+  const hasAny = score1 + score2 > 0 || n.finished === 'true';
   const overtime = [];
   for (let i = 1; i <= 4; i += 1) {
     const key = `o${i}`;
@@ -295,11 +292,14 @@ export function parseMatch(inner) {
     || maps.length === 0
     || (bestOfSlots != null && (score1 >= Math.floor(bestOfSlots / 2) + 1 || score2 >= Math.floor(bestOfSlots / 2) + 1));
 
+  // 只有系列赛已决时才采信 winner（上游会给进行中的比赛写 winner）；
+  // winner= 为空串时继续按比分推导，而不是直接判 null。
   let winner = null;
-  if (named.winner === '1') winner = 0;
-  else if (named.winner === '2') winner = 1;
-  else if (named.winner === '') winner = null;
-  else if (decided && score1 !== score2) winner = score1 > score2 ? 0 : 1;
+  if (decided) {
+    if (named.winner === '1') winner = 0;
+    else if (named.winner === '2') winner = 1;
+    else if (score1 !== score2) winner = score1 > score2 ? 0 : 1;
+  }
 
   return {
     team1: team1.code,
@@ -783,7 +783,7 @@ function isDecided(match) {
   return match.score1 >= need || match.score2 >= need;
 }
 
-/** 从淘汰赛对阵推导队伍名次；未打完的比赛不计。 */
+/** 从淘汰赛对阵推导队伍名次；未打完或没有明确胜者的比赛不计。 */
 function bracketPlacements(bracket) {
   const out = new Map();
   const assign = (code, place, label) => {
@@ -792,13 +792,15 @@ function bracketPlacements(bracket) {
   };
   const winnerOf = (match) => (match.winner === 0 ? match.team1 : match.team2);
   const loserOf = (match) => (match.winner === 0 ? match.team2 : match.team1);
+  // finished 但 winner=null（弃权/判负等）不能按 team2 获胜处理。
+  const hasWinner = (match) => match.winner === 0 || match.winner === 1;
 
   for (const round of bracket.rounds ?? []) {
     if (round.round === 'x') continue;
     const fromFinal = bracket.totalRounds - round.round;
     if (fromFinal <= 0) {
       for (const match of round.matches) {
-        if (!isDecided(match)) continue;
+        if (!isDecided(match) || !hasWinner(match)) continue;
         assign(winnerOf(match), 1, '1');
         assign(loserOf(match), 2, '2');
       }
@@ -809,7 +811,7 @@ function bracketPlacements(bracket) {
     const high = 2 ** (fromFinal + 1);
     const label = low === high ? String(low) : `${low}-${high}`;
     for (const match of round.matches) {
-      if (!isDecided(match)) continue;
+      if (!isDecided(match) || !hasWinner(match)) continue;
       assign(loserOf(match), low, label);
     }
   }
@@ -818,7 +820,7 @@ function bracketPlacements(bracket) {
   for (const round of bracket.rounds ?? []) {
     if (round.round !== 'x') continue;
     for (const match of round.matches) {
-      if (!isDecided(match)) continue;
+      if (!isDecided(match) || !hasWinner(match)) continue;
       assign(winnerOf(match), 3, '3');
       assign(loserOf(match), 4, '4');
     }
