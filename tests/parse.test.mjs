@@ -24,6 +24,7 @@ import {
   splitTopLevel,
   validateEvents,
   validateSchedule,
+  validateTeams,
 } from '../scripts/parse.mjs';
 import { parseDateRange, parsePortal } from '../scripts/discover.mjs';
 
@@ -269,16 +270,54 @@ test('inferStatus 在系列赛打到决胜比分时判为已结束（上游 fini
 
 test('validateSchedule 拒绝空数据与重复 id', () => {
   assert.throws(() => validateSchedule({ matches: [], tournaments: [] }), /matches 为空/);
+  const team = (code) => ({ code, name: code });
   assert.throws(
     () => validateSchedule({
-      tournaments: [{ id: 't' }],
+      tournaments: [{ id: 't', name: 'T' }],
       matches: [
-        { id: 'a', team1: 'x', team2: 'y', bestOf: 3, score1: 1, score2: 1, winner: null },
-        { id: 'a', team1: 'x', team2: 'y', bestOf: 3, score1: 1, score2: 1, winner: null },
+        { id: 'a', team1: team('x'), team2: team('y'), tournamentId: 't', bestOf: 3, score1: 1, score2: 1, winner: null },
+        { id: 'a', team1: team('x'), team2: team('y'), tournamentId: 't', bestOf: 3, score1: 1, score2: 1, winner: null },
       ],
     }),
     /重复 id/,
   );
+});
+
+test('validateSchedule 校验赛事摘要、队伍形态与 tournamentId', () => {
+  const team = (code) => ({ code, name: code });
+  assert.throws(
+    () => validateSchedule({
+      tournaments: [{ id: 't', name: 'T' }, { id: 't', name: 'T2' }],
+      matches: [{ id: 'a', team1: team('x'), team2: team('y'), tournamentId: 't' }],
+    }),
+    /重复赛事 id/,
+  );
+  assert.throws(
+    () => validateSchedule({
+      tournaments: [{ id: 't' }],
+      matches: [{ id: 'a', team1: team('x'), team2: team('y'), tournamentId: 't' }],
+    }),
+    /缺少 name/,
+  );
+  // 生产数据里队伍是对象；空对象不能再靠 truthy 混过去。
+  assert.throws(
+    () => validateSchedule({
+      tournaments: [{ id: 't', name: 'T' }],
+      matches: [{ id: 'a', team1: {}, team2: team('y'), tournamentId: 't' }],
+    }),
+    /缺少队伍/,
+  );
+  assert.throws(
+    () => validateSchedule({
+      tournaments: [{ id: 't', name: 'T' }],
+      matches: [{ id: 'a', team1: team('x'), team2: team('y'), tournamentId: 'other' }],
+    }),
+    /tournamentId 未登记/,
+  );
+  assert.equal(validateSchedule({
+    tournaments: [{ id: 't', name: 'T' }],
+    matches: [{ id: 'a', team1: team('tbd'), team2: team('tba'), tournamentId: 't' }],
+  }), true);
 });
 
 test('cleanWikiValue 去外链与引用并压缩空白', () => {
@@ -517,6 +556,33 @@ test('parsePersonNames 与 parseExternalLink 处理多值与裸链接', () => {
 test('validateEvents 允许空赛事表但拒绝错误结构', () => {
   assert.equal(validateEvents({ tournaments: {} }), true);
   assert.throws(() => validateEvents({ tournaments: [] }), /不是对象/);
+});
+
+test('validateEvents 逐赛事校验 meta/id/participants/阶段', () => {
+  assert.throws(() => validateEvents({ tournaments: { x: { participants: [] } } }), /缺少 meta/);
+  assert.throws(
+    () => validateEvents({ tournaments: { x: { meta: {}, participants: 'no' } } }),
+    /缺少 participants/,
+  );
+  assert.throws(
+    () => validateEvents({ tournaments: { x: { id: 'y', meta: {}, participants: [] } } }),
+    /id 字段与键不一致/,
+  );
+  assert.throws(
+    () => validateEvents({ tournaments: { x: { meta: {}, participants: [{}] } } }),
+    /缺少 name 的参赛队/,
+  );
+  assert.throws(
+    () => validateEvents({ tournaments: { x: { meta: {}, participants: [], stages: [{ name: '' }] } } }),
+    /无名阶段/,
+  );
+});
+
+test('validateTeams 校验每支队伍的字段', () => {
+  assert.throws(() => validateTeams(null), /不是对象/);
+  assert.throws(() => validateTeams({ teams: { a: {} } }), /缺少 name/);
+  assert.throws(() => validateTeams({ teams: { a: { name: 'A' } } }), /squad 不是数组/);
+  assert.equal(validateTeams({ teams: { a: { name: 'A', squad: [] } } }), true);
 });
 
 test('parseMap 保留 HLTV 单图 stats 编号，parseMatch 保留备注', () => {

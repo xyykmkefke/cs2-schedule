@@ -361,12 +361,32 @@ export function validateSchedule(data) {
   if (!data || typeof data !== 'object') errors.push('数据不是对象');
   if (!Array.isArray(data?.matches) || data.matches.length === 0) errors.push('matches 为空');
   if (!Array.isArray(data?.tournaments) || data.tournaments.length === 0) errors.push('tournaments 为空');
+  const tournamentIds = new Set();
+  for (const tournament of data?.tournaments ?? []) {
+    if (!tournament || typeof tournament !== 'object') {
+      errors.push('存在非对象的赛事摘要');
+      continue;
+    }
+    if (!tournament.id) errors.push('存在无 id 的赛事摘要');
+    else if (tournamentIds.has(tournament.id)) errors.push(`重复赛事 id：${tournament.id}`);
+    else tournamentIds.add(tournament.id);
+    if (!tournament.name) errors.push(`赛事 ${tournament.id ?? '?'} 缺少 name`);
+  }
+
   const ids = new Set();
   for (const m of data?.matches ?? []) {
     if (!m.id) errors.push('存在无 id 的比赛');
     if (ids.has(m.id)) errors.push(`重复 id：${m.id}`);
     ids.add(m.id);
-    if (!m.team1 || !m.team2) errors.push(`比赛 ${m.id} 缺少队伍`);
+    // 生产数据里 team1/team2 是对象；空对象或空 code 才算缺队伍（tbd/tba 允许）。
+    const code1 = m.team1 && typeof m.team1 === 'object' ? m.team1.code : null;
+    const code2 = m.team2 && typeof m.team2 === 'object' ? m.team2.code : null;
+    if (typeof code1 !== 'string' || code1 === '' || typeof code2 !== 'string' || code2 === '') {
+      errors.push(`比赛 ${m.id} 缺少队伍`);
+    }
+    if (m.tournamentId && tournamentIds.size && !tournamentIds.has(m.tournamentId)) {
+      errors.push(`比赛 ${m.id} 的 tournamentId 未登记`);
+    }
     if (m.bestOf != null && (m.score1 > m.bestOf || m.score2 > m.bestOf)) {
       errors.push(`比赛 ${m.id} 比分超过 BO${m.bestOf}`);
     }
@@ -901,7 +921,15 @@ export function validateEvents(data) {
   }
   for (const [id, event] of Object.entries(tournaments ?? {})) {
     if (!event?.meta) errors.push(`赛事 ${id} 缺少 meta`);
+    if (event?.id !== undefined && event.id !== id) errors.push(`赛事 ${id} 的 id 字段与键不一致`);
     if (!Array.isArray(event?.participants)) errors.push(`赛事 ${id} 缺少 participants`);
+    else {
+      for (const participant of event.participants) {
+        if (!participant || typeof participant.name !== 'string' || !participant.name) {
+          errors.push(`赛事 ${id} 存在缺少 name 的参赛队`);
+        }
+      }
+    }
     for (const stage of event?.stages ?? []) {
       if (!stage?.name) errors.push(`赛事 ${id} 存在无名阶段`);
       if (stage?.standings && !Array.isArray(stage.standings.rows)) {
@@ -915,9 +943,21 @@ export function validateEvents(data) {
 
 /** 校验 teams.json。 */
 export function validateTeams(data) {
-  if (!data || typeof data !== 'object') throw new Error('队伍数据不是对象');
-  if (!data.teams || typeof data.teams !== 'object' || Array.isArray(data.teams)) {
-    throw new Error('teams 字段不是对象');
+  const errors = [];
+  if (!data || typeof data !== 'object') {
+    errors.push('队伍数据不是对象');
+  } else if (!data.teams || typeof data.teams !== 'object' || Array.isArray(data.teams)) {
+    errors.push('teams 字段不是对象');
+  } else {
+    for (const [key, team] of Object.entries(data.teams)) {
+      if (!team || typeof team !== 'object') {
+        errors.push(`队伍 ${key} 不是对象`);
+        continue;
+      }
+      if (typeof team.name !== 'string' || !team.name) errors.push(`队伍 ${key} 缺少 name`);
+      if (!Array.isArray(team.squad)) errors.push(`队伍 ${key} 的 squad 不是数组`);
+    }
   }
+  if (errors.length) throw new Error(`队伍数据校验失败：\n- ${errors.join('\n- ')}`);
   return true;
 }
