@@ -79,9 +79,14 @@ export function extractTemplateAt(text, start) {
   return null;
 }
 
+/** 去掉 HTML 注释：被注释掉的模板与参数不能当有效 wikitext 解析。 */
+function stripComments(text) {
+  return String(text ?? '').replace(/<!--[\s\S]*?-->/g, '');
+}
+
 /** 解析模板内部文本为 { name, positional, named }。 */
 export function parseParams(inner) {
-  const parts = splitTopLevel(inner, '|');
+  const parts = splitTopLevel(stripComments(inner), '|');
   const name = (parts.shift() ?? '').trim();
   const positional = [];
   const named = {};
@@ -99,12 +104,13 @@ export function parseParams(inner) {
 
 /** 找到文本中所有指定名字的顶层模板。 */
 export function findTemplates(text, name) {
+  const source = stripComments(text);
   const found = [];
   let idx = 0;
-  while (idx < text.length - 1) {
-    const start = text.indexOf('{{', idx);
+  while (idx < source.length - 1) {
+    const start = source.indexOf('{{', idx);
     if (start === -1) break;
-    const extracted = extractTemplateAt(text, start);
+    const extracted = extractTemplateAt(source, start);
     if (!extracted) break;
     const params = parseParams(extracted.inner);
     if (params.name === name) found.push({ params, start, end: extracted.end });
@@ -179,7 +185,7 @@ export function parseTeamOpponent(value) {
   const rawScore = n.score;
   const parsedScore = rawScore === undefined || rawScore === '' ? null : Number(rawScore);
   return {
-    code: (tpl.params.positional[0] ?? n.team ?? 'tbd').trim(),
+    code: ((tpl.params.positional[0] ?? n.team ?? '').trim() || 'tbd'),
     score: Number.isFinite(parsedScore) ? parsedScore : null,
     win: n.win === '1' ? true : n.win === '0' ? false : null,
   };
@@ -210,9 +216,15 @@ export function parseMap(value) {
   // 的槽位常写 t1t=0|t1ct=0 等零值，不能仅凭字段存在就当成已打地图。
   const hasAny = score1 + score2 > 0 || n.finished === 'true';
   const overtime = [];
-  for (let i = 1; i <= 4; i += 1) {
-    const key = `o${i}`;
-    if (!Object.keys(n).some((k) => k.startsWith(key))) continue;
+  // 加时编号不设上限：比分累加已统计所有 oN，明细不能只取前 4 轮。
+  const otIndexes = [...new Set(
+    Object.keys(n)
+      .map((key) => key.match(/^o(\d+)t[12](?:t|ct)$/))
+      .filter(Boolean)
+      .map((match) => Number(match[1])),
+  )].sort((a, b) => a - b);
+  for (const index of otIndexes) {
+    const key = `o${index}`;
     overtime.push({
       t1t: num(`${key}t1t`),
       t1ct: num(`${key}t1ct`),
@@ -450,11 +462,12 @@ export function parseExternalLink(value) {
 export function findTemplatesDeep(text, name, depth = 0) {
   const found = [];
   if (depth > 8) return found;
+  const source = stripComments(text);
   let idx = 0;
-  while (idx < text.length - 1) {
-    const start = text.indexOf('{{', idx);
+  while (idx < source.length - 1) {
+    const start = source.indexOf('{{', idx);
     if (start === -1) break;
-    const extracted = extractTemplateAt(text, start);
+    const extracted = extractTemplateAt(source, start);
     if (!extracted) break;
     const params = parseParams(extracted.inner);
     if (params.name === name) {

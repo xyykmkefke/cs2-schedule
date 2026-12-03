@@ -97,6 +97,35 @@ test('parseMatchDate 兼容小写月份与未补零的时间', () => {
 test('parseTeamOpponent 取短代码', () => {
   assert.equal(parseTeamOpponent('{{TeamOpponent|fut}}').code, 'fut');
   assert.equal(parseTeamOpponent('{{TeamOpponent|tbd}}').code, 'tbd');
+  // 空位置参数是上游的“待定”写法，不能留下空 code 让校验失败。
+  assert.equal(parseTeamOpponent('{{TeamOpponent|}}').code, 'tbd');
+});
+
+test('解析器忽略 HTML 注释里的模板与参数', () => {
+  const commented = '<!-- {{Matchlist|{{Match|opponent1={{TeamOpponent|ghost}}|opponent2={{TeamOpponent|ghost2}}|date=December 2, 2026 - 21:00 {{Abbr/SGT}}|finished=true}}}} -->';
+  assert.equal(extractMatches(commented).length, 0);
+  const bracket = '<!-- {{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1}}}} -->';
+  assert.equal(parseBracket(bracket), null);
+  assert.deepEqual(parseParticipants('<!-- {{TeamParticipants|{{Opponent|Ghost Team}}}} -->'), []);
+  assert.equal(parsePrizePool('<!-- {{TeamPrizePool|{{Slot|usdprize=999}}}} -->'), null);
+
+  // 参数值里的行内注释不能破坏 finished/winner 的等值判断。
+  const match = parseMatch(`Match
+|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}
+|finished=true <!-- done -->|winner=1
+|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}`);
+  assert.equal(match.finished, true);
+  assert.equal(match.winner, 0);
+});
+
+test('parseMap 保留全部加时明细', () => {
+  const map = parseMap('{{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=11|t2ct=0'
+    + '|o1t1t=3|o1t1ct=0|o1t2t=2|o1t2ct=0|o2t1t=3|o2t1ct=0|o2t2t=2|o2t2ct=0'
+    + '|o3t1t=3|o3t1ct=0|o3t2t=2|o3t2ct=0|o4t1t=3|o4t1ct=0|o4t2t=2|o4t2ct=0'
+    + '|o5t1t=3|o5t1ct=0|o5t2t=2|o5t2ct=0}}');
+  assert.equal(map.overtime.length, 5);
+  assert.equal(map.score1, 13 + 15);
+  assert.equal(map.score2, 11 + 10);
 });
 
 test('parseMap 累加常规回合与加时回合', () => {
