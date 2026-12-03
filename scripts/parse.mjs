@@ -206,7 +206,12 @@ export function parseMap(value) {
     }
   }
   const mapName = (n.map ?? '').trim();
-  const hasAny = mapName !== '' || score1 !== 0 || score2 !== 0;
+  // 只有图名（比图已 veto、尚未开打）的槽位不算已打地图：否则进行中的
+  // 系列赛会把未打的 0-0 地图当成已结束，比赛卡与详情页显示成 0:0。
+  const hasScore = ['t1t', 't1ct', 't2t', 't2ct']
+    .some((key) => (n[key] ?? '') !== '')
+    || Object.keys(n).some((key) => /^o\d+t[12](t|ct)$/.test(key) && (n[key] ?? '') !== '');
+  const hasAny = hasScore;
   const overtime = [];
   for (let i = 1; i <= 4; i += 1) {
     const key = `o${i}`;

@@ -110,6 +110,13 @@ test('parseMap 累加常规回合与加时回合', () => {
 test('parseMap 空比分占位图不参与比分', () => {
   const map = parseMap('{{Map|map=|finished=|t1t=|t1ct=|t2t=|t2ct=}}');
   assert.equal(map.hasAny, false);
+  // 只有图名的槽位（veto 完成、尚未开打）同样不算已打地图。
+  const named = parseMap('{{Map|map=Inferno|finished=|t1t=|t1ct=|t2t=|t2ct=}}');
+  assert.equal(named.name, 'Inferno');
+  assert.equal(named.hasAny, false);
+  // 明确写出 0 分仍算有比分数据（刚开打的 0-0）。
+  const started = parseMap('{{Map|map=Inferno|finished=|t1t=0|t1ct=0|t2t=0|t2ct=0}}');
+  assert.equal(started.hasAny, true);
 });
 
 test('parseMatch 计算系列赛比分与胜者', () => {
@@ -160,6 +167,19 @@ test('parseMatch 未打到决胜分不推断胜者（进行中的系列赛）', 
 |map2={{Map|map=Inferno|finished=true|t1t=13|t1ct=0|t2t=7|t2ct=0}}
 |map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
   assert.equal(won.winner, 0);
+});
+
+test('parseMatch 只输出已开打的地图，未开打槽位仅用于判断 BO', () => {
+  const live = parseMatch(`Match
+|opponent1={{TeamOpponent|navi}}|opponent2={{TeamOpponent|faze}}
+|map1={{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=11|t2ct=0}}
+|map2={{Map|map=Inferno|finished=|t1t=|t1ct=|t2t=|t2ct=}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
+  // 未开打的 0-0 地图不能进入 maps，否则前端会把它们显示成已打地图。
+  assert.deepEqual(live.maps.map((map) => map.name), ['Ancient']);
+  // 但槽位数量仍决定 BO（3 个槽位 = BO3）。
+  assert.equal(live.bestOf, 3);
+  assert.equal(live.mapSlots, 3);
 });
 
 test('extractMatches 从 Matchlist 中提取全部比赛并带上分区', () => {
