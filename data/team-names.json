@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:52:22.322Z",
+  "generatedAt": "2026-12-03T16:38:27.696Z",
   "names": {
     "33": {
       "name": "33",
@@ -703,6 +703,10 @@
     "ex-ASTRAL Esports": {
       "name": "ex-ASTRAL Esports",
       "page": "Ex-ASTRAL_Esports"
+    },
+    "betboom": {
+      "name": "BetBoom Team",
+      "page": "BetBoom_Team"
     }
   }
 }

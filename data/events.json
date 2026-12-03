@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:55:40.311Z",
+  "generatedAt": "2026-12-03T16:38:27.696Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -577,7 +577,7 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "bb team",
+          "code": "betboom",
           "logoPath": null
         },
         {
@@ -3220,207 +3220,291 @@
             "rows": [
               {
                 "code": "fut",
-                "wins": 1,
+                "wins": 2,
                 "losses": 0,
-                "mapWins": 2,
+                "mapWins": 4,
                 "mapLosses": 0,
-                "played": 1,
+                "played": 2,
                 "opponents": [
-                  "mouz"
+                  "mouz",
+                  "g2"
                 ],
-                "buchholz": 0,
-                "mapDiff": 2,
+                "buchholz": 2,
+                "mapDiff": 4,
                 "status": "待定",
                 "rank": 1,
                 "name": "FUT Esports",
                 "page": "FUT_Esports"
               },
               {
-                "code": "navi",
-                "wins": 1,
+                "code": "furia",
+                "wins": 2,
                 "losses": 0,
-                "mapWins": 2,
-                "mapLosses": 0,
-                "played": 1,
+                "mapWins": 4,
+                "mapLosses": 1,
+                "played": 2,
                 "opponents": [
-                  "legacy"
+                  "nip",
+                  "navi"
                 ],
-                "buchholz": 0,
-                "mapDiff": 2,
+                "buchholz": 2,
+                "mapDiff": 3,
                 "status": "待定",
                 "rank": 2,
-                "name": "Natus Vincere",
-                "page": "Natus_Vincere"
+                "name": "FURIA",
+                "page": "FURIA"
+              },
+              {
+                "code": "1w",
+                "wins": 2,
+                "losses": 0,
+                "mapWins": 4,
+                "mapLosses": 0,
+                "played": 2,
+                "opponents": [
+                  "aurora",
+                  "falcons"
+                ],
+                "buchholz": 1,
+                "mapDiff": 4,
+                "status": "待定",
+                "rank": 3,
+                "name": "1w Team",
+                "page": "1w_Team"
               },
               {
                 "code": "spirit",
-                "wins": 1,
+                "wins": 2,
                 "losses": 0,
-                "mapWins": 2,
+                "mapWins": 4,
                 "mapLosses": 0,
-                "played": 1,
+                "played": 2,
                 "opponents": [
-                  "astralis"
+                  "astralis",
+                  "nemiga"
                 ],
-                "buchholz": 0,
-                "mapDiff": 2,
+                "buchholz": 1,
+                "mapDiff": 4,
                 "status": "待定",
-                "rank": 3,
+                "rank": 4,
                 "name": "Team Spirit",
                 "page": "Team_Spirit"
               },
               {
-                "code": "falcons",
+                "code": "navi",
                 "wins": 1,
-                "losses": 0,
-                "mapWins": 2,
-                "mapLosses": 1,
-                "played": 1,
+                "losses": 1,
+                "mapWins": 3,
+                "mapLosses": 2,
+                "played": 2,
                 "opponents": [
-                  "100t"
+                  "legacy",
+                  "furia"
                 ],
-                "buchholz": 0,
+                "buchholz": 3,
                 "mapDiff": 1,
                 "status": "待定",
-                "rank": 4,
-                "name": "Team Falcons",
-                "page": "Team_Falcons"
+                "rank": 5,
+                "name": "Natus Vincere",
+                "page": "Natus_Vincere"
               },
               {
                 "code": "g2",
                 "wins": 1,
-                "losses": 0,
+                "losses": 1,
                 "mapWins": 2,
-                "mapLosses": 1,
-                "played": 1,
+                "mapLosses": 3,
+                "played": 2,
                 "opponents": [
-                  "vit"
+                  "vit",
+                  "fut"
                 ],
-                "buchholz": 0,
-                "mapDiff": 1,
+                "buchholz": 3,
+                "mapDiff": -1,
                 "status": "待定",
-                "rank": 5,
+                "rank": 6,
                 "name": "G2 Esports",
                 "page": "G2_Esports"
               },
               {
+                "code": "falcons",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 2,
+                "mapLosses": 3,
+                "played": 2,
+                "opponents": [
+                  "100t",
+                  "1w"
+                ],
+                "buchholz": 2,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 7,
+                "name": "Team Falcons",
+                "page": "Team_Falcons"
+              },
+              {
+                "code": "mouz",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 2,
+                "mapLosses": 3,
+                "played": 2,
+                "opponents": [
+                  "fut",
+                  "100t"
+                ],
+                "buchholz": 2,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 8,
+                "name": "MOUZ",
+                "page": "MOUZ"
+              },
+              {
                 "code": "nemiga",
                 "wins": 1,
-                "losses": 0,
+                "losses": 1,
                 "mapWins": 2,
-                "mapLosses": 1,
-                "played": 1,
+                "mapLosses": 3,
+                "played": 2,
                 "opponents": [
-                  "bb team"
+                  "bb team",
+                  "spirit"
                 ],
-                "buchholz": 0,
-                "mapDiff": 1,
+                "buchholz": 2,
+                "mapDiff": -1,
                 "status": "待定",
-                "rank": 6,
+                "rank": 9,
                 "name": "Nemiga Gaming",
                 "page": "Nemiga_Gaming"
               },
               {
-                "code": "100t",
-                "wins": 0,
+                "code": "nip",
+                "wins": 1,
                 "losses": 1,
-                "mapWins": 1,
-                "mapLosses": 2,
-                "played": 1,
+                "mapWins": 2,
+                "mapLosses": 3,
+                "played": 2,
                 "opponents": [
-                  "falcons"
+                  "furia",
+                  "aurora"
+                ],
+                "buchholz": 2,
+                "mapDiff": -1,
+                "status": "待定",
+                "rank": 10,
+                "name": "Ninjas in Pyjamas",
+                "page": "Ninjas_in_Pyjamas"
+              },
+              {
+                "code": "vit",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 3,
+                "mapLosses": 2,
+                "played": 2,
+                "opponents": [
+                  "g2",
+                  "astralis"
+                ],
+                "buchholz": 1,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 11,
+                "name": "Team Vitality",
+                "page": "Team_Vitality"
+              },
+              {
+                "code": "legacy",
+                "wins": 1,
+                "losses": 1,
+                "mapWins": 2,
+                "mapLosses": 3,
+                "played": 2,
+                "opponents": [
+                  "navi",
+                  "bb team"
                 ],
                 "buchholz": 1,
                 "mapDiff": -1,
                 "status": "待定",
-                "rank": 7,
+                "rank": 12,
+                "name": "Legacy",
+                "page": "Legacy"
+              },
+              {
+                "code": "aurora",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 1,
+                "mapLosses": 4,
+                "played": 2,
+                "opponents": [
+                  "1w",
+                  "nip"
+                ],
+                "buchholz": 3,
+                "mapDiff": -3,
+                "status": "待定",
+                "rank": 13,
+                "name": "Aurora Gaming",
+                "page": "Aurora_Gaming"
+              },
+              {
+                "code": "astralis",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 0,
+                "mapLosses": 4,
+                "played": 2,
+                "opponents": [
+                  "spirit",
+                  "vit"
+                ],
+                "buchholz": 3,
+                "mapDiff": -4,
+                "status": "待定",
+                "rank": 14,
+                "name": "Astralis",
+                "page": "Astralis"
+              },
+              {
+                "code": "100t",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 2,
+                "mapLosses": 4,
+                "played": 2,
+                "opponents": [
+                  "falcons",
+                  "mouz"
+                ],
+                "buchholz": 2,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 15,
                 "name": "100 Thieves",
                 "page": "100_Thieves"
               },
               {
                 "code": "bb team",
                 "wins": 0,
-                "losses": 1,
-                "mapWins": 1,
-                "mapLosses": 2,
-                "played": 1,
+                "losses": 2,
+                "mapWins": 2,
+                "mapLosses": 4,
+                "played": 2,
                 "opponents": [
-                  "nemiga"
+                  "nemiga",
+                  "legacy"
                 ],
-                "buchholz": 1,
-                "mapDiff": -1,
+                "buchholz": 2,
+                "mapDiff": -2,
                 "status": "待定",
-                "rank": 8,
+                "rank": 16,
                 "name": "BetBoom Team",
                 "page": "BetBoom_Team"
-              },
-              {
-                "code": "vit",
-                "wins": 0,
-                "losses": 1,
-                "mapWins": 1,
-                "mapLosses": 2,
-                "played": 1,
-                "opponents": [
-                  "g2"
-                ],
-                "buchholz": 1,
-                "mapDiff": -1,
-                "status": "待定",
-                "rank": 9,
-                "name": "Team Vitality",
-                "page": "Team_Vitality"
-              },
-              {
-                "code": "astralis",
-                "wins": 0,
-                "losses": 1,
-                "mapWins": 0,
-                "mapLosses": 2,
-                "played": 1,
-                "opponents": [
-                  "spirit"
-                ],
-                "buchholz": 1,
-                "mapDiff": -2,
-                "status": "待定",
-                "rank": 10,
-                "name": "Astralis",
-                "page": "Astralis"
-              },
-              {
-                "code": "legacy",
-                "wins": 0,
-                "losses": 1,
-                "mapWins": 0,
-                "mapLosses": 2,
-                "played": 1,
-                "opponents": [
-                  "navi"
-                ],
-                "buchholz": 1,
-                "mapDiff": -2,
-                "status": "待定",
-                "rank": 11,
-                "name": "Legacy",
-                "page": "Legacy"
-              },
-              {
-                "code": "mouz",
-                "wins": 0,
-                "losses": 1,
-                "mapWins": 0,
-                "mapLosses": 2,
-                "played": 1,
-                "opponents": [
-                  "fut"
-                ],
-                "buchholz": 1,
-                "mapDiff": -2,
-                "status": "待定",
-                "rank": 12,
-                "name": "MOUZ",
-                "page": "MOUZ"
               }
             ]
           },
@@ -3696,7 +3780,7 @@
           "stage": null
         },
         {
-          "code": "bb team",
+          "code": "betboom",
           "name": "BB Team",
           "page": "BB_Team",
           "logoPath": null,
@@ -4146,7 +4230,7 @@
           "qualification": "eu",
           "qualificationDate": "20261005",
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/nucleartigeres.png"
         },
         {
           "name": "INFINITE",
@@ -4216,7 +4300,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/infinite.png"
         },
         {
           "name": "WhiteBIT Team",
@@ -4286,7 +4370,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/whitebitteam.png"
         },
         {
           "name": "Acend",
@@ -4356,7 +4440,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/acend.png"
         },
         {
           "name": "GenOne",
@@ -4426,7 +4510,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/genone.png"
         },
         {
           "name": "LUNTIKI",
@@ -4566,7 +4650,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/unityesports.png"
         },
         {
           "name": "33",
@@ -4636,7 +4720,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/33.png"
         },
         {
           "name": "Team ACES",
@@ -4841,6 +4925,16 @@
               "status": null,
               "played": null,
               "team": null
+            },
+            {
+              "id": "finW",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": null,
+              "team": "ex-INOX Division"
             }
           ],
           "qualification": "eu",
@@ -6100,7 +6194,7 @@
           "code": null,
           "name": "33",
           "page": "33",
-          "logoPath": null,
+          "logoPath": "data/logos/33.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6110,7 +6204,7 @@
           "code": null,
           "name": "Acend",
           "page": "Acend",
-          "logoPath": null,
+          "logoPath": "data/logos/acend.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6180,7 +6274,7 @@
           "code": null,
           "name": "GenOne",
           "page": "GenOne",
-          "logoPath": null,
+          "logoPath": "data/logos/genone.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6200,7 +6294,7 @@
           "code": null,
           "name": "INFINITE",
           "page": "INFINITE",
-          "logoPath": null,
+          "logoPath": "data/logos/infinite.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6270,7 +6364,7 @@
           "code": null,
           "name": "Nuclear TigeRES",
           "page": "Nuclear_TigeRES",
-          "logoPath": null,
+          "logoPath": "data/logos/nucleartigeres.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6310,7 +6404,7 @@
           "code": null,
           "name": "UNiTY esports",
           "page": "UNiTY_esports",
-          "logoPath": null,
+          "logoPath": "data/logos/unityesports.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6320,7 +6414,7 @@
           "code": null,
           "name": "WhiteBIT Team",
           "page": "WhiteBIT_Team",
-          "logoPath": null,
+          "logoPath": "data/logos/whitebitteam.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -8128,7 +8222,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/nucleartigeres.png"
         },
         {
           "name": "Metizport",
@@ -8268,7 +8362,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/infinite.png"
         },
         {
           "name": "Acend",
@@ -8338,7 +8432,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/acend.png"
         },
         {
           "name": "GenOne",
@@ -8408,7 +8502,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/genone.png"
         },
         {
           "name": "UNiTY esports",
@@ -8478,7 +8572,7 @@
           "qualification": "eu",
           "qualificationDate": null,
           "code": null,
-          "logoPath": null
+          "logoPath": "data/logos/unityesports.png"
         },
         {
           "name": "Nice Try",
@@ -8665,14 +8759,14 @@
               "team": null
             },
             {
-              "id": "interz",
+              "id": "finW",
               "fullName": null,
               "flag": null,
               "role": null,
               "igl": false,
               "status": null,
               "played": null,
-              "team": null
+              "team": "ex-INOX Division"
             },
             {
               "id": "PASHANOJ",
@@ -8705,16 +8799,6 @@
               "team": null
             },
             {
-              "id": "Kurama",
-              "fullName": null,
-              "flag": null,
-              "role": null,
-              "igl": false,
-              "status": null,
-              "played": null,
-              "team": null
-            },
-            {
               "id": "nitzie",
               "fullName": null,
               "flag": null,
@@ -8736,6 +8820,16 @@
             },
             {
               "id": "TRAVIS",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "KENSi",
               "fullName": null,
               "flag": null,
               "role": null,
@@ -9993,7 +10087,7 @@
           "code": null,
           "name": "Acend",
           "page": "Acend",
-          "logoPath": null,
+          "logoPath": "data/logos/acend.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10093,7 +10187,7 @@
           "code": null,
           "name": "GenOne",
           "page": "GenOne",
-          "logoPath": null,
+          "logoPath": "data/logos/genone.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10113,7 +10207,7 @@
           "code": null,
           "name": "INFINITE",
           "page": "INFINITE",
-          "logoPath": null,
+          "logoPath": "data/logos/infinite.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10193,7 +10287,7 @@
           "code": null,
           "name": "Nuclear TigeRES",
           "page": "Nuclear_TigeRES",
-          "logoPath": null,
+          "logoPath": "data/logos/nucleartigeres.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10223,7 +10317,7 @@
           "code": null,
           "name": "UNiTY esports",
           "page": "UNiTY_esports",
-          "logoPath": null,
+          "logoPath": "data/logos/unityesports.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:52:22.323Z",
+  "generatedAt": "2026-12-03T16:38:27.696Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -368,9 +368,9 @@
         }
       ]
     },
-    "bb team": {
-      "key": "bb team",
-      "code": "bb team",
+    "betboom": {
+      "key": "betboom",
+      "code": "betboom",
       "name": "BB Team",
       "page": "BB_Team",
       "region": "",
@@ -1987,16 +1987,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "fr3nd",
-          "fullName": "Sebastian Kuśmier",
-          "flag": "pl",
-          "role": "Loan",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": "pure"
         }
       ]
     },
@@ -3593,16 +3583,6 @@
       "logoPath": "data/logos/brute.png",
       "squad": [
         {
-          "id": "hfah",
-          "fullName": "Oskar Wroński",
-          "flag": "pl",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
           "id": "nbqq",
           "fullName": "Vít Pohlot",
           "flag": "cz",
@@ -3933,10 +3913,7 @@
       "location": "Spain",
       "location2": "",
       "created": "2025-01-10",
-      "coaches": [
-        "djL",
-        "repk3ys"
-      ],
+      "coaches": [],
       "twitter": "https://x.com/IberianSoul",
       "website": null,
       "image": "Iberian Soul allmode.png",
@@ -3978,6 +3955,16 @@
           "flag": "es",
           "role": "IGL",
           "igl": true,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Ag1l",
+          "fullName": "André Gil",
+          "flag": "pt",
+          "role": null,
+          "igl": false,
           "status": null,
           "played": null,
           "team": null
