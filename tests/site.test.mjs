@@ -51,7 +51,32 @@ test('状态页签有 tablist/tab 角色，详情页不误标 aria-current', () 
   const index = read('index.html');
   assert.match(index, /class="status-tabs" role="tablist"/);
   assert.equal((index.match(/role="tab"/g) ?? []).length, 4);
+  // 四个 tab 都要指向同一个 tabpanel。
+  assert.equal((index.match(/aria-controls="match-list"/g) ?? []).length, 4);
+  assert.match(index, /id="match-list"[^>]*role="tabpanel"/);
   for (const page of ['match.html', 'event.html', 'team.html']) {
     assert.doesNotMatch(read(page), /aria-current="page"/, `${page} 仍有错误的 aria-current`);
   }
+  // 比赛详情属于赛程分区，active 不能再标在“赛事”上。
+  const match = read('match.html');
+  assert.match(match, /<a href="index.html" class="active">赛程<\/a>/);
+  assert.doesNotMatch(match, /<a href="events.html" class="active">/);
+});
+
+test('战队页筛选结果有 role=status 反馈', () => {
+  assert.match(read('teams.html'), /id="team-filter-status"[^>]*role="status"/);
+  assert.match(read('pages.js'), /team-filter-status/);
+});
+
+test('旧卡片样式已删除，已结束 Logo 不再套灰度滤镜', () => {
+  assert.doesNotMatch(css, /\.match-card\s*\{/);
+  assert.doesNotMatch(css, /is-finished[^{}]*\{[^}]*filter:\s*grayscale/);
+  assert.doesNotMatch(css, /\.map-halves\s*\{/);
+});
+
+test('触屏输入 16px 走 pointer coarse，抽屉打开时背景 inert', () => {
+  assert.match(css, /@media \(pointer: coarse\)[\s\S]*?\.field input, \.field select \{ font-size: 16px; \}/);
+  assert.match(read('app.js'), /setBackgroundInert\(true\)/);
+  assert.match(read('app.js'), /setBackgroundInert\(false\)/);
+  assert.match(read('index.html'), /aria-modal="true"/);
 });

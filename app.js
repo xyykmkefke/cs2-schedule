@@ -802,11 +802,19 @@ function renderDrawer(team, participant, event) {
   }
 }
 
+/** 抽屉打开时把背景设为 inert，避免 Tab/读屏进入被遮挡内容。 */
+function setBackgroundInert(inert) {
+  document.querySelectorAll('body > header, body > main, body > footer').forEach((node) => {
+    node.inert = inert;
+  });
+}
+
 async function openTeam(code, name) {
   const drawer = $('drawer');
   if (drawer.hidden) state.lastFocus = document.activeElement;
   drawer.hidden = false;
   document.body.classList.add('drawer-open');
+  setBackgroundInert(true);
   $('drawer-title').textContent = name || '队伍';
   $('drawer-meta').textContent = '';
   $('drawer-body').innerHTML = '<p class="muted">正在载入队伍资料…</p>';
@@ -830,6 +838,7 @@ function closeDrawer() {
   if (drawer.hidden) return;
   drawer.hidden = true;
   document.body.classList.remove('drawer-open');
+  setBackgroundInert(false);
   if (state.lastFocus?.focus) state.lastFocus.focus();
   state.lastFocus = null;
 }

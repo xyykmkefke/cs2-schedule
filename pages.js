@@ -733,6 +733,8 @@ async function initTeamsPage() {
           <span class="team-card-record">${record.total ? `${record.wins}-${record.losses}` : '—'}</span>
         </a>`;
     }).join('') : '<p class="muted">没有符合条件的战队。</p>';
+    const status = $('team-filter-status');
+    if (status) status.textContent = list.length ? `共 ${list.length} 支战队` : '没有符合条件的战队';
   };
 
   $('team-search').addEventListener('input', render);
