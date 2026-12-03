@@ -10,7 +10,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   computeStandings,
   derivePlacements,
@@ -89,6 +89,18 @@ function teamObject(code, names) {
   return { code, name: resolved.name, page: resolved.page };
 }
 
+/** 无 HLTV 编号时的稳定 id：不含全局计数，避免前置比赛增删改变分享链接。 */
+export function matchBaseId(tournamentId, match) {
+  return match.hltv
+    ? `${tournamentId}:${match.hltv}`
+    : `${tournamentId}:${match.date.startUtc ?? 'na'}:${match.team1}-${match.team2}`;
+}
+
+/** 队伍数据键：优先 code，缺失时用规范化队名（与 teams.json 的 page: 键一致）。 */
+export function teamDataKey(participant) {
+  return participant.code ?? `page:${normalizeName(participant.name)}`;
+}
+
 function normalizeName(value) {
   return String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
@@ -154,6 +166,7 @@ async function main() {
   }
 
   const client = new LiquipediaClient();
+  const cachedEvents = await readJson(EVENTS_OUTPUT);
   const titles = new Set();
   for (const tournament of tournaments) {
     titles.add(tournament.eventPage);
@@ -168,10 +181,27 @@ async function main() {
 
   for (const tournament of tournaments) {
     const eventText = mapLookup(pageTexts, tournament.eventPage);
-    if (!eventText) missingPages.add(tournament.eventPage);
-    const meta = eventText ? parseInfoboxLeague(eventText) : null;
-    const participants = eventText ? parseParticipants(eventText) : [];
-    const prizes = eventText ? parsePrizePool(eventText) : null;
+    let meta = null;
+    let participants = [];
+    let prizes = null;
+    if (eventText) {
+      meta = parseInfoboxLeague(eventText);
+      participants = parseParticipants(eventText);
+      prizes = parsePrizePool(eventText);
+    } else {
+      missingPages.add(tournament.eventPage);
+      // 主页 404/改名时沿用上一次的 meta/参赛队/奖金，避免整份赛事数据被清空。
+      const previous = cachedEvents?.tournaments?.[slugify(tournament.id)];
+      if (previous) {
+        meta = previous.meta ?? null;
+        participants = previous.participants ?? [];
+        prizes = previous.prizes ?? null;
+        console.warn(`赛事主页缺失，沿用上次数据：${tournament.eventPage}`);
+      } else {
+        console.warn(`赛事主页缺失且无历史数据，跳过：${tournament.eventPage}`);
+        continue;
+      }
+    }
 
     const stages = [];
     for (const stage of tournament.stages) {
@@ -263,9 +293,7 @@ async function main() {
     const tournamentId = slugify(record.config.id);
     for (const stage of record.stages) {
       for (const match of stage.matches) {
-        const baseId = match.hltv
-          ? `${tournamentId}:${match.hltv}`
-          : `${tournamentId}:${match.date.startUtc ?? 'na'}:${match.team1}-${match.team2}:${matches.length}`;
+        const baseId = matchBaseId(tournamentId, match);
         let id = baseId;
         let suffix = 1;
         while (usedIds.has(id)) {
@@ -347,7 +375,7 @@ async function main() {
     counts,
     tournaments: tournamentSummaries,
     missingPages: [...missingPages],
-    teams: Object.fromEntries([...names.entries()]),
+    teams: Object.fromEntries([...names.entries()].map(([code, info]) => [code, { ...info }])),
     matches,
   };
 
@@ -412,7 +440,7 @@ async function main() {
   const neededKeys = [];
   for (const event of Object.values(events.tournaments)) {
     for (const participant of event.participants) {
-      neededKeys.push(participant.code ?? `page:${normalizeName(participant.name)}`);
+      neededKeys.push(teamDataKey(participant));
     }
   }
   const cacheFresh = cachedTeams?.generatedAt
@@ -428,7 +456,8 @@ async function main() {
   if (cachedTeams && cacheFresh && cacheComplete) {
     teamsData = cachedTeams;
   } else if (participantNames.size === 0) {
-    teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
+    // 所有赛事都解析不到参赛队时，不能拿空表覆盖旧缓存。
+    teamsData = cachedTeams ?? { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
   } else {
     try {
       const teamTexts = await client.getWikitexts([...participantNames]);
@@ -467,8 +496,13 @@ async function main() {
           console.warn(`队伍 Logo 地址获取失败，保留文字徽标：${error.message}`);
         }
       }
-      if (imageUrls.size) await fs.mkdir(LOGOS_DIR, { recursive: true });
+      if (!DRY_RUN && imageUrls.size) await fs.mkdir(LOGOS_DIR, { recursive: true });
       for (const [key, team] of Object.entries(teams)) {
+        // dry-run 只解析不写盘：Logo 一律沿用缓存路径。
+        if (DRY_RUN) {
+          team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
+          continue;
+        }
         const url = team.image ? imageUrls.get(team.image) : null;
         if (!url) {
           team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
@@ -499,9 +533,8 @@ async function main() {
   }
   for (const event of Object.values(events.tournaments)) {
     for (const participant of event.participants) {
-      participant.logoPath = participant.code
-        ? teamsData.teams[participant.code]?.logoPath ?? null
-        : null;
+      const key = teamDataKey(participant);
+      participant.logoPath = teamsData.teams[key]?.logoPath ?? null;
     }
     // 奖金归属依赖参赛队与淘汰赛结果，放在 Logo 回填之后生成。
     event.placements = derivePlacements(event);
@@ -532,14 +565,16 @@ async function main() {
   if (unresolved.length) console.warn(`部分队伍名未解析：${unresolved.join('、')}`);
 }
 
-main().catch((error) => {
-  const rateLimited = /HTTP 429/.test(error.message);
-  if (TOLERANT || rateLimited) {
-    console.warn(`抓取失败，保留上一次数据：${error.message}`);
-    // 退出码 2：被 Liquipedia 限流，属于软失败；CI 只告警、不标红、不提交。
-    if (rateLimited) process.exitCode = 2;
-    return;
-  }
-  console.error(`抓取失败：${error.message}`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    const rateLimited = /HTTP 429/.test(error.message);
+    if (TOLERANT || rateLimited) {
+      console.warn(`抓取失败，保留上一次数据：${error.message}`);
+      // 退出码 2：被 Liquipedia 限流，属于软失败；CI 只告警、不标红、不提交。
+      if (rateLimited) process.exitCode = 2;
+      return;
+    }
+    console.error(`抓取失败：${error.message}`);
+    process.exitCode = 1;
+  });
+}
