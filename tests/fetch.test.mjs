@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  canonicalTeamCodes,
   collectStageMatches,
   matchBaseId,
   mergeTeamNames,
   preferNonEmpty,
+  stableGeneratedAt,
   teamDataKey,
 } from '../scripts/fetch.mjs';
 
@@ -58,4 +60,31 @@ test('mergeTeamNames 投影字段、裁剪无用键并让 fetched 优先', () =>
   assert.deepEqual(merged.navi, { name: 'Natus Vincere', page: 'Natus_Vincere' });
   assert.deepEqual(merged.mouz, { name: 'MOUZ', page: 'MOUZ' });
   assert.equal('logoPath' in merged.navi, false);
+});
+
+test('canonicalTeamCodes 把同队多个 code 归一到一个', () => {
+  const resolved = new Map([
+    ['bb team', { name: 'BetBoom Team', page: 'BetBoom_Team' }],
+    ['betboom', { name: 'BetBoom Team', page: 'BetBoom_Team' }],
+    ['navi', { name: 'Natus Vincere', page: 'Natus_Vincere' }],
+  ]);
+  const alias = canonicalTeamCodes(resolved);
+  assert.equal(alias.get('betboom'), 'bb team');
+  assert.equal(alias.has('bb team'), false);
+  assert.equal(alias.has('navi'), false);
+});
+
+test('stableGeneratedAt 内容未变时沿用旧时间戳', () => {
+  const old = { generatedAt: '2026-12-01T00:00:00.000Z', a: 1, b: { c: [1, 2] } };
+  const reordered = { b: { c: [1, 2] }, a: 1, generatedAt: '2026-12-04T00:00:00.000Z' };
+  assert.equal(
+    stableGeneratedAt(reordered, old, '2026-12-04T01:00:00.000Z'),
+    old.generatedAt,
+  );
+  const changed = { ...reordered, a: 2 };
+  assert.equal(
+    stableGeneratedAt(changed, old, '2026-12-04T01:00:00.000Z'),
+    '2026-12-04T01:00:00.000Z',
+  );
+  assert.equal(stableGeneratedAt({ a: 1 }, null, 'now'), 'now');
 });

@@ -139,6 +139,45 @@ export function mergeTeamNames(cached, fetched, wanted) {
   return out;
 }
 
+/** 同一队伍多个短代码时，把后来的 code 映射到先出现的 canonical code。 */
+export function canonicalTeamCodes(resolved) {
+  const byName = new Map();
+  const byPage = new Map();
+  const alias = new Map();
+  for (const [code, info] of resolved ?? []) {
+    const nameKey = normalizeName(info?.name);
+    const pageKey = info?.page ? normalizeName(info.page.replace(/_/g, ' ')) : null;
+    const canonical = (nameKey && byName.get(nameKey)) || (pageKey && byPage.get(pageKey)) || null;
+    if (canonical && canonical !== code) {
+      alias.set(code, canonical);
+      continue;
+    }
+    if (nameKey && !byName.has(nameKey)) byName.set(nameKey, code);
+    if (pageKey && !byPage.has(pageKey)) byPage.set(pageKey, code);
+  }
+  return alias;
+}
+
+/** 递归按键排序后的 JSON，用于忽略键序比较两个数据代际。 */
+function stableStringify(value) {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/** 内容未变时沿用旧 generatedAt，避免每小时产生只改时间戳的提交。 */
+export function stableGeneratedAt(next, previous, nowIso) {
+  if (!previous?.generatedAt) return nowIso;
+  const strip = (data) => {
+    const copy = { ...data };
+    delete copy.generatedAt;
+    return stableStringify(copy);
+  };
+  return strip(next) === strip(previous) ? previous.generatedAt : nowIso;
+}
+
 function normalizeName(value) {
   return String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
@@ -178,6 +217,25 @@ async function downloadFile(url, target) {
   await fs.writeFile(target, buffer);
 }
 
+const sleepMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let lastLogoDownloadAt = 0;
+/** Logo 下载沿用同一限频：Liquipedia 要求请求间隔 ≥2 秒。 */
+async function throttleLogoDownload() {
+  const wait = lastLogoDownloadAt + 2100 - Date.now();
+  if (wait > 0) await sleepMs(wait);
+  lastLogoDownloadAt = Date.now();
+}
+
+async function fileExists(relativePath) {
+  if (!relativePath) return false;
+  try {
+    await fs.access(path.join(ROOT, relativePath));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function decorateBracket(bracket, names) {
   if (!bracket) return null;
   return {
@@ -211,6 +269,7 @@ async function main() {
 
   const client = new LiquipediaClient();
   const cachedEvents = await readJson(EVENTS_OUTPUT);
+  const cachedSchedule = await readJson(SCHEDULE_OUTPUT);
   const titles = new Set();
   for (const tournament of tournaments) {
     titles.add(tournament.eventPage);
@@ -319,10 +378,13 @@ async function main() {
     const info = resolved.get(code);
     if (info) names.set(code, info);
   }
+  // 同一队伍多个短代码（bb team / betboom）归一到一个 canonical code。
+  const alias = canonicalTeamCodes(resolved);
 
   const nameToCode = new Map();
   const pageToCode = new Map();
   for (const [code, info] of names) {
+    if (alias.has(code)) continue;
     nameToCode.set(normalizeName(info.name), code);
     if (info.page) pageToCode.set(normalizeName(info.page.replace(/_/g, ' ')), code);
   }
@@ -358,8 +420,10 @@ async function main() {
         }
         usedIds.add(id);
 
-        const team1 = teamObject(match.team1, names);
-        const team2 = teamObject(match.team2, names);
+        const code1 = alias.get(match.team1) ?? match.team1;
+        const code2 = alias.get(match.team2) ?? match.team2;
+        const team1 = teamObject(code1, names);
+        const team2 = teamObject(code2, names);
         matches.push({
           id,
           tournamentId,
@@ -431,7 +495,11 @@ async function main() {
     counts,
     tournaments: tournamentSummaries,
     missingPages: [...missingPages],
-    teams: Object.fromEntries([...names.entries()].map(([code, info]) => [code, { ...info }])),
+    teams: Object.fromEntries(
+      [...names.entries()]
+        .filter(([code]) => !alias.has(code))
+        .map(([code, info]) => [code, { ...info }]),
+    ),
     matches,
   };
 
@@ -554,26 +622,32 @@ async function main() {
       }
       if (!DRY_RUN && imageUrls.size) await fs.mkdir(LOGOS_DIR, { recursive: true });
       for (const [key, team] of Object.entries(teams)) {
+        const cached = cachedTeams?.teams?.[key];
         // dry-run 只解析不写盘：Logo 一律沿用缓存路径。
         if (DRY_RUN) {
-          team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
+          team.logoPath = cached?.logoPath ?? null;
+          continue;
+        }
+        // 图源未变且文件仍在时跳过下载，避免每次刷新重下全部 Logo。
+        if (cached?.logoPath && cached.image === team.image && await fileExists(cached.logoPath)) {
+          team.logoPath = cached.logoPath;
           continue;
         }
         const url = team.image ? imageUrls.get(team.image) : null;
         if (!url) {
-          team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
+          team.logoPath = cached?.logoPath ?? null;
           continue;
         }
         const ext = (url.match(/\.([a-z0-9]+)(?:\?|$)/i)?.[1] ?? 'png').toLowerCase();
         const filename = `${slugify(key.replace(/^page:/, '')) || 'team'}.${ext}`;
         const target = path.join(LOGOS_DIR, filename);
         try {
+          await throttleLogoDownload();
           await downloadFile(url, target);
           team.logoPath = `data/logos/${filename}`;
-          await new Promise((resolve) => setTimeout(resolve, 250));
         } catch (error) {
           console.warn(`Logo 下载失败（${team.name}）：${error.message}`);
-          team.logoPath = cachedTeams?.teams?.[key]?.logoPath ?? null;
+          team.logoPath = cached?.logoPath ?? null;
         }
       }
       teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
@@ -595,6 +669,12 @@ async function main() {
     // 奖金归属依赖参赛队与淘汰赛结果，放在 Logo 回填之后生成。
     event.placements = derivePlacements(event);
   }
+
+  // 内容未变时沿用旧时间戳，避免每小时产生只改 generatedAt 的提交。
+  const nowIso = new Date(now).toISOString();
+  schedule.generatedAt = stableGeneratedAt(schedule, cachedSchedule, nowIso);
+  events.generatedAt = stableGeneratedAt(events, cachedEvents, nowIso);
+  teamsData.generatedAt = stableGeneratedAt(teamsData, cachedTeams, nowIso);
 
   validateSchedule(schedule);
   validateEvents(events);
