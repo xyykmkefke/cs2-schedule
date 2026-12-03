@@ -1,5 +1,6 @@
 const CACHE = 'cs2-schedule-v1.6.5-1';
-const SHELL = [
+// 核心外壳失败会让离线站点不可用；图标/manifest 失败可以运行时补救。
+const CORE = [
   './',
   './index.html',
   './events.html',
@@ -10,19 +11,22 @@ const SHELL = [
   './app.css?v=1.6.5-1',
   './app.js?v=1.6.5-1',
   './pages.js?v=1.6.5-1',
-  './manifest.webmanifest',
-  './icon.svg',
 ];
+const SHELL = [...CORE, './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      // 单项 404 或瞬时断网不应拖垮整次安装：旧 SW 会一直留在原地，
-      // 新脚本与缓存永远不生效。失败的条目在运行时按需补齐。
+      // 单项 404 或瞬时断网不应拖垮整次安装，但核心外壳全部失败时必须保留旧 SW，
+      // 否则新 CACHE 为空、activate 还会清掉旧版本缓存。
       .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url))))
       .then((results) => {
-        const failed = results.filter((result) => result.status === 'rejected').length;
-        if (failed) console.warn(`预缓存失败 ${failed}/${SHELL.length} 项，其余资源运行时补齐`);
+        const failed = SHELL.filter((_, index) => results[index].status === 'rejected');
+        const coreFailed = failed.filter((url) => CORE.includes(url));
+        if (coreFailed.length) {
+          throw new Error(`核心资源预缓存失败 ${coreFailed.length}/${CORE.length}`);
+        }
+        if (failed.length) console.warn(`预缓存失败 ${failed.length}/${SHELL.length} 项，其余资源运行时补齐`);
       })
       .then(() => self.skipWaiting()),
   );

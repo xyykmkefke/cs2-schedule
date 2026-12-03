@@ -37,8 +37,13 @@ test('页面引用的 ?v= 与当前版本一致', () => {
 });
 
 test('SW 预缓存与 manifest 图标指向的文件都存在', () => {
-  const shell = sw.slice(sw.indexOf('const SHELL = ['), sw.indexOf('];', sw.indexOf('const SHELL = [')));
-  const entries = [...shell.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1].split('?')[0]).filter(Boolean);
+  const coreStart = sw.indexOf('const CORE = [');
+  const core = sw.slice(coreStart, sw.indexOf('];', coreStart));
+  const shellStart = sw.indexOf('const SHELL = [');
+  const shell = sw.slice(shellStart, sw.indexOf('];', shellStart));
+  const entries = [...`${core}${shell}`.matchAll(/'\.\/([^']*)'/g)]
+    .map((m) => m[1].split('?')[0])
+    .filter(Boolean);
   assert.ok(entries.length >= 7, `SHELL 条目过少：${entries.length}`);
   for (const entry of entries) {
     const target = entry.endsWith('/') ? path.join(root, 'index.html') : path.join(root, entry);
@@ -47,7 +52,9 @@ test('SW 预缓存与 manifest 图标指向的文件都存在', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
-  for (const icon of manifest.icons ?? []) {
+  // icons 为空时逐个 existsSync 会零迭代，必须先断言存在图标。
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0, 'manifest 缺少 icons');
+  for (const icon of manifest.icons) {
     assert.ok(fs.existsSync(path.join(root, icon.src)), `manifest 图标不存在：${icon.src}`);
   }
 });
@@ -178,10 +185,12 @@ test('sw.js 离线导航按 pathname 命中预缓存页面', async () => {
 });
 
 test('sw.js 其他资源保持 ?v= 精确匹配，不命中旧版本', async () => {
-  const harness = createSwHarness(async () => new Response('new-js'));
+  const harness = createSwHarness(async () => { throw new Error('offline'); });
   await harness.cacheFor(cacheName).put(`${origin}/app.js?v=1.6.5-1`, new Response('old-js'));
-  const response = await dispatchFetch(harness, `${origin}/app.js?v=1.6.4-1`);
-  assert.equal(await response.text(), 'new-js');
+  const hit = await dispatchFetch(harness, `${origin}/app.js?v=1.6.5-1`);
+  assert.equal(await hit.text(), 'old-js');
+  // 旧版本号不得命中同名前缀，离线时应直接失败而不是回退旧脚本。
+  await assert.rejects(dispatchFetch(harness, `${origin}/app.js?v=1.6.4-1`));
 });
 
 test('sw.js install 单项失败不阻断整次安装', async () => {
@@ -193,6 +202,17 @@ test('sw.js install 单项失败不阻断整次安装', async () => {
   await dispatchLifecycle(harness, 'install');
   // SHELL 共 12 项，icon.svg 404，其余 11 项仍应进入缓存。
   assert.equal(harness.stores.get(cacheName)?.size, 11);
+});
+
+test('sw.js install 核心资源失败时拒绝安装，保留旧缓存', async () => {
+  const harness = createSwHarness(async (url) => (
+    String(url).endsWith('index.html')
+      ? new Response('missing', { status: 404 })
+      : new Response('ok', { status: 200 })
+  ));
+  await harness.cacheFor(cacheName).put(`${origin}/old.html`, new Response('old'));
+  await assert.rejects(dispatchLifecycle(harness, 'install'), /核心资源预缓存失败/);
+  assert.ok(harness.stores.get(cacheName)?.has(`${origin}/old.html`));
 });
 
 test('sw.js activate 清理旧版本与全部 data 缓存，保留兄弟项目', async () => {
