@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+const cacheName = /const CACHE = '([^']+)';/.exec(sw)[1];
+const origin = 'https://example.test';
 
 test('sw.js 只清理本项目前缀的缓存', () => {
   assert.match(sw, /const CACHE = 'cs2-schedule-v[\d.]+-\d+';/);
@@ -50,96 +52,164 @@ test('SW 预缓存与 manifest 图标指向的文件都存在', () => {
   }
 });
 
-/** 在 vm 里加载 sw.js，用内存 Cache 与可控 fetch 观察真实行为。 */
+/** 在 vm 里加载 sw.js，用多缓存内存 Cache、可注入的 fetch 观察真实行为。 */
 function createSwHarness(network) {
-  const store = new Map();
-  const keyUrl = (key) => (typeof key === 'string' ? key : key.url);
-  const cache = {
-    put: async (key, response) => { store.set(keyUrl(key), response); },
-    keys: async () => [...store.keys()].map((url) => ({ url })),
-    delete: async (key) => store.delete(keyUrl(key)),
-    addAll: async () => {},
+  const stores = new Map();
+  const keyOf = (key) => (typeof key === 'string' ? key : key.url);
+  const cacheFor = (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const store = stores.get(name);
+    return {
+      put: async (key, response) => { store.set(keyOf(key), response); },
+      add: async (key) => {
+        const response = await network(key);
+        if (!response.ok) throw new Error(`add failed ${key} ${response.status}`);
+        store.set(keyOf(key), response);
+      },
+      addAll: async (keys) => { for (const key of keys) await cacheFor(name).add(key); },
+      match: async (key) => store.get(keyOf(key)),
+      keys: async () => [...store.keys()].map((url) => ({ url })),
+      delete: async (key) => store.delete(keyOf(key)),
+    };
   };
   const caches = {
-    open: async () => cache,
-    match: async (key) => store.get(keyUrl(key)),
-    keys: async () => ['cs2-schedule-v1.6.5-1'],
-    delete: async () => true,
+    open: async (name) => cacheFor(name),
+    match: async (key) => {
+      for (const store of stores.values()) {
+        const hit = store.get(keyOf(key));
+        if (hit) return hit;
+      }
+      return undefined;
+    },
+    keys: async () => [...stores.keys()],
+    delete: async (name) => stores.delete(name),
   };
   const listeners = {};
+  const pending = [];
+  let current = network;
   const self = {
-    location: { origin: 'https://example.test' },
+    location: { origin },
     addEventListener: (type, fn) => { listeners[type] = fn; },
     skipWaiting: async () => {},
     clients: { claim: async () => {} },
   };
-  const sandbox = {
+  vm.runInNewContext(sw, {
     self,
     caches,
     URL,
     Response,
     console,
-    fetch: (...args) => network(...args),
-  };
-  vm.runInNewContext(sw, sandbox);
+    fetch: (...args) => current(...args),
+  });
   return {
     listeners,
-    store,
-    setNetwork(fn) { sandbox.fetch = (...args) => fn(...args); },
+    stores,
+    pending,
+    cacheFor,
+    setNetwork(fn) { current = (...args) => fn(...args); },
   };
 }
 
-function dispatchFetch(handler, url, mode = 'cors') {
+function dispatchFetch(harness, url, mode = 'cors') {
   let response;
-  handler({
+  harness.listeners.fetch({
     request: { method: 'GET', url, mode },
     respondWith(promise) { response = promise; },
+    waitUntil(promise) { harness.pending.push(promise); },
   });
   return response;
 }
 
+async function flush(harness) {
+  while (harness.pending.length) await Promise.all(harness.pending.splice(0));
+}
+
+function dispatchLifecycle(harness, type) {
+  let promise;
+  harness.listeners[type]({ waitUntil(value) { promise = value; } });
+  return promise;
+}
+
 test('sw.js 数据请求用去查询串的键缓存，只保留一条', async () => {
   const harness = createSwHarness(async () => new Response('{"v":1}', { status: 200 }));
-  const handler = harness.listeners.fetch;
-  await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=1');
-  await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=2');
-  assert.deepEqual([...harness.store.keys()], ['https://example.test/data/schedule.json']);
+  await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);
+  await flush(harness);
+  await dispatchFetch(harness, `${origin}/data/schedule.json?t=2`);
+  await flush(harness);
+  assert.deepEqual([...(harness.stores.get(cacheName)?.keys() ?? [])], [`${origin}/data/schedule.json`]);
 });
 
 test('sw.js 离线时用去查询串的键回退数据', async () => {
   const harness = createSwHarness(async () => new Response('{"cached":true}', { status: 200 }));
-  const handler = harness.listeners.fetch;
-  await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=1');
+  await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);
+  await flush(harness);
   harness.setNetwork(async () => { throw new Error('offline'); });
-  const response = await dispatchFetch(handler, 'https://example.test/data/schedule.json?t=999');
+  const response = await dispatchFetch(harness, `${origin}/data/schedule.json?t=999`);
   assert.equal(await response.text(), '{"cached":true}');
+});
+
+test('sw.js 上游 5xx 时回退上一次成功缓存', async () => {
+  const harness = createSwHarness(async () => new Response('{"cached":true}', { status: 200 }));
+  await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);
+  await flush(harness);
+  harness.setNetwork(async () => new Response('boom', { status: 500 }));
+  const response = await dispatchFetch(harness, `${origin}/data/schedule.json?t=2`);
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), '{"cached":true}');
+});
+
+test('sw.js 不缓存非 2xx 响应', async () => {
+  const harness = createSwHarness(async () => new Response('missing', { status: 404 }));
+  const response = await dispatchFetch(harness, `${origin}/data/schedule.json`);
+  await flush(harness);
+  assert.equal(response.status, 404);
+  assert.equal(harness.stores.size, 0);
 });
 
 test('sw.js 离线导航按 pathname 命中预缓存页面', async () => {
   const harness = createSwHarness(async () => { throw new Error('offline'); });
-  harness.store.set('https://example.test/event.html', new Response('<html>shell</html>'));
+  await harness.cacheFor(cacheName).put(`${origin}/event.html`, new Response('<html>shell</html>'));
   const response = await dispatchFetch(
-    harness.listeners.fetch,
-    'https://example.test/event.html?id=pgl-major-singapore-2026',
+    harness,
+    `${origin}/event.html?id=pgl-major-singapore-2026`,
     'navigate',
   );
   assert.equal(await response.text(), '<html>shell</html>');
 });
 
-test('sw.js 不缓存非 2xx 响应', async () => {
-  const harness = createSwHarness(async () => new Response('missing', { status: 404 }));
-  const handler = harness.listeners.fetch;
-  const response = await dispatchFetch(handler, 'https://example.test/data/schedule.json');
-  assert.equal(response.status, 404);
-  assert.equal(harness.store.size, 0);
+test('sw.js 其他资源保持 ?v= 精确匹配，不命中旧版本', async () => {
+  const harness = createSwHarness(async () => new Response('new-js'));
+  await harness.cacheFor(cacheName).put(`${origin}/app.js?v=1.6.5-1`, new Response('old-js'));
+  const response = await dispatchFetch(harness, `${origin}/app.js?v=1.6.4-1`);
+  assert.equal(await response.text(), 'new-js');
 });
 
-test('sw.js activate 清理旧版本遗留的带查询串数据缓存', async () => {
+test('sw.js install 单项失败不阻断整次安装', async () => {
+  const harness = createSwHarness(async (url) => (
+    String(url).includes('icon.svg')
+      ? new Response('missing', { status: 404 })
+      : new Response('ok', { status: 200 })
+  ));
+  await dispatchLifecycle(harness, 'install');
+  // SHELL 共 12 项，icon.svg 404，其余 11 项仍应进入缓存。
+  assert.equal(harness.stores.get(cacheName)?.size, 11);
+});
+
+test('sw.js activate 清理旧版本与全部 data 缓存，保留兄弟项目', async () => {
   const harness = createSwHarness(async () => new Response('x'));
-  harness.store.set('https://example.test/data/schedule.json?t=1', new Response('old'));
-  harness.store.set('https://example.test/data/schedule.json', new Response('new'));
-  let pending;
-  harness.listeners.activate({ waitUntil: (promise) => { pending = promise; } });
-  await pending;
-  assert.deepEqual([...harness.store.keys()], ['https://example.test/data/schedule.json']);
+  const current = harness.cacheFor(cacheName);
+  await current.put(`${origin}/data/schedule.json?t=1`, new Response('old'));
+  await current.put(`${origin}/data/schedule.json`, new Response('old-2'));
+  await current.put(`${origin}/app.js?v=1.6.5-1`, new Response('js'));
+  await current.put(`${origin}/event.html`, new Response('html'));
+  await harness.cacheFor('cs2-schedule-v1.6.4-1').put(`${origin}/app.js`, new Response('old'));
+  await harness.cacheFor('yuc-gl-1').put(`${origin}/x`, new Response('yuc'));
+
+  await dispatchLifecycle(harness, 'activate');
+
+  assert.deepEqual([...harness.stores.keys()].sort(), [cacheName, 'yuc-gl-1'].sort());
+  assert.deepEqual(
+    [...(harness.stores.get(cacheName)?.keys() ?? [])].sort(),
+    [`${origin}/app.js?v=1.6.5-1`, `${origin}/event.html`].sort(),
+  );
 });

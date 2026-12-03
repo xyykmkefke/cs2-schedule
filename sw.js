@@ -15,7 +15,17 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      // 单项 404 或瞬时断网不应拖垮整次安装：旧 SW 会一直留在原地，
+      // 新脚本与缓存永远不生效。失败的条目在运行时按需补齐。
+      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url))))
+      .then((results) => {
+        const failed = results.filter((result) => result.status === 'rejected').length;
+        if (failed) console.warn(`预缓存失败 ${failed}/${SHELL.length} 项，其余资源运行时补齐`);
+      })
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -25,14 +35,13 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(
         keys.filter((key) => key.startsWith('cs2-schedule-') && key !== CACHE).map((key) => caches.delete(key)),
       ))
-      // 旧版本把带 ?t= 的数据请求整体当作缓存键，升级后清理这些查询串变体，
-      // 否则老用户会一直保留几十 MB 的历史条目。
+      // 旧版本曾把数据请求（含错误的 404/500 与带 ?t= 的变体）写入缓存：
+      // 全部清掉，数据走 network-first 会在下一次在线请求时重新回填。
       .then(() => caches.open(CACHE))
       .then((cache) => cache.keys().then((keys) => Promise.all(
-        keys.filter((key) => {
-          const url = new URL(key.url);
-          return url.pathname.includes('/data/') && url.search !== '';
-        }).map((key) => cache.delete(key)),
+        keys
+          .filter((key) => new URL(key.url).pathname.includes('/data/'))
+          .map((key) => cache.delete(key)),
       )))
       .then(() => self.clients.claim()),
   );
@@ -44,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 数据文件优先走网络，离线时回退缓存。
+  // 数据文件优先走网络，离线或上游报错时回退缓存。
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     // 刷新请求带 ?t= 时间戳：缓存键去掉查询串，避免每 10 分钟新增一条
     // 约 250KB 的条目，也让离线回退能命中上一次成功缓存。
@@ -54,9 +63,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(cacheKey, copy)).catch(() => {});
+            event.waitUntil(caches.open(CACHE).then((cache) => cache.put(cacheKey, copy)).catch(() => {}));
+            return response;
           }
-          return response;
+          // 429/5xx：有缓存就回退，避免限流或上游故障时页面直接报错。
+          return caches.match(cacheKey).then((cached) => cached ?? response);
         })
         .catch(() => caches.match(cacheKey).then((cached) => cached ?? Response.error())),
     );
@@ -70,7 +81,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(matchKey).then((cached) => cached ?? fetch(request).then((response) => {
       if (response.ok) {
         const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+        event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {}));
       }
       return response;
     })),
