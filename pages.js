@@ -29,6 +29,12 @@ const REGION_LABELS = {
   cis: '独联体',
   international: '国际',
 };
+// 数据里同一赛区有多种写法（CIS/cis、eu/sa），归一后再去重与筛选。
+const REGION_ALIASES = { eu: 'europe', na: 'north america', sa: 'south america' };
+function regionKey(value) {
+  const key = String(value ?? '').trim().toLowerCase();
+  return REGION_ALIASES[key] ?? key;
+}
 
 const app = { schedule: null, events: null, teams: null };
 const cache = {};
@@ -454,7 +460,7 @@ async function initEventsPage() {
 async function initEventPage() {
   const id = param('id');
   [app.schedule, app.events] = await Promise.all([loadSchedule(), loadEvents()]);
-  const event = app.events.tournaments?.[id];
+  const event = id && Object.hasOwn(app.events.tournaments ?? {}, id) ? app.events.tournaments[id] : null;
   if (!event) throw new Error('未找到该赛事');
   const summary = app.schedule.tournaments?.find((item) => item.id === id) ?? event;
   const meta = event.meta ?? summary;
@@ -487,7 +493,7 @@ async function initEventPage() {
   const tabs = [['overview', '概览'], ['matches', '赛程'], ['data', '数据']];
   const initial = ['overview', 'matches', 'data'].includes(param('tab')) ? param('tab') : 'overview';
   $('event-tabs').innerHTML = tabs.map(([key, label]) => `
-    <button class="panel-tab" type="button" data-tab="${key}" aria-selected="${key === initial}">${label}</button>`).join('');
+    <button class="panel-tab" type="button" role="tab" data-tab="${key}" aria-controls="event-body" aria-selected="${key === initial}">${label}</button>`).join('');
 
   const renderTab = (tab) => {
     document.querySelectorAll('.panel-tab').forEach((button) => {
@@ -607,6 +613,7 @@ async function initMatchPage() {
   $('match-hero').innerHTML = `
     <section class="event-panel">
       <div class="match-hero-top">
+        <h1 class="sr-only">${esc(match.team1.name)} vs ${esc(match.team2.name)}</h1>
         <a class="back-link" href="${event ? `event.html?id=${encodeURIComponent(event.id)}` : 'index.html'}">${event ? `← ${esc(event.name)}` : '← 返回赛程'}</a>
         <span class="match-hero-tags">${statusBadge(match.status)}${match.bestOf ? `<span class="bo-tag">BO${match.bestOf}</span>` : ''}</span>
       </div>
@@ -701,7 +708,7 @@ async function initTeamsPage() {
   const teams = Object.values(app.teams.teams ?? {})
     .filter((team) => team.name)
     .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
-  const regions = [...new Set(teams.map((team) => team.region).filter(Boolean))].sort();
+  const regions = [...new Set(teams.map((team) => regionKey(team.region)).filter(Boolean))].sort();
   $('team-region').innerHTML = '<option value="">全部赛区</option>'
     + regions.map((region) => `<option value="${esc(region)}">${esc(regionLabel(region))}</option>`).join('');
 
@@ -709,7 +716,7 @@ async function initTeamsPage() {
     const query = $('team-search').value.trim().toLowerCase();
     const region = $('team-region').value;
     const list = teams.filter((team) => (
-      (!region || team.region === region)
+      (!region || regionKey(team.region) === region)
       && (!query || team.name.toLowerCase().includes(query) || String(team.code).toLowerCase().includes(query))
     ));
     $('team-grid').innerHTML = list.length ? list.map((team) => {
@@ -721,7 +728,7 @@ async function initTeamsPage() {
           ${teamLogo(logo, team.name, 'team-card-logo')}
           <span class="team-card-main">
             <span class="team-card-name">${esc(team.name)}</span>
-            <span class="team-card-meta">${esc(regionLabel(team.region) || '赛区待定')}${roster ? ` · ${roster} 人阵容` : ''}</span>
+            <span class="team-card-meta">${esc(regionLabel(regionKey(team.region)) || '赛区待定')}${roster ? ` · ${roster} 人阵容` : ''}</span>
           </span>
           <span class="team-card-record">${record.total ? `${record.wins}-${record.losses}` : '—'}</span>
         </a>`;
@@ -759,7 +766,7 @@ async function initTeamPage() {
         <div class="team-hero-main">
           <p class="eyebrow">TEAM</p>
           <h1>${esc(team.name)}</h1>
-          <p class="team-hero-meta">${esc([regionLabel(team.region), team.location, team.location2].filter(Boolean).filter((item, index, list) => list.indexOf(item) === index).join(' · ') || '暂无地区信息')}</p>
+          <p class="team-hero-meta">${esc([regionLabel(regionKey(team.region)), team.location, team.location2].filter(Boolean).filter((item, index, list) => list.indexOf(item) === index).join(' · ') || '暂无地区信息')}</p>
           <div class="event-facts">
             ${team.created ? fact('成立', team.created) : ''}
             ${record.total ? fact('近期战绩', `${record.wins} 胜 ${record.losses} 负`) : ''}

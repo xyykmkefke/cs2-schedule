@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CS2 赛事日程</title>
   <meta name="description" content="Counter-Strike 2 赛事赛程、比分与结果，数据来自 Liquipedia。" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#0f0f19" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="app.css?v=1.6.5-1" />
-  <script src="app.js?v=1.6.5-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.6.5-2" />
+  <script src="app.js?v=1.6.5-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,7 +19,7 @@
         <span class="brand-mark" aria-hidden="true">CS2</span>
         <div>
           <p class="eyebrow">COUNTER-STRIKE 2 · MATCH SCHEDULE</p>
-          <h1>赛事日程</h1>
+          <p class="brand-title">赛事日程</p>
         </div>
       </a>
       <nav class="site-nav" aria-label="主导航">
@@ -35,6 +35,7 @@
   </header>
 
   <main class="wrap">
+    <h1 class="sr-only">CS2 赛事日程</h1>
     <section id="event-panel" class="event-panel" aria-label="赛事详情" hidden></section>
 
     <section class="toolbar" aria-label="筛选">
@@ -62,27 +63,27 @@
 
     <div id="next" class="next-match" hidden></div>
 
-    <nav class="status-tabs" aria-label="按比赛状态筛选">
-      <button class="status-tab" type="button" data-status="all" aria-selected="true">
+    <nav class="status-tabs" role="tablist" aria-label="按比赛状态筛选">
+      <button class="status-tab" type="button" data-status="all" role="tab" aria-controls="match-list" aria-selected="true">
         全部 <span class="tab-count" data-count="all">0</span>
       </button>
-      <button class="status-tab" type="button" data-status="upcoming" aria-selected="false">
+      <button class="status-tab" type="button" data-status="upcoming" role="tab" aria-controls="match-list" aria-selected="false">
         未开始 <span class="tab-count" data-count="upcoming">0</span>
       </button>
-      <button class="status-tab" type="button" data-status="finished" aria-selected="false">
+      <button class="status-tab" type="button" data-status="finished" role="tab" aria-controls="match-list" aria-selected="false">
         已结束 <span class="tab-count" data-count="finished">0</span>
       </button>
-      <button class="status-tab" type="button" data-status="unknown" aria-selected="false">
+      <button class="status-tab" type="button" data-status="unknown" role="tab" aria-controls="match-list" aria-selected="false">
         待定 <span class="tab-count" data-count="unknown">0</span>
       </button>
     </nav>
-    <p id="scope-note" class="scope-note"></p>
+    <p id="scope-note" class="scope-note" role="status"></p>
 
-    <div id="match-list" class="match-list" aria-live="polite"></div>
+    <div id="match-list" class="match-list"></div>
     <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
 
     <p id="empty" class="empty" hidden>没有符合条件的比赛。</p>
-    <p id="error" class="error" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
   </main>
 
   <footer class="site-footer">

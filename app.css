@@ -21,6 +21,9 @@
 
 * { box-sizing: border-box; }
 
+/* 作者样式里的 display 会覆盖 UA 的 [hidden]，统一兜底。 */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -54,6 +57,7 @@ a:focus-visible,
 .site-header {
   border-bottom: 1px solid var(--line);
   background: rgba(15, 15, 25, 0.9);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -92,6 +96,7 @@ a:focus-visible,
 }
 
 h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
+.brand-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
 
 .meta { display: flex; align-items: center; gap: 12px; }
 
@@ -274,7 +279,6 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
   margin: 0;
   padding: 5px 2px;
   background: rgba(15, 15, 25, 0.94);
-  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
   font-size: 13px;
   font-weight: 600;
@@ -452,6 +456,11 @@ h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
   font-size: 15px;
   line-height: 1;
   padding: 3px;
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: color 0.15s, transform 0.15s;
 }
@@ -578,7 +587,7 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
 .site-footer p { margin: 0 0 4px; }
 .site-footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(139, 149, 168, 0.35); }
 .site-footer a:hover { color: var(--accent); border-color: var(--accent); }
-.fineprint { font-size: 11.5px; color: #4a5264; }
+.fineprint { font-size: 11.5px; color: var(--dim); }
 
 /* ---------- event panel ---------- */
 .event-panel {
@@ -891,11 +900,11 @@ a.map-chip.has-link:hover { color: var(--accent); background: rgba(245, 166, 35,
 body.drawer-open { overflow: hidden; }
 
 .drawer { position: fixed; inset: 0; z-index: 60; }
-.drawer[hidden] { display: none; }
 .drawer-backdrop {
   position: absolute;
   inset: 0;
   background: rgba(4, 6, 10, 0.62);
+  -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
 .drawer-panel {
@@ -1229,10 +1238,13 @@ body.drawer-open { overflow: hidden; }
   .site-header .wrap { padding: 12px 0; align-items: flex-start; }
   .brand-mark { width: 40px; height: 40px; border-radius: 10px; font-size: 13px; }
   h1 { font-size: 18px; }
+  .brand-title { font-size: 18px; }
   .eyebrow { font-size: 10px; }
   .meta { flex-direction: column; align-items: flex-end; gap: 6px; }
   .updated { font-size: 11px; }
-  :root { --header-h: 64px; }
+  :root { --header-h: 104px; }
+  /* iOS 对 <16px 的输入聚焦会缩放整个视口。 */
+  .field input, .field select { font-size: 16px; }
   .status-tabs { margin-top: 14px; }
   .status-tab { padding: 9px 11px; font-size: 13px; }
   .day-header { padding: 7px 2px; }

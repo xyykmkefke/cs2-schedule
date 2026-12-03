@@ -34,6 +34,7 @@ const state = {
   finishedLimit: FINISHED_PAGE,
   eventTab: 'standings',
   stageIndex: 0,
+  autoSelected: false,
   lastFocus: null,
 };
 
@@ -376,8 +377,10 @@ function renderMatchGroups(groups, finishedGroups = []) {
 }
 
 function renderNext(matches) {
+  const now = Date.now();
   const next = matches
-    .filter((match) => match.status === 'upcoming' && match.startUtc)
+    // 数据可能陈旧：状态仍标 upcoming 但开赛时间已过的场次不能当“下一场”。
+    .filter((match) => match.status === 'upcoming' && match.startUtc && Date.parse(match.startUtc) >= now)
     .sort((a, b) => Date.parse(a.startUtc) - Date.parse(b.startUtc))[0];
   const box = $('next');
   if (!next) {
@@ -413,7 +416,6 @@ async function refreshEventPanel() {
       panel.hidden = true;
       return;
     }
-    state.stageIndex = 0;
     renderEvent(event);
   } catch (error) {
     panel.innerHTML = `<p class="error">赛事详情加载失败：${esc(error.message)}</p>`;
@@ -795,6 +797,8 @@ function renderDrawer(team, participant, event) {
     link.hidden = false;
   } else {
     link.hidden = true;
+    // 不清掉 href 会残留上一个队伍的外链。
+    link.removeAttribute('href');
   }
 }
 
@@ -830,13 +834,14 @@ function closeDrawer() {
   state.lastFocus = null;
 }
 
-function renderScopeNote(window) {
+function renderScopeNote(window, count) {
+  const suffix = `，共 ${count} 场。`;
   if (!window) {
-    $('scope-note').textContent = '显示全部已登记赛事的比赛；时间待定的比赛单独列出。';
+    $('scope-note').textContent = `显示全部已登记赛事的比赛；时间待定的比赛单独列出${suffix}`;
     return;
   }
   const label = (key) => `${key.slice(5, 7)}/${key.slice(8, 10)}`;
-  $('scope-note').textContent = `显示 ${label(window.start)}–${label(window.end)} 的比赛；时间待定的比赛单独列出。`;
+  $('scope-note').textContent = `显示 ${label(window.start)}–${label(window.end)} 的比赛；时间待定的比赛单独列出${suffix}`;
 }
 
 function render() {
@@ -847,7 +852,7 @@ function render() {
     matchesFilter(match) && inScheduleWindow(match, window)
   ));
   updateStatusTabs(filtered);
-  renderScopeNote(window);
+  renderScopeNote(window, filtered.length);
   renderNext(filtered);
 
   const scoped = state.status === 'all'
@@ -874,6 +879,8 @@ function buildOptions(data) {
   tournament.innerHTML = '<option value="">全部赛事</option>'
     + data.tournaments.map((item) => `<option value="${esc(item.id)}">${esc(item.name)}</option>`).join('');
   tournament.value = data.tournaments.some((item) => item.id === currentTournament) ? currentTournament : '';
+  // select 可能被重置为“全部”，state 必须跟着走，否则旧 id 会一直过滤掉全部比赛。
+  state.tournament = tournament.value;
 
   const team = $('team');
   const currentTeam = team.value;
@@ -883,6 +890,7 @@ function buildOptions(data) {
   team.innerHTML = '<option value="">全部队伍</option>'
     + teams.map((item) => `<option value="${esc(item.code)}">${esc(item.name)}</option>`).join('');
   team.value = teams.some((item) => item.code === currentTeam) ? currentTeam : '';
+  state.team = team.value;
 }
 
 function renderUpdated() {
@@ -916,8 +924,9 @@ async function load(bustCache = false) {
     state.data = data;
     errorBox.hidden = true;
     buildOptions(data);
-    // 只有一个赛事时默认选中，直接展开赛事详情。
-    if (!state.tournament && data.tournaments.length === 1) {
+    // 只有一个赛事时默认选中；仅首次自动选择，不能覆盖用户手动切的“全部赛事”。
+    if (!state.autoSelected && !state.tournament && data.tournaments.length === 1) {
+      state.autoSelected = true;
       state.tournament = data.tournaments[0].id;
       $('tournament').value = state.tournament;
     }

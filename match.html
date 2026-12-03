@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>比赛详情 · CS2 赛事日程</title>
   <meta name="description" content="CS2 单场比赛详情：比分、地图、半场、备注与双方近期战绩。" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#0f0f19" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="app.css?v=1.6.5-1" />
-  <script src="pages.js?v=1.6.5-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.6.5-2" />
+  <script src="pages.js?v=1.6.5-2" defer></script>
 </head>
 <body data-page="match">
   <header class="site-header">
@@ -18,12 +18,12 @@
         <span class="brand-mark" aria-hidden="true">CS2</span>
         <div>
           <p class="eyebrow">COUNTER-STRIKE 2 · MATCH SCHEDULE</p>
-          <h1>赛事日程</h1>
+          <p class="brand-title">赛事日程</p>
         </div>
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">赛程</a>
-        <a href="events.html" class="active" aria-current="page">赛事</a>
+        <a href="events.html" class="active">赛事</a>
         <a href="teams.html">战队</a>
       </nav>
       <div class="meta"><span class="updated">数据来自 Liquipedia</span></div>
@@ -33,7 +33,7 @@
   <main class="wrap">
     <div id="match-hero"></div>
     <div id="match-body" class="tab-body"></div>
-    <p id="page-status" class="error" hidden></p>
+    <p id="page-status" class="error" role="alert" hidden></p>
   </main>
 
   <footer class="site-footer">
