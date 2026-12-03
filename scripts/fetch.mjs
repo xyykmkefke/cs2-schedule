@@ -101,6 +101,44 @@ export function teamDataKey(participant) {
   return participant.code ?? `page:${normalizeName(participant.name)}`;
 }
 
+/** 阶段页的比赛：有 Matchlist 用 Matchlist，否则把 Bracket 对局映射成同形比赛。 */
+export function collectStageMatches(text) {
+  const listed = extractMatches(text);
+  if (listed.length > 0) return listed;
+  const bracket = parseBracket(text);
+  if (!bracket) return listed;
+  return bracket.rounds.flatMap((round) => round.matches.map((match) => ({
+    ...match,
+    section: round.name,
+    round: typeof round.round === 'number' ? round.round : null,
+  })));
+}
+
+/** 解析结果为空但旧记录非空时沿用旧值（模板改名/结构回归的兜底）。 */
+export function preferNonEmpty(current, previous) {
+  if (Array.isArray(current)) {
+    return current.length === 0 && Array.isArray(previous) && previous.length > 0 ? previous : current;
+  }
+  return current ?? previous ?? null;
+}
+
+/** 合并队伍名缓存：投影为 {name,page}，只保留本轮需要的键，fetched 优先。 */
+export function mergeTeamNames(cached, fetched, wanted) {
+  const out = {};
+  for (const [code, info] of Object.entries(cached ?? {})) {
+    if (!info) continue;
+    out[code] = { name: info.name ?? code, page: info.page ?? null };
+  }
+  for (const [code, info] of fetched ?? []) {
+    out[code] = { name: info.name ?? code, page: info.page ?? null };
+  }
+  const keep = new Set([...(wanted ?? []), ...(fetched ? [...fetched.keys()] : [])]);
+  for (const code of Object.keys(out)) {
+    if (!keep.has(code)) delete out[code];
+  }
+  return out;
+}
+
 function normalizeName(value) {
   return String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
@@ -163,6 +201,12 @@ async function main() {
     if (!tournament.eventPage || !Array.isArray(tournament.stages)) {
       throw new Error(`赛事 ${tournament.name ?? tournament.id} 缺少 eventPage 或 stages，请使用新版配置结构`);
     }
+    if (!tournament.id) throw new Error(`赛事 ${tournament.name ?? tournament.eventPage} 缺少 id`);
+    for (const stage of tournament.stages) {
+      if (!stage || typeof stage.page !== 'string' || !stage.page.trim()) {
+        throw new Error(`赛事 ${tournament.name ?? tournament.id} 存在缺少 page 的阶段`);
+      }
+    }
   }
 
   const client = new LiquipediaClient();
@@ -181,13 +225,17 @@ async function main() {
 
   for (const tournament of tournaments) {
     const eventText = mapLookup(pageTexts, tournament.eventPage);
+    const previous = cachedEvents?.tournaments?.[slugify(tournament.id)];
     let meta = null;
     let participants = [];
     let prizes = null;
     if (eventText) {
-      meta = parseInfoboxLeague(eventText);
-      participants = parseParticipants(eventText);
-      prizes = parsePrizePool(eventText);
+      meta = parseInfoboxLeague(eventText) ?? previous?.meta ?? null;
+      participants = preferNonEmpty(parseParticipants(eventText), previous?.participants);
+      prizes = parsePrizePool(eventText) ?? previous?.prizes ?? null;
+      if (!participants.length && previous?.participants?.length) {
+        console.warn(`赛事主页解析不到参赛队，沿用上次数据：${tournament.eventPage}`);
+      }
     } else {
       missingPages.add(tournament.eventPage);
       // 主页 404/改名时沿用上一次的 meta/参赛队/奖金，避免整份赛事数据被清空。
@@ -210,7 +258,8 @@ async function main() {
         missingPages.add(stage.page);
         continue;
       }
-      const parsed = extractMatches(text);
+      // 纯 Bracket 阶段没有 Matchlist，也要把对局并入首屏赛程。
+      const parsed = collectStageMatches(text);
       const matches = [];
       for (const match of parsed) {
         if (isPlaceholder(match)) {
@@ -237,26 +286,33 @@ async function main() {
   const nameCache = await readJson(TEAM_NAMES_OUTPUT);
   const nameCacheFresh = nameCache?.generatedAt
     && Date.now() - Date.parse(nameCache.generatedAt) < TEAM_NAMES_TTL_MS;
-  const cachedNames = nameCacheFresh ? { ...(nameCache.names ?? {}) } : {};
-  const wantedNames = [...allCodes, ...participantNames].filter((key) => key && key !== 'tbd' && key !== 'tba');
+  // 即使过期也保留旧条目做兜底；过期只意味着要重新解析全部 wanted。
+  const cachedNames = { ...(nameCache?.names ?? {}) };
+  const wantedNames = [...new Set(
+    [...allCodes, ...participantNames].filter((key) => key && key !== 'tbd' && key !== 'tba'),
+  )];
   const missingNames = nameCacheFresh
-    ? [...new Set(wantedNames)].filter((key) => !cachedNames[key])
-    : [...new Set(wantedNames)];
+    ? wantedNames.filter((key) => !cachedNames[key])
+    : wantedNames;
   const resolved = new Map();
-  if (nameCacheFresh) {
-    for (const key of wantedNames) {
-      if (cachedNames[key]) resolved.set(key, cachedNames[key]);
-    }
+  for (const key of wantedNames) {
+    if (cachedNames[key]) resolved.set(key, cachedNames[key]);
   }
   let teamNamesOut = null;
   if (missingNames.length) {
-    const fetched = await client.resolveTeamNames(missingNames);
-    for (const [key, info] of fetched) {
-      resolved.set(key, info);
-      cachedNames[key] = info;
+    let fetched = new Map();
+    try {
+      fetched = await client.resolveTeamNames(missingNames);
+    } catch (error) {
+      // 队名只是展示优化，解析失败不能中止整轮抓取。
+      console.warn(`队伍名解析失败，沿用旧缓存：${error.message}`);
     }
-    teamNamesOut = { generatedAt: new Date().toISOString(), names: cachedNames };
-    console.log(`解析队伍名 ${missingNames.length} 个（缓存命中 ${wantedNames.length - missingNames.length} 个）`);
+    for (const [key, info] of fetched) resolved.set(key, info);
+    if (fetched.size > 0) {
+      const merged = mergeTeamNames(cachedNames, fetched, wantedNames);
+      teamNamesOut = { generatedAt: new Date().toISOString(), names: merged };
+    }
+    console.log(`解析队伍名 ${missingNames.length} 个（成功 ${fetched.size}，缓存命中 ${wantedNames.length - missingNames.length}）`);
   }
   const names = new Map();
   for (const code of allCodes) {
