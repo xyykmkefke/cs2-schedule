@@ -287,9 +287,9 @@ export function parseMatch(inner) {
 
   // 系列赛打到决胜分才算有胜者：否则 BO3 打到 1-0 时会被误判出赢家，
   // 进而让进行中的淘汰赛提前推出「负者名次」与奖金。
+  // 没有地图槽位时无法从比分判断，只有上游 finished 才算已决。
   const bestOfSlots = maps.length || null;
   const decided = named.finished === 'true'
-    || maps.length === 0
     || (bestOfSlots != null && (score1 >= Math.floor(bestOfSlots / 2) + 1 || score2 >= Math.floor(bestOfSlots / 2) + 1));
 
   // 只有系列赛已决时才采信 winner（上游会给进行中的比赛写 winner）；
@@ -552,7 +552,8 @@ export function parsePrizePool(wikitext) {
     const slot = parseParams(extracted.inner);
     if (slot.name !== 'Slot') continue;
     const count = Math.max(1, Number(slot.named.count ?? 1) || 1);
-    const usd = toNumber(slot.named.usdprize ?? slot.named.prize);
+    // 只认 usdprize；prize 可能是 EUR 等本地货币，不能直接当美元。
+    const usd = toNumber(slot.named.usdprize);
     const explicitPlace = cleanWikiValue(slot.named.place ?? '');
     let place = explicitPlace;
     if (!place) {
@@ -583,25 +584,36 @@ export function parseSwissStandingsMeta(wikitext) {
   };
 }
 
-/** 解析 {{Bracket|Bracket/8}} 的 R{N}M{N} 对阵，轮次名称按总轮数推导。 */
-export function parseBracket(wikitext) {
-  const tpl = findTemplates(wikitext, 'Bracket')[0];
-  if (!tpl) return null;
+/** 解析单个 {{Bracket}}；轮数取声明规模、R 键编号与已解析对局三者的最大值。 */
+function parseBracketTemplate(tpl) {
   const entries = [];
+  let maxKeyRound = 0;
   for (const [key, value] of Object.entries(tpl.params.named)) {
     const keyMatch = key.match(/^R(\d+|x)M(.+)$/i);
     if (!keyMatch) continue;
-    const round = keyMatch[1].toLowerCase() === 'x' ? 'x' : Number(keyMatch[1]);
-    const extracted = extractTemplateAt(value.trim(), 0);
+    const isBronze = keyMatch[1].toLowerCase() === 'x';
+    if (!isBronze) maxKeyRound = Math.max(maxKeyRound, Number(keyMatch[1]));
+    // 值里可能有注释前缀，先定位模板起点再配平。
+    const start = value.indexOf('{{');
+    if (start === -1) continue;
+    const extracted = extractTemplateAt(value, start);
     if (!extracted) continue;
     const params = parseParams(extracted.inner);
     if (params.name !== 'Match') continue;
-    entries.push({ round, key, match: parseMatch(extracted.inner) });
+    entries.push({ round: isBronze ? 'x' : Number(keyMatch[1]), key, match: parseMatch(extracted.inner) });
   }
   if (entries.length === 0) return null;
 
-  const numbering = entries.filter((entry) => typeof entry.round === 'number').map((entry) => entry.round);
-  const totalRounds = numbering.length ? Math.max(...numbering) : 0;
+  // 模板首参 Bracket/8 声明了总规模，空轮次也能据此还原轮数。
+  const declared = String(tpl.params.positional[0] ?? '');
+  const sizeMatch = declared.match(/Bracket\/(\d+)/i);
+  const declaredRounds = sizeMatch ? Math.round(Math.log2(Number(sizeMatch[1]))) : 0;
+  const parsedMax = Math.max(
+    0,
+    ...entries.filter((entry) => typeof entry.round === 'number').map((entry) => entry.round),
+  );
+  const totalRounds = Math.max(declaredRounds, maxKeyRound, parsedMax);
+
   const roundName = (round) => {
     if (round === 'x') return '季军赛';
     if (totalRounds === 0) return `第 ${round} 轮`;
@@ -626,6 +638,18 @@ export function parseBracket(wikitext) {
     return va - vb;
   });
   return { totalRounds, rounds };
+}
+
+/** 解析 {{Bracket|Bracket/8}} 的 R{N}M{N} 对阵，轮次名称按总轮数推导。 */
+export function parseBracket(wikitext) {
+  // 同页可能有多个 Bracket（如分组赛 + 主淘汰），取轮数最多者作为主对阵。
+  let best = null;
+  for (const tpl of findTemplates(wikitext, 'Bracket')) {
+    const bracket = parseBracketTemplate(tpl);
+    if (!bracket) continue;
+    if (!best || bracket.totalRounds > best.totalRounds) best = bracket;
+  }
+  return best;
 }
 
 /**
@@ -778,8 +802,8 @@ function isDecided(match) {
   if (match.finished) return true;
   if (match.winner == null) return false;
   const need = match.bestOf ? Math.floor(match.bestOf / 2) + 1 : null;
-  // 没有地图槽位时无法从比分判断，只能沿用上游 winner。
-  if (!need) return true;
+  // 没有地图槽位时无法从比分确认胜负，只能等上游 finished。
+  if (!need) return false;
   return match.score1 >= need || match.score2 >= need;
 }
 
@@ -834,11 +858,12 @@ function bracketPlacements(bracket) {
  */
 export function derivePlacements(event) {
   const placed = new Map();
-  for (const stage of event?.stages ?? []) {
-    if (!stage.bracket) continue;
-    for (const [code, info] of bracketPlacements(stage.bracket)) {
-      const prev = placed.get(code);
-      if (!prev || info.place < prev.place) placed.set(code, { ...info, stage: stage.name ?? null });
+  // 只取最后一个 bracket 阶段作为主淘汰赛：早期分组阶段冠军不能与总冠军并列第 1。
+  const brackets = (event?.stages ?? []).filter((stage) => stage.bracket);
+  const main = brackets[brackets.length - 1];
+  if (main) {
+    for (const [code, info] of bracketPlacements(main.bracket)) {
+      placed.set(code, { ...info, stage: main.name ?? null });
     }
   }
 

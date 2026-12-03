@@ -402,6 +402,17 @@ test('parseBracket 解析轮次名称与季军赛', () => {
   assert.equal(bracket.rounds[0].matches[0].winner, 0);
 });
 
+test('parseBracket 按声明的 Bracket 规模还原轮数', () => {
+  const bracket = parseBracket(`{{Bracket|Bracket/8|id=x
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+|R2M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|c}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+|R3M1=
+}}`);
+  // R3 为空槽位，仍应从 Bracket/8 还原 3 轮，R2 才是半决赛。
+  assert.equal(bracket.totalRounds, 3);
+  assert.deepEqual(bracket.rounds.map((round) => round.name), ['四分之一决赛', '半决赛']);
+});
+
 test('computeStandings 统计胜负并按 Buchholz 排序', () => {
   const match = (team1, team2, winner) => ({
     team1,
@@ -532,6 +543,13 @@ test('prizeForPlace 按名次区间匹配奖金', () => {
   assert.equal(prizeForPlace(prizes, 99), null);
 });
 
+test('parsePrizePool 不把非美元 prize 当美元', () => {
+  const prizes = parsePrizePool('{{TeamPrizePool|{{Slot|prize=€100,000|count=1}}}}');
+  assert.equal(prizes.slots[0].usd, null);
+  assert.equal(prizes.total, 0);
+  assert.equal(prizes.currency, 'USD');
+});
+
 test('derivePlacements 由淘汰赛推导名次与奖金，未知显示待定', () => {
   const bracket = parseBracket(`{{Bracket|Bracket/4|id=x
 |R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
@@ -601,6 +619,41 @@ test('derivePlacements 不把 finished 但无 winner 的比赛判给 team2', () 
     ['a', '待定', null],
     ['b', '待定', null],
   ]);
+});
+
+test('derivePlacements 不为无地图且未 finished 的进行中比赛分配名次', () => {
+  const bracket = parseBracket(`{{Bracket|Bracket/2|id=x
+|R1M1={{Match|opponent1={{TeamOpponent|a|score=1}}|opponent2={{TeamOpponent|b|score=0}}|finished=}}
+}}`);
+  // 没有地图槽位时，1-0 不能推出 winner。
+  assert.equal(bracket.rounds[0].matches[0].winner, null);
+  const placements = derivePlacements({
+    prizes: { slots: [{ place: '1', usd: 10000 }, { place: '2', usd: 5000 }] },
+    participants: [{ code: 'a', name: 'A' }, { code: 'b', name: 'B' }],
+    stages: [{ name: 'Playoffs', bracket }],
+  });
+  assert.deepEqual(placements.map((row) => [row.code, row.placeLabel, row.prizeUsd]), [
+    ['a', '待定', null],
+    ['b', '待定', null],
+  ]);
+});
+
+test('derivePlacements 只采用主淘汰阶段，早期阶段冠军不并列第 1', () => {
+  const stage1 = parseBracket(`{{Bracket|Bracket/2|id=s1
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+}}`);
+  const playoffs = parseBracket(`{{Bracket|Bracket/2|id=s2
+|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|c}}|finished=true|winner=2|map1={{Map|map=Mirage|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}}}
+}}`);
+  const placements = derivePlacements({
+    prizes: { slots: [{ place: '1', usd: 10000 }, { place: '2', usd: 5000 }] },
+    participants: [{ code: 'a', name: 'A' }, { code: 'b', name: 'B' }, { code: 'c', name: 'C' }],
+    stages: [{ name: 'Stage 1', bracket: stage1 }, { name: 'Playoffs', bracket: playoffs }],
+  });
+  const byCode = Object.fromEntries(placements.map((row) => [row.code, row]));
+  assert.equal(byCode.c.placeLabel, '1');
+  assert.equal(byCode.a.placeLabel, '2');
+  assert.equal(byCode.b.placeLabel, '待定');
 });
 
 test('parseDateRange 解析跨月与跨年日期', () => {
