@@ -74,19 +74,31 @@ export class LiquipediaClient {
             ? Math.min(retryAfter * 1000, 120000)
             : Math.min(90000, 10000 * 2 ** attempt);
           lastError = new Error(`HTTP 429（${Math.round(wait / 1000)} 秒后重试）`);
+          try { await res.body?.cancel(); } catch { /* 释放连接 */ }
+          if (attempt === this.retries) break;
           await sleep(wait);
           continue;
         }
         if (res.status >= 500) {
           lastError = new Error(`HTTP ${res.status}`);
+          try { await res.body?.cancel(); } catch { /* 释放连接 */ }
+          if (attempt === this.retries) break;
           await sleep(Math.min(30000, 3000 * 2 ** attempt));
           continue;
         }
-        if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        if (!res.ok) {
+          try { await res.body?.cancel(); } catch { /* 释放连接 */ }
+          const error = new Error(`HTTP ${res.status} ${res.statusText}`);
+          error.status = res.status;
+          throw error;
+        }
         return await res.json();
       } catch (error) {
         lastError = error;
-        if (attempt === this.retries) break;
+        // 400/401/403/404/414 等永久错误不重试，避免 parse 请求反复等 30s。
+        const permanent = error.status >= 400 && error.status < 500
+          && error.status !== 408 && error.status !== 429;
+        if (permanent || attempt === this.retries) break;
         await sleep(2000 * (attempt + 1));
       }
     }
@@ -114,9 +126,21 @@ export class LiquipediaClient {
       });
       if (json.error) throw new Error(`API 错误：${json.error.info ?? json.error.code}`);
 
-      const normalized = new Map();
-      for (const item of json.query?.normalized ?? []) normalized.set(item.from, item.to);
-      for (const item of json.query?.redirects ?? []) normalized.set(item.from, item.to);
+      const aliases = new Map();
+      for (const item of json.query?.normalized ?? []) aliases.set(item.from, item.to);
+      for (const item of json.query?.redirects ?? []) aliases.set(item.from, item.to);
+      // 规范化与重定向可能连成两跳：沿 alias 链一路解析到最终标题。
+      const resolveTitle = (title) => {
+        let current = title;
+        const seen = new Set([current]);
+        while (aliases.has(current)) {
+          const next = aliases.get(current);
+          if (seen.has(next)) break;
+          seen.add(next);
+          current = next;
+        }
+        return current;
+      };
 
       for (const page of json.query?.pages ?? []) {
         const content = page.revisions?.[0]?.slots?.main?.content;
@@ -125,8 +149,7 @@ export class LiquipediaClient {
         map.set(page.title.replace(/ /g, '_'), content);
       }
       for (const title of batch) {
-        const target = normalized.get(title) ?? title;
-        const content = map.get(target.replace(/ /g, '_'));
+        const content = map.get(resolveTitle(title).replace(/ /g, '_'));
         if (content !== undefined) map.set(title, content);
       }
     }
@@ -174,7 +197,8 @@ export class LiquipediaClient {
       if (json.error) throw new Error(`API 错误：${json.error.info ?? json.error.code}`);
       pages.push(...(json.query?.allpages ?? []).map((page) => page.title));
       cont = json.continue?.apcontinue;
-    } while (cont && pages.length < 100);
+    } while (cont && pages.length < 500);
+    if (cont) console.warn(`子页超过 ${pages.length} 条，已截断：${prefix}`);
     return pages;
   }
 
@@ -214,6 +238,8 @@ export class LiquipediaClient {
       const after = chunk.slice(chunk.indexOf('>') + 1);
       const nameMatch = after.match(/title="([^"]+)"/);
       const hrefMatch = after.match(/href="\/counterstrike\/([^"#?]+)"/);
+      // 两头都没解析到时不伪造“已解析”，交给 fetch 的未解析告警与 teamLabel 兜底。
+      if (!nameMatch && !hrefMatch) continue;
       const name = nameMatch ? decodeEntities(nameMatch[1]).trim() : code.toUpperCase();
       const page = hrefMatch ? decodeURIComponent(hrefMatch[1]) : null;
       if (name) result.set(code, { name, page });
@@ -240,7 +266,7 @@ export class LiquipediaClient {
         titles: batch.map((name) => `File:${name}`).join('|'),
         prop: 'imageinfo',
         iiprop: 'url',
-        iiurlwidth: '160',
+        iiurlwidth: '128',
         redirects: '1',
         format: 'json',
         formatversion: '2',
