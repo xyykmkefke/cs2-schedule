@@ -242,6 +242,17 @@ export function parseMap(value) {
 }
 
 /**
+ * 地图是否已决出胜负：上游标记 finished，或已达 13 分且净胜 ≥2（含加时）。
+ * 进行中的地图即使当前领先也不能计入系列赛胜场。
+ */
+function isMapDecided(map) {
+  if (map.finished) return true;
+  const high = Math.max(map.score1, map.score2);
+  const low = Math.min(map.score1, map.score2);
+  return high >= 13 && high - low >= 2;
+}
+
+/**
  * 解析一个 {{Match}} 模板。
  * @param {string} inner 模板内部文本
  */
@@ -263,6 +274,8 @@ export function parseMatch(inner) {
   let wins1 = 0;
   let wins2 = 0;
   for (const map of played) {
+    // 只统计已决出胜负的地图；进行中的 10-5 不能算成一张图胜场。
+    if (!isMapDecided(map)) continue;
     if (map.score1 > map.score2) wins1 += 1;
     else if (map.score2 > map.score1) wins2 += 1;
   }
@@ -637,7 +650,8 @@ export function computeStandings(matches, { winsNeeded = 3 } = {}) {
   };
 
   for (const match of matches) {
-    if (!match.finished || match.winner == null) continue;
+    // 与 inferStatus 保持一致：上游 finished 滞后但比分已达决胜分的比赛也要计入。
+    if (!isDecided(match) || match.winner == null) continue;
     if (PLACEHOLDER_CODES.has(match.team1) || PLACEHOLDER_CODES.has(match.team2)) continue;
     const side1 = ensure(match.team1);
     const side2 = ensure(match.team2);
@@ -653,7 +667,8 @@ export function computeStandings(matches, { winsNeeded = 3 } = {}) {
       side1.losses += 1;
     }
     for (const map of match.maps ?? []) {
-      if (!map.hasAny) continue;
+      // 地图小分同样只统计已决地图，进行中的领先不计入净胜分。
+      if (!isMapDecided(map)) continue;
       if (map.score1 > map.score2) {
         side1.mapWins += 1;
         side2.mapLosses += 1;

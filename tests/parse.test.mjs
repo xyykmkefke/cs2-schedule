@@ -182,6 +182,25 @@ test('parseMatch 只输出已开打的地图，未开打槽位仅用于判断 BO
   assert.equal(live.mapSlots, 3);
 });
 
+test('parseMatch 进行中的地图不计入系列赛胜场', () => {
+  // BO1 只打到 10-5，不能判 1-0 / 已结束。
+  const bo1 = parseMatch(`Match
+|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}
+|map1={{Map|map=Ancient|finished=|t1t=10|t1ct=0|t2t=5|t2ct=0}}`);
+  assert.deepEqual([bo1.score1, bo1.score2], [0, 0]);
+  assert.equal(bo1.winner, null);
+  assert.equal(inferStatus(bo1, Date.now()), 'unknown');
+
+  // BO3 已完成一张、第二张进行中（11-4），系列赛仍是 1-0。
+  const bo3 = parseMatch(`Match
+|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}
+|map1={{Map|map=Ancient|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}
+|map2={{Map|map=Inferno|finished=|t1t=11|t1ct=0|t2t=4|t2ct=0}}
+|map3={{Map|map=Cache|finished=|t1t=|t1ct=|t2t=|t2ct=}}`);
+  assert.deepEqual([bo3.score1, bo3.score2], [1, 0]);
+  assert.equal(bo3.winner, null);
+});
+
 test('extractMatches 从 Matchlist 中提取全部比赛并带上分区', () => {
   const wikitext = String.raw`{{Matchlist|id=x|title=Round 2 High Matches|matchsection=Round 2
 |{{Match
@@ -378,6 +397,47 @@ test('computeStandings 统计胜负并按 Buchholz 排序', () => {
   assert.equal(rows[0].status, '晋级');
   assert.equal(rows.find((row) => row.code === 'd').wins, 1);
   assert.equal(rows.find((row) => row.code === 'b').status, '淘汰');
+});
+
+test('computeStandings 计入比分已达决胜分但上游未标 finished 的比赛', () => {
+  const rows = computeStandings([{
+    team1: 'a',
+    team2: 'b',
+    winner: 0,
+    finished: false,
+    bestOf: 3,
+    score1: 2,
+    score2: 0,
+    maps: [
+      { hasAny: true, finished: true, score1: 13, score2: 5 },
+      { hasAny: true, finished: true, score1: 13, score2: 9 },
+    ],
+  }], { winsNeeded: 1 });
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find((row) => row.code === 'a').wins, 1);
+  assert.equal(rows.find((row) => row.code === 'a').status, '晋级');
+  assert.equal(rows.find((row) => row.code === 'b').losses, 1);
+});
+
+test('computeStandings 地图净胜只统计已决地图', () => {
+  const rows = computeStandings([{
+    team1: 'a',
+    team2: 'b',
+    winner: 0,
+    finished: true,
+    bestOf: 3,
+    score1: 2,
+    score2: 0,
+    maps: [
+      { hasAny: true, finished: true, score1: 13, score2: 5 },
+      { hasAny: true, finished: false, score1: 7, score2: 1 },
+      { hasAny: true, finished: true, score1: 13, score2: 9 },
+    ],
+  }], { winsNeeded: 2 });
+  const a = rows.find((row) => row.code === 'a');
+  assert.equal(a.mapWins, 2);
+  assert.equal(a.mapLosses, 0);
+  assert.equal(a.mapDiff, 2);
 });
 
 test('parseTeamInfo 与 parseSquad 读取地区、教练与阵容', () => {
