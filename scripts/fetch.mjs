@@ -158,7 +158,15 @@ export function canonicalTeamCodes(resolved) {
   return alias;
 }
 
-/** 递归按键排序后的 JSON，用于忽略键序比较两个数据代际。 */
+/** 队伍缓存是否完整；Logo 下载失败的队伍标记 logoPending，迫使下一轮重试。 */
+export function teamsCacheComplete(cachedTeams, neededKeys) {
+  return neededKeys.every((key) => (
+    cachedTeams?.teams?.[key]
+    && 'logoPath' in cachedTeams.teams[key]
+    && 'coaches' in cachedTeams.teams[key]
+    && !cachedTeams.teams[key].logoPending
+  ));
+}
 function stableStringify(value) {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
   if (value && typeof value === 'object') {
@@ -196,14 +204,43 @@ async function readJson(file) {
 }
 
 /** 全部写临时文件成功后再统一改名，避免半个产物。 */
-async function writeAll(files) {
+export async function writeAll(files, rename = fs.rename) {
   const staged = [];
   for (const [target, value] of files) {
     const tmp = `${target}.tmp`;
     await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-    staged.push([tmp, target]);
+    staged.push({ tmp, target });
   }
-  for (const [tmp, target] of staged) await fs.rename(tmp, target);
+  const done = [];
+  try {
+    for (const { tmp, target } of staged) {
+      let backup = null;
+      try {
+        await rename(target, `${target}.bak`);
+        backup = `${target}.bak`;
+      } catch {
+        backup = null; // 首次写盘，没有旧文件可备份
+      }
+      done.push({ target, backup });
+      await rename(tmp, target);
+    }
+  } catch (error) {
+    // 任一文件替换失败时回滚已替换（含刚备份）的文件，避免混合代际产物。
+    for (const { target, backup } of done.reverse()) {
+      try {
+        if (backup) await rename(backup, target);
+        else await fs.unlink(target);
+      } catch { /* 尽力回滚 */ }
+    }
+    for (const { tmp } of staged) {
+      try { await fs.unlink(tmp); } catch { /* 没有 tmp 可删 */ }
+    }
+    throw error;
+  }
+  for (const { backup } of done) {
+    if (!backup) continue;
+    try { await fs.unlink(backup); } catch { /* 忽略清理失败 */ }
+  }
 }
 
 /** 下载 Logo 到本地（Liquipedia 禁止外站 Referer 热链）。 */
@@ -211,10 +248,17 @@ async function downloadFile(url, target) {
   const res = await fetch(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'image/*' },
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    try { await res.body?.cancel(); } catch { /* 释放连接 */ }
+    throw new Error(`HTTP ${res.status}`);
+  }
+  const type = res.headers.get('content-type') ?? '';
+  if (!type.startsWith('image/')) throw new Error(`Content-Type 非图片：${type || '未知'}`);
   const buffer = Buffer.from(await res.arrayBuffer());
   if (buffer.length < 100) throw new Error('图片内容过小');
-  await fs.writeFile(target, buffer);
+  const tmp = `${target}.tmp`;
+  await fs.writeFile(tmp, buffer);
+  await fs.rename(tmp, target);
 }
 
 const sleepMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -570,13 +614,10 @@ async function main() {
   const cacheFresh = cachedTeams?.generatedAt
     && now - Date.parse(cachedTeams.generatedAt) < TEAM_CACHE_MS;
   // v1.3 新增教练/成立时间/社交链接，旧缓存缺少这些字段时强制刷新一次。
-  const cacheComplete = neededKeys.every((key) => (
-    cachedTeams?.teams?.[key]
-    && 'logoPath' in cachedTeams.teams[key]
-    && 'coaches' in cachedTeams.teams[key]
-  ));
+  const cacheComplete = teamsCacheComplete(cachedTeams, neededKeys);
 
   let teamsData;
+  let pendingLogoDownloads = [];
   if (cachedTeams && cacheFresh && cacheComplete) {
     teamsData = cachedTeams;
   } else if (participantNames.size === 0) {
@@ -611,7 +652,7 @@ async function main() {
         };
       }
 
-      // Logo 直链：一次 commons 批量请求；再下载到本地，避免 GitHub Pages 被 403 热链拦截。
+      // Logo 直链：一次 commons 批量请求；实际下载延后到数据校验通过之后。
       let imageUrls = new Map();
       if (images.length) {
         try {
@@ -620,35 +661,24 @@ async function main() {
           console.warn(`队伍 Logo 地址获取失败，保留文字徽标：${error.message}`);
         }
       }
-      if (!DRY_RUN && imageUrls.size) await fs.mkdir(LOGOS_DIR, { recursive: true });
       for (const [key, team] of Object.entries(teams)) {
         const cached = cachedTeams?.teams?.[key];
-        // dry-run 只解析不写盘：Logo 一律沿用缓存路径。
-        if (DRY_RUN) {
-          team.logoPath = cached?.logoPath ?? null;
-          continue;
-        }
-        // 图源未变且文件仍在时跳过下载，避免每次刷新重下全部 Logo。
-        if (cached?.logoPath && cached.image === team.image && await fileExists(cached.logoPath)) {
-          team.logoPath = cached.logoPath;
-          continue;
-        }
+        team.logoPath = cached?.logoPath ?? null;
+        // dry-run 只解析不写盘；图源未变且文件仍在时也跳过下载。
+        if (DRY_RUN) continue;
+        if (cached?.logoPath && cached.image === team.image && await fileExists(cached.logoPath)) continue;
         const url = team.image ? imageUrls.get(team.image) : null;
-        if (!url) {
-          team.logoPath = cached?.logoPath ?? null;
-          continue;
-        }
+        if (!url) continue;
         const ext = (url.match(/\.([a-z0-9]+)(?:\?|$)/i)?.[1] ?? 'png').toLowerCase();
         const filename = `${slugify(key.replace(/^page:/, '')) || 'team'}.${ext}`;
-        const target = path.join(LOGOS_DIR, filename);
-        try {
-          await throttleLogoDownload();
-          await downloadFile(url, target);
-          team.logoPath = `data/logos/${filename}`;
-        } catch (error) {
-          console.warn(`Logo 下载失败（${team.name}）：${error.message}`);
-          team.logoPath = cached?.logoPath ?? null;
-        }
+        pendingLogoDownloads.push({
+          key,
+          team,
+          url,
+          filename,
+          target: path.join(LOGOS_DIR, filename),
+          cachedLogo: cached?.logoPath ?? null,
+        });
       }
       teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
     } catch (error) {
@@ -679,6 +709,31 @@ async function main() {
   validateSchedule(schedule);
   validateEvents(events);
   validateTeams(teamsData);
+
+  // 校验通过后才落 Logo，避免失败时留下半套图片；失败标记 logoPending 让下轮重试。
+  if (!DRY_RUN && pendingLogoDownloads.length) {
+    await fs.mkdir(LOGOS_DIR, { recursive: true });
+    for (const item of pendingLogoDownloads) {
+      try {
+        await throttleLogoDownload();
+        await downloadFile(item.url, item.target);
+        item.team.logoPath = `data/logos/${item.filename}`;
+        delete item.team.logoPending;
+      } catch (error) {
+        console.warn(`Logo 下载失败（${item.team.name}）：${error.message}`);
+        item.team.logoPath = item.cachedLogo;
+        item.team.logoPending = true;
+      }
+    }
+    for (const [code, info] of Object.entries(schedule.teams)) {
+      info.logoPath = teamsData.teams[code]?.logoPath ?? null;
+    }
+    for (const event of Object.values(events.tournaments)) {
+      for (const participant of event.participants) {
+        participant.logoPath = teamsData.teams[teamDataKey(participant)]?.logoPath ?? null;
+      }
+    }
+  }
 
   if (DRY_RUN) {
     console.log(`[dry-run] 比赛 ${matches.length} 场，赛事 ${tournamentSummaries.length} 个，队伍 ${Object.keys(teamsData.teams).length} 支`);

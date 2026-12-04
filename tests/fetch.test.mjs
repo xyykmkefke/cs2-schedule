@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import nodePath from 'node:path';
 import {
   canonicalTeamCodes,
   collectStageMatches,
@@ -8,6 +11,8 @@ import {
   preferNonEmpty,
   stableGeneratedAt,
   teamDataKey,
+  teamsCacheComplete,
+  writeAll,
 } from '../scripts/fetch.mjs';
 
 test('matchBaseId 不依赖全局计数，前置比赛增删不改变 id', () => {
@@ -87,4 +92,49 @@ test('stableGeneratedAt 内容未变时沿用旧时间戳', () => {
     '2026-12-04T01:00:00.000Z',
   );
   assert.equal(stableGeneratedAt({ a: 1 }, null, 'now'), 'now');
+});
+
+test('writeAll 成功写入并清理备份', async () => {
+  const dir = await fs.mkdtemp(nodePath.join(os.tmpdir(), 'cs2-writeall-'));
+  try {
+    const a = nodePath.join(dir, 'a.json');
+    const b = nodePath.join(dir, 'b.json');
+    await fs.writeFile(a, '{"old":1}');
+    await writeAll([[a, { v: 2 }], [b, { v: 3 }]]);
+    assert.deepEqual(JSON.parse(await fs.readFile(a, 'utf8')), { v: 2 });
+    assert.deepEqual(JSON.parse(await fs.readFile(b, 'utf8')), { v: 3 });
+    assert.deepEqual((await fs.readdir(dir)).sort(), ['a.json', 'b.json']);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('writeAll 任一文件替换失败时回滚已写文件', async () => {
+  const dir = await fs.mkdtemp(nodePath.join(os.tmpdir(), 'cs2-writeall-'));
+  try {
+    const a = nodePath.join(dir, 'a.json');
+    const b = nodePath.join(dir, 'b.json');
+    await fs.writeFile(a, '{"old":1}');
+    await fs.writeFile(b, '{"old":2}');
+    // 第 4 次 rename 是第二个目标的 tmp→target，注入失败以验证回滚。
+    let calls = 0;
+    const rename = async (from, to) => {
+      calls += 1;
+      if (calls === 4) throw new Error('injected rename failure');
+      return fs.rename(from, to);
+    };
+    await assert.rejects(writeAll([[a, { next: 1 }], [b, { next: 2 }]], rename));
+    assert.equal(await fs.readFile(a, 'utf8'), '{"old":1}');
+    assert.equal(await fs.readFile(b, 'utf8'), '{"old":2}');
+    assert.deepEqual((await fs.readdir(dir)).sort(), ['a.json', 'b.json']);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('teamsCacheComplete 把 logoPending 视为不完整', () => {
+  const keys = ['a'];
+  assert.equal(teamsCacheComplete({ teams: { a: { logoPath: null, coaches: [], logoPending: true } } }, keys), false);
+  assert.equal(teamsCacheComplete({ teams: { a: { logoPath: null, coaches: [] } } }, keys), true);
+  assert.equal(teamsCacheComplete(null, keys), false);
 });
