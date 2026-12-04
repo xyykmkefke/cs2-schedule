@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import nodePath from 'node:path';
 import {
+  cachedTournamentData,
   canonicalTeamCodes,
   collectStageMatches,
   matchBaseId,
@@ -150,4 +151,19 @@ test('teamPageNameSet 合并赛程独有队伍', () => {
     [...set].sort(),
     ['Acend', 'Butterfly (Russian team)', 'Natus Vincere'].sort(),
   );
+});
+
+test('cachedTournamentData 只在 events 与比赛都存在时返回', () => {
+  const events = { tournaments: { t: { id: 't', meta: { name: 'T' } } } };
+  const schedule = {
+    matches: [
+      { id: 'm1', tournamentId: 't' },
+      { id: 'm2', tournamentId: 'other' },
+    ],
+  };
+  const data = cachedTournamentData(events, schedule, 't');
+  assert.equal(data.event.id, 't');
+  assert.deepEqual(data.matches.map((match) => match.id), ['m1']);
+  assert.equal(cachedTournamentData(events, { matches: [] }, 't'), null);
+  assert.equal(cachedTournamentData(events, schedule, 'missing'), null);
 });

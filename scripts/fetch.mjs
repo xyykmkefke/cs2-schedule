@@ -105,6 +105,14 @@ export function teamPageNameSet(participantNames, names) {
   return out;
 }
 
+/** 阶段页缺失时，整份沿用上次的赛事数据（events 记录 + schedule 中的比赛）。 */
+export function cachedTournamentData(cachedEvents, cachedSchedule, tournamentId) {
+  const event = cachedEvents?.tournaments?.[tournamentId] ?? null;
+  const matches = (cachedSchedule?.matches ?? []).filter((match) => match.tournamentId === tournamentId);
+  if (!event || matches.length === 0) return null;
+  return { event, matches };
+}
+
 /** 队伍数据键：优先 code，缺失时用规范化队名（与 teams.json 的 page: 键一致）。 */
 export function teamDataKey(participant) {
   return participant.code ?? `page:${normalizeName(participant.name)}`;
@@ -364,11 +372,13 @@ async function main() {
     }
 
     const stages = [];
+    let stageMissing = false;
     for (const stage of tournament.stages) {
       const text = mapLookup(pageTexts, stage.page);
       if (!text) {
         missingPages.add(stage.page);
-        continue;
+        stageMissing = true;
+        break;
       }
       // 纯 Bracket 阶段没有 Matchlist，也要把对局并入首屏赛程。
       const parsed = collectStageMatches(text);
@@ -384,13 +394,25 @@ async function main() {
       }
       stages.push({ config: stage, text, matches });
     }
+    if (stageMissing) {
+      // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
+      const cached = cachedTournamentData(cachedEvents, cachedSchedule, slugify(tournament.id));
+      if (!cached) throw new Error(`阶段页缺失且无历史数据：${tournament.eventPage}`);
+      for (const match of cached.matches) {
+        allCodes.add(match.team1?.code);
+        allCodes.add(match.team2?.code);
+      }
+      console.warn(`阶段页缺失，沿用上次整份赛事数据：${tournament.eventPage}`);
+      records.push({ config: tournament, reuse: cached, stages: [] });
+      continue;
+    }
     records.push({ config: tournament, meta, participants, prizes, stages });
   }
   if (skipped) console.log(`已跳过 ${skipped} 条空占位赛程`);
 
   const participantNames = new Set();
   for (const record of records) {
-    for (const participant of record.participants) participantNames.add(participant.name);
+    for (const participant of record.participants ?? []) participantNames.add(participant.name);
   }
 
   // 一次 parse 同时解析赛程短代码与参赛队全名，便于把两者对齐。
@@ -461,6 +483,20 @@ async function main() {
   const matches = [];
 
   for (const record of records) {
+    if (record.reuse) {
+      // 沿用上次的完整比赛记录，只做 id 唯一化。
+      for (const match of record.reuse.matches) {
+        let id = match.id;
+        let suffix = 1;
+        while (usedIds.has(id)) {
+          id = `${match.id}-reuse-${suffix}`;
+          suffix += 1;
+        }
+        usedIds.add(id);
+        matches.push(id === match.id ? match : { ...match, id });
+      }
+      continue;
+    }
     const tournamentId = slugify(record.config.id);
     for (const stage of record.stages) {
       for (const match of stage.matches) {
@@ -521,25 +557,32 @@ async function main() {
   const counts = { upcoming: 0, finished: 0, unknown: 0 };
   for (const match of matches) counts[match.status] = (counts[match.status] ?? 0) + 1;
 
-  const tournamentSummaries = records.map((record) => ({
-    id: slugify(record.config.id),
-    name: record.config.name,
-    tier: record.config.tier ?? '',
-    eventPage: record.config.eventPage,
-    prizePoolUsd: record.meta?.prizePoolUsd ?? null,
-    prizePoolCurrency: record.meta?.prizePoolUsd == null ? null : 'USD',
-    startDate: record.meta?.startDate ?? null,
-    endDate: record.meta?.endDate ?? null,
-    country: record.meta?.country ?? '',
-    city: record.meta?.city ?? '',
-    venue: record.meta?.venue ?? '',
-    teamNumber: record.meta?.teamNumber ?? null,
-    stages: record.config.stages.map((stage) => ({
-      name: stage.name,
-      page: stage.page,
-      format: stage.format ?? null,
-    })),
-  }));
+  const tournamentSummaries = records.map((record) => {
+    const id = slugify(record.config.id);
+    if (record.reuse) {
+      const previous = cachedSchedule?.tournaments?.find((item) => item.id === id);
+      if (previous) return previous;
+    }
+    return {
+      id,
+      name: record.config.name,
+      tier: record.config.tier ?? '',
+      eventPage: record.config.eventPage,
+      prizePoolUsd: record.meta?.prizePoolUsd ?? null,
+      prizePoolCurrency: record.meta?.prizePoolUsd == null ? null : 'USD',
+      startDate: record.meta?.startDate ?? null,
+      endDate: record.meta?.endDate ?? null,
+      country: record.meta?.country ?? '',
+      city: record.meta?.city ?? '',
+      venue: record.meta?.venue ?? '',
+      teamNumber: record.meta?.teamNumber ?? null,
+      stages: record.config.stages.map((stage) => ({
+        name: stage.name,
+        page: stage.page,
+        format: stage.format ?? null,
+      })),
+    };
+  });
 
   const schedule = {
     generatedAt: new Date(now).toISOString(),
@@ -564,8 +607,12 @@ async function main() {
 
   for (const record of records) {
     const tournamentId = slugify(record.config.id);
+    if (record.reuse) {
+      events.tournaments[tournamentId] = { ...record.reuse.event };
+      continue;
+    }
     const meta = record.meta ?? { name: record.config.name, mapPool: [] };
-    const participants = record.participants.map((participant) => ({
+    const participants = (record.participants ?? []).map((participant) => ({
       ...participant,
       code: participantCode(participant),
     }));
