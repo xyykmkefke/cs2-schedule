@@ -92,7 +92,15 @@ export class LiquipediaClient {
           error.status = res.status;
           throw error;
         }
-        return await res.json();
+        const json = await res.json();
+        // 200 + {error}（maxlag/ratelimited/readonly）也要按瞬时错误退避重试。
+        const code = json?.error?.code;
+        if (code && ['maxlag', 'ratelimited', 'readonly'].includes(code) && attempt < this.retries) {
+          lastError = new Error(`API 错误：${json.error.info ?? code}`);
+          await sleep(Math.min(30000, 3000 * 2 ** attempt));
+          continue;
+        }
+        return json;
       } catch (error) {
         lastError = error;
         // 400/401/403/404/414 等永久错误不重试，避免 parse 请求反复等 30s。
@@ -112,47 +120,58 @@ export class LiquipediaClient {
    */
   async getWikitexts(titles) {
     const map = new Map();
+    const batches = Math.ceil(titles.length / 40);
+    let failedBatches = 0;
+    let lastBatchError = null;
     for (let i = 0; i < titles.length; i += 40) {
       const batch = titles.slice(i, i + 40);
-      const json = await this.#request({
-        action: 'query',
-        prop: 'revisions',
-        rvprop: 'content',
-        rvslots: 'main',
-        titles: batch.join('|'),
-        redirects: '1',
-        format: 'json',
-        formatversion: '2',
-      });
-      if (json.error) throw new Error(`API 错误：${json.error.info ?? json.error.code}`);
+      try {
+        const json = await this.#request({
+          action: 'query',
+          prop: 'revisions',
+          rvprop: 'content',
+          rvslots: 'main',
+          titles: batch.join('|'),
+          redirects: '1',
+          format: 'json',
+          formatversion: '2',
+        });
+        if (json.error) throw new Error(`API 错误：${json.error.info ?? json.error.code}`);
 
-      const aliases = new Map();
-      for (const item of json.query?.normalized ?? []) aliases.set(item.from, item.to);
-      for (const item of json.query?.redirects ?? []) aliases.set(item.from, item.to);
-      // 规范化与重定向可能连成两跳：沿 alias 链一路解析到最终标题。
-      const resolveTitle = (title) => {
-        let current = title;
-        const seen = new Set([current]);
-        while (aliases.has(current)) {
-          const next = aliases.get(current);
-          if (seen.has(next)) break;
-          seen.add(next);
-          current = next;
+        const aliases = new Map();
+        for (const item of json.query?.normalized ?? []) aliases.set(item.from, item.to);
+        for (const item of json.query?.redirects ?? []) aliases.set(item.from, item.to);
+        // 规范化与重定向可能连成两跳：沿 alias 链一路解析到最终标题。
+        const resolveTitle = (title) => {
+          let current = title;
+          const seen = new Set([current]);
+          while (aliases.has(current)) {
+            const next = aliases.get(current);
+            if (seen.has(next)) break;
+            seen.add(next);
+            current = next;
+          }
+          return current;
+        };
+
+        for (const page of json.query?.pages ?? []) {
+          const content = page.revisions?.[0]?.slots?.main?.content;
+          if (page.missing || typeof content !== 'string') continue;
+          map.set(page.title, content);
+          map.set(page.title.replace(/ /g, '_'), content);
         }
-        return current;
-      };
-
-      for (const page of json.query?.pages ?? []) {
-        const content = page.revisions?.[0]?.slots?.main?.content;
-        if (page.missing || typeof content !== 'string') continue;
-        map.set(page.title, content);
-        map.set(page.title.replace(/ /g, '_'), content);
-      }
-      for (const title of batch) {
-        const content = map.get(resolveTitle(title).replace(/ /g, '_'));
-        if (content !== undefined) map.set(title, content);
+        for (const title of batch) {
+          const content = map.get(resolveTitle(title).replace(/ /g, '_'));
+          if (content !== undefined) map.set(title, content);
+        }
+      } catch (error) {
+        // 单批失败不丢弃此前批次已解析的页面；全部批次失败时仍然报错。
+        failedBatches += 1;
+        lastBatchError = error;
+        console.warn(`wikitext 批次失败（${batch.length} 个标题）：${error.message}`);
       }
     }
+    if (batches > 0 && failedBatches === batches) throw lastBatchError;
     return map;
   }
 
@@ -261,40 +280,45 @@ export class LiquipediaClient {
     const fileKey = (name) => String(name).replace(/^File:/i, '').replace(/_/g, ' ').toLowerCase();
     for (let i = 0; i < unique.length; i += 40) {
       const batch = unique.slice(i, i + 40);
-      const json = await this.#request({
-        action: 'query',
-        titles: batch.map((name) => `File:${name}`).join('|'),
-        prop: 'imageinfo',
-        iiprop: 'url',
-        iiurlwidth: '128',
-        redirects: '1',
-        format: 'json',
-        formatversion: '2',
-      }, COMMONS_API);
-      if (json.error) throw new Error(`图片 API 错误：${json.error.info ?? json.error.code}`);
+      try {
+        const json = await this.#request({
+          action: 'query',
+          titles: batch.map((name) => `File:${name}`).join('|'),
+          prop: 'imageinfo',
+          iiprop: 'url',
+          iiurlwidth: '128',
+          redirects: '1',
+          format: 'json',
+          formatversion: '2',
+        }, COMMONS_API);
+        if (json.error) throw new Error(`图片 API 错误：${json.error.info ?? json.error.code}`);
 
-      const byTitle = new Map();
-      for (const page of json.query?.pages ?? []) {
-        const info = page.imageinfo?.[0];
-        const url = info?.thumburl ?? info?.url;
-        if (url) byTitle.set(fileKey(page.title), url);
-      }
-      const redirects = new Map();
-      for (const item of json.query?.redirects ?? []) {
-        redirects.set(fileKey(item.from), fileKey(item.to));
-      }
-      const resolve = (name) => {
-        let key = fileKey(name);
-        const seen = new Set();
-        while (redirects.has(key) && !seen.has(key)) {
-          seen.add(key);
-          key = redirects.get(key);
+        const byTitle = new Map();
+        for (const page of json.query?.pages ?? []) {
+          const info = page.imageinfo?.[0];
+          const url = info?.thumburl ?? info?.url;
+          if (url) byTitle.set(fileKey(page.title), url);
         }
-        return byTitle.get(key) ?? null;
-      };
-      for (const name of batch) {
-        const url = resolve(name);
-        if (url) result.set(name, url);
+        const redirects = new Map();
+        for (const item of json.query?.redirects ?? []) {
+          redirects.set(fileKey(item.from), fileKey(item.to));
+        }
+        const resolve = (name) => {
+          let key = fileKey(name);
+          const seen = new Set();
+          while (redirects.has(key) && !seen.has(key)) {
+            seen.add(key);
+            key = redirects.get(key);
+          }
+          return byTitle.get(key) ?? null;
+        };
+        for (const name of batch) {
+          const url = resolve(name);
+          if (url) result.set(name, url);
+        }
+      } catch (error) {
+        // 单批失败不丢弃其他批次已解析的 Logo URL。
+        console.warn(`图片批次失败（${batch.length} 个文件）：${error.message}`);
       }
     }
     return result;

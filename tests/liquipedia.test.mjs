@@ -170,3 +170,55 @@ test('长参数批量解析改走 POST', async (t) => {
   assert.match(String(captured.init.body), /action=parse/);
   assert.equal(new URL(captured.url).searchParams.get('titles'), null);
 });
+
+test('getWikitexts 单批失败保留此前批次已解析页面', async (t) => {
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    calls += 1;
+    if (calls === 1) {
+      return jsonResponse({
+        query: { pages: [{ title: 'T0', revisions: [{ slots: { main: { content: 'FIRST' } } }] }] },
+      });
+    }
+    return new Response('boom', { status: 500 });
+  });
+  t.after(restore);
+  const client = new LiquipediaClient({ minIntervalMs: 0, retries: 0 });
+  const titles = Array.from({ length: 41 }, (_, i) => `T${i}`);
+  const map = await client.getWikitexts(titles);
+  assert.equal(map.get('T0'), 'FIRST');
+  assert.equal(calls, 2);
+});
+
+test('#request 对 200+maxlag 退避重试', async (t) => {
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    calls += 1;
+    if (calls === 1) return jsonResponse({ error: { code: 'maxlag', info: 'Waiting for db' } });
+    return jsonResponse({ query: { pages: [] } });
+  });
+  t.after(restore);
+  const client = new LiquipediaClient({ minIntervalMs: 0, retries: 1 });
+  const map = await client.getWikitexts(['x']);
+  assert.equal(calls, 2);
+  assert.ok(map instanceof Map);
+});
+
+test('getImageUrls 单批失败保留其他批次已解析 URL', async (t) => {
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    calls += 1;
+    if (calls === 1) {
+      return jsonResponse({
+        query: { pages: [{ title: 'File:A.png', imageinfo: [{ thumburl: 'https://img/a.png' }] }] },
+      });
+    }
+    return new Response('boom', { status: 500 });
+  });
+  t.after(restore);
+  const client = new LiquipediaClient({ minIntervalMs: 0, retries: 0 });
+  const names = ['A.png', ...Array.from({ length: 40 }, (_, i) => `B${i}.png`)];
+  const urls = await client.getImageUrls(names);
+  assert.equal(urls.get('A.png'), 'https://img/a.png');
+  assert.equal(calls, 2);
+});
