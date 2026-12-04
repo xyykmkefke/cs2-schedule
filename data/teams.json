@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:11:11.524Z",
+  "generatedAt": "2026-12-04T18:02:42.853Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -371,8 +371,8 @@
     "bb team": {
       "key": "bb team",
       "code": "bb team",
-      "name": "BB Team",
-      "page": "BB_Team",
+      "name": "BetBoom Team",
+      "page": "BetBoom_Team",
       "region": "",
       "location": "",
       "location2": "",
@@ -799,7 +799,7 @@
       "key": "1w",
       "code": "1w",
       "name": "1w Team",
-      "page": "The_One",
+      "page": "1w_Team",
       "region": "cis",
       "location": "Russia",
       "location2": "",
@@ -1222,7 +1222,7 @@
       "key": "pvision",
       "code": "pvision",
       "name": "PARIVISION",
-      "page": "PVISION",
+      "page": "PARIVISION",
       "region": "cis",
       "location": "Serbia",
       "location2": "Russia",
@@ -1994,7 +1994,7 @@
       "key": "gosh",
       "code": "gosh",
       "name": "BC.Game Esports",
-      "page": "GOSH",
+      "page": "BC.Game_Esports",
       "region": "Asia",
       "location": "United Arab Emirates",
       "location2": "Asia",
@@ -2834,18 +2834,69 @@
     "aimclub.ro": {
       "key": "aimclub.ro",
       "code": "aimclub.ro",
-      "name": "Aimclub (Romanian team)",
-      "page": "Aimclub_(Romanian_team)",
-      "region": "",
-      "location": "",
+      "name": "aimclub",
+      "page": "Aimclub",
+      "region": "eu",
+      "location": "Romania",
       "location2": "",
-      "created": null,
+      "created": "2024-12-16",
       "coaches": [],
-      "twitter": null,
+      "twitter": "https://x.com/mixxxteam",
       "website": null,
-      "image": null,
-      "logoPath": null,
-      "squad": []
+      "image": "aimclub lightmode.png",
+      "logoPath": "data/logos/aimclub-ro.png",
+      "squad": [
+        {
+          "id": "Chill",
+          "fullName": "Artem Mankevich",
+          "flag": "by",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "SENER1",
+          "fullName": "Sener Mahmuti",
+          "flag": "xk",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "gxx-",
+          "fullName": "Genc Kolgeci",
+          "flag": "xk",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "tiziaN",
+          "fullName": "Tizian Feldbusch",
+          "flag": "de",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "lauNX",
+          "fullName": "Laurențiu Țârlea",
+          "flag": "ro",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
     },
     "forze reload": {
       "key": "forze reload",
@@ -3611,16 +3662,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "tAk",
-          "fullName": "Vilius Keserauskas",
-          "flag": "lt",
-          "role": "Loan",
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": "g2 ares"
         }
       ]
     },
@@ -4738,6 +4779,38 @@
           "team": null
         }
       ]
+    },
+    "butterfly": {
+      "key": "butterfly",
+      "code": "butterfly",
+      "name": "Butterfly",
+      "page": "Butterfly",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
+    },
+    "lir": {
+      "key": "lir",
+      "code": "lir",
+      "name": "Lir",
+      "page": "Lir",
+      "region": "",
+      "location": "",
+      "location2": "",
+      "created": null,
+      "coaches": [],
+      "twitter": null,
+      "website": null,
+      "image": null,
+      "logoPath": null,
+      "squad": []
     }
   }
 }
