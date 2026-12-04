@@ -925,6 +925,7 @@ async function load(bustCache = false) {
       state.teams = null;
       state.teamsPromise = null;
     }
+    // 轮询不再强制绕缓存：no-cache 会带条件请求，内容未变时拿 304，省下数百 KB。
     const res = await fetch(`${DATA_URL}${bustCache ? `?t=${Date.now()}` : ''}`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -932,8 +933,14 @@ async function load(bustCache = false) {
     for (const match of data.matches ?? []) {
       if (match.status === 'live') match.status = 'unknown';
     }
+    const previousGeneratedAt = state.data?.generatedAt ?? null;
     state.data = data;
     errorBox.hidden = true;
+    // generatedAt 未变说明内容完全一致（同内容会沿用旧时间戳），无需重建选项和重绘 170 场。
+    if (!bustCache && previousGeneratedAt && data.generatedAt === previousGeneratedAt) {
+      renderUpdated();
+      return;
+    }
     buildOptions(data);
     // 只有一个赛事时默认选中；仅首次自动选择，不能覆盖用户手动切的“全部赛事”。
     if (!state.autoSelected && !state.tournament && data.tournaments.length === 1) {
@@ -1083,4 +1090,7 @@ if ('serviceWorker' in navigator) {
 }
 
 load();
-setInterval(() => load(true), 10 * 60 * 1000);
+setInterval(() => {
+  // 后台标签页不刷新：避免不可见页面每 10 分钟重拉数据、重建 170 场 DOM。
+  if (!document.hidden) load(false);
+}, 10 * 60 * 1000);

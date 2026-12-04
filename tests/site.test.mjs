@@ -105,3 +105,12 @@ test('数据请求保留条件请求（no-cache），不再用 no-store 绕缓�
     assert.match(src, /cache:\s*'no-cache'/, `${file} 未使用 no-cache`);
   }
 });
+
+test('轮询在后台标签页暂停，内容未变不重绘', () => {
+  const src = read('app.js');
+  // 后台不可见时不该继续拉数据、重建 170 场 DOM。
+  assert.match(src, /if \(!document\.hidden\) load\(false\);/);
+  // generatedAt 未变代表内容一致（stableGeneratedAt 会沿用旧值），可直接跳过重绘。
+  assert.match(src, /data\.generatedAt === previousGeneratedAt/);
+  assert.match(src, /if \(!bustCache && previousGeneratedAt/);
+});
