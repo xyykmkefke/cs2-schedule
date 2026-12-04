@@ -96,3 +96,12 @@ test('PWA 图标包含 PNG，六页都有 apple-touch-icon', () => {
     assert.match(read(page), /rel="apple-touch-icon" href="icon-180\.png"/, `${page} 缺 apple-touch-icon`);
   }
 });
+
+test('数据请求保留条件请求（no-cache），不再用 no-store 绕缓存', () => {
+  // no-store 会让浏览器每次都重新下载数份数百 KB 的 JSON，serve/Pages 的 304 也无从生效。
+  for (const file of ['app.js', 'pages.js']) {
+    const src = read(file);
+    assert.doesNotMatch(src, /cache:\s*'no-store'/, `${file} 仍在使用 no-store`);
+    assert.match(src, /cache:\s*'no-cache'/, `${file} 未使用 no-cache`);
+  }
+});

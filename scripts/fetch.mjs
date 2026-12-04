@@ -813,12 +813,6 @@ async function main() {
     event.placements = derivePlacements(event);
   }
 
-  // 内容未变时沿用旧时间戳，避免每小时产生只改 generatedAt 的提交。
-  const nowIso = new Date(now).toISOString();
-  schedule.generatedAt = stableGeneratedAt(schedule, cachedSchedule, nowIso);
-  events.generatedAt = stableGeneratedAt(events, cachedEvents, nowIso);
-  teamsData.generatedAt = stableGeneratedAt(teamsData, cachedTeams, nowIso);
-
   validateSchedule(schedule);
   validateEvents(events);
   validateTeams(teamsData);
@@ -847,6 +841,13 @@ async function main() {
       }
     }
   }
+
+  // 内容未变时沿用旧时间戳，避免每小时产生只改 generatedAt 的提交。
+  // 必须在 Logo 下载/回写之后计算：logoPending 与 logoPath 也属于产物内容。
+  const nowIso = new Date(now).toISOString();
+  schedule.generatedAt = stableGeneratedAt(schedule, cachedSchedule, nowIso);
+  events.generatedAt = stableGeneratedAt(events, cachedEvents, nowIso);
+  teamsData.generatedAt = stableGeneratedAt(teamsData, cachedTeams, nowIso);
 
   if (DRY_RUN) {
     console.log(`[dry-run] 比赛 ${matches.length} 场，赛事 ${tournamentSummaries.length} 个，队伍 ${Object.keys(teamsData.teams).length} 支`);

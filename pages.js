@@ -92,7 +92,8 @@ function teamLogoFor(code) {
 }
 
 async function fetchJson(url) {
-  const res = await fetch(url, { cache: 'no-store' });
+  // 保留条件请求，未修改时由静态服务器回 304，避免重复传输整份 JSON。
+  const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }

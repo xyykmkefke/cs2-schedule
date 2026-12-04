@@ -38,6 +38,22 @@ test('预览服务器正常返回首页并拒绝穿越/点目录', async () => {
       headers: { 'If-Modified-Since': lastModified },
     });
     assert.equal(conditional.status, 304);
+
+    // 客户端时间早于文件时间时必须返回 200；若实现写成“带了 IMS 就 304”会在这里变红。
+    const stale = await fetch(`http://127.0.0.1:${port}/index.html`, {
+      headers: { 'If-Modified-Since': new Date(0).toUTCString() },
+    });
+    assert.equal(stale.status, 200);
+
+    // 数据 JSON 同样要走条件请求，避免每次导航重传数百 KB。
+    const data = await fetch(`http://127.0.0.1:${port}/data/schedule.json`);
+    assert.equal(data.status, 200);
+    const dataModified = data.headers.get('last-modified');
+    assert.ok(dataModified, '数据 JSON 缺少 Last-Modified');
+    const dataConditional = await fetch(`http://127.0.0.1:${port}/data/schedule.json`, {
+      headers: { 'If-Modified-Since': dataModified },
+    });
+    assert.equal(dataConditional.status, 304);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

@@ -98,7 +98,9 @@ function qualificationLabel(value) {
 }
 
 async function fetchJson(url) {
-  const res = await fetch(url, { cache: 'no-store' });
+  // no-cache 仍会带 If-None-Match/If-Modified-Since 校验，内容没变时拿 304；
+  // no-store 会让浏览器完全绕过缓存，每次都重新下载 JSON。
+  const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -923,7 +925,7 @@ async function load(bustCache = false) {
       state.teams = null;
       state.teamsPromise = null;
     }
-    const res = await fetch(`${DATA_URL}${bustCache ? `?t=${Date.now()}` : ''}`, { cache: 'no-store' });
+    const res = await fetch(`${DATA_URL}${bustCache ? `?t=${Date.now()}` : ''}`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // 兼容旧数据：不再展示按时间推断的「进行中」，统一归入「待定」。

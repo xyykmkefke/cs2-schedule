@@ -213,3 +213,12 @@ test('nextFallbackSince 延续首次回退时间并在超期后标记 expired', 
   const old = nextFallbackSince({ fallbackSince: '2026-12-01T00:00:00.000Z' }, nowIso);
   assert.equal(old.expired, true);
 });
+
+test('generatedAt 在 Logo 回写之后计算', async () => {
+  const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
+  const stableAt = src.indexOf('schedule.generatedAt = stableGeneratedAt');
+  const logoAt = src.lastIndexOf('logoPending = true');
+  assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logoPending 写入点');
+  // logo 下载失败会新增 logoPending、改 logoPath，时间戳必须在这些写回之后才算。
+  assert.ok(stableAt > logoAt, 'generatedAt 不能早于 Logo 回写计算');
+});
