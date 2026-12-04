@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:38:27.696Z",
+  "generatedAt": "2026-12-04T09:11:11.524Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -577,7 +577,7 @@
           ],
           "qualification": "eu",
           "qualificationDate": null,
-          "code": "betboom",
+          "code": "bb team",
           "logoPath": null
         },
         {
@@ -3229,7 +3229,7 @@
                   "mouz",
                   "g2"
                 ],
-                "buchholz": 2,
+                "buchholz": 4,
                 "mapDiff": 4,
                 "status": "待定",
                 "rank": 1,
@@ -3291,6 +3291,44 @@
                 "page": "Team_Spirit"
               },
               {
+                "code": "g2",
+                "wins": 2,
+                "losses": 1,
+                "mapWins": 4,
+                "mapLosses": 4,
+                "played": 3,
+                "opponents": [
+                  "vit",
+                  "fut",
+                  "legacy"
+                ],
+                "buchholz": 4,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 5,
+                "name": "G2 Esports",
+                "page": "G2_Esports"
+              },
+              {
+                "code": "mouz",
+                "wins": 2,
+                "losses": 1,
+                "mapWins": 4,
+                "mapLosses": 4,
+                "played": 3,
+                "opponents": [
+                  "fut",
+                  "100t",
+                  "nemiga"
+                ],
+                "buchholz": 3,
+                "mapDiff": 0,
+                "status": "待定",
+                "rank": 6,
+                "name": "MOUZ",
+                "page": "MOUZ"
+              },
+              {
                 "code": "navi",
                 "wins": 1,
                 "losses": 1,
@@ -3304,27 +3342,27 @@
                 "buchholz": 3,
                 "mapDiff": 1,
                 "status": "待定",
-                "rank": 5,
+                "rank": 7,
                 "name": "Natus Vincere",
                 "page": "Natus_Vincere"
               },
               {
-                "code": "g2",
+                "code": "vit",
                 "wins": 1,
                 "losses": 1,
-                "mapWins": 2,
-                "mapLosses": 3,
+                "mapWins": 3,
+                "mapLosses": 2,
                 "played": 2,
                 "opponents": [
-                  "vit",
-                  "fut"
+                  "g2",
+                  "astralis"
                 ],
-                "buchholz": 3,
-                "mapDiff": -1,
+                "buchholz": 2,
+                "mapDiff": 1,
                 "status": "待定",
-                "rank": 6,
-                "name": "G2 Esports",
-                "page": "G2_Esports"
+                "rank": 8,
+                "name": "Team Vitality",
+                "page": "Team_Vitality"
               },
               {
                 "code": "falcons",
@@ -3340,45 +3378,9 @@
                 "buchholz": 2,
                 "mapDiff": -1,
                 "status": "待定",
-                "rank": 7,
+                "rank": 9,
                 "name": "Team Falcons",
                 "page": "Team_Falcons"
-              },
-              {
-                "code": "mouz",
-                "wins": 1,
-                "losses": 1,
-                "mapWins": 2,
-                "mapLosses": 3,
-                "played": 2,
-                "opponents": [
-                  "fut",
-                  "100t"
-                ],
-                "buchholz": 2,
-                "mapDiff": -1,
-                "status": "待定",
-                "rank": 8,
-                "name": "MOUZ",
-                "page": "MOUZ"
-              },
-              {
-                "code": "nemiga",
-                "wins": 1,
-                "losses": 1,
-                "mapWins": 2,
-                "mapLosses": 3,
-                "played": 2,
-                "opponents": [
-                  "bb team",
-                  "spirit"
-                ],
-                "buchholz": 2,
-                "mapDiff": -1,
-                "status": "待定",
-                "rank": 9,
-                "name": "Nemiga Gaming",
-                "page": "Nemiga_Gaming"
               },
               {
                 "code": "nip",
@@ -3399,40 +3401,60 @@
                 "page": "Ninjas_in_Pyjamas"
               },
               {
-                "code": "vit",
+                "code": "nemiga",
                 "wins": 1,
-                "losses": 1,
+                "losses": 2,
                 "mapWins": 3,
-                "mapLosses": 2,
-                "played": 2,
+                "mapLosses": 5,
+                "played": 3,
                 "opponents": [
-                  "g2",
-                  "astralis"
+                  "bb team",
+                  "spirit",
+                  "mouz"
                 ],
-                "buchholz": 1,
-                "mapDiff": 1,
+                "buchholz": 4,
+                "mapDiff": -2,
                 "status": "待定",
                 "rank": 11,
-                "name": "Team Vitality",
-                "page": "Team_Vitality"
+                "name": "Nemiga Gaming",
+                "page": "Nemiga_Gaming"
               },
               {
                 "code": "legacy",
                 "wins": 1,
-                "losses": 1,
-                "mapWins": 2,
-                "mapLosses": 3,
-                "played": 2,
+                "losses": 2,
+                "mapWins": 3,
+                "mapLosses": 5,
+                "played": 3,
                 "opponents": [
                   "navi",
-                  "bb team"
+                  "bb team",
+                  "g2"
                 ],
-                "buchholz": 1,
-                "mapDiff": -1,
+                "buchholz": 3,
+                "mapDiff": -2,
                 "status": "待定",
                 "rank": 12,
                 "name": "Legacy",
                 "page": "Legacy"
+              },
+              {
+                "code": "100t",
+                "wins": 0,
+                "losses": 2,
+                "mapWins": 2,
+                "mapLosses": 4,
+                "played": 2,
+                "opponents": [
+                  "falcons",
+                  "mouz"
+                ],
+                "buchholz": 3,
+                "mapDiff": -2,
+                "status": "待定",
+                "rank": 13,
+                "name": "100 Thieves",
+                "page": "100_Thieves"
               },
               {
                 "code": "aurora",
@@ -3448,7 +3470,7 @@
                 "buchholz": 3,
                 "mapDiff": -3,
                 "status": "待定",
-                "rank": 13,
+                "rank": 14,
                 "name": "Aurora Gaming",
                 "page": "Aurora_Gaming"
               },
@@ -3466,27 +3488,9 @@
                 "buchholz": 3,
                 "mapDiff": -4,
                 "status": "待定",
-                "rank": 14,
+                "rank": 15,
                 "name": "Astralis",
                 "page": "Astralis"
-              },
-              {
-                "code": "100t",
-                "wins": 0,
-                "losses": 2,
-                "mapWins": 2,
-                "mapLosses": 4,
-                "played": 2,
-                "opponents": [
-                  "falcons",
-                  "mouz"
-                ],
-                "buchholz": 2,
-                "mapDiff": -2,
-                "status": "待定",
-                "rank": 15,
-                "name": "100 Thieves",
-                "page": "100_Thieves"
               },
               {
                 "code": "bb team",
@@ -3523,8 +3527,8 @@
                 "name": "四分之一决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -3547,8 +3551,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -3571,8 +3575,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -3595,8 +3599,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -3625,8 +3629,8 @@
                 "name": "半决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -3649,8 +3653,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -3679,8 +3683,8 @@
                 "name": "决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": 1797156000000,
@@ -3709,8 +3713,8 @@
                 "name": "季军赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": 1797143400000,
@@ -3780,7 +3784,7 @@
           "stage": null
         },
         {
-          "code": "betboom",
+          "code": "bb team",
           "name": "BB Team",
           "page": "BB_Team",
           "logoPath": null,
@@ -5806,8 +5810,8 @@
                 "name": "八分之一决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5830,8 +5834,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5854,8 +5858,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5878,8 +5882,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5902,8 +5906,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5926,8 +5930,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5950,8 +5954,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -5974,8 +5978,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6004,8 +6008,8 @@
                 "name": "四分之一决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6028,8 +6032,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6052,8 +6056,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6076,8 +6080,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6106,8 +6110,8 @@
                 "name": "半决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6130,8 +6134,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6160,8 +6164,8 @@
                 "name": "决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -7595,14 +7599,14 @@
                 "name": "四分之一决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "fnatic",
+                    "team2": "sangal",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796374800000,
+                      "raw": "December 4, 2026 - 10:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -7611,22 +7615,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400721",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M1",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "FNATIC",
+                    "team2Name": "Sangal Esports"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "big",
+                    "team2": "nexus",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796385600000,
+                      "raw": "December 4, 2026 - 13:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -7635,22 +7639,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400722",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M2",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "BIG",
+                    "team2Name": "Nexus Gaming"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "envy",
+                    "team2": "saw",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796396400000,
+                      "raw": "December 4, 2026 - 16:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -7659,22 +7663,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400723",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M3",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "ENVY",
+                    "team2Name": "SAW"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "b8",
+                    "team2": "apogee",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796407200000,
+                      "raw": "December 4, 2026 - 19:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -7683,12 +7687,12 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400724",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M4",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "B8",
+                    "team2Name": "Betclic Apogee Esports"
                   }
                 ]
               },
@@ -7697,14 +7701,14 @@
                 "name": "半决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796468400000,
+                      "raw": "December 5, 2026 - 12:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -7713,7 +7717,7 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400725",
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M1",
@@ -7721,14 +7725,14 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796479200000,
+                      "raw": "December 5, 2026 - 15:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -7737,7 +7741,7 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400726",
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M2",
@@ -7751,8 +7755,8 @@
                 "name": "决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": 1796493600000,
@@ -8907,6 +8911,16 @@
               "status": null,
               "played": null,
               "team": null
+            },
+            {
+              "id": "anarkez",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": null,
+              "team": null
             }
           ],
           "qualification": "eu",
@@ -9699,8 +9713,8 @@
                 "name": "八分之一决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9723,8 +9737,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9747,8 +9761,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9771,8 +9785,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9795,8 +9809,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9819,8 +9833,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9843,8 +9857,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9867,8 +9881,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9897,8 +9911,8 @@
                 "name": "四分之一决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9921,8 +9935,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9945,8 +9959,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9969,8 +9983,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -9999,8 +10013,8 @@
                 "name": "半决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -10023,8 +10037,8 @@
                     "team2Name": "待定"
                   },
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -10053,8 +10067,8 @@
                 "name": "决赛",
                 "matches": [
                   {
-                    "team1": "",
-                    "team2": "",
+                    "team1": "tbd",
+                    "team2": "tbd",
                     "finished": false,
                     "date": {
                       "startUtc": null,

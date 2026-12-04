@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:38:27.696Z",
+  "generatedAt": "2026-12-04T09:11:11.524Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -368,9 +368,9 @@
         }
       ]
     },
-    "betboom": {
-      "key": "betboom",
-      "code": "betboom",
+    "bb team": {
+      "key": "bb team",
+      "code": "bb team",
       "name": "BB Team",
       "page": "BB_Team",
       "region": "",
