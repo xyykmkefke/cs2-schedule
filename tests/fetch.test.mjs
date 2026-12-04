@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import http from 'node:http';
 import os from 'node:os';
 import nodePath from 'node:path';
 import {
@@ -8,10 +9,13 @@ import {
   canonicalTeamCodes,
   collectStageMatches,
   decorateBracket,
+  downloadFile,
+  logoAction,
   matchBaseId,
   mergeTeamNames,
   nextFallbackSince,
   preferNonEmpty,
+  stageFallbackSince,
   stableGeneratedAt,
   teamDataKey,
   teamPageNameSet,
@@ -221,4 +225,74 @@ test('generatedAt 在 Logo 回写之后计算', async () => {
   assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logoPending 写入点');
   // logo 下载失败会新增 logoPending、改 logoPath，时间戳必须在这些写回之后才算。
   assert.ok(stableAt > logoAt, 'generatedAt 不能早于 Logo 回写计算');
+});
+
+test('logoAction 区分跳过、待重试与下载', () => {
+  const team = { image: 'A.png' };
+  // 无图源信息：保持现状，不能因此永远标记不完整。
+  assert.equal(logoAction({ team: { image: null }, cachedUsable: false, url: null }), 'skip');
+  // 本地缓存与图源一致且文件仍在。
+  assert.equal(logoAction({ team, cachedUsable: true, url: 'https://x/a.png' }), 'skip');
+  // 有图源但本轮拿不到直链：标记 pending 迫使下轮重试。
+  assert.equal(logoAction({ team, cachedUsable: false, url: null }), 'pending');
+  assert.equal(logoAction({ team, cachedUsable: false, url: 'https://x/a.png' }), 'download');
+});
+
+test('stageFallbackSince 不继承主页的历史计时', () => {
+  const nowIso = '2026-12-10T00:00:00.000Z';
+  const oldMain = { fallbackSince: '2026-12-01T00:00:00.000Z' };
+  // 主页本轮已恢复：阶段页缺失从本轮开始计时，旧主页计时直接作废。
+  const fresh = stageFallbackSince({
+    eventTextPresent: true, fallbackSince: null, cachedEvent: oldMain, nowIso,
+  });
+  assert.equal(fresh.since, nowIso);
+  assert.equal(fresh.expired, false);
+  // 主页仍缺失：沿用本轮主页的 fallbackSince。
+  const carried = stageFallbackSince({
+    eventTextPresent: false, fallbackSince: '2026-12-05T00:00:00.000Z', cachedEvent: oldMain, nowIso,
+  });
+  assert.equal(carried.since, '2026-12-05T00:00:00.000Z');
+  assert.equal(carried.expired, false);
+  // 没有任何本轮起点时才退回缓存里的旧计时，超 7 天要报错。
+  const expired = stageFallbackSince({
+    eventTextPresent: false, fallbackSince: null, cachedEvent: oldMain, nowIso,
+  });
+  assert.equal(expired.expired, true);
+});
+
+test('downloadFile 只接受位图、限制大小并原子写入', async () => {
+  const dir = await fs.mkdtemp(nodePath.join(os.tmpdir(), 'cs2-logo-'));
+  const payload = Buffer.alloc(200, 7);
+  const server = http.createServer((req, res) => {
+    if (req.url === '/ok.png') {
+      res.writeHead(200, { 'content-type': 'image/png', 'content-length': payload.length });
+      res.end(payload);
+      return;
+    }
+    if (req.url === '/bad.svg') {
+      res.writeHead(200, { 'content-type': 'image/svg+xml' });
+      res.end('<svg onload="alert(1)"/>');
+      return;
+    }
+    if (req.url === '/big.png') {
+      res.writeHead(200, { 'content-type': 'image/png', 'content-length': 3 * 1024 * 1024 });
+      res.end(Buffer.alloc(10));
+      return;
+    }
+    res.writeHead(404).end();
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const target = nodePath.join(dir, 'team.png');
+  try {
+    await assert.rejects(downloadFile(`${base}/bad.svg`, target), /非位图/);
+    await assert.rejects(downloadFile(`${base}/big.png`, target), /大小上限/);
+    await downloadFile(`${base}/ok.png`, target);
+    assert.equal((await fs.stat(target)).size, payload.length);
+    assert.deepEqual((await fs.readdir(dir)).sort(), ['team.png']);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });

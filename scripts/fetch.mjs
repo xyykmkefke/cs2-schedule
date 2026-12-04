@@ -122,6 +122,17 @@ export function nextFallbackSince(previous, nowIso, maxMs = FALLBACK_MAX_MS) {
   return { since, expired };
 }
 
+/**
+ * 阶段页缺失时的回退起点：主页本轮正常解析时从本轮开始计时，
+ * 不继承主页上一轮留下的 fallbackSince（那是另一类缺失的计时）。
+ */
+export function stageFallbackSince({ eventTextPresent, fallbackSince, cachedEvent, nowIso }) {
+  const previous = eventTextPresent
+    ? null
+    : { fallbackSince: fallbackSince ?? cachedEvent?.fallbackSince };
+  return nextFallbackSince(previous, nowIso);
+}
+
 /** 队伍数据键：优先 code，缺失时用规范化队名（与 teams.json 的 page: 键一致）。 */
 export function teamDataKey(participant) {
   return participant.code ?? `page:${normalizeName(participant.name)}`;
@@ -285,18 +296,35 @@ export async function writeAll(files, rename = fs.rename) {
   }
 }
 
+const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+
 /** 下载 Logo 到本地（Liquipedia 禁止外站 Referer 热链）。 */
-async function downloadFile(url, target) {
-  const res = await fetch(url, {
+export async function downloadFile(url, target, fetchImpl = fetch) {
+  const res = await fetchImpl(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'image/*' },
+    // 图源异常时不能无限等待：同步 job 会被挂住。
+    signal: AbortSignal.timeout(15000),
+    // 直链应直接返回图片；跳转到未知主机一律拒绝。
+    redirect: 'error',
   });
   if (!res.ok) {
     try { await res.body?.cancel(); } catch { /* 释放连接 */ }
     throw new Error(`HTTP ${res.status}`);
   }
-  const type = res.headers.get('content-type') ?? '';
-  if (!type.startsWith('image/')) throw new Error(`Content-Type 非图片：${type || '未知'}`);
+  const rawType = res.headers.get('content-type') ?? '';
+  const type = rawType.split(';')[0].trim().toLowerCase();
+  // 只接受位图；SVG 同源直出可执行脚本，不落盘。
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(type)) {
+    try { await res.body?.cancel(); } catch { /* 释放连接 */ }
+    throw new Error(`Content-Type 非位图：${rawType || '未知'}`);
+  }
+  const declared = Number(res.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > LOGO_MAX_BYTES) {
+    try { await res.body?.cancel(); } catch { /* 释放连接 */ }
+    throw new Error(`图片超过大小上限：${declared}`);
+  }
   const buffer = Buffer.from(await res.arrayBuffer());
+  if (buffer.length > LOGO_MAX_BYTES) throw new Error(`图片超过大小上限：${buffer.length}`);
   if (buffer.length < 100) throw new Error('图片内容过小');
   const tmp = `${target}.tmp`;
   await fs.writeFile(tmp, buffer);
@@ -320,6 +348,17 @@ async function fileExists(relativePath) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Logo 下一步：没有图源信息时跳过；本地缓存仍对应同一张图时跳过；
+ * 有图源但本轮取不到直链时标记 pending，迫使下轮重试而不是静默缺图。
+ */
+export function logoAction({ team, cachedUsable, url }) {
+  if (!team?.image) return 'skip';
+  if (cachedUsable) return 'skip';
+  if (!url) return 'pending';
+  return 'download';
 }
 
 export function decorateBracket(bracket, names, alias = null) {
@@ -434,7 +473,12 @@ async function main() {
       // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
       const cached = cachedTournamentData(cachedEvents, cachedSchedule, slugify(tournament.id));
       if (!cached) throw new Error(`阶段页缺失且无历史数据：${tournament.eventPage}`);
-      const fallback = nextFallbackSince(cached.event, new Date().toISOString());
+      const fallback = stageFallbackSince({
+        eventTextPresent: Boolean(eventText),
+        fallbackSince,
+        cachedEvent: cached.event,
+        nowIso: new Date().toISOString(),
+      });
       if (fallback.expired) throw new Error(`阶段页持续缺失超过 7 天：${tournament.eventPage}`);
       for (const match of cached.matches) {
         allCodes.add(match.team1?.code);
@@ -779,9 +823,17 @@ async function main() {
         team.logoPath = cached?.logoPath ?? null;
         // dry-run 只解析不写盘；图源未变且文件仍在时也跳过下载。
         if (DRY_RUN) continue;
-        if (cached?.logoPath && cached.image === team.image && await fileExists(cached.logoPath)) continue;
+        const cachedUsable = Boolean(
+          cached?.logoPath && cached.image === team.image && await fileExists(cached.logoPath),
+        );
         const url = team.image ? imageUrls.get(team.image) : null;
-        if (!url) continue;
+        const action = logoAction({ team, cachedUsable, url });
+        if (action === 'skip') continue;
+        if (action === 'pending') {
+          // 有图源但拿不到直链：标记不完整，下一轮会重新拉队伍页与直链。
+          team.logoPending = true;
+          continue;
+        }
         const ext = (url.match(/\.([a-z0-9]+)(?:\?|$)/i)?.[1] ?? 'png').toLowerCase();
         const filename = `${slugify(key.replace(/^page:/, '')) || 'team'}.${ext}`;
         pendingLogoDownloads.push({
