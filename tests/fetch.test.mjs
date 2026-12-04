@@ -7,6 +7,7 @@ import nodePath from 'node:path';
 import {
   cachedTournamentData,
   canonicalTeamCodes,
+  codesForReuse,
   collectStageMatches,
   decorateBracket,
   downloadFile,
@@ -225,6 +226,41 @@ test('generatedAt 在 Logo 回写之后计算', async () => {
   assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logoPending 写入点');
   // logo 下载失败会新增 logoPending、改 logoPath，时间戳必须在这些写回之后才算。
   assert.ok(stableAt > logoAt, 'generatedAt 不能早于 Logo 回写计算');
+});
+
+test('codesForReuse 只取缓存比赛，丢弃本轮已解析阶段的新 code', () => {
+  const codes = codesForReuse([
+    { team1: { code: 'a' }, team2: { code: 'b' } },
+    { team1: { code: null }, team2: { code: 'c' } },
+  ]);
+  assert.deepEqual([...codes].sort(), ['a', 'b', 'c']);
+  // 阶段页缺失时主流程用这个集合整体替换 recordCodes，不能把本轮新增队伍带进 teams。
+  assert.equal(codes.has('leaked-new-code'), false);
+});
+
+test('writeAll 内容未变时不重写目标', async () => {
+  const dir = await fs.mkdtemp(nodePath.join(os.tmpdir(), 'cs2-writeall-'));
+  try {
+    const target = nodePath.join(dir, 'a.json');
+    await writeAll([[target, { v: 1 }]]);
+    const before = await fs.stat(target);
+    let calls = 0;
+    const rename = async (from, to) => {
+      calls += 1;
+      return fs.rename(from, to);
+    };
+    await writeAll([[target, { v: 1 }]], rename);
+    const after = await fs.stat(target);
+    // 完全一致时不应 rename，mtime 必须保持不变（否则 304 跨小时失效）。
+    assert.equal(calls, 0);
+    assert.equal(after.mtimeMs, before.mtimeMs);
+    // 内容变化时仍正常替换。
+    await writeAll([[target, { v: 2 }]], rename);
+    assert.equal(calls, 2);
+    assert.deepEqual(JSON.parse(await fs.readFile(target, 'utf8')), { v: 2 });
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });
 
 test('logoAction 区分跳过、待重试与下载', () => {

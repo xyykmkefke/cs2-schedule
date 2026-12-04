@@ -115,6 +115,16 @@ export function cachedTournamentData(cachedEvents, cachedSchedule, tournamentId)
   return { event, matches };
 }
 
+/** 阶段页缺失走整份复用时，队伍集合只取缓存比赛，丢弃本轮已解析阶段的新 code。 */
+export function codesForReuse(cachedMatches) {
+  const out = new Set();
+  for (const match of cachedMatches ?? []) {
+    if (match.team1?.code) out.add(match.team1.code);
+    if (match.team2?.code) out.add(match.team2.code);
+  }
+  return out;
+}
+
 /** 回退旧 events 的起始时间；持续超过阈值时标记 expired，调用方应报错。 */
 export function nextFallbackSince(previous, nowIso, maxMs = FALLBACK_MAX_MS) {
   const since = previous?.fallbackSince ?? nowIso;
@@ -260,8 +270,13 @@ async function readJson(file) {
 export async function writeAll(files, rename = fs.rename) {
   const staged = [];
   for (const [target, value] of files) {
+    const contents = `${JSON.stringify(value, null, 2)}\n`;
+    // 内容完全一致时不要重写：mtime 前进会让静态服务器的 Last-Modified/304 失效。
+    try {
+      if (await fs.readFile(target, 'utf8') === contents) continue;
+    } catch { /* 目标不存在或不可读时按新文件写 */ }
     const tmp = `${target}.tmp`;
-    await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+    await fs.writeFile(tmp, contents, 'utf8');
     staged.push({ tmp, target });
   }
   const done = [];
@@ -447,6 +462,8 @@ async function main() {
     }
 
     const stages = [];
+    // 每个赛事用局部集合：阶段页缺失时这些 code 会被整份丢弃，不能提前污染全局集合。
+    const recordCodes = new Set();
     let stageMissing = false;
     for (const stage of tournament.stages) {
       const text = mapLookup(pageTexts, stage.page);
@@ -463,8 +480,8 @@ async function main() {
           skipped += 1;
           continue;
         }
-        allCodes.add(match.team1);
-        allCodes.add(match.team2);
+        recordCodes.add(match.team1);
+        recordCodes.add(match.team2);
         matches.push(match);
       }
       stages.push({ config: stage, text, matches });
@@ -480,14 +497,13 @@ async function main() {
         nowIso: new Date().toISOString(),
       });
       if (fallback.expired) throw new Error(`阶段页持续缺失超过 7 天：${tournament.eventPage}`);
-      for (const match of cached.matches) {
-        allCodes.add(match.team1?.code);
-        allCodes.add(match.team2?.code);
-      }
+      for (const code of codesForReuse(cached.matches)) allCodes.add(code);
       console.warn(`阶段页缺失，沿用上次整份赛事数据：${tournament.eventPage}`);
       records.push({ config: tournament, reuse: cached, fallbackSince: fallback.since, stages: [] });
       continue;
     }
+    // 全部阶段页都解析成功，才把这些队伍 code 并入全局集合。
+    for (const code of recordCodes) allCodes.add(code);
     records.push({ config: tournament, meta, participants, prizes, stages, fallbackSince });
   }
   if (skipped) console.log(`已跳过 ${skipped} 条空占位赛程`);

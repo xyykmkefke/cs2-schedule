@@ -7,6 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4173);
 const HOST = '127.0.0.1';
+// IMF-fixdate（RFC 7231）——只接受浏览器实际发送的格式。
+const HTTP_DATE = /^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -43,12 +45,21 @@ export function createServer(root = ROOT) {
         res.writeHead(403).end('Forbidden');
         return;
       }
-      const body = await fs.readFile(filePath);
-      const stat = await fs.stat(filePath);
+      const handle = await fs.open(filePath, 'r');
+      let body;
+      let stat;
+      try {
+        // 同一 fd 先 stat 再读，避免两次路径访问之间文件被 rename 换掉（旧字节配新 mtime）。
+        stat = await handle.stat();
+        body = await handle.readFile();
+      } finally {
+        await handle.close();
+      }
       const lastModified = stat.mtime.toUTCString();
       const since = req.headers['if-modified-since'];
       // 支持条件请求：内容未变时回 304，避免每次刷新重传几百 KB JSON。
-      if (since && Date.parse(since) >= Math.floor(stat.mtimeMs / 1000) * 1000) {
+      // 只接受标准 HTTP-date；Date.parse 能收下的 0、9999-12-31 等非合法值一律忽略。
+      if (since && HTTP_DATE.test(since) && Date.parse(since) >= Math.floor(stat.mtimeMs / 1000) * 1000) {
         res.writeHead(304, { 'Last-Modified': lastModified });
         res.end();
         return;

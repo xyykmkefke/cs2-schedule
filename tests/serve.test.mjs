@@ -45,6 +45,14 @@ test('预览服务器正常返回首页并拒绝穿越/点目录', async () => {
     });
     assert.equal(stale.status, 200);
 
+    // 非标准日期不能被 Date.parse 放行：0/9999-12-31 都不是合法 HTTP-date。
+    for (const bad of ['0', '9999-12-31', 'garbage']) {
+      const invalid = await fetch(`http://127.0.0.1:${port}/index.html`, {
+        headers: { 'If-Modified-Since': bad },
+      });
+      assert.equal(invalid.status, 200, `非法 If-Modified-Since 不应命中 304：${bad}`);
+    }
+
     // 数据 JSON 同样要走条件请求，避免每次导航重传数百 KB。
     const data = await fetch(`http://127.0.0.1:${port}/data/schedule.json`);
     assert.equal(data.status, 200);
