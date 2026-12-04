@@ -543,6 +543,24 @@ test('computeStandings 地图净胜只统计已决地图', () => {
   assert.equal(a.mapDiff, 2);
 });
 
+test('computeStandings 按别名把同一队伍多个 code 合并', () => {
+  const match = (team1, team2, winner) => ({
+    team1,
+    team2,
+    winner,
+    finished: true,
+    maps: [{ hasAny: true, score1: winner === 0 ? 13 : 5, score2: winner === 0 ? 5 : 13 }],
+  });
+  const alias = new Map([['betboom', 'bb team']]);
+  const rows = computeStandings([
+    match('betboom', 'x', 0),
+    match('bb team', 'y', 0),
+  ], { winsNeeded: 2, alias });
+  // 两个 code 同名同队，必须合成一行，而不是 3 行里出现两个 BetBoom。
+  assert.deepEqual(rows.map((row) => row.code).sort(), ['bb team', 'x', 'y']);
+  assert.equal(rows.find((row) => row.code === 'bb team').wins, 2);
+});
+
 test('parseTeamInfo 与 parseSquad 读取地区、教练与阵容', () => {
   const wikitext = `{{Infobox team
 |name=MOUZ

@@ -7,6 +7,7 @@ import {
   cachedTournamentData,
   canonicalTeamCodes,
   collectStageMatches,
+  decorateBracket,
   matchBaseId,
   mergeTeamNames,
   nextFallbackSince,
@@ -17,6 +18,7 @@ import {
   teamsCacheComplete,
   writeAll,
 } from '../scripts/fetch.mjs';
+import { derivePlacements, parseBracket } from '../scripts/parse.mjs';
 
 test('matchBaseId 不依赖全局计数，前置比赛增删不改变 id', () => {
   const match = { hltv: null, date: { startUtc: 123 }, team1: 'a', team2: 'b' };
@@ -42,12 +44,45 @@ test('collectStageMatches 把纯 Bracket 阶段也映射成比赛', () => {
   assert.equal(matches[0].section, '决赛');
   assert.equal(matches[0].round, 1);
 
-  // 有 Matchlist 时以 Matchlist 为准，避免同一场重复。
+  // 有 Matchlist 时不再整份丢弃 Bracket：重复场按 hltv 去重，Bracket 独有场要补进来。
   const listed = `{{Matchlist|id=x|title=Playoffs
 |{{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|date=December 13, 2026 - 12:00 {{Abbr/SGT}}|finished=true|hltv=1
+|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}}}
+{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}
+|date=December 13, 2026 - 12:00 {{Abbr/SGT}}|finished=true|winner=1|hltv=1
+|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}
+|R1M2={{Match|opponent1={{TeamOpponent|c}}|opponent2={{TeamOpponent|d}}
+|date=December 14, 2026 - 12:00 {{Abbr/SGT}}|finished=true|winner=1|hltv=2
 |map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}}}`;
-  assert.equal(collectStageMatches(listed).length, 1);
+  const merged = collectStageMatches(listed);
+  assert.equal(merged.length, 2);
+  assert.deepEqual(merged.map((match) => match.hltv), ['1', '2']);
+  // 独有场保留 Bracket 的阶段/轮次信息。
+  assert.equal(merged[1].section, '决赛');
+  assert.equal(merged[1].team1, 'c');
   assert.equal(collectStageMatches('').length, 0);
+});
+
+test('decorateBracket 应用别名，名次能对上 participant.code', () => {
+  const bracket = parseBracket(`{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|envy}}|opponent2={{TeamOpponent|saw}}|finished=true|winner=2
+|map1={{Map|map=Mirage|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}}}}}`);
+  const names = new Map([
+    ['nv', { name: 'ENVY', page: 'ENVY' }],
+    ['saw', { name: 'SAW', page: 'SAW' }],
+  ]);
+  const decorated = decorateBracket(bracket, names, new Map([['envy', 'nv']]));
+  assert.equal(decorated.rounds[0].matches[0].team1, 'nv');
+  assert.equal(decorated.rounds[0].matches[0].team2, 'saw');
+  assert.equal(decorated.rounds[0].matches[0].team1Name, 'ENVY');
+  const placements = derivePlacements({
+    participants: [
+      { code: 'nv', name: 'ENVY' },
+      { code: 'saw', name: 'SAW' },
+    ],
+    stages: [{ name: 'Playoffs', bracket: decorated }],
+  });
+  // envy 输掉这场决赛，名次 2 必须落到 canonical code nv 上。
+  assert.equal(placements.find((row) => row.code === 'nv').placeLabel, '2');
 });
 
 test('preferNonEmpty 在解析为空时回退旧值', () => {

@@ -127,17 +127,33 @@ export function teamDataKey(participant) {
   return participant.code ?? `page:${normalizeName(participant.name)}`;
 }
 
-/** 阶段页的比赛：有 Matchlist 用 Matchlist，否则把 Bracket 对局映射成同形比赛。 */
+/** 阶段页的比赛：Matchlist 与 Bracket 取并集，同一场按 hltv 或日期+双方去重。 */
 export function collectStageMatches(text) {
   const listed = extractMatches(text);
-  if (listed.length > 0) return listed;
   const bracket = parseBracket(text);
   if (!bracket) return listed;
-  return bracket.rounds.flatMap((round) => round.matches.map((match) => ({
+  const extra = bracket.rounds.flatMap((round) => round.matches.map((match) => ({
     ...match,
     section: round.name,
     round: typeof round.round === 'number' ? round.round : null,
   })));
+  if (listed.length === 0) return extra;
+  // 同一场淘汰赛常同时出现在 Matchlist 和 Bracket；Bracket 里还可能有
+  // Matchlist 未收录的对局（如后续轮次），漏掉会让赛程缺场、队伍无法归属。
+  const keyOf = (match) => {
+    if (match.hltv) return `hltv:${match.hltv}`;
+    const day = match.date?.startUtc == null
+      ? ''
+      : new Date(match.date.startUtc).toISOString().slice(0, 10);
+    return `pair:${day}:${[match.team1, match.team2].sort().join('|')}`;
+  };
+  const seen = new Set(listed.map(keyOf));
+  return [...listed, ...extra.filter((match) => {
+    const key = keyOf(match);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  })];
 }
 
 /** 解析结果为空但旧记录非空时沿用旧值（模板改名/结构回归的兜底）。 */
@@ -306,17 +322,24 @@ async function fileExists(relativePath) {
   }
 }
 
-function decorateBracket(bracket, names) {
+export function decorateBracket(bracket, names, alias = null) {
   if (!bracket) return null;
   return {
     totalRounds: bracket.totalRounds,
     rounds: bracket.rounds.map((round) => ({
       ...round,
-      matches: round.matches.map((match) => ({
-        ...match,
-        team1Name: names.get(match.team1)?.name ?? teamLabel(match.team1),
-        team2Name: names.get(match.team2)?.name ?? teamLabel(match.team2),
-      })),
+      matches: round.matches.map((match) => {
+        // 与赛程、参赛队统一用 canonical code，名次推导才能对上 participant.code。
+        const code1 = alias?.get(match.team1) ?? match.team1;
+        const code2 = alias?.get(match.team2) ?? match.team2;
+        return {
+          ...match,
+          team1: code1,
+          team2: code2,
+          team1Name: names.get(code1)?.name ?? teamLabel(code1),
+          team2Name: names.get(code2)?.name ?? teamLabel(code2),
+        };
+      }),
     })),
   };
 }
@@ -643,7 +666,7 @@ async function main() {
       let standings = null;
       if (format === 'swiss') {
         const winsNeeded = swissMeta?.winsNeeded ?? 3;
-        const rows = computeStandings(stage.matches, { winsNeeded }).map((row) => ({
+        const rows = computeStandings(stage.matches, { winsNeeded, alias }).map((row) => ({
           ...row,
           name: names.get(row.code)?.name ?? teamLabel(row.code),
           page: names.get(row.code)?.page ?? null,
@@ -655,7 +678,7 @@ async function main() {
         page: stage.config.page,
         format,
         standings,
-        bracket: decorateBracket(bracket, names),
+        bracket: decorateBracket(bracket, names, alias),
       };
     });
 

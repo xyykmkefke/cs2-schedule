@@ -689,7 +689,7 @@ export function parseBracket(wikitext) {
  * 按已结束比赛结果统计瑞士轮积分。
  * 只输出统计口径（胜/负、地图小分、Buchholz），不声称官方排名。
  */
-export function computeStandings(matches, { winsNeeded = 3 } = {}) {
+export function computeStandings(matches, { winsNeeded = 3, alias = null } = {}) {
   const table = new Map();
   const ensure = (code) => {
     if (!table.has(code)) {
@@ -709,13 +709,16 @@ export function computeStandings(matches, { winsNeeded = 3 } = {}) {
   for (const match of matches) {
     // 与 inferStatus 保持一致：上游 finished 滞后但比分已达决胜分的比赛也要计入。
     if (!isDecided(match) || match.winner == null) continue;
-    if (PLACEHOLDER_CODES.has(match.team1) || PLACEHOLDER_CODES.has(match.team2)) continue;
-    const side1 = ensure(match.team1);
-    const side2 = ensure(match.team2);
+    // 同一队伍可能有多个短代码（bb team / betboom），统计前统一到 canonical code。
+    const team1 = alias?.get(match.team1) ?? match.team1;
+    const team2 = alias?.get(match.team2) ?? match.team2;
+    if (PLACEHOLDER_CODES.has(team1) || PLACEHOLDER_CODES.has(team2)) continue;
+    const side1 = ensure(team1);
+    const side2 = ensure(team2);
     side1.played += 1;
     side2.played += 1;
-    side1.opponents.add(match.team2);
-    side2.opponents.add(match.team1);
+    side1.opponents.add(team2);
+    side2.opponents.add(team1);
     if (match.winner === 0) {
       side1.wins += 1;
       side2.losses += 1;
