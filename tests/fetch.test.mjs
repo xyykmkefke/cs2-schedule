@@ -11,6 +11,7 @@ import {
   preferNonEmpty,
   stableGeneratedAt,
   teamDataKey,
+  teamPageNameSet,
   teamsCacheComplete,
   writeAll,
 } from '../scripts/fetch.mjs';
@@ -137,4 +138,16 @@ test('teamsCacheComplete 把 logoPending 视为不完整', () => {
   assert.equal(teamsCacheComplete({ teams: { a: { logoPath: null, coaches: [], logoPending: true } } }, keys), false);
   assert.equal(teamsCacheComplete({ teams: { a: { logoPath: null, coaches: [] } } }, keys), true);
   assert.equal(teamsCacheComplete(null, keys), false);
+});
+
+test('teamPageNameSet 合并赛程独有队伍', () => {
+  const names = new Map([
+    ['navi', { name: 'Natus Vincere', page: 'Natus_Vincere' }],
+    ['butterfly', { name: 'Butterfly (Russian team)', page: 'Butterfly_(Russian_team)' }],
+  ]);
+  const set = teamPageNameSet(['Natus Vincere', 'Acend'], names);
+  assert.deepEqual(
+    [...set].sort(),
+    ['Acend', 'Butterfly (Russian team)', 'Natus Vincere'].sort(),
+  );
 });

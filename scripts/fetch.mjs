@@ -96,6 +96,15 @@ export function matchBaseId(tournamentId, match) {
     : `${tournamentId}:${match.date.startUtc ?? 'na'}:${match.team1}-${match.team2}`;
 }
 
+/** 队伍页抓取集合：参赛队 ∪ 赛程里出现过的队伍（Matchlist 独有队伍也要有资料）。 */
+export function teamPageNameSet(participantNames, names) {
+  const out = new Set(participantNames);
+  for (const info of names?.values?.() ?? []) {
+    if (info?.name) out.add(info.name);
+  }
+  return out;
+}
+
 /** 队伍数据键：优先 code，缺失时用规范化队名（与 teams.json 的 page: 键一致）。 */
 export function teamDataKey(participant) {
   return participant.code ?? `page:${normalizeName(participant.name)}`;
@@ -611,6 +620,12 @@ async function main() {
       neededKeys.push(teamDataKey(participant));
     }
   }
+  // 只出现在 Matchlist、没进参赛队名单的队伍也要有资料。
+  const teamPageNames = teamPageNameSet(participantNames, names);
+  for (const code of allCodes) {
+    const canonical = alias.get(code) ?? code;
+    neededKeys.push(teamDataKey({ code: canonical, name: names.get(code)?.name ?? canonical }));
+  }
   const cacheFresh = cachedTeams?.generatedAt
     && now - Date.parse(cachedTeams.generatedAt) < TEAM_CACHE_MS;
   // v1.3 新增教练/成立时间/社交链接，旧缓存缺少这些字段时强制刷新一次。
@@ -625,14 +640,23 @@ async function main() {
     teamsData = cachedTeams ?? { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
   } else {
     try {
-      const teamTexts = await client.getWikitexts([...participantNames]);
+      const teamTexts = await client.getWikitexts([...teamPageNames]);
       const teams = {};
       const images = [];
-      for (const name of participantNames) {
+      for (const name of teamPageNames) {
         const text = mapLookup(teamTexts, name);
-        const info = text ? parseTeamInfo(text) : { squad: [] };
         const code = participantCode({ name, page: name.replace(/ /g, '_') });
         const key = code ?? `page:${normalizeName(name)}`;
+        if (!text) {
+          // 单页缺失时沿用缓存条目，避免把地区/阵容/Logo 清空后锁 7 天。
+          const cached = cachedTeams?.teams?.[key];
+          if (cached) {
+            teams[key] = { ...cached };
+            console.warn(`队伍页缺失，沿用缓存：${name}`);
+            continue;
+          }
+        }
+        const info = text ? parseTeamInfo(text) : { squad: [] };
         if (info.image) images.push(info.image);
         teams[key] = {
           key,
