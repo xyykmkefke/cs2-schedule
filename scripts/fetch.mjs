@@ -41,6 +41,8 @@ const TOLERANT = process.argv.includes('--tolerant');
 const TEAM_CACHE_MS = 7 * 24 * 3600 * 1000;
 /** 队伍短代码到全名的映射变化很少，缓存 30 天，只解析新出现的队伍。 */
 const TEAM_NAMES_TTL_MS = 30 * 24 * 3600 * 1000;
+/** 主页/阶段页持续缺失时，沿用旧 meta 最多 7 天，之后报错提醒修配置。 */
+const FALLBACK_MAX_MS = 7 * 86400000;
 
 const SOURCE = {
   name: 'Liquipedia',
@@ -111,6 +113,13 @@ export function cachedTournamentData(cachedEvents, cachedSchedule, tournamentId)
   const matches = (cachedSchedule?.matches ?? []).filter((match) => match.tournamentId === tournamentId);
   if (!event || matches.length === 0) return null;
   return { event, matches };
+}
+
+/** 回退旧 events 的起始时间；持续超过阈值时标记 expired，调用方应报错。 */
+export function nextFallbackSince(previous, nowIso, maxMs = FALLBACK_MAX_MS) {
+  const since = previous?.fallbackSince ?? nowIso;
+  const expired = Date.parse(nowIso) - Date.parse(since) > maxMs;
+  return { since, expired };
 }
 
 /** 队伍数据键：优先 code，缺失时用规范化队名（与 teams.json 的 page: 键一致）。 */
@@ -349,6 +358,7 @@ async function main() {
     let meta = null;
     let participants = [];
     let prizes = null;
+    let fallbackSince = null;
     if (eventText) {
       meta = parseInfoboxLeague(eventText) ?? previous?.meta ?? null;
       participants = preferNonEmpty(parseParticipants(eventText), previous?.participants);
@@ -361,6 +371,9 @@ async function main() {
       // 主页 404/改名时沿用上一次的 meta/参赛队/奖金，避免整份赛事数据被清空。
       const previous = cachedEvents?.tournaments?.[slugify(tournament.id)];
       if (previous) {
+        const fallback = nextFallbackSince(previous, new Date().toISOString());
+        if (fallback.expired) throw new Error(`赛事主页持续缺失超过 7 天：${tournament.eventPage}`);
+        fallbackSince = fallback.since;
         meta = previous.meta ?? null;
         participants = previous.participants ?? [];
         prizes = previous.prizes ?? null;
@@ -398,15 +411,17 @@ async function main() {
       // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
       const cached = cachedTournamentData(cachedEvents, cachedSchedule, slugify(tournament.id));
       if (!cached) throw new Error(`阶段页缺失且无历史数据：${tournament.eventPage}`);
+      const fallback = nextFallbackSince(cached.event, new Date().toISOString());
+      if (fallback.expired) throw new Error(`阶段页持续缺失超过 7 天：${tournament.eventPage}`);
       for (const match of cached.matches) {
         allCodes.add(match.team1?.code);
         allCodes.add(match.team2?.code);
       }
       console.warn(`阶段页缺失，沿用上次整份赛事数据：${tournament.eventPage}`);
-      records.push({ config: tournament, reuse: cached, stages: [] });
+      records.push({ config: tournament, reuse: cached, fallbackSince: fallback.since, stages: [] });
       continue;
     }
-    records.push({ config: tournament, meta, participants, prizes, stages });
+    records.push({ config: tournament, meta, participants, prizes, stages, fallbackSince });
   }
   if (skipped) console.log(`已跳过 ${skipped} 条空占位赛程`);
 
@@ -608,7 +623,10 @@ async function main() {
   for (const record of records) {
     const tournamentId = slugify(record.config.id);
     if (record.reuse) {
-      events.tournaments[tournamentId] = { ...record.reuse.event };
+      events.tournaments[tournamentId] = {
+        ...record.reuse.event,
+        ...(record.fallbackSince ? { fallbackSince: record.fallbackSince } : {}),
+      };
       continue;
     }
     const meta = record.meta ?? { name: record.config.name, mapPool: [] };
@@ -656,6 +674,7 @@ async function main() {
         : null,
       participants,
       stages,
+      ...(record.fallbackSince ? { fallbackSince: record.fallbackSince } : {}),
     };
   }
 

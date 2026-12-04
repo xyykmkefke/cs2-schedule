@@ -31,6 +31,13 @@ test('预览服务器正常返回首页并拒绝穿越/点目录', async () => {
 
     const dot = await fetch(`http://127.0.0.1:${port}/.git/config`);
     assert.equal(dot.status, 403);
+
+    const lastModified = ok.headers.get('last-modified');
+    assert.ok(lastModified, '缺少 Last-Modified');
+    const conditional = await fetch(`http://127.0.0.1:${port}/index.html`, {
+      headers: { 'If-Modified-Since': lastModified },
+    });
+    assert.equal(conditional.status, 304);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

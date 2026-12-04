@@ -1,4 +1,4 @@
-const CACHE = 'cs2-schedule-v1.6.5-3';
+const CACHE = 'cs2-schedule-v1.6.5-4';
 // 核心外壳失败会让离线站点不可用；图标/manifest 失败可以运行时补救。
 const CORE = [
   './',
@@ -8,9 +8,9 @@ const CORE = [
   './match.html',
   './teams.html',
   './team.html',
-  './app.css?v=1.6.5-3',
-  './app.js?v=1.6.5-3',
-  './pages.js?v=1.6.5-3',
+  './app.css?v=1.6.5-4',
+  './app.js?v=1.6.5-4',
+  './pages.js?v=1.6.5-4',
 ];
 const SHELL = [...CORE, './manifest.webmanifest', './icon.svg'];
 

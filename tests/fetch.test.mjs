@@ -9,6 +9,7 @@ import {
   collectStageMatches,
   matchBaseId,
   mergeTeamNames,
+  nextFallbackSince,
   preferNonEmpty,
   stableGeneratedAt,
   teamDataKey,
@@ -166,4 +167,14 @@ test('cachedTournamentData 只在 events 与比赛都存在时返回', () => {
   assert.deepEqual(data.matches.map((match) => match.id), ['m1']);
   assert.equal(cachedTournamentData(events, { matches: [] }, 't'), null);
   assert.equal(cachedTournamentData(events, schedule, 'missing'), null);
+});
+
+test('nextFallbackSince 延续首次回退时间并在超期后标记 expired', () => {
+  const nowIso = '2026-12-10T00:00:00.000Z';
+  assert.deepEqual(nextFallbackSince({}, nowIso), { since: nowIso, expired: false });
+  const recent = nextFallbackSince({ fallbackSince: '2026-12-05T00:00:00.000Z' }, nowIso);
+  assert.equal(recent.since, '2026-12-05T00:00:00.000Z');
+  assert.equal(recent.expired, false);
+  const old = nextFallbackSince({ fallbackSince: '2026-12-01T00:00:00.000Z' }, nowIso);
+  assert.equal(old.expired, true);
 });

@@ -44,9 +44,19 @@ export function createServer(root = ROOT) {
         return;
       }
       const body = await fs.readFile(filePath);
+      const stat = await fs.stat(filePath);
+      const lastModified = stat.mtime.toUTCString();
+      const since = req.headers['if-modified-since'];
+      // 支持条件请求：内容未变时回 304，避免每次刷新重传几百 KB JSON。
+      if (since && Date.parse(since) >= Math.floor(stat.mtimeMs / 1000) * 1000) {
+        res.writeHead(304, { 'Last-Modified': lastModified });
+        res.end();
+        return;
+      }
       res.writeHead(200, {
         'Content-Type': TYPES[path.extname(filePath).toLowerCase()] ?? 'application/octet-stream',
         'Cache-Control': 'no-cache',
+        'Last-Modified': lastModified,
       });
       res.end(body);
     } catch {

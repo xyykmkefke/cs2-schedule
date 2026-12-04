@@ -80,3 +80,19 @@ test('触屏输入 16px 走 pointer coarse，抽屉打开时背景 inert', () =>
   assert.match(read('app.js'), /setBackgroundInert\(false\)/);
   assert.match(read('index.html'), /aria-modal="true"/);
 });
+
+test('PWA 图标包含 PNG，六页都有 apple-touch-icon', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  const pngSizes = (manifest.icons ?? [])
+    .filter((icon) => icon.type === 'image/png')
+    .map((icon) => icon.sizes)
+    .sort();
+  assert.deepEqual(pngSizes, ['192x192', '512x512']);
+  for (const icon of manifest.icons ?? []) {
+    assert.ok(fs.existsSync(path.join(root, icon.src)), `图标不存在：${icon.src}`);
+  }
+  assert.ok(fs.existsSync(path.join(root, 'icon-180.png')));
+  for (const page of pages) {
+    assert.match(read(page), /rel="apple-touch-icon" href="icon-180\.png"/, `${page} 缺 apple-touch-icon`);
+  }
+});
