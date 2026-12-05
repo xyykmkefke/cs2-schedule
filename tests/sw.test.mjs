@@ -149,6 +149,20 @@ function dispatchLifecycle(harness, type) {
   return promise;
 }
 
+test('sw.js 对 logo 先回缓存并在后台更新', async () => {
+  const harness = createSwHarness(async () => new Response('new', { status: 200 }));
+  const url = `${origin}/data/logos/navi.png`;
+  const cache = harness.cacheFor(cacheName);
+  await cache.put(url, new Response('old', { status: 200 }));
+  const response = await dispatchFetch(harness, url);
+  // 缓存优先：旧图立刻返回，不阻塞首屏。
+  assert.equal(await response.text(), 'old');
+  await flush(harness);
+  // 后台已用新图更新缓存，换 Logo 后不再永久旧图。
+  const updated = await cache.match(url);
+  assert.equal(await updated.text(), 'new');
+});
+
 test('sw.js 数据请求用去查询串的键缓存，只保留一条', async () => {
   const harness = createSwHarness(async () => new Response('{"v":1}', { status: 200 }));
   await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);

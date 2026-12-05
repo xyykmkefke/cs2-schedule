@@ -116,7 +116,8 @@ function loadTeams() {
 /** 顶栏数据时效：与首页一致，超过 6 小时标记为可能过期。 */
 function markUpdated() {
   const box = document.querySelector('.meta .updated');
-  const generatedAt = app.schedule?.generatedAt;
+  // 列表/详情页可能只加载了 events.json，时间戳要按实际加载的数据取。
+  const generatedAt = app.schedule?.generatedAt ?? app.events?.generatedAt;
   if (!box || !generatedAt) return;
   const minutes = Math.max(0, Math.round((Date.now() - Date.parse(generatedAt)) / 60000));
   let label;
@@ -245,10 +246,6 @@ function recentFor(code, limit = 5, excludeId = null) {
         walkover: match.walkover,
       };
     });
-}
-
-function findEventForMatch(match) {
-  return app.events?.tournaments?.[match.tournamentId] ?? null;
 }
 
 function findTeam(code) {
@@ -422,26 +419,26 @@ function renderMatchGroups(matches) {
 /* ---------- 赛事列表页 ---------- */
 
 async function initEventsPage() {
-  [app.schedule, app.events] = await Promise.all([loadSchedule(), loadEvents()]);
+  // 卡片所需字段 events.json 全都有，不再并行下载 339KB 的 schedule.json。
+  app.events = await loadEvents();
   const grid = $('event-grid');
-  const tournaments = app.schedule.tournaments ?? [];
+  const tournaments = Object.values(app.events.tournaments ?? {});
   if (tournaments.length === 0) {
     grid.innerHTML = '<p class="muted">暂无已登记赛事。</p>';
     return;
   }
-  grid.innerHTML = tournaments.map((summary) => {
-    const event = app.events.tournaments?.[summary.id];
-    const meta = event?.meta ?? summary;
+  grid.innerHTML = tournaments.map((event) => {
+    const meta = event.meta ?? event;
     const status = eventStatus(meta);
-    const participants = event?.participants ?? [];
+    const participants = event.participants ?? [];
     const logos = participants.filter((team) => team.logoPath).slice(0, 12);
     return `
-      <a class="event-card" href="event.html?id=${encodeURIComponent(summary.id)}">
+      <a class="event-card" href="event.html?id=${encodeURIComponent(event.id)}">
         <div class="event-card-head">
           <span class="event-status ${status.key}">${status.label}</span>
-          ${summary.tier ? `<span class="tier ${tierClass(summary.tier)}">${esc(summary.tier)} 级</span>` : ''}
+          ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
         </div>
-        <h2>${esc(summary.name)}</h2>
+        <h2>${esc(event.name)}</h2>
         <p class="event-card-dates">${esc(dateRange(meta))}</p>
         <div class="event-card-facts">
           <span>${esc([meta.city, meta.country].filter(Boolean).join('、') || '地点待定')}</span>
@@ -604,10 +601,12 @@ function renderEventData(event) {
 
 async function initMatchPage() {
   const id = param('id');
-  [app.schedule, app.events] = await Promise.all([loadSchedule(), loadEvents()]);
+  // 比赛行已带 tournamentId/tournamentName，无需为赛事名加载整份 events.json。
+  app.schedule = await loadSchedule();
   const match = (app.schedule.matches ?? []).find((item) => item.id === id);
   if (!match) throw new Error('未找到该场比赛');
-  const event = findEventForMatch(match);
+  const eventId = match.tournamentId || '';
+  const eventName = match.tournamentName || eventId;
 
   const score = match.status === 'finished'
     ? `<span class="score-num">${match.score1}</span><span class="score-sep">:</span><span class="score-num">${match.score2}</span>`
@@ -616,7 +615,7 @@ async function initMatchPage() {
     <section class="event-panel">
       <div class="match-hero-top">
         <h1 class="sr-only">${esc(match.team1.name)} vs ${esc(match.team2.name)}</h1>
-        <a class="back-link" href="${event ? `event.html?id=${encodeURIComponent(event.id)}` : 'index.html'}">${event ? `← ${esc(event.name)}` : '← 返回赛程'}</a>
+        <a class="back-link" href="${eventId ? `event.html?id=${encodeURIComponent(eventId)}` : 'index.html'}">${eventId ? `← ${esc(eventName)}` : '← 返回赛程'}</a>
         <span class="match-hero-tags">${statusBadge(match.status)}${match.bestOf ? `<span class="bo-tag">BO${match.bestOf}</span>` : ''}</span>
       </div>
       <div class="scoreboard">
@@ -664,7 +663,7 @@ async function initMatchPage() {
       <aside class="detail-section">
         <h2 class="detail-title">比赛信息</h2>
         <div class="event-facts">
-          ${fact('赛事', event?.name ?? match.tournamentName)}
+          ${fact('赛事', eventName || '待定')}
           ${fact('阶段', match.stage || '待定')}
           ${fact('时间', matchWhen(match))}
           ${fact('赛制', match.bestOf ? `BO${match.bestOf}` : '待定')}

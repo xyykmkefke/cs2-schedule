@@ -85,6 +85,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Logo 文件名不含内容哈希：先回缓存保证秒开，同时后台拉新图并更新缓存。
+  if (url.pathname.startsWith('/data/logos/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const network = fetch(request).then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {}));
+          }
+          return response;
+        }).catch(() => null);
+        if (cached) {
+          event.waitUntil(network.then(() => {}).catch(() => {}));
+          return cached;
+        }
+        return network.then((response) => response ?? Response.error());
+      }),
+    );
+    return;
+  }
+
   // 页面导航带 ?id= 等查询串时按 pathname 命中预缓存的页面外壳；
   // 其他资源（尤其 ?v=）保持精确匹配，避免旧版本脚本被错误命中。
   const matchKey = request.mode === 'navigate' ? `${url.origin}${url.pathname}` : request;

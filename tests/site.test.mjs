@@ -54,13 +54,15 @@ test('六个页面最多一个静态 h1，且品牌不是 h1', () => {
   }
 });
 
-test('主题底色在 HTML 与 manifest 中一致', () => {
+test('主题底色在 HTML、manifest 与 CSS 中一致', () => {
   for (const page of pages) {
     assert.match(read(page), /<meta name="theme-color" content="#0f0f19"/, `${page} theme-color 不一致`);
   }
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.background_color, '#0f0f19');
   assert.equal(manifest.theme_color, '#0f0f19');
+  // 只比 manifest/状态栏挡不住 app.css 底色漂移，standalone 下会出现色带。
+  assert.match(css, /--bg:\s*#0f0f19/);
 });
 
 test('状态页签有 tablist/tab 角色，详情页不误标 aria-current', () => {
@@ -153,4 +155,13 @@ test('findTeam 用 Object.hasOwn 挡住原型键', () => {
     assert.match(read(file), /Object\.hasOwn\(teams, code\)/, `${file} 未使用 hasOwn`);
     assert.doesNotMatch(read(file), /if \(code && teams\[code\]\) return/, `${file} 仍有裸属性访问`);
   }
+});
+
+test('比赛页与赛事列表页不再下载无关整包', () => {
+  const src = read('pages.js');
+  const section = (start, end) => src.slice(src.indexOf(start), src.indexOf(end));
+  // 比赛行已带 tournamentId/tournamentName，不需要整份 events.json。
+  assert.doesNotMatch(section('/* ---------- 比赛详情页', '/* ---------- 战队列表页'), /loadEvents\(\)/);
+  // 赛事卡片字段 events.json 全都有，不需要 339KB 的 schedule.json。
+  assert.doesNotMatch(section('/* ---------- 赛事列表页', '/* ---------- 赛事详情页'), /loadSchedule\(\)/);
 });
