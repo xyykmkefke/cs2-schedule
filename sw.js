@@ -86,7 +86,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Logo 文件名不含内容哈希：先回缓存保证秒开，同时后台拉新图并更新缓存。
-  if (url.pathname.startsWith('/data/logos/')) {
+  // 用 includes 而非 startsWith：GitHub Pages 项目站点路径是 /<repo>/data/logos/。
+  if (url.pathname.includes('/data/logos/')) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const network = fetch(request).then((response) => {

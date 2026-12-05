@@ -159,7 +159,13 @@ test('findTeam 用 Object.hasOwn 挡住原型键', () => {
 
 test('比赛页与赛事列表页不再下载无关整包', () => {
   const src = read('pages.js');
-  const section = (start, end) => src.slice(src.indexOf(start), src.indexOf(end));
+  const section = (start, end) => {
+    const from = src.indexOf(start);
+    const to = src.indexOf(end);
+    // 标记改名/缺失时 slice 会返回空串，doesNotMatch 就恒真了。
+    assert.ok(from >= 0 && to > from, `缺少分区标记：${start} → ${end}`);
+    return src.slice(from, to);
+  };
   // 比赛行已带 tournamentId/tournamentName，不需要整份 events.json。
   assert.doesNotMatch(section('/* ---------- 比赛详情页', '/* ---------- 战队列表页'), /loadEvents\(\)/);
   // 赛事卡片字段 events.json 全都有，不需要 339KB 的 schedule.json。

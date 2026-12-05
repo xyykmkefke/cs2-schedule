@@ -274,9 +274,10 @@ export function neededTeamKeys(events, codes, names, alias) {
     if (PLACEHOLDER_CODES.has(code)) continue;
     const canonical = alias?.get(code) ?? code;
     const info = names?.get(canonical) ?? names?.get(code);
-    keys.push(info
-      ? teamDataKey({ code: canonical, name: info.name ?? canonical })
-      : `page:${normalizeName(canonical)}`);
+    // teams 构建只遍历 participantNames ∪ names，未解析 code 永远不会产出该键，
+    // 要求它只会让 teamsCacheComplete 恒假、每小时全量重抓。
+    if (!info) continue;
+    keys.push(teamDataKey({ code: canonical, name: info.name ?? canonical }));
   }
   return keys;
 }

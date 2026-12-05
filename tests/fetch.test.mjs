@@ -235,6 +235,8 @@ test('neededTeamKeys 过滤占位码并与 teams 的键空间一致', () => {
   // 解析不到 code 的全名必须用 page: 键，而不是裸全名。
   assert.equal(keys.includes('page:nucleartigeres'), true);
   assert.equal(keys.includes('Nuclear TigeRES'), false);
+  // 只在赛程出现、从未解析出 info 的 code 不要求 teams 键（构建不会产出）。
+  assert.deepEqual(neededTeamKeys({}, ['butterfly'], new Map(), new Map()), []);
 });
 
 test('teamPageNameSet 合并赛程独有队伍', () => {

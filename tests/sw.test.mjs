@@ -163,6 +163,19 @@ test('sw.js 对 logo 先回缓存并在后台更新', async () => {
   assert.equal(await updated.text(), 'new');
 });
 
+test('sw.js logo SWR 在项目站点路径下也生效', async () => {
+  const harness = createSwHarness(async () => new Response('new', { status: 200 }));
+  // GitHub Pages 项目站点真实路径带 /cs2-schedule 前缀。
+  const url = `${origin}/cs2-schedule/data/logos/navi.png`;
+  const cache = harness.cacheFor(cacheName);
+  await cache.put(url, new Response('old', { status: 200 }));
+  const response = await dispatchFetch(harness, url);
+  assert.equal(await response.text(), 'old');
+  await flush(harness);
+  const updated = await cache.match(url);
+  assert.equal(await updated.text(), 'new');
+});
+
 test('sw.js 数据请求用去查询串的键缓存，只保留一条', async () => {
   const harness = createSwHarness(async () => new Response('{"v":1}', { status: 200 }));
   await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);
