@@ -12,7 +12,14 @@ const CORE = [
   './app.js?v=1.6.5-4',
   './pages.js?v=1.6.5-4',
 ];
-const SHELL = [...CORE, './manifest.webmanifest', './icon.svg'];
+const SHELL = [
+  ...CORE,
+  './manifest.webmanifest',
+  './icon.svg',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

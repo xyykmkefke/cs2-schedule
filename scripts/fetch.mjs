@@ -128,7 +128,12 @@ export function codesForReuse(cachedMatches) {
 /** 回退旧 events 的起始时间；持续超过阈值时标记 expired，调用方应报错。 */
 export function nextFallbackSince(previous, nowIso, maxMs = FALLBACK_MAX_MS) {
   const since = previous?.fallbackSince ?? nowIso;
-  const expired = Date.parse(nowIso) - Date.parse(since) > maxMs;
+  const sinceMs = Date.parse(since);
+  const nowMs = Date.parse(nowIso);
+  // 时间戳损坏时按已过期处理（fail-closed），不能让它无限沿用旧数据。
+  const expired = !Number.isFinite(sinceMs)
+    || !Number.isFinite(nowMs)
+    || nowMs - sinceMs > maxMs;
   return { since, expired };
 }
 
@@ -398,6 +403,103 @@ export function decorateBracket(bracket, names, alias = null) {
   };
 }
 
+/**
+ * 收集单个赛事的记录与队伍 code（不写全局状态，便于测试回退与恢复路径）。
+ * record 为 null 表示主页缺失且没有历史数据可沿用；持续缺失超 7 天时抛出。
+ */
+export function collectTournamentRecord({
+  tournament,
+  pageTexts,
+  cachedEvents,
+  cachedSchedule,
+  nowIso = new Date().toISOString(),
+  lookup = mapLookup,
+}) {
+  const eventText = lookup(pageTexts, tournament.eventPage);
+  const id = slugify(tournament.id);
+  const previous = cachedEvents?.tournaments?.[id];
+  let meta = null;
+  let participants = [];
+  let prizes = null;
+  let fallbackSince = null;
+  const missing = [];
+  if (eventText) {
+    meta = parseInfoboxLeague(eventText) ?? previous?.meta ?? null;
+    participants = preferNonEmpty(parseParticipants(eventText), previous?.participants);
+    prizes = parsePrizePool(eventText) ?? previous?.prizes ?? null;
+    if (!participants.length && previous?.participants?.length) {
+      console.warn(`赛事主页解析不到参赛队，沿用上次数据：${tournament.eventPage}`);
+    }
+  } else {
+    missing.push(tournament.eventPage);
+    // 主页 404/改名时沿用上一次的 meta/参赛队/奖金，避免整份赛事数据被清空。
+    if (!previous) {
+      console.warn(`赛事主页缺失且无历史数据，跳过：${tournament.eventPage}`);
+      return { record: null, missing, skipped: 0, codes: new Set() };
+    }
+    const fallback = nextFallbackSince(previous, nowIso);
+    if (fallback.expired) throw new Error(`赛事主页持续缺失超过 7 天：${tournament.eventPage}`);
+    fallbackSince = fallback.since;
+    meta = previous.meta ?? null;
+    participants = previous.participants ?? [];
+    prizes = previous.prizes ?? null;
+    console.warn(`赛事主页缺失，沿用上次数据：${tournament.eventPage}`);
+  }
+
+  const stages = [];
+  // 每个赛事用局部集合：阶段页缺失时这些 code 会被整份丢弃，不能提前污染全局集合。
+  const codes = new Set();
+  let skipped = 0;
+  let stageMissing = false;
+  for (const stage of tournament.stages) {
+    const text = lookup(pageTexts, stage.page);
+    if (!text) {
+      missing.push(stage.page);
+      stageMissing = true;
+      break;
+    }
+    // 纯 Bracket 阶段没有 Matchlist，也要把对局并入首屏赛程。
+    const parsed = collectStageMatches(text);
+    const matches = [];
+    for (const match of parsed) {
+      if (isPlaceholder(match)) {
+        skipped += 1;
+        continue;
+      }
+      codes.add(match.team1);
+      codes.add(match.team2);
+      matches.push(match);
+    }
+    stages.push({ config: stage, text, matches });
+  }
+  if (stageMissing) {
+    // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
+    const cached = cachedTournamentData(cachedEvents, cachedSchedule, id);
+    if (!cached) throw new Error(`阶段页缺失且无历史数据：${tournament.eventPage}`);
+    const fallback = stageFallbackSince({
+      eventTextPresent: Boolean(eventText),
+      fallbackSince,
+      cachedEvent: cached.event,
+      nowIso,
+    });
+    if (fallback.expired) throw new Error(`阶段页持续缺失超过 7 天：${tournament.eventPage}`);
+    console.warn(`阶段页缺失，沿用上次整份赛事数据：${tournament.eventPage}`);
+    return {
+      record: { config: tournament, reuse: cached, fallbackSince: fallback.since, stages: [] },
+      missing,
+      skipped,
+      codes: codesForReuse(cached.matches),
+    };
+  }
+  // 全部阶段页都解析成功，才把这些队伍 code 并入全局集合（由调用方处理）。
+  return {
+    record: { config: tournament, meta, participants, prizes, stages, fallbackSince },
+    missing,
+    skipped,
+    codes,
+  };
+}
+
 async function main() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config', 'tournaments.json'), 'utf8'));
   const tournaments = config.tournaments ?? [];
@@ -430,81 +532,12 @@ async function main() {
   let skipped = 0;
 
   for (const tournament of tournaments) {
-    const eventText = mapLookup(pageTexts, tournament.eventPage);
-    const previous = cachedEvents?.tournaments?.[slugify(tournament.id)];
-    let meta = null;
-    let participants = [];
-    let prizes = null;
-    let fallbackSince = null;
-    if (eventText) {
-      meta = parseInfoboxLeague(eventText) ?? previous?.meta ?? null;
-      participants = preferNonEmpty(parseParticipants(eventText), previous?.participants);
-      prizes = parsePrizePool(eventText) ?? previous?.prizes ?? null;
-      if (!participants.length && previous?.participants?.length) {
-        console.warn(`赛事主页解析不到参赛队，沿用上次数据：${tournament.eventPage}`);
-      }
-    } else {
-      missingPages.add(tournament.eventPage);
-      // 主页 404/改名时沿用上一次的 meta/参赛队/奖金，避免整份赛事数据被清空。
-      const previous = cachedEvents?.tournaments?.[slugify(tournament.id)];
-      if (previous) {
-        const fallback = nextFallbackSince(previous, new Date().toISOString());
-        if (fallback.expired) throw new Error(`赛事主页持续缺失超过 7 天：${tournament.eventPage}`);
-        fallbackSince = fallback.since;
-        meta = previous.meta ?? null;
-        participants = previous.participants ?? [];
-        prizes = previous.prizes ?? null;
-        console.warn(`赛事主页缺失，沿用上次数据：${tournament.eventPage}`);
-      } else {
-        console.warn(`赛事主页缺失且无历史数据，跳过：${tournament.eventPage}`);
-        continue;
-      }
-    }
-
-    const stages = [];
-    // 每个赛事用局部集合：阶段页缺失时这些 code 会被整份丢弃，不能提前污染全局集合。
-    const recordCodes = new Set();
-    let stageMissing = false;
-    for (const stage of tournament.stages) {
-      const text = mapLookup(pageTexts, stage.page);
-      if (!text) {
-        missingPages.add(stage.page);
-        stageMissing = true;
-        break;
-      }
-      // 纯 Bracket 阶段没有 Matchlist，也要把对局并入首屏赛程。
-      const parsed = collectStageMatches(text);
-      const matches = [];
-      for (const match of parsed) {
-        if (isPlaceholder(match)) {
-          skipped += 1;
-          continue;
-        }
-        recordCodes.add(match.team1);
-        recordCodes.add(match.team2);
-        matches.push(match);
-      }
-      stages.push({ config: stage, text, matches });
-    }
-    if (stageMissing) {
-      // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
-      const cached = cachedTournamentData(cachedEvents, cachedSchedule, slugify(tournament.id));
-      if (!cached) throw new Error(`阶段页缺失且无历史数据：${tournament.eventPage}`);
-      const fallback = stageFallbackSince({
-        eventTextPresent: Boolean(eventText),
-        fallbackSince,
-        cachedEvent: cached.event,
-        nowIso: new Date().toISOString(),
-      });
-      if (fallback.expired) throw new Error(`阶段页持续缺失超过 7 天：${tournament.eventPage}`);
-      for (const code of codesForReuse(cached.matches)) allCodes.add(code);
-      console.warn(`阶段页缺失，沿用上次整份赛事数据：${tournament.eventPage}`);
-      records.push({ config: tournament, reuse: cached, fallbackSince: fallback.since, stages: [] });
-      continue;
-    }
-    // 全部阶段页都解析成功，才把这些队伍 code 并入全局集合。
-    for (const code of recordCodes) allCodes.add(code);
-    records.push({ config: tournament, meta, participants, prizes, stages, fallbackSince });
+    const collected = collectTournamentRecord({ tournament, pageTexts, cachedEvents, cachedSchedule });
+    for (const page of collected.missing) missingPages.add(page);
+    if (!collected.record) continue;
+    skipped += collected.skipped;
+    for (const code of collected.codes) allCodes.add(code);
+    records.push(collected.record);
   }
   if (skipped) console.log(`已跳过 ${skipped} 条空占位赛程`);
 

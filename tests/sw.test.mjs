@@ -56,7 +56,10 @@ test('SW 预缓存与 manifest 图标指向的文件都存在', () => {
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0, 'manifest 缺少 icons');
   for (const icon of manifest.icons) {
     assert.ok(fs.existsSync(path.join(root, icon.src)), `manifest 图标不存在：${icon.src}`);
+    // manifest 声明的图标必须真的进预缓存，而不是只存在于磁盘。
+    assert.ok(entries.includes(icon.src), `manifest 图标未预缓存：${icon.src}`);
   }
+  assert.ok(entries.includes('icon-180.png'), 'apple-touch-icon 未预缓存');
 });
 
 /** 在 vm 里加载 sw.js，用多缓存内存 Cache、可注入的 fetch 观察真实行为。 */
@@ -208,8 +211,8 @@ test('sw.js install 单项失败不阻断整次安装', async () => {
       : new Response('ok', { status: 200 })
   ));
   await dispatchLifecycle(harness, 'install');
-  // SHELL 共 12 项，icon.svg 404，其余 11 项仍应进入缓存。
-  assert.equal(harness.stores.get(cacheName)?.size, 11);
+  // SHELL 共 15 项，icon.svg 404，其余 14 项仍应进入缓存。
+  assert.equal(harness.stores.get(cacheName)?.size, 14);
 });
 
 test('sw.js install 核心资源失败时拒绝安装，保留旧缓存', async () => {

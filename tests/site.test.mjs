@@ -14,11 +14,15 @@ const cacheParts = /-v(\d+\.\d+\.\d+)-(\d+)$/.exec(cache);
 
 test('页面 ?v= 的版本与缓存后缀和 sw.js CACHE 完全一致', () => {
   assert.ok(cacheParts, `CACHE 名不合法：${cache}`);
-  const suffix = `v=${cacheParts[1]}-${cacheParts[2]}`;
+  const suffix = `?v=${cacheParts[1]}-${cacheParts[2]}`;
   for (const page of pages) {
-    const refs = [...read(page).matchAll(/\?v=([\d.]+-\d+)/g)].map((m) => m[1]);
-    assert.ok(refs.length > 0, `${page} 没有带版本后缀的资源`);
-    for (const ref of refs) assert.equal(`v=${ref}`, suffix, `${page} 的资源版本与 CACHE 不一致`);
+    const html = read(page);
+    // 每个本地样式/脚本引用都必须带版本后缀，而不是“每页至少有一个”就放行。
+    const refs = [...html.matchAll(/(?:href|src)="(app\.css|app\.js|pages\.js)(\?v=[^"]*)?"/g)];
+    assert.ok(refs.length > 0, `${page} 没有本地资源引用`);
+    for (const [, file, version] of refs) {
+      assert.equal(version, suffix, `${page} 的 ${file} 版本不一致或缺失`);
+    }
   }
 });
 
@@ -81,17 +85,23 @@ test('触屏输入 16px 走 pointer coarse，抽屉打开时背景 inert', () =>
   assert.match(read('index.html'), /aria-modal="true"/);
 });
 
-test('PWA 图标包含 PNG，六页都有 apple-touch-icon', () => {
+test('PWA 图标包含 PNG，尺寸与 manifest 一致，六页都有 apple-touch-icon', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  const pngSizes = (manifest.icons ?? [])
-    .filter((icon) => icon.type === 'image/png')
-    .map((icon) => icon.sizes)
-    .sort();
-  assert.deepEqual(pngSizes, ['192x192', '512x512']);
+  const pngIcons = (manifest.icons ?? []).filter((icon) => icon.type === 'image/png');
+  assert.deepEqual(pngIcons.map((icon) => icon.sizes).sort(), ['192x192', '512x512']);
+  // 只查文件存在挡不住截断/尺寸错误的 PNG，直接读 IHDR 宽高。
+  const pngSize = (name) => {
+    const buf = fs.readFileSync(path.join(root, name));
+    assert.equal(buf.toString('ascii', 1, 4), 'PNG', `${name} 不是 PNG`);
+    return `${buf.readUInt32BE(16)}x${buf.readUInt32BE(20)}`;
+  };
   for (const icon of manifest.icons ?? []) {
     assert.ok(fs.existsSync(path.join(root, icon.src)), `图标不存在：${icon.src}`);
+    if (icon.type === 'image/png') {
+      assert.equal(pngSize(icon.src), icon.sizes, `${icon.src} 实际尺寸与 manifest 不一致`);
+    }
   }
-  assert.ok(fs.existsSync(path.join(root, 'icon-180.png')));
+  assert.equal(pngSize('icon-180.png'), '180x180');
   for (const page of pages) {
     assert.match(read(page), /rel="apple-touch-icon" href="icon-180\.png"/, `${page} 缺 apple-touch-icon`);
   }

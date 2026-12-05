@@ -9,6 +9,7 @@ import {
   canonicalTeamCodes,
   codesForReuse,
   collectStageMatches,
+  collectTournamentRecord,
   decorateBracket,
   downloadFile,
   logoAction,
@@ -294,6 +295,136 @@ test('stageFallbackSince 不继承主页的历史计时', () => {
     eventTextPresent: false, fallbackSince: null, cachedEvent: oldMain, nowIso,
   });
   assert.equal(expired.expired, true);
+});
+
+const bracketText = `{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|date=December 13, 2026 - 12:00 {{Abbr/SGT}}|finished=true|winner=1|hltv=1
+|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}}}`;
+const baseTournament = {
+  id: 't',
+  name: 'T',
+  eventPage: 'T',
+  stages: [{ page: 'T/Stage', name: 'Main' }],
+};
+const cachedEvents = {
+  tournaments: {
+    t: {
+      id: 't',
+      meta: { name: 'T' },
+      participants: [],
+      prizes: null,
+      fallbackSince: '2026-12-04T00:00:00.000Z',
+    },
+  },
+};
+const cachedSchedule = {
+  matches: [{ id: 'm1', tournamentId: 't', team1: { code: 'cached' }, team2: { code: 'other' } }],
+};
+
+test('collectTournamentRecord 正常解析赛事主页与阶段页', () => {
+  const pageTexts = new Map([['T', '{{Infobox league|name=T}}'], ['T/Stage', bracketText]]);
+  const result = collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts,
+    cachedEvents: null,
+    cachedSchedule: null,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  });
+  assert.ok(result.record);
+  assert.equal(result.record.stages.length, 1);
+  assert.deepEqual([...result.codes].sort(), ['a', 'b']);
+  assert.equal(result.missing.length, 0);
+});
+
+test('collectTournamentRecord 主页缺失沿用缓存并延续 fallbackSince', () => {
+  const pageTexts = new Map([['T/Stage', bracketText]]);
+  const result = collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts,
+    cachedEvents,
+    cachedSchedule,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  });
+  assert.equal(result.record.meta.name, 'T');
+  assert.equal(result.record.fallbackSince, '2026-12-04T00:00:00.000Z');
+  assert.deepEqual(result.missing, ['T']);
+});
+
+test('collectTournamentRecord 主页缺失且无历史时跳过赛事', () => {
+  const result = collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts: new Map(),
+    cachedEvents: null,
+    cachedSchedule: null,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  });
+  assert.equal(result.record, null);
+  assert.deepEqual(result.missing, ['T']);
+});
+
+test('collectTournamentRecord 主页持续缺失超 7 天时抛错', () => {
+  assert.throws(() => collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts: new Map([['T/Stage', bracketText]]),
+    cachedEvents,
+    cachedSchedule,
+    nowIso: '2026-12-20T00:00:00.000Z',
+  }), /主页持续缺失/);
+});
+
+test('collectTournamentRecord 主页恢复后清除 fallbackSince', () => {
+  const pageTexts = new Map([['T', '{{Infobox league|name=T}}'], ['T/Stage', bracketText]]);
+  const result = collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts,
+    cachedEvents,
+    cachedSchedule,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  });
+  assert.equal(result.record.fallbackSince, null);
+});
+
+test('collectTournamentRecord 阶段页缺失时只沿用缓存比赛与队伍', () => {
+  const twoStages = {
+    ...baseTournament,
+    stages: [{ page: 'T/A', name: 'A' }, { page: 'T/B', name: 'B' }],
+  };
+  // A 阶段解析出 leaked 队，但 B 阶段缺失导致整份 record 被丢弃，leaked 不能进 teams。
+  const pageTexts = new Map([
+    ['T', '{{Infobox league|name=T}}'],
+    ['T/A', bracketText],
+  ]);
+  const result = collectTournamentRecord({
+    tournament: twoStages,
+    pageTexts,
+    cachedEvents,
+    cachedSchedule,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  });
+  assert.ok(result.record.reuse);
+  assert.deepEqual([...result.codes].sort(), ['cached', 'other']);
+  assert.equal(result.codes.has('a'), false);
+  assert.deepEqual(result.missing, ['T/B']);
+});
+
+test('collectTournamentRecord 阶段页缺失且无历史时抛错', () => {
+  assert.throws(() => collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts: new Map([['T', '{{Infobox league|name=T}}']]),
+    cachedEvents: null,
+    cachedSchedule: null,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  }), /阶段页缺失且无历史数据/);
+});
+
+test('collectTournamentRecord 对损坏的 fallbackSince 按已过期处理', () => {
+  const broken = { tournaments: { t: { ...cachedEvents.tournaments.t, fallbackSince: 'garbage' } } };
+  assert.throws(() => collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts: new Map([['T/Stage', bracketText]]),
+    cachedEvents: broken,
+    cachedSchedule,
+    nowIso: '2026-12-05T00:00:00.000Z',
+  }), /主页持续缺失/);
 });
 
 test('downloadFile 只接受位图、限制大小并原子写入', async () => {
