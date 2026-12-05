@@ -40,3 +40,19 @@ test('teams.json 非空且覆盖 schedule 中的队伍', () => {
     assert.ok(key in teams, `schedule.teams 的 ${key} 不在 teams.json`);
   }
 });
+
+test('schedule 的每个赛事都有 events 记录', () => {
+  const schedule = read('schedule.json');
+  const events = read('events.json');
+  const ids = new Set(Object.keys(events.tournaments ?? {}));
+  for (const tournament of schedule.tournaments) {
+    // 缺 events 时 event.html 会显示「未找到该赛事」，首页却仍列出它。
+    assert.ok(ids.has(tournament.id), `赛事 ${tournament.id} 缺少 events 记录`);
+  }
+});
+
+test('.gitignore 覆盖数据临时文件与备份', () => {
+  const ignore = fs.readFileSync(path.join(root, '.gitignore'), 'utf8');
+  assert.match(ignore, /^data\/\*\.bak$/m);
+  assert.match(ignore, /^data\/logos\/\*\.tmp$/m);
+});

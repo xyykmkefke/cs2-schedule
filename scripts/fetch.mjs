@@ -187,10 +187,13 @@ export function collectStageMatches(text) {
   // Matchlist 未收录的对局（如后续轮次），漏掉会让赛程缺场、队伍无法归属。
   const keyOf = (match) => {
     if (match.hltv) return `hltv:${match.hltv}`;
+    const pair = [match.team1, match.team2].sort().join('|');
     const day = match.date?.startUtc == null
       ? ''
       : new Date(match.date.startUtc).toISOString().slice(0, 10);
-    return `pair:${day}:${[match.team1, match.team2].sort().join('|')}`;
+    if (day) return `pair:${day}:${pair}`;
+    // 无日期/编号时同两队可能在多轮相遇：轮次与阶段也进键，避免后续轮被当成重复吞掉。
+    return `pair::${pair}:${match.section ?? ''}:${match.round ?? ''}`;
   };
   const seen = new Set(listed.map(keyOf));
   return [...listed, ...extra.filter((match) => {
@@ -396,8 +399,14 @@ export async function downloadFile(url, target, fetchImpl = fetch) {
   if (buffer.length > LOGO_MAX_BYTES) throw new Error(`图片超过大小上限：${buffer.length}`);
   if (buffer.length < 100) throw new Error('图片内容过小');
   const tmp = `${target}.tmp`;
-  await fs.writeFile(tmp, buffer);
-  await fs.rename(tmp, target);
+  try {
+    await fs.writeFile(tmp, buffer);
+    await fs.rename(tmp, target);
+  } catch (error) {
+    // 中途失败不要留下 .tmp 残骸（CI 的 git add data/ 可能把它带进仓库）。
+    try { await fs.unlink(tmp); } catch { /* 没有 tmp 可删 */ }
+    throw error;
+  }
 }
 
 const sleepMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

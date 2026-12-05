@@ -72,6 +72,14 @@ test('collectStageMatches 把纯 Bracket 阶段也映射成比赛', () => {
   assert.equal(collectStageMatches('').length, 0);
 });
 
+test('collectStageMatches 无日期时同队多轮不误吞', () => {
+  const text = `{{Matchlist|id=x|title=Group|{{Match|opponent1={{TeamOpponent|c}}|opponent2={{TeamOpponent|d}}|date=December 1, 2026 - 12:00 {{Abbr/UTC}}|hltv=9|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}}}{{Bracket|Bracket/4|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}|R2M1={{Match|opponent1={{TeamOpponent|b}}|opponent2={{TeamOpponent|a}}|finished=true|winner=1|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}}}`;
+  const matches = collectStageMatches(text);
+  // 无 hltv/日期时同两队可能在多轮相遇（双败/重赛），不能只按双方去重。
+  assert.equal(matches.length, 3);
+  assert.deepEqual(matches.map((match) => `${match.team1}/${match.team2}`), ['c/d', 'a/b', 'b/a']);
+});
+
 test('decorateBracket 应用别名，名次能对上 participant.code', () => {
   const bracket = parseBracket(`{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|envy}}|opponent2={{TeamOpponent|saw}}|finished=true|winner=2
 |map1={{Map|map=Mirage|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}}}}}`);
