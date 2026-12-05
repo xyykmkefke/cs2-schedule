@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:08:12.252Z",
+  "generatedAt": "2026-12-05T18:03:11.395Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -3219,25 +3219,6 @@
             "provisional": true,
             "rows": [
               {
-                "code": "fut",
-                "wins": 3,
-                "losses": 0,
-                "mapWins": 6,
-                "mapLosses": 1,
-                "played": 3,
-                "opponents": [
-                  "mouz",
-                  "g2",
-                  "spirit"
-                ],
-                "buchholz": 6,
-                "mapDiff": 5,
-                "status": "晋级",
-                "rank": 1,
-                "name": "FUT Esports",
-                "page": "FUT_Esports"
-              },
-              {
                 "code": "furia",
                 "wins": 3,
                 "losses": 0,
@@ -3249,12 +3230,71 @@
                   "navi",
                   "1w"
                 ],
-                "buchholz": 5,
+                "buchholz": 7,
+                "mapDiff": 5,
+                "status": "晋级",
+                "rank": 1,
+                "name": "FURIA",
+                "page": "FURIA"
+              },
+              {
+                "code": "fut",
+                "wins": 3,
+                "losses": 0,
+                "mapWins": 6,
+                "mapLosses": 1,
+                "played": 3,
+                "opponents": [
+                  "mouz",
+                  "g2",
+                  "spirit"
+                ],
+                "buchholz": 7,
                 "mapDiff": 5,
                 "status": "晋级",
                 "rank": 2,
-                "name": "FURIA",
-                "page": "FURIA"
+                "name": "FUT Esports",
+                "page": "FUT_Esports"
+              },
+              {
+                "code": "g2",
+                "wins": 3,
+                "losses": 1,
+                "mapWins": 6,
+                "mapLosses": 4,
+                "played": 4,
+                "opponents": [
+                  "vit",
+                  "fut",
+                  "legacy",
+                  "spirit"
+                ],
+                "buchholz": 10,
+                "mapDiff": 2,
+                "status": "晋级",
+                "rank": 3,
+                "name": "G2 Esports",
+                "page": "G2_Esports"
+              },
+              {
+                "code": "1w",
+                "wins": 3,
+                "losses": 1,
+                "mapWins": 6,
+                "mapLosses": 3,
+                "played": 4,
+                "opponents": [
+                  "aurora",
+                  "falcons",
+                  "furia",
+                  "mouz"
+                ],
+                "buchholz": 8,
+                "mapDiff": 3,
+                "status": "晋级",
+                "rank": 4,
+                "name": "1w Team",
+                "page": "1w_Team"
               },
               {
                 "code": "vit",
@@ -3269,88 +3309,32 @@
                   "navi",
                   "nip"
                 ],
-                "buchholz": 5,
+                "buchholz": 7,
                 "mapDiff": 4,
                 "status": "晋级",
-                "rank": 3,
+                "rank": 5,
                 "name": "Team Vitality",
                 "page": "Team_Vitality"
               },
               {
-                "code": "g2",
+                "code": "navi",
                 "wins": 2,
-                "losses": 1,
-                "mapWins": 4,
+                "losses": 2,
+                "mapWins": 6,
                 "mapLosses": 4,
-                "played": 3,
+                "played": 4,
                 "opponents": [
+                  "legacy",
+                  "furia",
                   "vit",
-                  "fut",
-                  "legacy"
+                  "bb team"
                 ],
-                "buchholz": 8,
-                "mapDiff": 0,
-                "status": "待定",
-                "rank": 4,
-                "name": "G2 Esports",
-                "page": "G2_Esports"
-              },
-              {
-                "code": "1w",
-                "wins": 2,
-                "losses": 1,
-                "mapWins": 4,
-                "mapLosses": 2,
-                "played": 3,
-                "opponents": [
-                  "aurora",
-                  "falcons",
-                  "furia"
-                ],
-                "buchholz": 5,
+                "buchholz": 9,
                 "mapDiff": 2,
                 "status": "待定",
-                "rank": 5,
-                "name": "1w Team",
-                "page": "1w_Team"
-              },
-              {
-                "code": "spirit",
-                "wins": 2,
-                "losses": 1,
-                "mapWins": 5,
-                "mapLosses": 2,
-                "played": 3,
-                "opponents": [
-                  "astralis",
-                  "nemiga",
-                  "fut"
-                ],
-                "buchholz": 4,
-                "mapDiff": 3,
-                "status": "待定",
                 "rank": 6,
-                "name": "Team Spirit",
-                "page": "Team_Spirit"
-              },
-              {
-                "code": "mouz",
-                "wins": 2,
-                "losses": 1,
-                "mapWins": 4,
-                "mapLosses": 4,
-                "played": 3,
-                "opponents": [
-                  "fut",
-                  "100t",
-                  "nemiga"
-                ],
-                "buchholz": 4,
-                "mapDiff": 0,
-                "status": "待定",
-                "rank": 7,
-                "name": "MOUZ",
-                "page": "MOUZ"
+                "name": "Natus Vincere",
+                "page": "Natus_Vincere"
               },
               {
                 "code": "nip",
@@ -3365,12 +3349,32 @@
                   "falcons",
                   "vit"
                 ],
-                "buchholz": 8,
+                "buchholz": 9,
                 "mapDiff": -1,
                 "status": "待定",
-                "rank": 8,
+                "rank": 7,
                 "name": "Ninjas in Pyjamas",
                 "page": "Ninjas_in_Pyjamas"
+              },
+              {
+                "code": "spirit",
+                "wins": 2,
+                "losses": 2,
+                "mapWins": 5,
+                "mapLosses": 4,
+                "played": 4,
+                "opponents": [
+                  "astralis",
+                  "nemiga",
+                  "fut",
+                  "g2"
+                ],
+                "buchholz": 7,
+                "mapDiff": 1,
+                "status": "待定",
+                "rank": 8,
+                "name": "Team Spirit",
+                "page": "Team_Spirit"
               },
               {
                 "code": "legacy",
@@ -3385,7 +3389,7 @@
                   "g2",
                   "nemiga"
                 ],
-                "buchholz": 5,
+                "buchholz": 7,
                 "mapDiff": 0,
                 "status": "待定",
                 "rank": 9,
@@ -3393,38 +3397,40 @@
                 "page": "Legacy"
               },
               {
-                "code": "navi",
-                "wins": 1,
+                "code": "mouz",
+                "wins": 2,
                 "losses": 2,
-                "mapWins": 4,
-                "mapLosses": 4,
-                "played": 3,
+                "mapWins": 5,
+                "mapLosses": 6,
+                "played": 4,
                 "opponents": [
-                  "legacy",
-                  "furia",
-                  "vit"
+                  "fut",
+                  "100t",
+                  "nemiga",
+                  "1w"
                 ],
-                "buchholz": 8,
-                "mapDiff": 0,
+                "buchholz": 7,
+                "mapDiff": -1,
                 "status": "待定",
                 "rank": 10,
-                "name": "Natus Vincere",
-                "page": "Natus_Vincere"
+                "name": "MOUZ",
+                "page": "MOUZ"
               },
               {
                 "code": "aurora",
-                "wins": 1,
+                "wins": 2,
                 "losses": 2,
-                "mapWins": 3,
-                "mapLosses": 4,
-                "played": 3,
+                "mapWins": 5,
+                "mapLosses": 5,
+                "played": 4,
                 "opponents": [
                   "1w",
                   "nip",
-                  "100t"
+                  "100t",
+                  "falcons"
                 ],
-                "buchholz": 4,
-                "mapDiff": -1,
+                "buchholz": 6,
+                "mapDiff": 0,
                 "status": "待定",
                 "rank": 11,
                 "name": "Aurora Gaming",
@@ -3433,40 +3439,22 @@
               {
                 "code": "falcons",
                 "wins": 1,
-                "losses": 2,
-                "mapWins": 2,
-                "mapLosses": 5,
-                "played": 3,
+                "losses": 3,
+                "mapWins": 3,
+                "mapLosses": 7,
+                "played": 4,
                 "opponents": [
                   "100t",
                   "1w",
-                  "nip"
+                  "nip",
+                  "aurora"
                 ],
-                "buchholz": 4,
-                "mapDiff": -3,
-                "status": "待定",
+                "buchholz": 7,
+                "mapDiff": -4,
+                "status": "淘汰",
                 "rank": 12,
                 "name": "Team Falcons",
                 "page": "Team_Falcons"
-              },
-              {
-                "code": "bb team",
-                "wins": 1,
-                "losses": 2,
-                "mapWins": 4,
-                "mapLosses": 5,
-                "played": 3,
-                "opponents": [
-                  "nemiga",
-                  "legacy",
-                  "astralis"
-                ],
-                "buchholz": 3,
-                "mapDiff": -1,
-                "status": "待定",
-                "rank": 13,
-                "name": "BetBoom Team",
-                "page": "BetBoom_Team"
               },
               {
                 "code": "nemiga",
@@ -3484,9 +3472,29 @@
                 "buchholz": 7,
                 "mapDiff": -4,
                 "status": "淘汰",
-                "rank": 14,
+                "rank": 13,
                 "name": "Nemiga Gaming",
                 "page": "Nemiga_Gaming"
+              },
+              {
+                "code": "bb team",
+                "wins": 1,
+                "losses": 3,
+                "mapWins": 4,
+                "mapLosses": 7,
+                "played": 4,
+                "opponents": [
+                  "nemiga",
+                  "legacy",
+                  "astralis",
+                  "navi"
+                ],
+                "buchholz": 5,
+                "mapDiff": -3,
+                "status": "淘汰",
+                "rank": 14,
+                "name": "BetBoom Team",
+                "page": "BetBoom_Team"
               },
               {
                 "code": "astralis",
@@ -3519,7 +3527,7 @@
                   "mouz",
                   "aurora"
                 ],
-                "buchholz": 4,
+                "buchholz": 5,
                 "mapDiff": -4,
                 "status": "淘汰",
                 "rank": 16,
@@ -5830,8 +5838,8 @@
                     "team2": "maybe.ua",
                     "finished": false,
                     "date": {
-                      "startUtc": 1796482800000,
-                      "raw": "December 5, 2026 - 16:00 {{Abbr/CET}}",
+                      "startUtc": 1796485500000,
+                      "raw": "December 5, 2026 - 16:45 {{Abbr/CET}}",
                       "tzAbbr": "CET",
                       "offsetHours": 1,
                       "certain": false
@@ -5979,7 +5987,7 @@
                   {
                     "team1": "genone",
                     "team2": "leo team",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796461200000,
                       "raw": "December 5, 2026 - 10:00 {{Abbr/CET}}",
@@ -5987,12 +5995,58 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Anubis",
+                        "score1": 13,
+                        "score2": 11,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245791",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 5
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Nuke",
+                        "score1": 19,
+                        "score2": 17,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245802",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 8,
+                          "t2t": 4,
+                          "t2ct": 8
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 0,
+                            "t1ct": 3,
+                            "t2t": 0,
+                            "t2ct": 3
+                          },
+                          {
+                            "t1t": 2,
+                            "t1ct": 2,
+                            "t2t": 1,
+                            "t2ct": 1
+                          }
+                        ]
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
+                    "score1": 2,
                     "score2": 0,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400690",
                     "walkover": false,
                     "comment": null,
@@ -6100,7 +6154,7 @@
                   {
                     "team1": "wbt",
                     "team2": "lunacy team",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796408400000,
                       "raw": "December 4, 2026 - 19:20 {{Abbr/CET}}",
@@ -6157,7 +6211,7 @@
                   {
                     "team1": "luntiki",
                     "team2": "forze reload",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796472000000,
                       "raw": "December 5, 2026 - 13:00 {{Abbr/CET}}",
@@ -6165,12 +6219,61 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Ancient",
+                        "score1": 9,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245814",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 2,
+                          "t2t": 8,
+                          "t2ct": 5
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 13,
+                        "score2": 7,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245824",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 7,
+                          "t2t": 1,
+                          "t2ct": 6
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Mirage",
+                        "score1": 13,
+                        "score2": 10,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245838",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 3,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 2,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400691",
                     "walkover": false,
                     "comment": null,
@@ -6210,7 +6313,7 @@
                   },
                   {
                     "team1": "xmeta",
-                    "team2": "tbd",
+                    "team2": "genone",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6230,7 +6333,7 @@
                     "comment": null,
                     "slot": "R2M2",
                     "team1Name": "XMETA",
-                    "team2Name": "待定"
+                    "team2Name": "GenOne"
                   },
                   {
                     "team1": "tbd",
@@ -6258,7 +6361,7 @@
                   },
                   {
                     "team1": "wbt",
-                    "team2": "tbd",
+                    "team2": "luntiki",
                     "finished": false,
                     "date": {
                       "startUtc": null,
@@ -6278,7 +6381,7 @@
                     "comment": null,
                     "slot": "R2M4",
                     "team1Name": "WhiteBIT Team",
-                    "team2Name": "待定"
+                    "team2Name": "LUNTIKI"
                   }
                 ]
               },
@@ -6375,7 +6478,17 @@
           "code": "acend",
           "name": "Acend",
           "page": "Acend",
-          "logoPath": null,
+          "logoPath": "data/logos/acend.png",
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
+          "code": "forze reload",
+          "name": "FORZE Reload",
+          "page": "FORZE_Reload",
+          "logoPath": "data/logos/forze-reload.png",
           "place": 9,
           "placeLabel": "9-16",
           "prizeUsd": null,
@@ -6386,6 +6499,16 @@
           "name": "Hype Tech",
           "page": "Hype_Tech",
           "logoPath": null,
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
+          "code": "leo team",
+          "name": "Leo Team",
+          "page": "Leo_Team",
+          "logoPath": "data/logos/leo-team.png",
           "place": 9,
           "placeLabel": "9-16",
           "prizeUsd": null,
@@ -6472,20 +6595,10 @@
           "stage": null
         },
         {
-          "code": "forze reload",
-          "name": "FORZE Reload",
-          "page": "FORZE_Reload",
-          "logoPath": "data/logos/forze-reload.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "genone",
           "name": "GenOne",
           "page": "GenOne",
-          "logoPath": null,
+          "logoPath": "data/logos/genone.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6495,17 +6608,7 @@
           "code": "infinite",
           "name": "INFINITE",
           "page": "INFINITE",
-          "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "leo team",
-          "name": "Leo Team",
-          "page": "Leo_Team",
-          "logoPath": "data/logos/leo-team.png",
+          "logoPath": "data/logos/infinite.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6555,7 +6658,7 @@
           "code": "nuclear tigeres",
           "name": "Nuclear TigeRES",
           "page": "Nuclear_TigeRES",
-          "logoPath": null,
+          "logoPath": "data/logos/nuclear-tigeres.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6585,7 +6688,7 @@
           "code": "unity.sk",
           "name": "UNiTY esports",
           "page": "UNiTY_esports",
-          "logoPath": null,
+          "logoPath": "data/logos/unity-sk.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -6595,7 +6698,7 @@
           "code": "wbt",
           "name": "WhiteBIT Team",
           "page": "WhiteBIT_Team",
-          "logoPath": null,
+          "logoPath": "data/logos/wbt.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -8044,7 +8147,7 @@
                   {
                     "team1": "fnc",
                     "team2": "big",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796468400000,
                       "raw": "December 5, 2026 - 12:00 {{Abbr/CET}}",
@@ -8052,12 +8155,45 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Ancient",
+                        "score1": 4,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245805",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 1,
+                          "t1ct": 3,
+                          "t2t": 2,
+                          "t2ct": 11
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Mirage",
+                        "score1": 10,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245810",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
                     "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score2": 2,
+                    "winner": 1,
                     "hltv": "2400725",
                     "walkover": false,
                     "comment": null,
@@ -8068,7 +8204,7 @@
                   {
                     "team1": "saw",
                     "team2": "b8",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796479200000,
                       "raw": "December 5, 2026 - 15:00 {{Abbr/CET}}",
@@ -8076,12 +8212,45 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Nuke",
+                        "score1": 13,
+                        "score2": 3,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245825",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 9,
+                          "t1ct": 4,
+                          "t2t": 0,
+                          "t2ct": 3
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 13,
+                        "score2": 8,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245837",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 8,
+                          "t1ct": 5,
+                          "t2t": 7,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
+                    "score1": 2,
                     "score2": 0,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400726",
                     "walkover": false,
                     "comment": null,
@@ -8096,8 +8265,8 @@
                 "name": "决赛",
                 "matches": [
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "big",
+                    "team2": "saw",
                     "finished": false,
                     "date": {
                       "startUtc": 1796493600000,
@@ -8116,8 +8285,8 @@
                     "walkover": false,
                     "comment": null,
                     "slot": "R3M1",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "BIG",
+                    "team2Name": "SAW"
                   }
                 ]
               }
@@ -8126,6 +8295,26 @@
         }
       ],
       "placements": [
+        {
+          "code": "b8",
+          "name": "B8",
+          "page": "B8",
+          "logoPath": "data/logos/b8.png",
+          "place": 3,
+          "placeLabel": "3-4",
+          "prizeUsd": 3000,
+          "stage": "Main Event"
+        },
+        {
+          "code": "fnc",
+          "name": "Fnatic",
+          "page": "Fnatic",
+          "logoPath": "data/logos/fnc.png",
+          "place": 3,
+          "placeLabel": "3-4",
+          "prizeUsd": 3000,
+          "stage": "Main Event"
+        },
         {
           "code": "apogee",
           "name": "Betclic Apogee Esports",
@@ -8177,16 +8366,6 @@
           "stage": null
         },
         {
-          "code": "b8",
-          "name": "B8",
-          "page": "B8",
-          "logoPath": "data/logos/b8.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "big",
           "name": "BIG",
           "page": "BIG",
@@ -8211,16 +8390,6 @@
           "name": "EYEBALLERS",
           "page": "EYEBALLERS",
           "logoPath": "data/logos/eyeballers.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "fnc",
-          "name": "Fnatic",
-          "page": "Fnatic",
-          "logoPath": "data/logos/fnc.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10442,7 +10611,7 @@
           "code": "acend",
           "name": "Acend",
           "page": "Acend",
-          "logoPath": null,
+          "logoPath": "data/logos/acend.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10542,7 +10711,7 @@
           "code": "genone",
           "name": "GenOne",
           "page": "GenOne",
-          "logoPath": null,
+          "logoPath": "data/logos/genone.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10562,7 +10731,7 @@
           "code": "infinite",
           "name": "INFINITE",
           "page": "INFINITE",
-          "logoPath": null,
+          "logoPath": "data/logos/infinite.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10642,7 +10811,7 @@
           "code": "nuclear tigeres",
           "name": "Nuclear TigeRES",
           "page": "Nuclear_TigeRES",
-          "logoPath": null,
+          "logoPath": "data/logos/nuclear-tigeres.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10672,7 +10841,7 @@
           "code": "unity.sk",
           "name": "UNiTY esports",
           "page": "UNiTY_esports",
-          "logoPath": null,
+          "logoPath": "data/logos/unity-sk.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
