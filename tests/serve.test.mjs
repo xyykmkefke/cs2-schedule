@@ -1,10 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, resolveRequestPath } from '../scripts/serve.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('304 判断在 readFile 之前，命中时不再读正文', async () => {
+  const src = await fs.readFile(new URL('../scripts/serve.mjs', import.meta.url), 'utf8');
+  const cond = src.indexOf('HTTP_DATE.test(since)');
+  const read = src.indexOf('handle.readFile()');
+  assert.ok(cond > 0 && read > cond, '条件请求必须在读取正文前判断');
+});
 
 test('resolveRequestPath 拒绝兄弟前缀目录与点目录', () => {
   assert.equal(resolveRequestPath(root, '/index.html'), path.join(root, 'index.html'));

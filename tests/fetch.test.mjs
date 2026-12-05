@@ -303,10 +303,17 @@ test('队伍构建循环在对象字面量前声明 cached', async () => {
 test('generatedAt 在 Logo 回写之后计算', async () => {
   const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
   const stableAt = src.indexOf('schedule.generatedAt = stableGeneratedAt');
-  const logoAt = src.lastIndexOf('markLogoFailure(');
-  assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logoPending 写入点');
+  const logoAt = src.lastIndexOf('markLogoFailure(item.team)');
+  assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logo 失败回写点');
   // logo 下载失败会新增 logoPending、改 logoPath，时间戳必须在这些写回之后才算。
   assert.ok(stableAt > logoAt, 'generatedAt 不能早于 Logo 回写计算');
+});
+
+test('markLogoFailure 接到 pending 与下载失败两条路径', async () => {
+  const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
+  // 只匹配函数定义会让“删掉所有调用”仍然通过，这里直接卡两条调用路径。
+  assert.match(src, /if \(action === 'pending'\)[\s\S]{0,200}markLogoFailure\(team\)/);
+  assert.match(src, /catch \(error\)[\s\S]{0,400}markLogoFailure\(item\.team\)/);
 });
 
 test('codesForReuse 只取缓存比赛，丢弃本轮已解析阶段的新 code', () => {
@@ -574,6 +581,17 @@ test('downloadFile 只接受位图、限制大小并原子写入', async () => {
       res.end(Buffer.alloc(10));
       return;
     }
+    if (req.url === '/big-chunked.png') {
+      // 没有 content-length：必须靠读取后的 buffer 长度兜底。
+      res.writeHead(200, { 'content-type': 'image/png' });
+      res.end(Buffer.alloc(3 * 1024 * 1024));
+      return;
+    }
+    if (req.url === '/redirect.png') {
+      res.writeHead(302, { location: 'http://example.invalid/x.png' });
+      res.end();
+      return;
+    }
     res.writeHead(404).end();
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -583,6 +601,12 @@ test('downloadFile 只接受位图、限制大小并原子写入', async () => {
   try {
     await assert.rejects(downloadFile(`${base}/bad.svg`, target), /非位图/);
     await assert.rejects(downloadFile(`${base}/big.png`, target), /大小上限/);
+    await assert.rejects(downloadFile(`${base}/big-chunked.png`, target), /大小上限/);
+    // redirect:'error'：图源跳转一律拒绝，不能跟到未知主机。
+    await assert.rejects(downloadFile(`${base}/redirect.png`, target), (error) => {
+      const message = `${error?.message ?? ''} ${error?.cause?.message ?? ''}`;
+      return /redirect/i.test(message);
+    });
     await downloadFile(`${base}/ok.png`, target);
     assert.equal((await fs.stat(target)).size, payload.length);
     assert.deepEqual((await fs.readdir(dir)).sort(), ['team.png']);

@@ -53,30 +53,27 @@ export function createServer(root = ROOT) {
         return;
       }
       const handle = await fs.open(filePath, 'r');
-      let body;
-      let stat;
       try {
-        // 同一 fd 先 stat 再读，避免两次路径访问之间文件被 rename 换掉（旧字节配新 mtime）。
-        stat = await handle.stat();
-        body = await handle.readFile();
+        // 同一 fd 先 stat 再判断条件请求：304 时不必把 342KB 数据读进内存。
+        const stat = await handle.stat();
+        const lastModified = stat.mtime.toUTCString();
+        const since = req.headers['if-modified-since'];
+        // 只接受标准 HTTP-date；Date.parse 能收下的 0、9999-12-31 等非合法值一律忽略。
+        if (since && HTTP_DATE.test(since) && Date.parse(since) >= Math.floor(stat.mtimeMs / 1000) * 1000) {
+          res.writeHead(304, { 'Last-Modified': lastModified });
+          res.end();
+          return;
+        }
+        const body = await handle.readFile();
+        res.writeHead(200, {
+          'Content-Type': TYPES[path.extname(filePath).toLowerCase()] ?? 'application/octet-stream',
+          'Cache-Control': 'no-cache',
+          'Last-Modified': lastModified,
+        });
+        res.end(body);
       } finally {
         await handle.close();
       }
-      const lastModified = stat.mtime.toUTCString();
-      const since = req.headers['if-modified-since'];
-      // 支持条件请求：内容未变时回 304，避免每次刷新重传几百 KB JSON。
-      // 只接受标准 HTTP-date；Date.parse 能收下的 0、9999-12-31 等非合法值一律忽略。
-      if (since && HTTP_DATE.test(since) && Date.parse(since) >= Math.floor(stat.mtimeMs / 1000) * 1000) {
-        res.writeHead(304, { 'Last-Modified': lastModified });
-        res.end();
-        return;
-      }
-      res.writeHead(200, {
-        'Content-Type': TYPES[path.extname(filePath).toLowerCase()] ?? 'application/octet-stream',
-        'Cache-Control': 'no-cache',
-        'Last-Modified': lastModified,
-      });
-      res.end(body);
     } catch {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not Found');
     }
