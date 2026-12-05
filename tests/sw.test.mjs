@@ -221,6 +221,22 @@ test('sw.js 上游 5xx 时回退上一次成功缓存', async () => {
   const response = await dispatchFetch(harness, `${origin}/data/schedule.json?t=2`);
   assert.equal(response.status, 200);
   assert.equal(await response.text(), '{"cached":true}');
+  await flush(harness);
+  // 回退旧缓存时绝不能把 500 正文写进缓存（下一步离线会喂给页面）。
+  const cached = await harness.cacheFor(cacheName).match(`${origin}/data/schedule.json`);
+  assert.equal(cached.status, 200);
+});
+
+test('sw.js 已有缓存时 404 不覆盖旧数据', async () => {
+  const harness = createSwHarness(async () => new Response('{"cached":true}', { status: 200 }));
+  await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);
+  await flush(harness);
+  harness.setNetwork(async () => new Response('missing', { status: 404 }));
+  const response = await dispatchFetch(harness, `${origin}/data/schedule.json?t=2`);
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), '{"cached":true}');
+  const cached = await harness.cacheFor(cacheName).match(`${origin}/data/schedule.json`);
+  assert.equal(cached.status, 200);
 });
 
 test('sw.js 不缓存非 2xx 响应', async () => {

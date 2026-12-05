@@ -358,9 +358,39 @@ test('队伍重抓后 TTL 续期，不再冻结 generatedAt', async () => {
 
 test('markLogoFailure 接到 pending 与下载失败两条路径', async () => {
   const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
-  // 只匹配函数定义会让“删掉所有调用”仍然通过，这里直接卡两条调用路径。
-  assert.match(src, /if \(action === 'pending'\)[\s\S]{0,200}markLogoFailure\(team\)/);
-  assert.match(src, /catch \(error\)[\s\S]{0,400}markLogoFailure\(item\.team\)/);
+  // 必须断言调用在分支块内，只测“附近出现过”会被移出 if/catch 的变异骗过。
+  const pendingStart = src.indexOf("if (action === 'pending') {");
+  const pendingEnd = src.indexOf('const ext =', pendingStart);
+  assert.ok(pendingStart > 0 && pendingEnd > pendingStart, '缺少 pending 分支');
+  assert.ok(
+    src.slice(pendingStart, pendingEnd).includes('markLogoFailure(team)'),
+    'pending 分支内必须标记失败',
+  );
+  const warnAt = src.indexOf('Logo 下载失败', src.indexOf('downloadFile(item.url'));
+  const catchStart = src.lastIndexOf('} catch (error) {', warnAt);
+  assert.ok(warnAt > 0 && catchStart > 0, '缺少下载失败分支');
+  // 从 catch 起始花括号配平出块体，调用移出 catch 就会落空。
+  let depth = 0;
+  let catchEnd = catchStart;
+  for (let i = src.indexOf('{', catchStart); i < src.length; i += 1) {
+    if (src[i] === '{') depth += 1;
+    else if (src[i] === '}') {
+      depth -= 1;
+      if (depth === 0) { catchEnd = i; break; }
+    }
+  }
+  assert.ok(
+    src.slice(catchStart, catchEnd + 1).includes('markLogoFailure(item.team)'),
+    'catch 块内必须标记失败',
+  );
+});
+
+test('placements 重算在 Logo 下载之后', async () => {
+  const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
+  const placementAt = src.lastIndexOf('event.placements = derivePlacements(event);');
+  const logoAt = src.lastIndexOf('markLogoFailure(');
+  assert.ok(placementAt > 0 && logoAt > 0, '缺少 placements 重算或 Logo 失败回写');
+  assert.ok(placementAt > logoAt, 'placements 必须在 Logo 下载之后重算');
 });
 
 test('codesForReuse 只取缓存比赛，丢弃本轮已解析阶段的新 code', () => {

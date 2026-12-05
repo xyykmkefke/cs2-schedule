@@ -77,6 +77,22 @@ test('schedule 的每个赛事都有 events 记录', () => {
   }
 });
 
+test('events placements 覆盖全部参赛队', () => {
+  const events = read('events.json');
+  for (const event of Object.values(events.tournaments ?? {})) {
+    const participants = event.participants ?? [];
+    if (!participants.length) continue;
+    const placements = event.placements ?? [];
+    // 缺行时下面的 logo 一致性循环会零迭代，必须单独卡数量与 code 集合。
+    assert.equal(placements.length, participants.length, `placements 行数不符：${event.id}`);
+    assert.deepEqual(
+      placements.map((row) => row.code).sort(),
+      participants.map((p) => p.code).sort(),
+      `placements 队伍不符：${event.id}`,
+    );
+  }
+});
+
 test('events 的奖金归属 logoPath 与参赛队一致', () => {
   const events = read('events.json');
   for (const event of Object.values(events.tournaments ?? {})) {
