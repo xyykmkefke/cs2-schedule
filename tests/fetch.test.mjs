@@ -9,6 +9,7 @@ import {
   cachedTournamentData,
   canonicalTeamCodes,
   codesForReuse,
+  collectStage,
   collectStageMatches,
   collectTournamentRecord,
   decorateBracket,
@@ -20,6 +21,7 @@ import {
   neededTeamKeys,
   nextFallbackSince,
   preferNonEmpty,
+  pruneLogos,
   refreshCachedStatus,
   stageFallbackSince,
   stableGeneratedAt,
@@ -614,4 +616,27 @@ test('downloadFile 只接受位图、限制大小并原子写入', async () => {
     await new Promise((resolve) => server.close(resolve));
     await fs.rm(dir, { recursive: true, force: true });
   }
+});
+
+test('pruneLogos 只删除无引用的位图', async () => {
+  const dir = await fs.mkdtemp(nodePath.join(os.tmpdir(), 'cs2-logos-'));
+  try {
+    for (const name of ['keep.png', 'orphan.png', 'note.tmp', 'readme.txt']) {
+      await fs.writeFile(nodePath.join(dir, name), 'x');
+    }
+    const removed = await pruneLogos(dir, ['data/logos/keep.png']);
+    assert.deepEqual(removed, ['orphan.png']);
+    // 非位图与临时文件交给各自清理逻辑，不能被误删。
+    assert.deepEqual((await fs.readdir(dir)).sort(), ['keep.png', 'note.tmp', 'readme.txt']);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('collectStage 一次返回比赛与 Bracket 供组装复用', () => {
+  const stage = collectStage(bracketText);
+  assert.equal(stage.matches.length, 1);
+  assert.ok(stage.bracket);
+  assert.equal(stage.bracket.totalRounds, 1);
+  assert.equal(stage.swissMeta, null);
 });

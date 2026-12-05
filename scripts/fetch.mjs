@@ -187,17 +187,21 @@ export function teamDataKey(participant) {
   return participant.code ?? `page:${normalizeName(participant.name)}`;
 }
 
-/** 阶段页的比赛：Matchlist 与 Bracket 取并集，同一场按 hltv 或日期+双方去重。 */
-export function collectStageMatches(text) {
+/**
+ * 一次解析阶段页：返回比赛、Bracket 与瑞士轮元信息。
+ * 组装 events 时直接复用，不再对同一页重复 parseBracket/parseSwissStandingsMeta。
+ */
+export function collectStage(text) {
   const listed = extractMatches(text);
   const bracket = parseBracket(text);
-  if (!bracket) return listed;
+  const swissMeta = parseSwissStandingsMeta(text);
+  if (!bracket) return { matches: listed, bracket: null, swissMeta };
   const extra = bracket.rounds.flatMap((round) => round.matches.map((match) => ({
     ...match,
     section: round.name,
     round: typeof round.round === 'number' ? round.round : null,
   })));
-  if (listed.length === 0) return extra;
+  if (listed.length === 0) return { matches: extra, bracket, swissMeta };
   // 同一场淘汰赛常同时出现在 Matchlist 和 Bracket；Bracket 里还可能有
   // Matchlist 未收录的对局（如后续轮次），漏掉会让赛程缺场、队伍无法归属。
   const keyOf = (match) => {
@@ -211,12 +215,18 @@ export function collectStageMatches(text) {
     return `pair::${pair}:${match.section ?? ''}:${match.round ?? ''}`;
   };
   const seen = new Set(listed.map(keyOf));
-  return [...listed, ...extra.filter((match) => {
+  const matches = [...listed, ...extra.filter((match) => {
     const key = keyOf(match);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   })];
+  return { matches, bracket, swissMeta };
+}
+
+/** 阶段页的比赛：Matchlist 与 Bracket 取并集，同一场按 hltv 或日期+双方去重。 */
+export function collectStageMatches(text) {
+  return collectStage(text).matches;
 }
 
 /** 解析结果为空但旧记录非空时沿用旧值（模板改名/结构回归的兜底）。 */
@@ -386,6 +396,32 @@ export async function writeAll(files, rename = fs.rename) {
 
 const LOGO_MAX_BYTES = 2 * 1024 * 1024;
 
+/**
+ * 删除 logos 目录里不再被任何产物引用的位图（队伍改名/换图后的孤儿文件）。
+ * 只处理图片扩展名，.tmp/.bak 交给 .gitignore 与各自清理逻辑。
+ */
+export async function pruneLogos(dir, keepPaths, readdir = fs.readdir, unlink = fs.unlink) {
+  let files;
+  try {
+    files = await readdir(dir);
+  } catch {
+    return [];
+  }
+  const keep = new Set(
+    [...keepPaths].filter(Boolean).map((logoPath) => path.basename(logoPath)),
+  );
+  const removed = [];
+  for (const file of files) {
+    if (!/\.(png|jpe?g|webp|gif)$/i.test(file)) continue;
+    if (keep.has(file)) continue;
+    try {
+      await unlink(path.join(dir, file));
+      removed.push(file);
+    } catch { /* 删除失败不影响本轮产物 */ }
+  }
+  return removed;
+}
+
 /** 下载 Logo 到本地（Liquipedia 禁止外站 Referer 热链）。 */
 export async function downloadFile(url, target, fetchImpl = fetch) {
   const res = await fetchImpl(url, {
@@ -533,7 +569,7 @@ export function collectTournamentRecord({
       break;
     }
     // 纯 Bracket 阶段没有 Matchlist，也要把对局并入首屏赛程。
-    const parsed = collectStageMatches(text);
+    const { matches: parsed, bracket, swissMeta } = collectStage(text);
     const matches = [];
     for (const match of parsed) {
       if (isPlaceholder(match)) {
@@ -544,7 +580,7 @@ export function collectTournamentRecord({
       codes.add(match.team2);
       matches.push(match);
     }
-    stages.push({ config: stage, text, matches });
+    stages.push({ config: stage, text, matches, bracket, swissMeta });
   }
   if (stageMissing) {
     // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
@@ -823,8 +859,9 @@ async function main() {
     }));
 
     const stages = record.stages.map((stage) => {
-      const swissMeta = parseSwissStandingsMeta(stage.text);
-      const bracket = parseBracket(stage.text);
+      // 复用 collectStage 的解析结果，避免同一页再扫一遍。
+      const swissMeta = stage.swissMeta ?? parseSwissStandingsMeta(stage.text);
+      const bracket = stage.bracket ?? parseBracket(stage.text);
       const format = stage.config.format
         ?? (bracket ? 'bracket' : swissMeta ? 'swiss' : 'group');
       let standings = null;
@@ -1011,6 +1048,18 @@ async function main() {
         participant.logoPath = teamsData.teams[teamDataKey(participant)]?.logoPath ?? null;
       }
     }
+  }
+
+  if (!DRY_RUN) {
+    // Logo 回写后重算 placements：此前生成时 participant.logoPath 还是旧值。
+    for (const event of Object.values(events.tournaments)) {
+      event.placements = derivePlacements(event);
+    }
+    const removed = await pruneLogos(
+      LOGOS_DIR,
+      Object.values(teamsData.teams).map((team) => team.logoPath),
+    );
+    if (removed.length) console.log(`已清理 ${removed.length} 个无引用 Logo`);
   }
 
   // 内容未变时沿用旧时间戳，避免每小时产生只改 generatedAt 的提交。

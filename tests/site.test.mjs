@@ -121,6 +121,15 @@ test('PWA 图标包含 PNG，尺寸与 manifest 一致，六页都有 apple-touc
   }
 });
 
+test('队伍抽屉不阻塞等待 events.json', () => {
+  const src = read('app.js');
+  const open = src.slice(src.indexOf('async function openTeam'), src.indexOf('function closeDrawer'));
+  // 首屏点开抽屉只该等 teams.json，events 在后台补齐。
+  assert.doesNotMatch(open, /Promise\.all\(\[ensureEvents\(\), ensureTeams\(\)\]\)/);
+  assert.match(open, /await ensureTeams\(\)/);
+  assert.match(open, /ensureEvents\(\)\.then/);
+});
+
 test('数据请求保留条件请求（no-cache），不再用 no-store 绕缓存', () => {
   // no-store 会让浏览器每次都重新下载数份数百 KB 的 JSON，serve/Pages 的 304 也无从生效。
   for (const file of ['app.js', 'pages.js']) {

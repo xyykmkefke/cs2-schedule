@@ -825,12 +825,23 @@ async function openTeam(code, name) {
   drawer.querySelector('.drawer-panel')?.focus();
 
   try {
-    const [, teams] = await Promise.all([ensureEvents(), ensureTeams()]);
-    const event = currentEvent() ?? Object.values(state.events?.tournaments ?? {})[0] ?? null;
-    const participant = event?.participants?.find((item) => (
+    // 先用 teams.json 渲染抽屉，不为一支队伍阻塞下载整份 events.json。
+    await ensureTeams();
+    const participantOf = (event) => event?.participants?.find((item) => (
       (code && item.code === code) || (name && normalizeName(item.name) === normalizeName(name))
     )) ?? null;
+    const event = currentEvent() ?? Object.values(state.events?.tournaments ?? {})[0] ?? null;
+    const participant = participantOf(event);
     renderDrawer(findTeam(code, name ?? participant?.name), participant, event);
+    // events 尚未加载时后台补齐参赛队信息，抽屉关闭后不再回写。
+    if (!state.events) {
+      ensureEvents().then((events) => {
+        if (drawer.hidden) return;
+        const ev = currentEvent() ?? Object.values(events.tournaments ?? {})[0] ?? null;
+        const person = participantOf(ev);
+        if (person) renderDrawer(findTeam(code, name ?? person.name), person, ev);
+      }).catch(() => {});
+    }
   } catch (error) {
     $('drawer-body').innerHTML = `<p class="error">队伍资料加载失败：${esc(error.message)}</p>`;
   }

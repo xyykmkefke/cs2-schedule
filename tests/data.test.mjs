@@ -77,6 +77,18 @@ test('schedule 的每个赛事都有 events 记录', () => {
   }
 });
 
+test('events 的奖金归属 logoPath 与参赛队一致', () => {
+  const events = read('events.json');
+  for (const event of Object.values(events.tournaments ?? {})) {
+    const byCode = new Map((event.participants ?? []).map((p) => [p.code, p.logoPath ?? null]));
+    for (const row of event.placements ?? []) {
+      if (!row.code || !byCode.has(row.code)) continue;
+      // placements 若在 Logo 下载前生成，这里会暴露旧 null/旧路径。
+      assert.equal(row.logoPath ?? null, byCode.get(row.code), `${event.id}/${row.code}`);
+    }
+  }
+});
+
 test('.gitignore 覆盖数据临时文件与备份', () => {
   const ignore = fs.readFileSync(path.join(root, '.gitignore'), 'utf8');
   assert.match(ignore, /^data\/\*\.bak$/m);
