@@ -38,6 +38,13 @@ export function resolveRequestPath(root, pathname) {
 
 export function createServer(root = ROOT) {
   return http.createServer(async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, {
+        Allow: 'GET, HEAD',
+        'Content-Type': 'text/plain; charset=utf-8',
+      }).end('Method Not Allowed');
+      return;
+    }
     try {
       const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
       const filePath = resolveRequestPath(root, decodeURIComponent(url.pathname));

@@ -650,7 +650,8 @@ function renderAwards(event) {
 
 function findTeam(code, name) {
   const teams = state.teams?.teams ?? {};
-  if (code && teams[code]) return teams[code];
+  // hasOwn 挡住 __proto__/constructor 这类原型键，避免渲染伪队伍页。
+  if (code && Object.hasOwn(teams, code)) return teams[code];
   const target = normalizeName(name);
   return Object.values(teams)
     .find((team) => normalizeName(team.name) === target || normalizeName(team.page) === target) ?? null;

@@ -62,6 +62,13 @@ test('预览服务器正常返回首页并拒绝穿越/点目录', async () => {
       headers: { 'If-Modified-Since': dataModified },
     });
     assert.equal(dataConditional.status, 304);
+
+    // 静态预览服务器只服务读取；写方法必须 405 并声明 Allow。
+    const post = await fetch(`http://127.0.0.1:${port}/package.json`, { method: 'POST' });
+    assert.equal(post.status, 405);
+    assert.match(post.headers.get('allow') ?? '', /GET/);
+    const head = await fetch(`http://127.0.0.1:${port}/index.html`, { method: 'HEAD' });
+    assert.equal(head.status, 200);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

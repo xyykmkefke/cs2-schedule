@@ -146,3 +146,11 @@ test('轮询拿到新数据时失效 events/teams 缓存', () => {
   assert.ok(src.indexOf('state.events = null;', guard) > guard, '新数据后未失效 events');
   assert.ok(src.indexOf('state.teams = null;', guard) > guard, '新数据后未失效 teams');
 });
+
+test('findTeam 用 Object.hasOwn 挡住原型键', () => {
+  for (const file of ['app.js', 'pages.js']) {
+    // 直接 teams[code] 会让 ?id=__proto__/constructor 命中原型链，渲染伪队伍页。
+    assert.match(read(file), /Object\.hasOwn\(teams, code\)/, `${file} 未使用 hasOwn`);
+    assert.doesNotMatch(read(file), /if \(code && teams\[code\]\) return/, `${file} 仍有裸属性访问`);
+  }
+});

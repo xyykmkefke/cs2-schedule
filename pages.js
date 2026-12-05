@@ -254,7 +254,8 @@ function findEventForMatch(match) {
 function findTeam(code) {
   if (!code) return null;
   const teams = app.teams?.teams ?? {};
-  if (teams[code]) return teams[code];
+  // 直接属性访问会让 ?id=__proto__/constructor 命中原型链，必须用 hasOwn。
+  if (Object.hasOwn(teams, code)) return teams[code];
   const target = normalizeName(code);
   return Object.values(teams)
     .find((team) => normalizeName(team.code) === target || normalizeName(team.name) === target) ?? null;

@@ -254,6 +254,36 @@ export function teamsCacheComplete(cachedTeams, neededKeys) {
     && !cachedTeams.teams[key].logoPending
   ));
 }
+
+/**
+ * 队伍缓存需要的键：过滤占位码，并与 teams 构建的键空间一致
+ * （解析不到 code 的队伍用 page:<name>，不能用裸全名）。
+ */
+export function neededTeamKeys(events, codes, names, alias) {
+  const keys = [];
+  for (const event of Object.values(events ?? {})) {
+    for (const participant of event.participants ?? []) {
+      if (PLACEHOLDER_CODES.has(participant.code)) continue;
+      keys.push(teamDataKey(participant));
+    }
+  }
+  for (const code of codes ?? []) {
+    if (PLACEHOLDER_CODES.has(code)) continue;
+    const canonical = alias?.get(code) ?? code;
+    const info = names?.get(canonical) ?? names?.get(code);
+    keys.push(info
+      ? teamDataKey({ code: canonical, name: info.name ?? canonical })
+      : `page:${normalizeName(canonical)}`);
+  }
+  return keys;
+}
+
+/** 记录一次 Logo 失败；连续失败 3 次后停止重试，避免整份队伍缓存永远判不完整。 */
+export function markLogoFailure(team) {
+  team.logoAttempts = (team.logoAttempts ?? 0) + 1;
+  team.logoPending = team.logoAttempts < 3;
+  return team;
+}
 function stableStringify(value) {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
   if (value && typeof value === 'object') {
@@ -821,18 +851,9 @@ async function main() {
 
   // 队伍地区/阵容：优先用缓存，超过 7 天或缺少新队伍时才批量抓取。
   const cachedTeams = await readJson(TEAMS_OUTPUT);
-  const neededKeys = [];
-  for (const event of Object.values(events.tournaments)) {
-    for (const participant of event.participants) {
-      neededKeys.push(teamDataKey(participant));
-    }
-  }
   // 只出现在 Matchlist、没进参赛队名单的队伍也要有资料。
   const teamPageNames = teamPageNameSet(participantNames, names);
-  for (const code of allCodes) {
-    const canonical = alias.get(code) ?? code;
-    neededKeys.push(teamDataKey({ code: canonical, name: names.get(code)?.name ?? canonical }));
-  }
+  const neededKeys = neededTeamKeys(events.tournaments, allCodes, names, alias);
   const cacheFresh = cachedTeams?.generatedAt
     && now - Date.parse(cachedTeams.generatedAt) < TEAM_CACHE_MS;
   // v1.3 新增教练/成立时间/社交链接，旧缓存缺少这些字段时强制刷新一次。
@@ -879,6 +900,7 @@ async function main() {
           website: info.website ?? null,
           image: info.image ?? null,
           logoPath: null,
+          logoAttempts: cached?.logoAttempts ?? 0,
           squad: info.squad,
         };
       }
@@ -904,8 +926,8 @@ async function main() {
         const action = logoAction({ team, cachedUsable, url });
         if (action === 'skip') continue;
         if (action === 'pending') {
-          // 有图源但拿不到直链：标记不完整，下一轮会重新拉队伍页与直链。
-          team.logoPending = true;
+          // 有图源但拿不到直链：标记不完整让下轮重试，连续 3 次后停止。
+          markLogoFailure(team);
           continue;
         }
         const ext = (url.match(/\.([a-z0-9]+)(?:\?|$)/i)?.[1] ?? 'png').toLowerCase();
@@ -955,7 +977,7 @@ async function main() {
       } catch (error) {
         console.warn(`Logo 下载失败（${item.team.name}）：${error.message}`);
         item.team.logoPath = item.cachedLogo;
-        item.team.logoPending = true;
+        markLogoFailure(item.team);
       }
     }
     for (const [code, info] of Object.entries(schedule.teams)) {

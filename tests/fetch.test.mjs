@@ -13,8 +13,10 @@ import {
   decorateBracket,
   downloadFile,
   logoAction,
+  markLogoFailure,
   matchBaseId,
   mergeTeamNames,
+  neededTeamKeys,
   nextFallbackSince,
   preferNonEmpty,
   refreshCachedStatus,
@@ -184,6 +186,49 @@ test('teamsCacheComplete 把 logoPending 视为不完整', () => {
   assert.equal(teamsCacheComplete(null, keys), false);
 });
 
+test('markLogoFailure 连续 3 次失败后停止重试', () => {
+  const team = {};
+  markLogoFailure(team);
+  assert.equal(team.logoPending, true);
+  markLogoFailure(team);
+  assert.equal(team.logoPending, true);
+  markLogoFailure(team);
+  // 第 3 次仍失败：不再把整份队伍缓存判为不完整，避免永久全量重抓。
+  assert.equal(team.logoPending, false);
+  assert.equal(team.logoAttempts, 3);
+});
+
+test('neededTeamKeys 过滤占位码并与 teams 的键空间一致', () => {
+  const events = {
+    t: {
+      participants: [
+        { code: 'navi', name: 'Natus Vincere' },
+        { code: 'tbd', name: 'TBD' },
+        { code: null, name: 'Nuclear TigeRES' },
+      ],
+    },
+  };
+  const names = new Map([
+    ['navi', { name: 'Natus Vincere', page: 'Natus_Vincere' }],
+    ['bb team', { name: 'BetBoom Team', page: 'BetBoom_Team' }],
+  ]);
+  const alias = new Map([['betboom', 'bb team']]);
+  const keys = neededTeamKeys(
+    events,
+    ['navi', 'betboom', 'tbd', 'Nuclear TigeRES'],
+    names,
+    alias,
+  );
+  assert.equal(keys.includes('navi'), true);
+  // 别名归一后应与 teams.json 的 canonical 键一致。
+  assert.equal(keys.includes('bb team'), true);
+  // 占位码不能要求一个永远不存在的 teams 键。
+  assert.equal(keys.includes('tbd'), false);
+  // 解析不到 code 的全名必须用 page: 键，而不是裸全名。
+  assert.equal(keys.includes('page:nucleartigeres'), true);
+  assert.equal(keys.includes('Nuclear TigeRES'), false);
+});
+
 test('teamPageNameSet 合并赛程独有队伍', () => {
   const names = new Map([
     ['navi', { name: 'Natus Vincere', page: 'Natus_Vincere' }],
@@ -224,7 +269,7 @@ test('nextFallbackSince 延续首次回退时间并在超期后标记 expired', 
 test('generatedAt 在 Logo 回写之后计算', async () => {
   const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
   const stableAt = src.indexOf('schedule.generatedAt = stableGeneratedAt');
-  const logoAt = src.lastIndexOf('logoPending = true');
+  const logoAt = src.lastIndexOf('markLogoFailure(');
   assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logoPending 写入点');
   // logo 下载失败会新增 logoPending、改 logoPath，时间戳必须在这些写回之后才算。
   assert.ok(stableAt > logoAt, 'generatedAt 不能早于 Logo 回写计算');
