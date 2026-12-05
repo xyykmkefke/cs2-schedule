@@ -26,21 +26,50 @@ import {
   stageFallbackSince,
   stableGeneratedAt,
   teamDataKey,
+  teamAliases,
   teamPageNameSet,
   teamsCacheComplete,
   writeAll,
 } from '../scripts/fetch.mjs';
 import { derivePlacements, parseBracket } from '../scripts/parse.mjs';
 
-test('assignMatchIds 跨阶段同 hltv 只保留一场', () => {
-  const match = { hltv: '999', date: { startUtc: 1 }, team1: 'a', team2: 'b' };
+test('assignMatchIds 跨阶段去重保留同序双轮、去掉反序重复', () => {
   const used = new Set();
-  const first = assignMatchIds([match], 't', used);
-  const second = assignMatchIds([match], 't', used);
-  assert.equal(first.length, 1);
-  assert.equal(first[0].id, 't:999');
-  // 根页 Main Event 与子页各有一份时，第二份直接跳过而不是生成 -1 后缀。
-  assert.equal(second.length, 0);
+  const base = { date: { startUtc: 1 }, team1: 'a', team2: 'b' };
+  // hltv 相同的重复场只保留一场。
+  const hltv = { hltv: '999', date: { startUtc: 1 }, team1: 'a', team2: 'b' };
+  const seen = new Set();
+  assert.equal(assignMatchIds([hltv], 't', used, seen).length, 1);
+  assert.equal(assignMatchIds([hltv], 't', used, seen).length, 0);
+  // 无 hltv/日期时同序双轮（轮次不同）都要保留。
+  const rounds = [
+    { ...base, date: { startUtc: null }, section: 'R1' },
+    { ...base, date: { startUtc: null }, section: 'R2' },
+  ];
+  assert.equal(assignMatchIds(rounds, 'cct', new Set()).length, 2);
+  // 反序重复（a-b / b-a，同轮）只保留一场。
+  const reversed = [
+    { ...base, date: { startUtc: null }, team1: 'a', team2: 'b', section: 'R1' },
+    { ...base, date: { startUtc: null }, team1: 'b', team2: 'a', section: 'R1' },
+  ];
+  assert.equal(assignMatchIds(reversed, 'cct', new Set()).length, 1);
+});
+
+test('teamAliases 只从真实比赛 code 推导别名', () => {
+  const resolved = new Map([
+    ['saw', { name: 'SAW', page: 'SAW' }],
+    ['Imperial Esports', { name: 'Imperial Esports', page: 'Imperial_Esports' }],
+    ['IMP', { name: 'Imperial Esports', page: 'Imperial_Esports' }],
+  ]);
+  // 展示名不在 allCodes 里，IMP 不能被映射成展示名（否则写出的 code 不在 teams.json）。
+  const alias = teamAliases(resolved, new Set(['saw', 'IMP']));
+  assert.equal(alias.has('IMP'), false);
+  // 两个真实 code 同名同页时仍然归一。
+  const dup = teamAliases(new Map([
+    ['bb team', { name: 'BetBoom Team', page: 'BetBoom_Team' }],
+    ['betboom', { name: 'BetBoom Team', page: 'BetBoom_Team' }],
+  ]), new Set(['bb team', 'betboom']));
+  assert.equal(dup.get('betboom'), 'bb team');
 });
 
 test('matchBaseId 不依赖全局计数，前置比赛增删不改变 id', () => {
@@ -309,6 +338,22 @@ test('generatedAt 在 Logo 回写之后计算', async () => {
   assert.ok(stableAt > 0 && logoAt > 0, '缺少 generatedAt 或 logo 失败回写点');
   // logo 下载失败会新增 logoPending、改 logoPath，时间戳必须在这些写回之后才算。
   assert.ok(stableAt > logoAt, 'generatedAt 不能早于 Logo 回写计算');
+});
+
+test('pruneLogos 在写盘成功之后才删除孤儿', async () => {
+  const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
+  const writeAt = src.lastIndexOf('await writeAll([');
+  const pruneAt = src.lastIndexOf('await pruneLogos(');
+  assert.ok(writeAt > 0 && pruneAt > 0, '缺少 writeAll 或 pruneLogos 调用');
+  // 先删图片再写盘时，writeAll 回滚会让旧 JSON 引用已删除的 logo。
+  assert.ok(pruneAt > writeAt, 'pruneLogos 必须在 writeAll 之后');
+});
+
+test('队伍重抓后 TTL 续期，不再冻结 generatedAt', async () => {
+  const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
+  // 内容稳定化只能用于未重抓的情形；重抓后必须写 nowIso，否则 7 天 TTL 永不续期。
+  assert.match(src, /teamsData\.generatedAt = teamsRefetched\s*\?\s*nowIso/);
+  assert.match(src, /teamsRefetched = true;/);
 });
 
 test('markLogoFailure 接到 pending 与下载失败两条路径', async () => {

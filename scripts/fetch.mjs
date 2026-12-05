@@ -118,11 +118,33 @@ export function refreshCachedStatus(match, nowMs) {
  * 为阶段比赛分配稳定 id：跨阶段重复的同一场（同 baseId，如同一 hltv 同时
  * 出现在根页 Main Event 与子页）直接跳过，避免生成 -1 后缀的重复赛程。
  */
-export function assignMatchIds(matches, tournamentId, usedIds) {
+/**
+ * 为阶段比赛分配稳定 id；跨阶段重复的同一场直接跳过。
+ * 去重键不能用 baseId：baseId 保留先后手顺序且不含轮次，会把同序双轮误删、
+ * 又放过反序重复。这里 hltv 优先，其次日期+排序双方，最后排序双方+轮次。
+ */
+export function assignMatchIds(matches, tournamentId, usedIds, seen = new Set()) {
   const out = [];
   for (const match of matches ?? []) {
-    const id = matchBaseId(tournamentId, match);
-    if (usedIds.has(id)) continue;
+    const pair = [match.team1, match.team2].sort().join('|');
+    const day = match.date?.startUtc == null
+      ? ''
+      : new Date(match.date.startUtc).toISOString().slice(0, 10);
+    const dedupe = match.hltv
+      ? `h:${match.hltv}`
+      : day
+        ? `d:${day}:${pair}`
+        : `p:${pair}:${match.section ?? ''}:${match.round ?? ''}`;
+    if (seen.has(dedupe)) continue;
+    seen.add(dedupe);
+    const baseId = matchBaseId(tournamentId, match);
+    let id = baseId;
+    let suffix = 1;
+    // 合法双轮可能撞 baseId（同两队、无日期），保留双方但 id 必须唯一。
+    while (usedIds.has(id)) {
+      id = `${baseId}-${suffix}`;
+      suffix += 1;
+    }
     usedIds.add(id);
     out.push({ id, match });
   }
@@ -269,6 +291,24 @@ export function canonicalTeamCodes(resolved) {
     }
     if (nameKey && !byName.has(nameKey)) byName.set(nameKey, code);
     if (pageKey && !byPage.has(pageKey)) byPage.set(pageKey, code);
+  }
+  return alias;
+}
+
+/**
+ * 只从真实比赛 code 推导别名：resolved 里还有参赛队展示名键（team-names 缓存
+ * 以名字为键的旧条目），让它们参与归一会把 code 映射成展示名，写出的赛程 code
+ * 就不在 teams.json 里，下一轮 data 门禁会在 fetch 前变红、同步永久阻塞。
+ */
+export function teamAliases(resolved, codes) {
+  const codeSet = codes ?? new Set();
+  const codesOnly = new Map(
+    [...(resolved ?? [])].filter(([key]) => codeSet.has(key)),
+  );
+  const alias = canonicalTeamCodes(codesOnly);
+  // 双保险：别名目标也必须是真实 code。
+  for (const [from, to] of [...alias]) {
+    if (!codeSet.has(to)) alias.delete(from);
   }
   return alias;
 }
@@ -696,7 +736,7 @@ async function main() {
     if (info) names.set(code, info);
   }
   // 同一队伍多个短代码（bb team / betboom）归一到一个 canonical code。
-  const alias = canonicalTeamCodes(resolved);
+  const alias = teamAliases(resolved, allCodes);
 
   const nameToCode = new Map();
   const pageToCode = new Map();
@@ -742,8 +782,10 @@ async function main() {
       continue;
     }
     const tournamentId = slugify(record.config.id);
+    // 同一赛事的多个阶段共享去重集合，跨阶段同场才能跳过。
+    const seenMatches = new Set();
     for (const stage of record.stages) {
-      for (const { id, match } of assignMatchIds(stage.matches, tournamentId, usedIds)) {
+      for (const { id, match } of assignMatchIds(stage.matches, tournamentId, usedIds, seenMatches)) {
         const code1 = alias.get(match.team1) ?? match.team1;
         const code2 = alias.get(match.team2) ?? match.team2;
         const team1 = teamObject(code1, names);
@@ -914,6 +956,9 @@ async function main() {
 
   let teamsData;
   let pendingLogoDownloads = [];
+  // 本轮是否真正重抓了队伍页：重抓后必须续期 TTL，否则内容稳定化会冻结
+  // generatedAt，7 天后每轮都判定过期、永久全量重抓。
+  let teamsRefetched = false;
   if (cachedTeams && cacheFresh && cacheComplete) {
     teamsData = cachedTeams;
   } else if (participantNames.size === 0) {
@@ -999,6 +1044,7 @@ async function main() {
         });
       }
       teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
+      teamsRefetched = true;
     } catch (error) {
       console.warn(`队伍信息刷新失败，沿用旧缓存：${error.message}`);
       teamsData = cachedTeams ?? { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
@@ -1055,11 +1101,6 @@ async function main() {
     for (const event of Object.values(events.tournaments)) {
       event.placements = derivePlacements(event);
     }
-    const removed = await pruneLogos(
-      LOGOS_DIR,
-      Object.values(teamsData.teams).map((team) => team.logoPath),
-    );
-    if (removed.length) console.log(`已清理 ${removed.length} 个无引用 Logo`);
   }
 
   // 内容未变时沿用旧时间戳，避免每小时产生只改 generatedAt 的提交。
@@ -1067,7 +1108,9 @@ async function main() {
   const nowIso = new Date(now).toISOString();
   schedule.generatedAt = stableGeneratedAt(schedule, cachedSchedule, nowIso);
   events.generatedAt = stableGeneratedAt(events, cachedEvents, nowIso);
-  teamsData.generatedAt = stableGeneratedAt(teamsData, cachedTeams, nowIso);
+  teamsData.generatedAt = teamsRefetched
+    ? nowIso
+    : stableGeneratedAt(teamsData, cachedTeams, nowIso);
 
   if (DRY_RUN) {
     console.log(`[dry-run] 比赛 ${matches.length} 场，赛事 ${tournamentSummaries.length} 个，队伍 ${Object.keys(teamsData.teams).length} 支`);
@@ -1082,6 +1125,16 @@ async function main() {
     [TEAMS_OUTPUT, teamsData],
     ...(teamNamesOut ? [[TEAM_NAMES_OUTPUT, teamNamesOut]] : []),
   ]);
+
+  // 写盘成功后才清理孤儿 Logo：若 writeAll 回滚，旧 JSON 仍能引用到图片。
+  // teams 为空时绝不清理，避免把整个 logo 目录删光。
+  if (Object.keys(teamsData.teams).length > 0) {
+    const removed = await pruneLogos(
+      LOGOS_DIR,
+      Object.values(teamsData.teams).map((team) => team.logoPath),
+    );
+    if (removed.length) console.log(`已清理 ${removed.length} 个无引用 Logo`);
+  }
 
   console.log(`已写入 data/schedule.json、data/events.json、data/teams.json${teamNamesOut ? '、data/team-names.json' : ''}`);
   console.log(`比赛 ${matches.length} 场：即将开始 ${counts.upcoming}，已结束 ${counts.finished}，状态未知 ${counts.unknown}`);
