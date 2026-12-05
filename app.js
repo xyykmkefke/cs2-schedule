@@ -941,6 +941,12 @@ async function load(bustCache = false) {
       renderUpdated();
       return;
     }
+    // 赛程内容变了：赛事详情/队伍缓存必须失效，否则长开标签页的赛事面板会一直用
+    // 会话起点的旧数据，自动新增的赛事还会在旧 events 里查不到而被静默隐藏。
+    state.events = null;
+    state.eventsPromise = null;
+    state.teams = null;
+    state.teamsPromise = null;
     buildOptions(data);
     // 只有一个赛事时默认选中；仅首次自动选择，不能覆盖用户手动切的“全部赛事”。
     if (!state.autoSelected && !state.tournament && data.tournaments.length === 1) {

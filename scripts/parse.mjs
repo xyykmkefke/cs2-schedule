@@ -904,7 +904,10 @@ export function derivePlacements(event) {
   }
 
   const rows = (event?.participants ?? []).map((participant) => {
-    const found = participant.code ? placed.get(participant.code) : null;
+    // code 缺失时（队名解析失败）用参赛队名兜底：Bracket 里可能正是同一个全名字符串。
+    const found = (participant.code ? placed.get(participant.code) : null)
+      ?? placed.get(participant.name)
+      ?? null;
     return {
       code: participant.code ?? null,
       name: participant.name,

@@ -136,3 +136,13 @@ test('轮询在后台标签页暂停，内容未变不重绘', () => {
   assert.match(src, /data\.generatedAt === previousGeneratedAt/);
   assert.match(src, /if \(!bustCache && previousGeneratedAt/);
 });
+
+test('轮询拿到新数据时失效 events/teams 缓存', () => {
+  const src = read('app.js');
+  const guard = src.indexOf('data.generatedAt === previousGeneratedAt');
+  // generatedAt 变了说明赛程内容变了，赛事面板与队伍抽屉必须按需重取，
+  // 否则长开标签页会显示会话起点的旧赛事、新赛事甚至会查不到而被隐藏。
+  assert.ok(guard > 0, '缺少 generatedAt 判定');
+  assert.ok(src.indexOf('state.events = null;', guard) > guard, '新数据后未失效 events');
+  assert.ok(src.indexOf('state.teams = null;', guard) > guard, '新数据后未失效 teams');
+});

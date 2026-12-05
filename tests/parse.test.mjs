@@ -826,3 +826,20 @@ test('parsePortal 容忍赛事名格里的国旗/包装与角标', () => {
   assert.equal(rows[0].prizeUsd, 28303.48);
   assert.equal(rows[0].location, 'Finland');
 });
+
+test('derivePlacements 在 code 缺失时按参赛队名匹配名次', () => {
+  const bracket = parseBracket(`{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|Acend}}|opponent2={{TeamOpponent|saw}}|finished=true|winner=2
+|map1={{Map|map=Mirage|finished=true|t1t=5|t1ct=0|t2t=13|t2ct=0}}}}}}`);
+  const placements = derivePlacements({
+    participants: [
+      { code: null, name: 'Acend' },
+      { code: 'saw', name: 'SAW' },
+    ],
+    stages: [{ name: 'Main Event', bracket }],
+  });
+  // 队名解析失败（code=null）时 Bracket 的 code 就是同一个全名，名次不能丢。
+  const acend = placements.find((row) => row.name === 'Acend');
+  assert.equal(acend.place, 2);
+  assert.equal(acend.placeLabel, '2');
+  assert.equal(acend.stage, 'Main Event');
+});

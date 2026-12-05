@@ -17,6 +17,7 @@ import {
   mergeTeamNames,
   nextFallbackSince,
   preferNonEmpty,
+  refreshCachedStatus,
   stageFallbackSince,
   stableGeneratedAt,
   teamDataKey,
@@ -275,26 +276,52 @@ test('logoAction 区分跳过、待重试与下载', () => {
   assert.equal(logoAction({ team, cachedUsable: false, url: 'https://x/a.png' }), 'download');
 });
 
-test('stageFallbackSince 不继承主页的历史计时', () => {
+test('stageFallbackSince 用独立计时并在 7 天后过期', () => {
   const nowIso = '2026-12-10T00:00:00.000Z';
-  const oldMain = { fallbackSince: '2026-12-01T00:00:00.000Z' };
-  // 主页本轮已恢复：阶段页缺失从本轮开始计时，旧主页计时直接作废。
-  const fresh = stageFallbackSince({
-    eventTextPresent: true, fallbackSince: null, cachedEvent: oldMain, nowIso,
+  // 首次缺失：从本轮开始计时。
+  const first = stageFallbackSince({ cachedEvent: {}, nowIso });
+  assert.equal(first.since, nowIso);
+  assert.equal(first.expired, false);
+  // 主页的 fallbackSince 不参与阶段计时（旧字段只代表主页）。
+  const mainOnly = stageFallbackSince({
+    cachedEvent: { fallbackSince: '2026-12-01T00:00:00.000Z' }, nowIso,
   });
-  assert.equal(fresh.since, nowIso);
-  assert.equal(fresh.expired, false);
-  // 主页仍缺失：沿用本轮主页的 fallbackSince。
+  assert.equal(mainOnly.since, nowIso);
+  // 已持久化的 stageFallbackSince 继续沿用。
   const carried = stageFallbackSince({
-    eventTextPresent: false, fallbackSince: '2026-12-05T00:00:00.000Z', cachedEvent: oldMain, nowIso,
+    cachedEvent: { stageFallbackSince: '2026-12-05T00:00:00.000Z' }, nowIso,
   });
   assert.equal(carried.since, '2026-12-05T00:00:00.000Z');
   assert.equal(carried.expired, false);
-  // 没有任何本轮起点时才退回缓存里的旧计时，超 7 天要报错。
+  // 超过 7 天必须过期。
   const expired = stageFallbackSince({
-    eventTextPresent: false, fallbackSince: null, cachedEvent: oldMain, nowIso,
+    cachedEvent: { stageFallbackSince: '2026-12-01T00:00:00.000Z' }, nowIso,
   });
   assert.equal(expired.expired, true);
+  // 损坏时间戳 fail-closed。
+  const broken = stageFallbackSince({ cachedEvent: { stageFallbackSince: 'garbage' }, nowIso });
+  assert.equal(broken.expired, true);
+});
+
+test('refreshCachedStatus 让复用比赛随开赛时间与比分更新', () => {
+  const now = Date.parse('2026-12-05T12:00:00.000Z');
+  const base = {
+    status: 'upcoming',
+    startUtc: '2026-12-05T10:00:00.000Z',
+    bestOf: 3,
+    score1: 0,
+    score2: 0,
+  };
+  // 已开赛但未分胜负 → unknown，不能一直停在 upcoming。
+  assert.equal(refreshCachedStatus(base, now), 'unknown');
+  // 未来比赛仍是 upcoming。
+  assert.equal(refreshCachedStatus({ ...base, startUtc: '2026-12-06T10:00:00.000Z' }, now), 'upcoming');
+  // 比分达决胜分 → finished。
+  assert.equal(refreshCachedStatus({ ...base, score1: 2 }, now), 'finished');
+  // 已 finished 的不回退。
+  assert.equal(refreshCachedStatus({ ...base, status: 'finished' }, now), 'finished');
+  // 时间损坏 → unknown。
+  assert.equal(refreshCachedStatus({ ...base, startUtc: 'garbage' }, now), 'unknown');
 });
 
 const bracketText = `{{Bracket|Bracket/2|R1M1={{Match|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|date=December 13, 2026 - 12:00 {{Abbr/SGT}}|finished=true|winner=1|hltv=1
@@ -404,6 +431,28 @@ test('collectTournamentRecord 阶段页缺失时只沿用缓存比赛与队伍',
   assert.deepEqual([...result.codes].sort(), ['cached', 'other']);
   assert.equal(result.codes.has('a'), false);
   assert.deepEqual(result.missing, ['T/B']);
+  // 主页正常时不应写 fallbackSince；阶段缺失用独立计时。
+  assert.equal(result.record.fallbackSince, null);
+  assert.equal(result.record.stageFallbackSince, '2026-12-05T00:00:00.000Z');
+});
+
+test('collectTournamentRecord 阶段页连续缺失 7 天后抛错', () => {
+  const cachedWithStage = {
+    tournaments: {
+      t: {
+        ...cachedEvents.tournaments.t,
+        fallbackSince: undefined,
+        stageFallbackSince: '2026-12-01T00:00:00.000Z',
+      },
+    },
+  };
+  assert.throws(() => collectTournamentRecord({
+    tournament: baseTournament,
+    pageTexts: new Map([['T', '{{Infobox league|name=T}}']]),
+    cachedEvents: cachedWithStage,
+    cachedSchedule,
+    nowIso: '2026-12-10T00:00:00.000Z',
+  }), /阶段页持续缺失/);
 });
 
 test('collectTournamentRecord 阶段页缺失且无历史时抛错', () => {

@@ -98,6 +98,22 @@ export function matchBaseId(tournamentId, match) {
     : `${tournamentId}:${match.date.startUtc ?? 'na'}:${match.team1}-${match.team2}`;
 }
 
+/**
+ * 复用缓存比赛时按当前时间刷新状态：阶段页缺失期间开赛的比赛不能一直停在 upcoming。
+ * 输入是已产出的 schedule match（startUtc 为 ISO 字符串，没有 date/finished 字段）。
+ */
+export function refreshCachedStatus(match, nowMs) {
+  if (match.status === 'finished') return 'finished';
+  const need = Number.isFinite(match.bestOf) && match.bestOf > 0
+    ? Math.floor(match.bestOf / 2) + 1
+    : null;
+  if (need && (match.score1 === need || match.score2 === need)) return 'finished';
+  if (match.startUtc == null) return match.status ?? 'unknown';
+  const startMs = Date.parse(match.startUtc);
+  if (!Number.isFinite(startMs)) return 'unknown';
+  return startMs <= nowMs ? 'unknown' : 'upcoming';
+}
+
 /** 队伍页抓取集合：参赛队 ∪ 赛程里出现过的队伍（Matchlist 独有队伍也要有资料）。 */
 export function teamPageNameSet(participantNames, names) {
   const out = new Set(participantNames);
@@ -138,14 +154,17 @@ export function nextFallbackSince(previous, nowIso, maxMs = FALLBACK_MAX_MS) {
 }
 
 /**
- * 阶段页缺失时的回退起点：主页本轮正常解析时从本轮开始计时，
- * 不继承主页上一轮留下的 fallbackSince（那是另一类缺失的计时）。
+ * 阶段页缺失的独立计时：沿用上次的 stageFallbackSince，否则从本轮开始。
+ * 主页恢复不能重置这个计时，否则「持续缺失超过 7 天」永远不会触发。
  */
-export function stageFallbackSince({ eventTextPresent, fallbackSince, cachedEvent, nowIso }) {
-  const previous = eventTextPresent
-    ? null
-    : { fallbackSince: fallbackSince ?? cachedEvent?.fallbackSince };
-  return nextFallbackSince(previous, nowIso);
+export function stageFallbackSince({ cachedEvent, nowIso, maxMs = FALLBACK_MAX_MS }) {
+  const since = cachedEvent?.stageFallbackSince ?? nowIso;
+  const sinceMs = Date.parse(since);
+  const nowMs = Date.parse(nowIso);
+  const expired = !Number.isFinite(sinceMs)
+    || !Number.isFinite(nowMs)
+    || nowMs - sinceMs > maxMs;
+  return { since, expired };
 }
 
 /** 队伍数据键：优先 code，缺失时用规范化队名（与 teams.json 的 page: 键一致）。 */
@@ -476,16 +495,17 @@ export function collectTournamentRecord({
     // 阶段页 404/改名时不能提交残缺赛程：整份沿用上一次的赛事数据。
     const cached = cachedTournamentData(cachedEvents, cachedSchedule, id);
     if (!cached) throw new Error(`阶段页缺失且无历史数据：${tournament.eventPage}`);
-    const fallback = stageFallbackSince({
-      eventTextPresent: Boolean(eventText),
-      fallbackSince,
-      cachedEvent: cached.event,
-      nowIso,
-    });
+    const fallback = stageFallbackSince({ cachedEvent: cached.event, nowIso });
     if (fallback.expired) throw new Error(`阶段页持续缺失超过 7 天：${tournament.eventPage}`);
     console.warn(`阶段页缺失，沿用上次整份赛事数据：${tournament.eventPage}`);
     return {
-      record: { config: tournament, reuse: cached, fallbackSince: fallback.since, stages: [] },
+      record: {
+        config: tournament,
+        reuse: cached,
+        fallbackSince,
+        stageFallbackSince: fallback.since,
+        stages: [],
+      },
       missing,
       skipped,
       codes: codesForReuse(cached.matches),
@@ -615,7 +635,7 @@ async function main() {
 
   for (const record of records) {
     if (record.reuse) {
-      // 沿用上次的完整比赛记录，只做 id 唯一化。
+      // 沿用上次的完整比赛记录，只做 id 唯一化与状态刷新。
       for (const match of record.reuse.matches) {
         let id = match.id;
         let suffix = 1;
@@ -624,7 +644,9 @@ async function main() {
           suffix += 1;
         }
         usedIds.add(id);
-        matches.push(id === match.id ? match : { ...match, id });
+        const status = refreshCachedStatus(match, now);
+        const next = status === match.status ? match : { ...match, status };
+        matches.push(id === next.id ? next : { ...next, id });
       }
       continue;
     }
@@ -739,10 +761,13 @@ async function main() {
   for (const record of records) {
     const tournamentId = slugify(record.config.id);
     if (record.reuse) {
-      events.tournaments[tournamentId] = {
-        ...record.reuse.event,
-        ...(record.fallbackSince ? { fallbackSince: record.fallbackSince } : {}),
-      };
+      // 主页恢复后要清掉旧的 fallbackSince；阶段缺失用独立计时，避免互相覆盖。
+      const merged = { ...record.reuse.event };
+      if (record.fallbackSince) merged.fallbackSince = record.fallbackSince;
+      else delete merged.fallbackSince;
+      if (record.stageFallbackSince) merged.stageFallbackSince = record.stageFallbackSince;
+      else delete merged.stageFallbackSince;
+      events.tournaments[tournamentId] = merged;
       continue;
     }
     const meta = record.meta ?? { name: record.config.name, mapPool: [] };
