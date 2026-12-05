@@ -274,6 +274,18 @@ test('nextFallbackSince 延续首次回退时间并在超期后标记 expired', 
   assert.equal(old.expired, true);
 });
 
+test('队伍构建循环在对象字面量前声明 cached', async () => {
+  const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
+  const loop = src.indexOf('for (const name of teamPageNames)');
+  const decl = src.indexOf('const cached = cachedTeams?.teams?.[key];', loop);
+  const use = src.indexOf('logoAttempts: cached?.logoAttempts', loop);
+  const ifText = src.indexOf('if (!text) {', loop);
+  // cached 若只在 if (!text) 块里声明，对象字面量会 ReferenceError（整轮队伍刷新被吞）。
+  assert.ok(loop > 0 && decl > loop, '缺少循环内的 cached 声明');
+  assert.ok(decl < ifText, 'cached 必须在 if (!text) 之前声明');
+  assert.ok(use > decl, 'cached 必须在 logoAttempts 之前声明');
+});
+
 test('generatedAt 在 Logo 回写之后计算', async () => {
   const src = await fs.readFile(new URL('../scripts/fetch.mjs', import.meta.url), 'utf8');
   const stableAt = src.indexOf('schedule.generatedAt = stableGeneratedAt');

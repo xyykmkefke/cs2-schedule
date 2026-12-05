@@ -884,9 +884,10 @@ async function main() {
         const text = mapLookup(teamTexts, name);
         const code = participantCode({ name, page: name.replace(/ /g, '_') });
         const key = code ?? `page:${normalizeName(name)}`;
+        // 必须在 if 块外声明：下面的对象字面量也要用它取 cache 里的 logoAttempts。
+        const cached = cachedTeams?.teams?.[key];
         if (!text) {
           // 单页缺失时沿用缓存条目，避免把地区/阵容/Logo 清空后锁 7 天。
-          const cached = cachedTeams?.teams?.[key];
           if (cached) {
             teams[key] = { ...cached };
             console.warn(`队伍页缺失，沿用缓存：${name}`);
@@ -936,6 +937,8 @@ async function main() {
         if (action === 'skip') continue;
         if (action === 'pending') {
           // 有图源但拿不到直链：标记不完整让下轮重试，连续 3 次后停止。
+          // image 回退到缓存同代，否则下轮会因 cached.image === team.image 直接 skip。
+          if (cached?.image) team.image = cached.image;
           markLogoFailure(team);
           continue;
         }
@@ -948,6 +951,7 @@ async function main() {
           filename,
           target: path.join(LOGOS_DIR, filename),
           cachedLogo: cached?.logoPath ?? null,
+          cachedImage: cached?.image ?? null,
         });
       }
       teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
@@ -983,9 +987,12 @@ async function main() {
         await downloadFile(item.url, item.target);
         item.team.logoPath = `data/logos/${item.filename}`;
         delete item.team.logoPending;
+        delete item.team.logoAttempts;
       } catch (error) {
         console.warn(`Logo 下载失败（${item.team.name}）：${error.message}`);
         item.team.logoPath = item.cachedLogo;
+        // 保留旧图时 image 也要回退到旧代，否则下轮会被误判为「已下载」。
+        if (item.cachedImage) item.team.image = item.cachedImage;
         markLogoFailure(item.team);
       }
     }
