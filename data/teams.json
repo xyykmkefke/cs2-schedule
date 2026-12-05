@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:02:42.853Z",
+  "generatedAt": "2026-12-05T01:00:29.399Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -7,6 +7,65 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "teams": {
+    "33": {
+      "key": "33",
+      "code": "33",
+      "name": "33",
+      "page": "33",
+      "region": "CIS",
+      "location": "Russia",
+      "location2": "",
+      "created": null,
+      "coaches": [
+        "Wierd_1k"
+      ],
+      "twitter": null,
+      "website": null,
+      "image": "TPuDCATb TPu orig lightmode.png",
+      "logoPath": "data/logos/33.png",
+      "squad": [
+        {
+          "id": "executor",
+          "fullName": "Ilya Weber",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "z1Nny",
+          "fullName": "Pavel Prokopiev",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "bluewh1te",
+          "fullName": "Lubsan Mulonov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Raijin",
+          "fullName": "Konstantin Trubarov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        }
+      ]
+    },
     "mouz": {
       "key": "mouz",
       "code": "mouz",
@@ -2697,65 +2756,6 @@
           "id": "Dytor",
           "fullName": "Martin Handl",
           "flag": "cz",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        }
-      ]
-    },
-    "page:33": {
-      "key": "page:33",
-      "code": null,
-      "name": "33",
-      "page": "33",
-      "region": "CIS",
-      "location": "Russia",
-      "location2": "",
-      "created": null,
-      "coaches": [
-        "Wierd_1k"
-      ],
-      "twitter": null,
-      "website": null,
-      "image": "TPuDCATb TPu orig lightmode.png",
-      "logoPath": "data/logos/33.png",
-      "squad": [
-        {
-          "id": "executor",
-          "fullName": "Ilya Weber",
-          "flag": "ru",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "z1Nny",
-          "fullName": "Pavel Prokopiev",
-          "flag": "ru",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "bluewh1te",
-          "fullName": "Lubsan Mulonov",
-          "flag": "ru",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "Raijin",
-          "fullName": "Konstantin Trubarov",
-          "flag": "ru",
           "role": null,
           "igl": false,
           "status": null,
