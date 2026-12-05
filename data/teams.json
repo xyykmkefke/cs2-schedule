@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:00:29.399Z",
+  "generatedAt": "2026-12-05T09:08:12.252Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -2331,9 +2331,9 @@
         }
       ]
     },
-    "page:nucleartigeres": {
-      "key": "page:nucleartigeres",
-      "code": null,
+    "nuclear tigeres": {
+      "key": "nuclear tigeres",
+      "code": "nuclear tigeres",
       "name": "Nuclear TigeRES",
       "page": "Nuclear_TigeRES",
       "region": "CIS",
@@ -2349,7 +2349,7 @@
         "label": "https://ntr.pro/"
       },
       "image": "Nuclear TigeRES full lightmode.png",
-      "logoPath": "data/logos/nucleartigeres.png",
+      "logoPath": "data/logos/nuclear-tigeres.png",
       "squad": [
         {
           "id": "senka",
@@ -2403,9 +2403,9 @@
         }
       ]
     },
-    "page:infinite": {
-      "key": "page:infinite",
-      "code": null,
+    "infinite": {
+      "key": "infinite",
+      "code": "infinite",
       "name": "INFINITE",
       "page": "INFINITE",
       "region": "Europe",
@@ -2475,9 +2475,9 @@
         }
       ]
     },
-    "page:whitebitteam": {
-      "key": "page:whitebitteam",
-      "code": null,
+    "wbt": {
+      "key": "wbt",
+      "code": "wbt",
       "name": "WhiteBIT Team",
       "page": "WhiteBIT_Team",
       "region": "Europe",
@@ -2490,7 +2490,7 @@
       "twitter": "https://x.com/WBTesports",
       "website": null,
       "image": "WBT allmode.png",
-      "logoPath": "data/logos/whitebitteam.png",
+      "logoPath": "data/logos/wbt.png",
       "squad": [
         {
           "id": "DemQQ",
@@ -2544,9 +2544,9 @@
         }
       ]
     },
-    "page:acend": {
-      "key": "page:acend",
-      "code": null,
+    "acend": {
+      "key": "acend",
+      "code": "acend",
       "name": "Acend",
       "page": "Acend",
       "region": "Europe",
@@ -2616,9 +2616,9 @@
         }
       ]
     },
-    "page:genone": {
-      "key": "page:genone",
-      "code": null,
+    "genone": {
+      "key": "genone",
+      "code": "genone",
       "name": "GenOne",
       "page": "GenOne",
       "region": "eu",
@@ -2676,9 +2676,9 @@
         }
       ]
     },
-    "page:luntiki": {
-      "key": "page:luntiki",
-      "code": null,
+    "luntiki": {
+      "key": "luntiki",
+      "code": "luntiki",
       "name": "LUNTIKI",
       "page": "LUNTIKI",
       "region": "",
@@ -2692,9 +2692,9 @@
       "logoPath": null,
       "squad": []
     },
-    "page:unityesports": {
-      "key": "page:unityesports",
-      "code": null,
+    "unity.sk": {
+      "key": "unity.sk",
+      "code": "unity.sk",
       "name": "UNiTY esports",
       "page": "UNiTY_esports",
       "region": "eu",
@@ -2710,7 +2710,7 @@
         "label": "https://www.unityesports.eu"
       },
       "image": "UNiTY esports allmode.png",
-      "logoPath": "data/logos/unityesports.png",
+      "logoPath": "data/logos/unity-sk.png",
       "squad": [
         {
           "id": "M1key",
