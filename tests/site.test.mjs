@@ -26,6 +26,18 @@ test('页面 ?v= 的版本与缓存后缀和 sw.js CACHE 完全一致', () => {
   }
 });
 
+test('每页必需资源齐全且带当前版本', () => {
+  const suffix = `?v=${cacheParts[1]}-${cacheParts[2]}`;
+  for (const page of pages) {
+    const html = read(page);
+    // 只校验“已有引用”的版本不够：删掉脚本或 manifest 链接也必须变红。
+    assert.ok(html.includes(`href="app.css${suffix}"`), `${page} 缺少 app.css 或版本不对`);
+    assert.match(html, /<link rel="manifest" href="manifest\.webmanifest"/, `${page} 缺少 manifest`);
+    const script = page === 'index.html' ? 'app.js' : 'pages.js';
+    assert.ok(html.includes(`src="${script}${suffix}"`), `${page} 缺少 ${script} 或版本不对`);
+  }
+});
+
 test('[hidden] 有全局兜底，display 规则不能覆盖', () => {
   assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
 });

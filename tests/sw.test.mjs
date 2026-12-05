@@ -20,9 +20,18 @@ test('sw.js 只清理本项目前缀的缓存', () => {
 
 test('sw.js 缓存名与预缓存版本同 package.json 一致', () => {
   assert.match(sw, new RegExp(`const CACHE = 'cs2-schedule-v${version.replace(/\./g, '\\.')}-\\d+';`));
-  const precached = [...sw.matchAll(/\?v=([\d.]+)-\d+/g)].map((m) => m[1]);
+  const cacheSuffix = /-v[\d.]+-(\d+)$/.exec(cacheName)?.[1];
+  assert.ok(cacheSuffix, `CACHE 缺少 -N 后缀：${cacheName}`);
+  const expected = `${version}-${cacheSuffix}`;
+  // 版本必须连 -N 缓存后缀一起比，只比 x.y.z 会漏掉 -3/-4 不一致。
+  const precached = [...sw.matchAll(/\?v=([\d.]+-\d+)/g)].map((m) => m[1]);
   assert.ok(precached.length > 0, 'sw.js 没有带 ?v= 的预缓存条目');
-  for (const value of precached) assert.equal(value, version);
+  for (const value of precached) assert.equal(value, expected);
+  // CORE 的样式/脚本必须带当前版本后缀，否则首次离线打开会缺资源。
+  const core = sw.slice(sw.indexOf('const CORE = ['), sw.indexOf('];', sw.indexOf('const CORE = [')));
+  for (const name of ['app.css', 'app.js', 'pages.js']) {
+    assert.ok(core.includes(`./${name}?v=${expected}'`), `CORE 缺少带版本的 ${name}`);
+  }
 });
 
 test('页面引用的 ?v= 与当前版本一致', () => {

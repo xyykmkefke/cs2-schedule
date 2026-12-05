@@ -30,3 +30,13 @@ test('teams.json 的 logoPath 都指向存在的文件', () => {
     );
   }
 });
+
+test('teams.json 非空且覆盖 schedule 中的队伍', () => {
+  const teams = read('teams.json').teams;
+  // 空 teams 会让 validateTeams 与 logo 循环都不报错，站点却丢失全部队伍资料。
+  assert.ok(Object.keys(teams).length > 0, 'teams.json 没有任何队伍');
+  const schedule = read('schedule.json');
+  for (const key of Object.keys(schedule.teams ?? {})) {
+    assert.ok(key in teams, `schedule.teams 的 ${key} 不在 teams.json`);
+  }
+});
