@@ -481,6 +481,25 @@ test('parseBracket 按声明的 Bracket 规模还原轮数', () => {
   assert.deepEqual(bracket.rounds.map((round) => round.name), ['四分之一决赛', '半决赛']);
 });
 
+test('parseBracket 不被超出声明规模的空 R 键抬高轮数', () => {
+  const mk = (round, winner, a, b) => `|R${round}={{Match|opponent1={{TeamOpponent|${a}}}|opponent2={{TeamOpponent|${b}}}|finished=true|winner=${winner}|map1={{Map|map=Mirage|finished=true|t1t=13|t1ct=0|t2t=5|t2ct=0}}}}`;
+  const bracket = parseBracket(`{{Bracket|Bracket/8|id=x${mk('1M1', 1, 'a', 'b')}${mk('1M2', 1, 'c', 'd')}${mk('2M1', 1, 'a', 'c')}${mk('3M1', 1, 'a', 'd')}|R4M1=
+}}`);
+  // Bracket/8 只有 3 轮；空 R4 不能把决赛挤成半决赛。
+  assert.equal(bracket.totalRounds, 3);
+  assert.equal(bracket.rounds.at(-1).name, '决赛');
+  const placements = derivePlacements({
+    prizes: { slots: [{ place: '1', usd: 10000 }, { place: '2', usd: 5000 }] },
+    participants: [
+      { code: 'a', name: 'A' }, { code: 'b', name: 'B' },
+      { code: 'c', name: 'C' }, { code: 'd', name: 'D' },
+    ],
+    stages: [{ name: 'Playoffs', bracket }],
+  });
+  assert.equal(placements.find((row) => row.code === 'a').placeLabel, '1');
+  assert.equal(placements.find((row) => row.code === 'd').placeLabel, '2');
+});
+
 test('computeStandings 统计胜负并按 Buchholz 排序', () => {
   const match = (team1, team2, winner) => ({
     team1,

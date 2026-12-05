@@ -620,12 +620,10 @@ export function parseSwissStandingsMeta(wikitext) {
 /** 解析单个 {{Bracket}}；轮数取声明规模、R 键编号与已解析对局三者的最大值。 */
 function parseBracketTemplate(tpl) {
   const entries = [];
-  let maxKeyRound = 0;
   for (const [key, value] of Object.entries(tpl.params.named)) {
     const keyMatch = key.match(/^R(\d+|x)M(.+)$/i);
     if (!keyMatch) continue;
     const isBronze = keyMatch[1].toLowerCase() === 'x';
-    if (!isBronze) maxKeyRound = Math.max(maxKeyRound, Number(keyMatch[1]));
     // 值里可能有注释前缀，先定位模板起点再配平。
     const start = value.indexOf('{{');
     if (start === -1) continue;
@@ -645,7 +643,9 @@ function parseBracketTemplate(tpl) {
     0,
     ...entries.filter((entry) => typeof entry.round === 'number').map((entry) => entry.round),
   );
-  const totalRounds = Math.max(declaredRounds, maxKeyRound, parsedMax);
+  // 声明规模优先；只有没声明时才按已解析对局推断。空的 R{N} 键不能抬高轮数，
+  // 否则决赛会被当成半决赛，名次与奖金整体错位。
+  const totalRounds = declaredRounds > 0 ? declaredRounds : parsedMax;
 
   const roundName = (round) => {
     if (round === 'x') return '季军赛';
