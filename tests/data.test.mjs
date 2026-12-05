@@ -41,6 +41,32 @@ test('teams.json 非空且覆盖 schedule 中的队伍', () => {
   }
 });
 
+test('比赛与参赛队 code 都能在 teams.json 找到', () => {
+  const schedule = read('schedule.json');
+  const events = read('events.json');
+  const teams = read('teams.json').teams;
+  const norm = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const placeholder = (code) => !code || code === 'tbd' || code === 'tba';
+  const missing = [];
+  for (const match of schedule.matches) {
+    for (const side of [match.team1, match.team2]) {
+      const code = side?.code;
+      if (placeholder(code)) continue;
+      if (!(code in teams)) missing.push(code);
+    }
+  }
+  for (const event of Object.values(events.tournaments ?? {})) {
+    for (const participant of event.participants ?? []) {
+      const key = placeholder(participant.code)
+        ? `page:${norm(participant.name)}`
+        : participant.code;
+      if (!(key in teams)) missing.push(key);
+    }
+  }
+  // 队伍集会丢时单侧检查会零迭代，这里同时覆盖比赛行与参赛队两个来源。
+  assert.deepEqual(missing, [], `teams.json 缺少：${missing.slice(0, 5).join(', ')}`);
+});
+
 test('schedule 的每个赛事都有 events 记录', () => {
   const schedule = read('schedule.json');
   const events = read('events.json');

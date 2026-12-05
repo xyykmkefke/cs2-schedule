@@ -114,6 +114,21 @@ export function refreshCachedStatus(match, nowMs) {
   return startMs <= nowMs ? 'unknown' : 'upcoming';
 }
 
+/**
+ * 为阶段比赛分配稳定 id：跨阶段重复的同一场（同 baseId，如同一 hltv 同时
+ * 出现在根页 Main Event 与子页）直接跳过，避免生成 -1 后缀的重复赛程。
+ */
+export function assignMatchIds(matches, tournamentId, usedIds) {
+  const out = [];
+  for (const match of matches ?? []) {
+    const id = matchBaseId(tournamentId, match);
+    if (usedIds.has(id)) continue;
+    usedIds.add(id);
+    out.push({ id, match });
+  }
+  return out;
+}
+
 /** 队伍页抓取集合：参赛队 ∪ 赛程里出现过的队伍（Matchlist 独有队伍也要有资料）。 */
 export function teamPageNameSet(participantNames, names) {
   const out = new Set(participantNames);
@@ -692,16 +707,7 @@ async function main() {
     }
     const tournamentId = slugify(record.config.id);
     for (const stage of record.stages) {
-      for (const match of stage.matches) {
-        const baseId = matchBaseId(tournamentId, match);
-        let id = baseId;
-        let suffix = 1;
-        while (usedIds.has(id)) {
-          id = `${baseId}-${suffix}`;
-          suffix += 1;
-        }
-        usedIds.add(id);
-
+      for (const { id, match } of assignMatchIds(stage.matches, tournamentId, usedIds)) {
         const code1 = alias.get(match.team1) ?? match.team1;
         const code2 = alias.get(match.team2) ?? match.team2;
         const team1 = teamObject(code1, names);

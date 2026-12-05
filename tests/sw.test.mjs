@@ -176,6 +176,25 @@ test('sw.js logo SWR 在项目站点路径下也生效', async () => {
   assert.equal(await updated.text(), 'new');
 });
 
+test('sw.js logo 404 不写入缓存并原样返回', async () => {
+  const harness = createSwHarness(async () => new Response('missing', { status: 404 }));
+  const url = `${origin}/data/logos/x.png`;
+  const response = await dispatchFetch(harness, url);
+  assert.equal(response.status, 404);
+  await flush(harness);
+  // 否则 cache-first 会把这个 404 永久返回给页面。
+  assert.equal(await harness.cacheFor(cacheName).match(url), undefined);
+});
+
+test('sw.js 静态资源 500 不写入缓存', async () => {
+  const harness = createSwHarness(async () => new Response('boom', { status: 500 }));
+  const url = `${origin}/app.js?v=1.6.5-4`;
+  const response = await dispatchFetch(harness, url);
+  assert.equal(response.status, 500);
+  await flush(harness);
+  assert.equal(await harness.cacheFor(cacheName).match(url), undefined);
+});
+
 test('sw.js 数据请求用去查询串的键缓存，只保留一条', async () => {
   const harness = createSwHarness(async () => new Response('{"v":1}', { status: 200 }));
   await dispatchFetch(harness, `${origin}/data/schedule.json?t=1`);

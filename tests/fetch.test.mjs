@@ -5,6 +5,7 @@ import http from 'node:http';
 import os from 'node:os';
 import nodePath from 'node:path';
 import {
+  assignMatchIds,
   cachedTournamentData,
   canonicalTeamCodes,
   codesForReuse,
@@ -28,6 +29,17 @@ import {
   writeAll,
 } from '../scripts/fetch.mjs';
 import { derivePlacements, parseBracket } from '../scripts/parse.mjs';
+
+test('assignMatchIds 跨阶段同 hltv 只保留一场', () => {
+  const match = { hltv: '999', date: { startUtc: 1 }, team1: 'a', team2: 'b' };
+  const used = new Set();
+  const first = assignMatchIds([match], 't', used);
+  const second = assignMatchIds([match], 't', used);
+  assert.equal(first.length, 1);
+  assert.equal(first[0].id, 't:999');
+  // 根页 Main Event 与子页各有一份时，第二份直接跳过而不是生成 -1 后缀。
+  assert.equal(second.length, 0);
+});
 
 test('matchBaseId 不依赖全局计数，前置比赛增删不改变 id', () => {
   const match = { hltv: null, date: { startUtc: 123 }, team1: 'a', team2: 'b' };
