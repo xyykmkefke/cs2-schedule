@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:09:16.160Z",
+  "generatedAt": "2026-12-06T07:38:54.632Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 10,
+    "upcoming": 9,
     "finished": 184,
-    "unknown": 4
+    "unknown": 5
   },
   "tournaments": [
     {
@@ -7136,7 +7136,7 @@
       "stage": "Stage 3",
       "round": 5,
       "tier": "S",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-06T06:00:00.000Z",
       "dateRaw": "December 6, 2026 - 14:00 {{Abbr/SGT}}",
       "timezone": {
@@ -7146,7 +7146,7 @@
       },
       "bestOf": 3,
       "score1": 0,
-      "score2": 0,
+      "score2": 1,
       "winner": null,
       "walkover": false,
       "comment": null,
@@ -7160,9 +7160,25 @@
         "code": "legacy",
         "name": "Legacy",
         "page": "Legacy",
-        "score": 0
+        "score": 1
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Inferno",
+          "score1": 5,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "245904"
+        }
+      ],
       "hltv": "2400786",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3"
     },
