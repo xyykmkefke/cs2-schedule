@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:03:11.395Z",
+  "generatedAt": "2026-12-06T00:09:16.160Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -5836,7 +5836,7 @@
                   {
                     "team1": "nuclear tigeres",
                     "team2": "maybe.ua",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796485500000,
                       "raw": "December 5, 2026 - 16:45 {{Abbr/CET}}",
@@ -5844,12 +5844,61 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Nuke",
+                        "score1": 4,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245846",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 3,
+                          "t1ct": 1,
+                          "t2t": 4,
+                          "t2ct": 9
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 13,
+                        "score2": 2,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245850",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 2,
+                          "t1ct": 11,
+                          "t2t": 1,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Anubis",
+                        "score1": 13,
+                        "score2": 6,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245852",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 7,
+                          "t2t": 5,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 2,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400692",
                     "walkover": false,
                     "comment": null,
@@ -6057,20 +6106,69 @@
                   {
                     "team1": "infinite",
                     "team2": "noir verse",
-                    "finished": false,
+                    "finished": true,
                     "date": {
-                      "startUtc": 1796493600000,
-                      "raw": "December 5, 2026 - 19:00 {{Abbr/CET}}",
+                      "startUtc": 1796494800000,
+                      "raw": "December 5, 2026 - 19:20 {{Abbr/CET}}",
                       "tzAbbr": "CET",
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Dust II",
+                        "score1": 13,
+                        "score2": 1,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245857",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 11,
+                          "t1ct": 2,
+                          "t2t": 0,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 7,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245866",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 2,
+                          "t2t": 10,
+                          "t2ct": 3
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Nuke",
+                        "score1": 13,
+                        "score2": 8,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245870",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 2
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 2,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400693",
                     "walkover": false,
                     "comment": null,
@@ -6288,7 +6386,7 @@
                 "name": "四分之一决赛",
                 "matches": [
                   {
-                    "team1": "tbd",
+                    "team1": "nuclear tigeres",
                     "team2": "33",
                     "finished": false,
                     "date": {
@@ -6308,7 +6406,7 @@
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M1",
-                    "team1Name": "待定",
+                    "team1Name": "Nuclear TigeRES",
                     "team2Name": "33"
                   },
                   {
@@ -6336,7 +6434,7 @@
                     "team2Name": "GenOne"
                   },
                   {
-                    "team1": "tbd",
+                    "team1": "infinite",
                     "team2": "unity.sk",
                     "finished": false,
                     "date": {
@@ -6356,7 +6454,7 @@
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M3",
-                    "team1Name": "待定",
+                    "team1Name": "INFINITE",
                     "team2Name": "UNiTY esports"
                   },
                   {
@@ -6525,6 +6623,26 @@
           "stage": "Main Event"
         },
         {
+          "code": "maybe.ua",
+          "name": "MAYBE.ua",
+          "page": "MAYBE.ua",
+          "logoPath": null,
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
+          "code": "noir verse",
+          "name": "Noir Verse",
+          "page": "Noir_Verse",
+          "logoPath": null,
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
           "code": "spirit academy",
           "name": "Team Spirit Academy",
           "page": "Team_Spirit_Academy",
@@ -6618,26 +6736,6 @@
           "code": "luntiki",
           "name": "LUNTIKI",
           "page": "LUNTIKI",
-          "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "maybe.ua",
-          "name": "MAYBE.ua",
-          "page": "MAYBE.ua",
-          "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "noir verse",
-          "name": "Noir Verse",
-          "page": "Noir_Verse",
           "logoPath": null,
           "place": null,
           "placeLabel": "待定",
@@ -6759,7 +6857,7 @@
         "slots": [
           {
             "place": "1",
-            "usd": 10000,
+            "usd": 12000,
             "count": 1,
             "team": null
           },
@@ -6777,7 +6875,7 @@
           },
           {
             "place": "5-8",
-            "usd": 2500,
+            "usd": 2000,
             "count": 4,
             "team": null
           },
@@ -8267,7 +8365,7 @@
                   {
                     "team1": "big",
                     "team2": "saw",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796493600000,
                       "raw": "December 5, 2026 - 19:00 {{Abbr/CET}}",
@@ -8275,12 +8373,68 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Anubis",
+                        "score1": 8,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245854",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 4,
+                          "t2t": 5,
+                          "t2ct": 8
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Cache",
+                        "score1": 13,
+                        "score2": 9,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245865",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 2,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 16,
+                        "score2": 12,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "245871",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 2,
+                          "t1ct": 10,
+                          "t2t": 2,
+                          "t2ct": 10
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 1,
+                            "t1ct": 3,
+                            "t2t": 0,
+                            "t2ct": 0
+                          }
+                        ]
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 2,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400727",
                     "walkover": false,
                     "comment": null,
@@ -8295,6 +8449,26 @@
         }
       ],
       "placements": [
+        {
+          "code": "big",
+          "name": "BIG",
+          "page": "BIG",
+          "logoPath": "data/logos/big.png",
+          "place": 1,
+          "placeLabel": "1",
+          "prizeUsd": 12000,
+          "stage": "Main Event"
+        },
+        {
+          "code": "saw",
+          "name": "SAW",
+          "page": "SAW",
+          "logoPath": "data/logos/saw.png",
+          "place": 2,
+          "placeLabel": "2",
+          "prizeUsd": 4000,
+          "stage": "Main Event"
+        },
         {
           "code": "b8",
           "name": "B8",
@@ -8322,7 +8496,7 @@
           "logoPath": "data/logos/apogee.png",
           "place": 5,
           "placeLabel": "5-8",
-          "prizeUsd": 2500,
+          "prizeUsd": 2000,
           "stage": "Main Event"
         },
         {
@@ -8332,7 +8506,7 @@
           "logoPath": "data/logos/nv.png",
           "place": 5,
           "placeLabel": "5-8",
-          "prizeUsd": 2500,
+          "prizeUsd": 2000,
           "stage": "Main Event"
         },
         {
@@ -8342,7 +8516,7 @@
           "logoPath": "data/logos/nexus.png",
           "place": 5,
           "placeLabel": "5-8",
-          "prizeUsd": 2500,
+          "prizeUsd": 2000,
           "stage": "Main Event"
         },
         {
@@ -8352,7 +8526,7 @@
           "logoPath": "data/logos/sangal.png",
           "place": 5,
           "placeLabel": "5-8",
-          "prizeUsd": 2500,
+          "prizeUsd": 2000,
           "stage": "Main Event"
         },
         {
@@ -8360,16 +8534,6 @@
           "name": "Alliance",
           "page": "Alliance",
           "logoPath": "data/logos/alliance.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "big",
-          "name": "BIG",
-          "page": "BIG",
-          "logoPath": "data/logos/big.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -8440,16 +8604,6 @@
           "name": "PURE",
           "page": "PURE",
           "logoPath": null,
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "saw",
-          "name": "SAW",
-          "page": "SAW",
-          "logoPath": "data/logos/saw.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
