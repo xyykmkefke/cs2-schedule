@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T23:25:15.859Z",
+  "generatedAt": "2026-12-07T08:19:56.304Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -9537,6 +9537,16 @@
               "status": null,
               "played": null,
               "team": null
+            },
+            {
+              "id": "kr1vda",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
+              "played": null,
+              "team": "basement boys"
             }
           ],
           "qualification": "eu",
