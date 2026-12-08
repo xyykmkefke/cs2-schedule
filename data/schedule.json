@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:56:10.358Z",
+  "generatedAt": "2026-12-08T20:34:17.574Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 11,
-    "finished": 201,
-    "unknown": 0
+    "upcoming": 8,
+    "finished": 203,
+    "unknown": 1
   },
   "tournaments": [
     {
@@ -10023,7 +10023,7 @@
             "t2ct": 4
           },
           "overtime": [],
-          "stats": null
+          "stats": "245530"
         }
       ],
       "hltv": "2400683",
@@ -10161,7 +10161,7 @@
             "t2ct": 6
           },
           "overtime": [],
-          "stats": null
+          "stats": "245564"
         },
         {
           "name": "Dust II",
@@ -15258,7 +15258,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-12-08T12:00:00.000Z",
       "dateRaw": "December 8, 2026 - 13:00 {{Abbr/CET}}",
       "timezone": {
@@ -15267,16 +15267,16 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "nice try",
         "name": "Nice Try",
         "page": "Nice_Try",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "leo team",
@@ -15284,7 +15284,45 @@
         "page": "Leo_Team",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Dust II",
+          "score1": 13,
+          "score2": 8,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 1,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "246133"
+        },
+        {
+          "name": "Nuke",
+          "score1": 16,
+          "score2": 12,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 9,
+            "t1ct": 3,
+            "t2t": 9,
+            "t2ct": 3
+          },
+          "overtime": [
+            {
+              "t1t": 3,
+              "t1ct": 1,
+              "t2t": 0,
+              "t2ct": 0
+            }
+          ],
+          "stats": "246137"
+        }
+      ],
       "hltv": "2400849",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
@@ -15296,7 +15334,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-12-08T15:00:00.000Z",
       "dateRaw": "December 8, 2026 - 16:00 {{Abbr/CET}}",
       "timezone": {
@@ -15305,16 +15343,16 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "hype tech",
         "name": "Hype Tech",
         "page": "Hype_Tech",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "spectre esports",
@@ -15322,7 +15360,45 @@
         "page": "Spectre_Esports",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Mirage",
+          "score1": 16,
+          "score2": 14,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 6
+          },
+          "overtime": [
+            {
+              "t1t": 3,
+              "t1ct": 1,
+              "t2t": 2,
+              "t2ct": 0
+            }
+          ],
+          "stats": "246157"
+        },
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 4,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 9,
+            "t1ct": 4,
+            "t2t": 1,
+            "t2ct": 3
+          },
+          "overtime": [],
+          "stats": "246162"
+        }
+      ],
       "hltv": "2400850",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
@@ -15334,7 +15410,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-08T18:00:00.000Z",
       "dateRaw": "December 8, 2026 - 19:00 {{Abbr/CET}}",
       "timezone": {

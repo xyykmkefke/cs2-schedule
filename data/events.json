@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:56:10.358Z",
+  "generatedAt": "2026-12-08T20:34:17.574Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -4941,14 +4941,14 @@
               "team": null
             },
             {
-              "id": "interz",
+              "id": "finW",
               "fullName": null,
               "flag": null,
               "role": null,
               "igl": false,
               "status": null,
               "played": null,
-              "team": null
+              "team": "ex-inox"
             },
             {
               "id": "PASHANOJ",
@@ -4961,14 +4961,14 @@
               "team": null
             },
             {
-              "id": "finW",
+              "id": "interz",
               "fullName": null,
               "flag": null,
               "role": null,
               "igl": false,
-              "status": "sub",
+              "status": "former",
               "played": null,
-              "team": "ex-INOX Division"
+              "team": null
             }
           ],
           "qualification": "eu",
@@ -5730,7 +5730,7 @@
               "team": null
             },
             {
-              "id": "m4d4ra",
+              "id": "edixenn",
               "fullName": null,
               "flag": "ua",
               "role": null,
@@ -5740,7 +5740,7 @@
               "team": null
             },
             {
-              "id": "edixenn",
+              "id": "m4d4ra",
               "fullName": null,
               "flag": "ua",
               "role": null,
