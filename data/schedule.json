@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:34:17.574Z",
+  "generatedAt": "2026-12-09T05:51:26.146Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -9,8 +9,8 @@
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
     "upcoming": 8,
-    "finished": 203,
-    "unknown": 1
+    "finished": 204,
+    "unknown": 0
   },
   "tournaments": [
     {
@@ -15410,7 +15410,7 @@
       "stage": "Main Event",
       "round": 4,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-08T18:00:00.000Z",
       "dateRaw": "December 8, 2026 - 19:00 {{Abbr/CET}}",
       "timezone": {
@@ -15419,24 +15419,70 @@
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 1,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "ex-butterfly",
         "name": "ex-Butterfly",
         "page": "Ex-Butterfly",
-        "score": 0
+        "score": 1
       },
       "team2": {
         "code": "donstu",
         "name": "DONSTU Esports",
         "page": "DONSTU_Esports",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Cache",
+          "score1": 13,
+          "score2": 9,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 3
+          },
+          "overtime": [],
+          "stats": "246167"
+        },
+        {
+          "name": "Inferno",
+          "score1": 10,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 4,
+            "t1ct": 6,
+            "t2t": 5,
+            "t2ct": 8
+          },
+          "overtime": [],
+          "stats": "246174"
+        },
+        {
+          "name": "Dust II",
+          "score1": 11,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "246178"
+        }
+      ],
       "hltv": "2400851",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
