@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:34:17.574Z",
+  "generatedAt": "2026-12-10T09:43:26.715Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -10734,14 +10734,14 @@
                 "name": "八分之一决赛",
                 "matches": [
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "nv",
+                    "team2": "johnny speeds",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796914800000,
+                      "raw": "December 10, 2026 - 16:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10750,22 +10750,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400857",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M1",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "ENVY",
+                    "team2Name": "Johnny Speeds"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "unity.sk",
+                    "team2": "phantom",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796990400000,
+                      "raw": "December 11, 2026 - 13:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10774,22 +10774,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400860",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M2",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "UNiTY esports",
+                    "team2Name": "Phantom Esports"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "metizport",
+                    "team2": "donstu",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1797012000000,
+                      "raw": "December 11, 2026 - 19:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10798,22 +10798,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400862",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M3",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "Metizport",
+                    "team2Name": "DONSTU Esports"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "infinite",
+                    "team2": "hype tech",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1797001200000,
+                      "raw": "December 11, 2026 - 16:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10822,22 +10822,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400861",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M4",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "INFINITE",
+                    "team2Name": "Hype Tech"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "apogee",
+                    "team2": "ex-astral",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796925600000,
+                      "raw": "December 10, 2026 - 19:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10846,22 +10846,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400858",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M5",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "Betclic Apogee Esports",
+                    "team2Name": "ex-ASTRAL Esports"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "genone",
+                    "team2": "ex-rustec",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796904000000,
+                      "raw": "December 10, 2026 - 13:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10870,22 +10870,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400856",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M6",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "GenOne",
+                    "team2Name": "ex-RUSTEC"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "nuclear tigeres",
+                    "team2": "ex-butterfly",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796979600000,
+                      "raw": "December 11, 2026 - 10:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10894,22 +10894,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400859",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M7",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "Nuclear TigeRES",
+                    "team2Name": "ex-Butterfly"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "acend",
+                    "team2": "nice try",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1796893200000,
+                      "raw": "December 10, 2026 - 10:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -10918,12 +10918,12 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400855",
                     "walkover": false,
                     "comment": null,
                     "slot": "R1M8",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "Acend",
+                    "team2Name": "Nice Try"
                   }
                 ]
               },
