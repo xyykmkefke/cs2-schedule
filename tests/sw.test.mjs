@@ -28,14 +28,15 @@ test('sw.js 缓存名与预缓存版本同 package.json 一致', () => {
   assert.ok(precached.length > 0, 'sw.js 没有带 ?v= 的预缓存条目');
   for (const value of precached) assert.equal(value, expected);
   // CORE 的样式/脚本必须带当前版本后缀，否则首次离线打开会缺资源。
+  // 字体无版本后缀，单独由文件存在性测试覆盖。
   const core = sw.slice(sw.indexOf('const CORE = ['), sw.indexOf('];', sw.indexOf('const CORE = [')));
-  for (const name of ['app.css', 'app.js', 'pages.js']) {
+  for (const name of ['app.css', 'app.js']) {
     assert.ok(core.includes(`./${name}?v=${expected}'`), `CORE 缺少带版本的 ${name}`);
   }
 });
 
 test('页面引用的 ?v= 与当前版本一致', () => {
-  const pages = ['index.html', 'events.html', 'event.html', 'match.html', 'teams.html', 'team.html'];
+  const pages = ['index.html'];
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     const refs = [...html.matchAll(/\?v=([\d.]+)-\d+/g)].map((m) => m[1]);
@@ -247,12 +248,12 @@ test('sw.js 不缓存非 2xx 响应', async () => {
   assert.equal(harness.stores.size, 0);
 });
 
-test('sw.js 离线导航按 pathname 命中预缓存页面', async () => {
+test('sw.js 离线导航按 pathname 命中预缓存外壳（hash 路由共用同一个外壳）', async () => {
   const harness = createSwHarness(async () => { throw new Error('offline'); });
-  await harness.cacheFor(cacheName).put(`${origin}/event.html`, new Response('<html>shell</html>'));
+  await harness.cacheFor(cacheName).put(`${origin}/`, new Response('<html>shell</html>'));
   const response = await dispatchFetch(
     harness,
-    `${origin}/event.html?id=pgl-major-singapore-2026`,
+    `${origin}/?from=share`,
     'navigate',
   );
   assert.equal(await response.text(), '<html>shell</html>');
@@ -282,8 +283,8 @@ test('sw.js install 单项失败不阻断整次安装', async () => {
       : new Response('ok', { status: 200 })
   ));
   await dispatchLifecycle(harness, 'install');
-  // SHELL 共 15 项，icon.svg 404，其余 14 项仍应进入缓存。
-  assert.equal(harness.stores.get(cacheName)?.size, 14);
+  // SHELL 共 13 项，icon.svg 404，其余 12 项仍应进入缓存。
+  assert.equal(harness.stores.get(cacheName)?.size, 12);
 });
 
 test('sw.js install 核心资源失败时拒绝安装，保留旧缓存', async () => {

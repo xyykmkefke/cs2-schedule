@@ -1,4 +1,6 @@
-/* CS2 赛事日程 —— 无框架、无依赖的前端逻辑。 */
+/* CS2 赛程台 —— 单页转播台：无框架、无依赖。
+   hash 路由：#/（赛程） #/fav（关注） #/events #/event/{id} #/teams #/team/{code} #/match/{id}
+   六页合并自原 app.js + pages.js；旧 ?id= URL 不保留（宪章决定）。 */
 
 const DATA_URL = 'data/schedule.json';
 const EVENTS_URL = 'data/events.json';
@@ -14,17 +16,27 @@ const RANGE_PRESETS = {
   7: { past: RANGE_PAST_DAYS, future: 7 },
   all: null,
 };
+/** 数据内存缓存 TTL：超过后下一次 ensure 重新拉取（原 pages.js cache{} 永不失效）。 */
+const DATA_TTL = 5 * 60 * 1000;
 const QUALIFICATION_LABELS = {
   eu: '欧洲', am: '美洲', ap: '亚太', cn: '中国', as: '亚洲',
   oce: '大洋洲', me: '中东', af: '非洲', sa: '南美', na: '北美',
 };
+const REGION_LABELS = {
+  europe: '欧洲',
+  'north america': '北美',
+  'south america': '南美',
+  asia: '亚洲',
+  oceania: '大洋洲',
+  china: '中国',
+  brazil: '巴西',
+  cis: '独联体',
+  international: '国际',
+};
+// 数据里同一赛区有多种写法（CIS/cis、eu/sa），归一后再去重与筛选。
+const REGION_ALIASES = { eu: 'europe', na: 'north america', sa: 'south america' };
 
 const state = {
-  data: null,
-  events: null,
-  teams: null,
-  eventsPromise: null,
-  teamsPromise: null,
   query: '',
   tournament: '',
   team: '',
@@ -32,11 +44,65 @@ const state = {
   range: 3,
   status: 'all',
   finishedLimit: FINISHED_PAGE,
-  eventTab: 'standings',
+  eventTab: 'overview',
   stageIndex: 0,
   autoSelected: false,
-  lastFocus: null,
+  route: { view: 'schedule', id: '', arg: '' },
 };
+
+/* ---------- 数据层：Promise 去重 + TTL + generatedAt 失效 ---------- */
+
+const store = {
+  schedule: null,
+  events: null,
+  teams: null,
+  promise: { schedule: null, events: null, teams: null },
+  fetchedAt: { schedule: 0, events: 0, teams: 0 },
+};
+
+function invalidate(kind) {
+  if (kind) {
+    store[kind] = null;
+    store.promise[kind] = null;
+    store.fetchedAt[kind] = 0;
+    return;
+  }
+  invalidate('schedule');
+  invalidate('events');
+  invalidate('teams');
+}
+
+async function fetchJson(url) {
+  // no-cache 仍会带 If-None-Match/If-Modified-Since 校验，内容没变时拿 304；
+  // no-store 会让浏览器完全绕过缓存，每次都重新下载 JSON。
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+function ensure(kind, url) {
+  const cached = store[kind];
+  if (cached && Date.now() - store.fetchedAt[kind] < DATA_TTL) return Promise.resolve(cached);
+  if (!store.promise[kind]) {
+    store.promise[kind] = fetchJson(url)
+      .then((data) => {
+        store[kind] = data;
+        store.fetchedAt[kind] = Date.now();
+        return data;
+      })
+      .catch((error) => {
+        store.promise[kind] = null;
+        throw error;
+      });
+  }
+  return store.promise[kind];
+}
+
+const ensureSchedule = () => ensure('schedule', DATA_URL);
+const ensureEvents = () => ensure('events', EVENTS_URL);
+const ensureTeams = () => ensure('teams', TEAMS_URL);
+
+/* ---------- 通用工具 ---------- */
 
 const favorites = new Set(loadFavorites());
 const timeFmt = new Intl.DateTimeFormat('zh-CN', {
@@ -97,59 +163,33 @@ function qualificationLabel(value) {
   return QUALIFICATION_LABELS[String(value).toLowerCase()] ?? String(value).toUpperCase();
 }
 
-async function fetchJson(url) {
-  // no-cache 仍会带 If-None-Match/If-Modified-Since 校验，内容没变时拿 304；
-  // no-store 会让浏览器完全绕过缓存，每次都重新下载 JSON。
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+function regionKey(value) {
+  const key = String(value ?? '').trim().toLowerCase();
+  return REGION_ALIASES[key] ?? key;
 }
 
-function ensureEvents() {
-  if (state.events) return Promise.resolve(state.events);
-  if (!state.eventsPromise) {
-    state.eventsPromise = fetchJson(EVENTS_URL)
-      .then((data) => {
-        state.events = data;
-        return data;
-      })
-      .catch((error) => {
-        state.eventsPromise = null;
-        throw error;
-      });
-  }
-  return state.eventsPromise;
+function regionLabel(value) {
+  if (!value) return '';
+  return REGION_LABELS[String(value).toLowerCase()] ?? value;
 }
 
-function ensureTeams() {
-  if (state.teams) return Promise.resolve(state.teams);
-  if (!state.teamsPromise) {
-    state.teamsPromise = fetchJson(TEAMS_URL)
-      .then((data) => {
-        state.teams = data;
-        return data;
-      })
-      .catch((error) => {
-        state.teamsPromise = null;
-        throw error;
-      });
-  }
-  return state.teamsPromise;
+/** 外链只允许 http/https：数据里的 pageUrl 直接来自抓取，不得直写 href（协议白名单）。 */
+function safeLink(url) {
+  const value = String(url ?? '').trim();
+  return /^https?:\/\//i.test(value) ? value : '';
 }
 
-/** 地图半场提示：按首发方还原「上半 / 下半」。 */
-function mapHalfHint(map) {
-  const half = map.half;
-  if (!half) return '';
-  const { t1t, t1ct, t2t, t2ct } = half;
-  if (t1t + t1ct + t2t + t2ct === 0) return '';
-  if (map.firstSide === 'ct') {
-    return `上半 ${t1ct}:${t2t} · 下半 ${t1t}:${t2ct}`;
-  }
-  if (map.firstSide === 't') {
-    return `上半 ${t1t}:${t2ct} · 下半 ${t1ct}:${t2t}`;
-  }
-  return `T/CT ${t1t}+${t1ct} : ${t2t}+${t2ct}`;
+function hashPath(...parts) {
+  return `#/${parts.map((part) => encodeURIComponent(part)).join('/')}`;
+}
+
+function teamAnchor(code, name) {
+  if (!code) return esc(name);
+  return `<a class="team-link" href="${hashPath('team', code)}">${esc(name)}</a>`;
+}
+
+function teamLogoFor(code) {
+  return store.schedule?.teams?.[code]?.logoPath ?? store.teams?.teams?.[code]?.logoPath ?? null;
 }
 
 function initials(name) {
@@ -180,6 +220,11 @@ function dayLabel(ms) {
   return dateFmt.format(new Date(ms));
 }
 
+function matchWhen(match) {
+  if (!match.startUtc) return '时间待定';
+  return `${shortFmt.format(new Date(match.startUtc))} ${timeFmt.format(new Date(match.startUtc))}`;
+}
+
 function relativeLabel(match) {
   if (!match.startUtc) return '';
   const diff = Date.parse(match.startUtc) - Date.now();
@@ -191,70 +236,125 @@ function relativeLabel(match) {
   return '';
 }
 
-function statusBadge(match) {
+function statusBadge(matchOrStatus) {
+  const status = typeof matchOrStatus === 'string' ? matchOrStatus : matchOrStatus.status;
   const map = {
     upcoming: ['upcoming', '即将开始'],
     finished: ['finished', '已结束'],
     unknown: ['unknown', '待定'],
   };
-  const [cls, text] = map[match.status] ?? map.unknown;
+  const [cls, text] = map[status] ?? map.unknown;
   return `<span class="badge ${cls}">${text}</span>`;
 }
 
-/** 5E 风格的对阵侧：左队右对齐、右队左对齐，围绕中间比分。 */
-function matchSide(team, align) {
-  const fav = favorites.has(team.code);
-  const logo = state.data?.teams?.[team.code]?.logoPath;
-  const star = `<button class="fav-btn" type="button" data-code="${esc(team.code)}"
-      aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">★</button>`;
-  const name = `<button class="team-link mr-name" type="button" data-open-team="${esc(team.code)}" data-team-name="${esc(team.name)}">${esc(team.name)}</button>`;
-  const inner = align === 'left'
-    ? `${star}${name}${teamLogo(logo, team.name)}`
-    : `${teamLogo(logo, team.name)}${name}${star}`;
-  return `<div class="mr-side ${align}">${inner}</div>`;
+/** 地图半场提示：按首发方还原「上半 / 下半」。 */
+function mapHalfHint(map) {
+  const half = map.half;
+  if (!half) return '';
+  const { t1t, t1ct, t2t, t2ct } = half;
+  if (t1t + t1ct + t2t + t2ct === 0) return '';
+  if (map.firstSide === 'ct') {
+    return `上半 ${t1ct}:${t2t} · 下半 ${t1t}:${t2ct}`;
+  }
+  if (map.firstSide === 't') {
+    return `上半 ${t1t}:${t2ct} · 下半 ${t1ct}:${t2t}`;
+  }
+  return `T/CT ${t1t}+${t1ct} : ${t2t}+${t2ct}`;
 }
 
-/** 单场比赛的密集行：时间 / 双方 / 比分 / 地图 / 状态 / 赛事。 */
-function matchCard(match) {
-  const fav = favorites.has(match.team1.code) || favorites.has(match.team2.code);
-  const tier = match.tier ? `<span class="tier ${tierClass(match.tier)}">${esc(match.tier)}</span>` : '';
-  const stage = [match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · ');
-  const rel = relativeLabel(match);
-  const time = match.startUtc
-    ? `<span class="mr-clock">${timeFmt.format(new Date(match.startUtc))}</span>`
-    : '<span class="mr-clock uncertain">待定</span>';
-  const date = match.startUtc ? shortFmt.format(new Date(match.startUtc)) : '';
-  const bo = match.bestOf ? `<span class="mr-bo">BO${match.bestOf}</span>` : '';
-  const series = match.status === 'finished'
-    ? `<span class="mr-s${match.winner === 0 ? ' win' : ''}">${match.score1}</span><span class="mr-colon">:</span><span class="mr-s${match.winner === 1 ? ' win' : ''}">${match.score2}</span>`
-    : '<span class="mr-vs">VS</span>';
-  const maps = match.maps.length
-    ? match.maps.map((map) => {
-      const cls = map.score1 > map.score2 ? 'win1' : map.score2 > map.score1 ? 'win2' : '';
-      const hint = mapHalfHint(map);
-      const label = `${esc(map.name || '地图')} ${map.score1}:${map.score2}`;
-      const title = [hint, map.stats ? '在 HLTV 查看单图选手数据' : ''].filter(Boolean).join(' · ');
-      // Liquipedia 不存单图选手统计，只有 stats 参数指向的 HLTV 单图数据页。
-      return map.stats
-        ? `<a class="map-chip ${cls} has-link" href="https://www.hltv.org/?pageid=188&matchid=${encodeURIComponent(map.stats)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ''}>${label}</a>`
-        : `<span class="map-chip ${cls}"${hint ? ` title="${esc(hint)}"` : ''}>${label}</span>`;
-    }).join('')
-    : '';
-  const walkover = match.walkover ? '<span class="badge walkover">弃权</span>' : '';
-  const comment = match.comment ? `<span class="mr-comment" title="${esc(match.comment)}">${esc(match.comment)}</span>` : '';
-
-  return `
-    <article class="match-row${fav ? ' is-fav' : ''}${match.status === 'finished' ? ' is-finished' : ''}">
-      <div class="mr-time">${time}<span class="mr-sub">${bo}${date ? `<span class="mr-date">${date}</span>` : ''}</span>${rel ? `<span class="mr-rel">${rel}</span>` : ''}</div>
-      ${matchSide(match.team1, 'left')}
-      <div class="mr-series">${series}</div>
-      ${matchSide(match.team2, 'right')}
-      <div class="mr-maps">${maps || '<span class="mr-empty">地图待定</span>'}${comment}</div>
-      <div class="mr-badges">${walkover}${statusBadge(match)}</div>
-      <div class="mr-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${esc(stage)}` : ''}</div>
-      <a class="mr-detail" href="match.html?id=${encodeURIComponent(match.id)}" aria-label="查看比赛详情">›</a>
-    </article>`;
+function mapStatsUrl(map) {
+  if (!map.stats) return null;
+  return `https://www.hltv.org/?pageid=188&matchid=${encodeURIComponent(map.stats)}`;
 }
+
+function eventStatus(meta) {
+  const today = keyFmt.format(new Date());
+  if (!meta?.startDate || !meta?.endDate) return { key: 'unknown', label: '待定' };
+  if (today < meta.startDate) return { key: 'upcoming', label: '未开始' };
+  if (today > meta.endDate) return { key: 'finished', label: '已结束' };
+  return { key: 'live', label: '进行中' };
+}
+
+function eventStatusChip(meta) {
+  const status = eventStatus(meta);
+  return `<span class="event-status ${status.key}">${status.label}</span>`;
+}
+
+function dateRange(meta) {
+  if (!meta?.startDate && !meta?.endDate) return '日期待定';
+  const start = (meta.startDate ?? '?').replace(/-/g, '.');
+  const end = (meta.endDate ?? '?').replace(/-/g, '.');
+  return `${start} – ${end}`;
+}
+
+/* ---------- 战绩 ---------- */
+
+function recordFor(code) {
+  const matches = (store.schedule?.matches ?? []).filter((match) => (
+    match.status === 'finished'
+    && (match.team1.code === code || match.team2.code === code)
+  ));
+  let wins = 0;
+  let losses = 0;
+  for (const match of matches) {
+    if (match.winner == null) continue;
+    const won = (match.winner === 0 && match.team1.code === code)
+      || (match.winner === 1 && match.team2.code === code);
+    if (won) wins += 1;
+    else losses += 1;
+  }
+  return { wins, losses, total: matches.length };
+}
+
+function recentFor(code, limit = 5, excludeId = null) {
+  return (store.schedule?.matches ?? [])
+    .filter((match) => (
+      match.status === 'finished'
+      && match.id !== excludeId
+      && (match.team1.code === code || match.team2.code === code)
+    ))
+    .sort((a, b) => (Date.parse(b.startUtc ?? 0) || 0) - (Date.parse(a.startUtc ?? 0) || 0))
+    .slice(0, limit)
+    .map((match) => {
+      const isTeam1 = match.team1.code === code;
+      // winner 为 null（判负未定/异常）时不算胜负，展示「—」而不是误标「负」。
+      const won = match.winner == null
+        ? null
+        : ((match.winner === 0 && isTeam1) || (match.winner === 1 && !isTeam1));
+      return {
+        id: match.id,
+        ms: match.startUtc ? Date.parse(match.startUtc) : null,
+        opponent: isTeam1 ? match.team2.name : match.team1.name,
+        own: isTeam1 ? match.score1 : match.score2,
+        other: isTeam1 ? match.score2 : match.score1,
+        won,
+        walkover: match.walkover,
+      };
+    });
+}
+
+function findTeam(code) {
+  if (!code) return null;
+  const teams = store.teams?.teams ?? {};
+  // 直接属性访问会让 #/team/__proto__ 命中原型链，必须用 hasOwn。
+  if (Object.hasOwn(teams, code)) return teams[code];
+  const target = normalizeName(code);
+  return Object.values(teams)
+    .find((team) => normalizeName(team.code) === target || normalizeName(team.name) === target) ?? null;
+}
+
+function standingRowsFor(code) {
+  const result = [];
+  for (const event of Object.values(store.events?.tournaments ?? {})) {
+    for (const stage of event.stages ?? []) {
+      const row = stage.standings?.rows?.find((item) => item.code === code);
+      if (row) result.push({ event, stage, row });
+    }
+  }
+  return result;
+}
+
+/* ---------- 赛程镜头 ---------- */
 
 /** 当前时间窗；「全部」返回 null 表示不按日期过滤。 */
 function scheduleWindow() {
@@ -344,6 +444,62 @@ function groupMatches(matches) {
   return list;
 }
 
+/** 单场比赛的记分牌行：8 列网格，胜方亮底条，等级色块在左缘。 */
+function matchCard(match) {
+  const fav = favorites.has(match.team1.code) || favorites.has(match.team2.code);
+  const tier = match.tier ? `<span class="tier ${tierClass(match.tier)}">${esc(match.tier)}</span>` : '';
+  const stage = [match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · ');
+  const rel = relativeLabel(match);
+  const time = match.startUtc
+    ? `<span class="mr-clock">${timeFmt.format(new Date(match.startUtc))}</span>`
+    : '<span class="mr-clock uncertain">待定</span>';
+  const date = match.startUtc ? shortFmt.format(new Date(match.startUtc)) : '';
+  const bo = match.bestOf ? `<span class="mr-bo">BO${match.bestOf}</span>` : '';
+  const series = match.status === 'finished'
+    ? `<span class="mr-s${match.winner === 0 ? ' win' : ''}">${match.score1}</span><span class="mr-colon">:</span><span class="mr-s${match.winner === 1 ? ' win' : ''}">${match.score2}</span>`
+    : '<span class="mr-vs">VS</span>';
+  const maps = match.maps.length
+    ? match.maps.map((map) => {
+      const cls = map.score1 > map.score2 ? 'win1' : map.score2 > map.score1 ? 'win2' : '';
+      const hint = mapHalfHint(map);
+      const label = `${esc(map.name || '地图')} ${map.score1}:${map.score2}`;
+      const title = [hint, map.stats ? '在 HLTV 查看单图选手数据' : ''].filter(Boolean).join(' · ');
+      // Liquipedia 不存单图选手统计，只有 stats 参数指向的 HLTV 单图数据页。
+      return map.stats
+        ? `<a class="map-chip ${cls} has-link" href="${mapStatsUrl(map)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ''}>${label}</a>`
+        : `<span class="map-chip ${cls}"${hint ? ` title="${esc(hint)}"` : ''}>${label}</span>`;
+    }).join('')
+    : '';
+  const walkover = match.walkover ? '<span class="badge walkover">弃权</span>' : '';
+  const comment = match.comment ? `<span class="mr-comment" title="${esc(match.comment)}">${esc(match.comment)}</span>` : '';
+
+  return `
+    <article class="match-row${fav ? ' is-fav' : ''}${match.status === 'finished' ? ' is-finished' : ''}"
+      data-team-codes="${esc(match.team1.code)} ${esc(match.team2.code)}">
+      <div class="mr-time">${time}<span class="mr-sub">${bo}${date ? `<span class="mr-date">${date}</span>` : ''}</span>${rel ? `<span class="mr-rel">${rel}</span>` : ''}</div>
+      ${matchSide(match.team1, 'left')}
+      <div class="mr-series">${series}</div>
+      ${matchSide(match.team2, 'right')}
+      <div class="mr-maps">${maps || '<span class="mr-empty">地图待定</span>'}${comment}</div>
+      <div class="mr-badges">${walkover}${statusBadge(match)}</div>
+      <div class="mr-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${esc(stage)}` : ''}</div>
+      <a class="mr-detail" href="${hashPath('match', match.id)}" aria-label="查看比赛详情">›</a>
+    </article>`;
+}
+
+/** 5E 风格的对阵侧：左队右对齐、右队左对齐，围绕中间比分。 */
+function matchSide(team, align) {
+  const fav = favorites.has(team.code);
+  const logo = store.schedule?.teams?.[team.code]?.logoPath;
+  const star = `<button class="fav-btn" type="button" data-code="${esc(team.code)}"
+      aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">★</button>`;
+  const name = `<button class="team-link mr-name" type="button" data-open-team="${esc(team.code)}" data-team-name="${esc(team.name)}">${esc(team.name)}</button>`;
+  const inner = align === 'left'
+    ? `${star}${name}${teamLogo(logo, team.name)}`
+    : `${teamLogo(logo, team.name)}${name}${star}`;
+  return `<div class="mr-side ${align}">${inner}</div>`;
+}
+
 function groupsHtml(groups) {
   return groups.map((group) => {
     const first = group.matches.find((match) => match.startUtc);
@@ -392,469 +548,8 @@ function renderNext(matches) {
   box.hidden = false;
   box.innerHTML = `
     <span class="next-label">NEXT MATCH</span>
-    <span class="next-teams">${esc(next.team1.name)} <span style="color:var(--dim)">vs</span> ${esc(next.team2.name)}</span>
+    <span class="next-teams">${esc(next.team1.name)} <span class="dim">vs</span> ${esc(next.team2.name)}</span>
     <span class="next-time">${esc(next.tournamentName)}${next.stage ? ` · ${esc(next.stage)}` : ''} — ${dayLabel(Date.parse(next.startUtc))} ${timeFmt.format(new Date(next.startUtc))}</span>`;
-}
-
-/* ---------- 赛事详情面板 ---------- */
-
-function currentEvent() {
-  return state.events?.tournaments?.[state.tournament] ?? null;
-}
-
-async function refreshEventPanel() {
-  const panel = $('event-panel');
-  if (!state.tournament) {
-    panel.hidden = true;
-    panel.innerHTML = '';
-    return;
-  }
-  panel.hidden = false;
-  panel.innerHTML = '<p class="panel-loading">正在载入赛事详情…</p>';
-  try {
-    const events = await ensureEvents();
-    const event = events.tournaments?.[state.tournament];
-    if (!event) {
-      panel.hidden = true;
-      return;
-    }
-    renderEvent(event);
-  } catch (error) {
-    panel.innerHTML = `<p class="error">赛事详情加载失败：${esc(error.message)}</p>`;
-  }
-}
-
-function eventStatus(meta) {
-  if (!meta?.startDate || !meta?.endDate) return null;
-  const today = keyFmt.format(new Date());
-  if (today < meta.startDate) return { key: 'upcoming', label: '未开始' };
-  if (today > meta.endDate) return { key: 'finished', label: '已结束' };
-  return { key: 'live', label: '进行中' };
-}
-
-function renderEvent(event) {
-  const panel = $('event-panel');
-  const meta = event.meta ?? {};
-  const status = eventStatus(meta);
-  const statusChip = status ? `<span class="event-status ${status.key}">${status.label}</span>` : '';
-  const facts = [];
-  if (meta.organizer) facts.push(['主办', meta.organizer]);
-  if (meta.type) {
-    facts.push(['形式', meta.type === 'Offline' ? '线下' : meta.type === 'Online' ? '线上' : meta.type]);
-  }
-  if (meta.prizePoolUsd != null) facts.push(['总奖金', formatUsd(meta.prizePoolUsd)]);
-  if (meta.teamNumber) facts.push(['队伍', `${meta.teamNumber} 支`]);
-  if (meta.startDate || meta.endDate) {
-    facts.push(['日期', `${meta.startDate ?? '?'} → ${meta.endDate ?? '?'}`]);
-  }
-  const place = [meta.city, meta.country].filter(Boolean).join('、');
-  if (place) facts.push(['地点', place]);
-  if (meta.venue) facts.push(['场馆', meta.venue]);
-  if (meta.publisherTier) facts.push(['级别', meta.publisherTier]);
-
-  const factsHtml = facts.map(([label, value]) => `
-    <div class="fact"><span class="fact-label">${esc(label)}</span><span class="fact-value">${esc(value)}</span></div>
-  `).join('');
-
-  const mapPool = (event.mapPool ?? []).length
-    ? `<div class="map-pool"><span class="fact-label">地图池</span>${event.mapPool.map((map) => `<span class="map-chip">${esc(map)}</span>`).join('')}</div>`
-    : '';
-
-  const withLogo = (event.participants ?? []).filter((team) => team.logoPath);
-  const shownLogos = withLogo.slice(0, 24);
-  const logoStrip = shownLogos.length
-    ? `<div class="team-strip">
-        <span class="fact-label">参赛队伍</span>
-        <div class="team-strip-logos">
-          ${shownLogos.map((team) => `<button class="strip-item" type="button"
-            data-open-team="${esc(team.code ?? '')}" data-team-name="${esc(team.name)}"
-            title="${esc(team.name)}" aria-label="查看 ${esc(team.name)}">${teamLogo(team.logoPath, team.name, 'strip-logo')}</button>`).join('')}
-          ${withLogo.length > shownLogos.length ? `<span class="strip-more">+${withLogo.length - shownLogos.length}</span>` : ''}
-        </div>
-      </div>`
-    : '';
-
-  const prize = event.prizes?.slots?.length
-    ? `<details class="prize-box"><summary>奖金分配${event.prizes.consistent === false ? '（估算）' : ''}</summary>
-        <div class="table-wrap"><table class="prize-table">
-          <thead><tr><th>名次</th><th>奖金</th><th>队伍数</th></tr></thead>
-          <tbody>${event.prizes.slots.map((slot) => `
-            <tr><td>${esc(slot.place)}</td><td>${formatUsd(slot.usd)}</td><td>${slot.count}</td></tr>
-          `).join('')}</tbody>
-        </table></div>
-      </details>`
-    : '';
-
-  const tabs = [
-    ['standings', '积分榜'],
-    ['bracket', '淘汰赛'],
-    ['teams', '参赛队伍'],
-    ['awards', '奖金归属'],
-  ];
-  const tabsHtml = tabs.map(([key, label]) => `
-    <button class="panel-tab" type="button" role="tab" data-event-tab="${key}"
-      aria-selected="${state.eventTab === key}">${label}</button>
-  `).join('');
-
-  panel.innerHTML = `
-    <div class="event-head">
-      <div class="event-title-line">
-        <h2>${esc(event.name)}</h2>
-        ${statusChip}
-        ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
-        ${meta.publisherTier ? `<span class="tag">${esc(meta.publisherTier)}</span>` : ''}
-        <a class="event-open-link" href="event.html?id=${encodeURIComponent(event.id)}">打开赛事页 →</a>
-      </div>
-      <div class="event-facts">${factsHtml}</div>
-      ${mapPool}
-      ${logoStrip}
-    </div>
-    ${prize}
-    <div class="panel-tabs" role="tablist" aria-label="赛事详情">${tabsHtml}</div>
-    <div id="event-tab-body" class="tab-body"></div>`;
-  renderEventTab();
-}
-
-function renderEventTab() {
-  const body = $('event-tab-body');
-  const event = currentEvent();
-  if (!body || !event) return;
-  document.querySelectorAll('.panel-tab').forEach((button) => {
-    button.setAttribute('aria-selected', String(button.dataset.eventTab === state.eventTab));
-  });
-  if (state.eventTab === 'bracket') {
-    body.innerHTML = renderBracket(event);
-  } else if (state.eventTab === 'teams') {
-    body.innerHTML = renderTeams(event);
-  } else if (state.eventTab === 'awards') {
-    body.innerHTML = renderAwards(event);
-  } else {
-    body.innerHTML = renderStandings(event);
-  }
-}
-
-function renderStandings(event) {
-  const stages = (event.stages ?? []).filter((stage) => stage.standings);
-  if (stages.length === 0) return '<p class="muted">暂无积分榜数据。</p>';
-  const index = Math.min(state.stageIndex, stages.length - 1);
-  const stage = stages[index];
-  const stageTabs = stages.map((item, i) => `
-    <button class="chip-btn${i === index ? ' active' : ''}" type="button" data-stage-index="${i}"
-      aria-pressed="${i === index}">${esc(item.name)}</button>
-  `).join('');
-
-  if (!stage.standings.rows.length) {
-    return `<div class="stage-tabs">${stageTabs}</div><p class="muted">该阶段暂无已结束的比赛。</p>`;
-  }
-
-  const rows = stage.standings.rows.map((row) => {
-    const statusClass = row.status === '晋级' ? 'advance' : row.status === '淘汰' ? 'out' : 'pending';
-    return `
-      <tr>
-        <td class="rank">${row.rank}</td>
-        <td class="standings-team">
-          <button class="team-link" type="button" data-open-team="${esc(row.code)}" data-team-name="${esc(row.name)}">${esc(row.name)}</button>
-        </td>
-        <td class="record">${row.wins}-${row.losses}</td>
-        <td class="maptally">${row.mapWins}-${row.mapLosses}</td>
-        <td><span class="status-chip ${statusClass}">${esc(row.status)}</span></td>
-      </tr>`;
-  }).join('');
-
-  return `
-    <div class="stage-tabs">${stageTabs}</div>
-    <div class="table-wrap"><table class="standings-table">
-      <thead><tr><th>#</th><th>队伍</th><th>胜-负</th><th>地图</th><th>状态</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>
-    <p class="note">共 ${stage.standings.rows.length} 支队伍；依据已结束比赛自动统计（${stage.standings.winsNeeded} 胜晋级），非官方排名。</p>`;
-}
-
-function renderBracket(event) {
-  const stage = (event.stages ?? []).find((item) => item.bracket);
-  if (!stage) return '<p class="muted">暂无淘汰赛数据。</p>';
-  const columns = stage.bracket.rounds.map((round) => `
-    <div class="bracket-col">
-      <h4 class="bracket-round">${esc(round.name)}</h4>
-      <div class="bracket-matches">
-        ${round.matches.map((match) => {
-    const finished = match.finished || match.winner != null;
-    const score1 = finished ? match.score1 : '–';
-    const score2 = finished ? match.score2 : '–';
-    const winner1 = match.winner === 0 ? ' win' : '';
-    const winner2 = match.winner === 1 ? ' win' : '';
-    const when = match.date?.startUtc
-      ? `${dayLabel(match.date.startUtc)} ${timeFmt.format(new Date(match.date.startUtc))}`
-      : '时间待定';
-    const hltv = match.hltv
-      ? `<a href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV</a>`
-      : '';
-    return `
-      <div class="bracket-match">
-        <div class="bracket-side${winner1}"><span>${esc(match.team1Name)}</span><span class="bracket-score">${score1}</span></div>
-        <div class="bracket-side${winner2}"><span>${esc(match.team2Name)}</span><span class="bracket-score">${score2}</span></div>
-        <div class="bracket-meta">${esc(when)}${match.bestOf ? ` · BO${match.bestOf}` : ''} ${hltv}</div>
-      </div>`;
-  }).join('')}
-      </div>
-    </div>
-  `).join('');
-  return `<div class="bracket-scroll"><div class="bracket">${columns}</div></div>`;
-}
-
-function renderTeams(event) {
-  const participants = event.participants ?? [];
-  if (participants.length === 0) return '<p class="muted">暂无参赛队伍数据。</p>';
-  const cards = participants.map((team) => {
-    const players = (team.players ?? []).filter((player) => player.role !== 'coach');
-    const roster = players.slice(0, 5).map((player) => esc(player.id)).join(' · ');
-    const extra = players.length > 5 ? ` +${players.length - 5}` : '';
-    return `
-      <button class="participant-card" type="button" data-open-team="${esc(team.code ?? '')}" data-team-name="${esc(team.name)}">
-        ${teamLogo(team.logoPath, team.name, 'participant-logo')}
-        <span class="participant-body">
-          <span class="participant-name">${esc(team.name)}</span>
-          <span class="participant-meta">${team.qualification ? `资格 ${esc(qualificationLabel(team.qualification))}` : '参赛队伍'}</span>
-          <span class="participant-roster">${roster}${extra}</span>
-        </span>
-      </button>`;
-  }).join('');
-  return `<div class="participant-grid">${cards}</div>`;
-}
-
-function renderAwards(event) {
-  const rows = event.placements ?? [];
-  if (rows.length === 0) return '<p class="muted">暂无奖金归属数据。</p>';
-  const body = rows.map((row) => {
-    const pending = row.place == null;
-    return `
-      <tr class="${pending ? 'is-pending' : ''}">
-        <td class="award-place">${esc(row.placeLabel)}</td>
-        <td class="standings-team">
-          <button class="team-link" type="button" data-open-team="${esc(row.code ?? '')}" data-team-name="${esc(row.name)}">${esc(row.name)}</button>
-        </td>
-        <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td>
-        <td class="award-stage">${row.stage ? esc(row.stage) : (pending ? '待定' : '')}</td>
-      </tr>`;
-  }).join('');
-  const placed = rows.filter((row) => row.place != null).length;
-  return `
-    <div class="table-wrap"><table class="standings-table awards-table">
-      <thead><tr><th>名次</th><th>队伍</th><th>奖金</th><th>阶段</th></tr></thead>
-      <tbody>${body}</tbody>
-    </table></div>
-    <p class="note">已推导 ${placed} / ${rows.length} 支队伍的名次：依据已结束的淘汰赛对阵反推，再按奖金分配表匹配。瑞士轮阶段被淘汰或比赛尚未结束的队伍显示「待定」。</p>`;
-}
-
-/* ---------- 队伍抽屉 ---------- */
-
-function findTeam(code, name) {
-  const teams = state.teams?.teams ?? {};
-  // hasOwn 挡住 __proto__/constructor 这类原型键，避免渲染伪队伍页。
-  if (code && Object.hasOwn(teams, code)) return teams[code];
-  const target = normalizeName(name);
-  return Object.values(teams)
-    .find((team) => normalizeName(team.name) === target || normalizeName(team.page) === target) ?? null;
-}
-
-function teamRecord(code) {
-  if (!code) return null;
-  const matches = (state.data?.matches ?? [])
-    .filter((match) => (
-      match.status === 'finished'
-      && (match.team1.code === code || match.team2.code === code)
-    ))
-    .sort((a, b) => (Date.parse(b.startUtc ?? 0) || 0) - (Date.parse(a.startUtc ?? 0) || 0));
-  let wins = 0;
-  let losses = 0;
-  for (const match of matches) {
-    if (match.winner == null) continue;
-    if ((match.winner === 0 && match.team1.code === code)
-      || (match.winner === 1 && match.team2.code === code)) wins += 1;
-    else losses += 1;
-  }
-  const recent = matches.slice(0, 5).map((match) => {
-    const isTeam1 = match.team1.code === code;
-    const won = match.winner != null
-      && ((match.winner === 0 && isTeam1) || (match.winner === 1 && !isTeam1));
-    return {
-      id: match.id,
-      ms: match.startUtc ? Date.parse(match.startUtc) : null,
-      opponent: isTeam1 ? match.team2.name : match.team1.name,
-      own: isTeam1 ? match.score1 : match.score2,
-      other: isTeam1 ? match.score2 : match.score1,
-      won,
-      walkover: match.walkover,
-    };
-  });
-  return { wins, losses, total: matches.length, recent };
-}
-
-function standingFor(event, code) {
-  if (!event || !code) return null;
-  for (const stage of event.stages ?? []) {
-    const rows = stage.standings?.rows;
-    if (!rows) continue;
-    const row = rows.find((item) => item.code === code);
-    if (row) return { stage: stage.name, rank: row.rank, status: row.status };
-  }
-  return null;
-}
-
-function renderDrawer(team, participant, event) {
-  const name = team?.name || participant?.name || '队伍';
-  $('drawer-title').textContent = name;
-  $('drawer-logo').innerHTML = teamLogo(
-    participant?.logoPath ?? team?.logoPath,
-    name,
-    'drawer-logo-box',
-  );
-
-  const metaParts = [];
-  if (team?.region) metaParts.push(team.region);
-  const location = [team?.location, team?.location2].filter(Boolean).filter((item, i, arr) => arr.indexOf(item) === i).join(' / ');
-  if (location) metaParts.push(location);
-  if (participant?.qualification) metaParts.push(`赛区 ${qualificationLabel(participant.qualification)}`);
-  $('drawer-meta').textContent = metaParts.join(' · ') || '暂无地区信息';
-
-  const code = team?.code ?? participant?.code;
-  const record = teamRecord(code);
-  const recordHtml = record && record.total
-    ? `<p class="drawer-record">赛事战绩：<strong>${record.wins} 胜 ${record.losses} 负</strong></p>`
-    : '';
-  const standing = standingFor(event, code);
-  const rankHtml = standing
-    ? `<p class="drawer-record drawer-rank">本届排名 <strong>#${standing.rank}</strong> · ${esc(standing.stage)}${standing.status ? ` · ${esc(standing.status)}` : ''}</p>`
-    : '';
-  const recentHtml = record?.recent?.length
-    ? `<h3 class="drawer-subtitle">近期战绩</h3>
-      <ul class="recent-list">
-        ${record.recent.map((item) => `
-          <li class="recent-item ${item.won ? 'win' : 'loss'}">
-            <span class="recent-date">${item.ms ? shortFmt.format(new Date(item.ms)) : '—'}</span>
-            <span class="recent-opp">vs ${esc(item.opponent)}</span>
-            <span class="recent-score">${item.own}:${item.other}${item.walkover ? ' 弃权' : ''}</span>
-            <span class="recent-result">${item.won ? '胜' : '负'}</span>
-          </li>`).join('')}
-      </ul>`
-    : '';
-
-  const squadById = new Map((team?.squad ?? []).map((player) => [player.id, player]));
-  const roster = (participant?.players?.length)
-    ? participant.players.map((player) => ({
-      ...squadById.get(player.id),
-      ...player,
-      fullName: player.fullName ?? squadById.get(player.id)?.fullName ?? null,
-      flag: player.flag ?? squadById.get(player.id)?.flag ?? null,
-    }))
-    : (team?.squad ?? []);
-
-  const rosterHtml = roster.length
-    ? `<ul class="roster-list">${roster.map((player) => {
-      const roles = [];
-      if (player.role) roles.push(player.role.toLowerCase() === 'coach' ? '教练' : player.role);
-      if (player.igl && !roles.includes('IGL')) roles.push('IGL');
-      if (player.status === 'sub') roles.push('替补');
-      if (player.played === false) roles.push('未上场');
-      if (player.team) roles.push(`来自 ${player.team}`);
-      return `
-        <li class="roster-item">
-          <span class="p-flag">${esc((player.flag ?? '').toUpperCase() || '—')}</span>
-          <span class="p-id">${esc(player.id)}</span>
-          ${player.fullName ? `<span class="p-name">${esc(player.fullName)}</span>` : ''}
-          ${roles.length ? `<span class="p-roles">${roles.map(esc).join(' · ')}</span>` : ''}
-        </li>`;
-    }).join('')}</ul>`
-    : '<p class="muted">暂无阵容信息。</p>';
-
-  const overviewHtml = (recordHtml || rankHtml)
-    ? `<h3 class="drawer-subtitle">赛事概况</h3>${recordHtml}${rankHtml}`
-    : '';
-
-  const infoRows = [];
-  if (team?.coaches?.length) infoRows.push(['教练', team.coaches.map(esc).join(' / ')]);
-  if (team?.created) infoRows.push(['成立', esc(team.created)]);
-  const social = [];
-  if (team?.twitter) {
-    social.push(`<a href="${esc(team.twitter)}" target="_blank" rel="noopener">X / Twitter</a>`);
-  }
-  if (team?.website?.url) {
-    social.push(`<a href="${esc(team.website.url)}" target="_blank" rel="noopener">${esc(team.website.label || '官网')}</a>`);
-  }
-  if (social.length) infoRows.push(['链接', social.join(' · ')]);
-  const infoHtml = infoRows.length
-    ? `<h3 class="drawer-subtitle">队伍信息</h3><div class="drawer-info">
-        ${infoRows.map(([label, value]) => `<div class="info-row"><span class="info-label">${esc(label)}</span><span class="info-value">${value}</span></div>`).join('')}
-      </div>`
-    : '';
-
-  const teamPageLink = code
-    ? `<a class="drawer-more" href="team.html?id=${encodeURIComponent(code)}">查看完整战队资料 →</a>`
-    : '';
-  $('drawer-body').innerHTML = `${overviewHtml}${infoHtml}${recentHtml}<h3 class="drawer-subtitle">阵容</h3>${rosterHtml}${teamPageLink}`;
-
-  const link = $('drawer-link');
-  const page = participant?.page || team?.page;
-  if (page) {
-    link.href = `https://liquipedia.net/counterstrike/${encodeURI(page)}`;
-    link.hidden = false;
-  } else {
-    link.hidden = true;
-    // 不清掉 href 会残留上一个队伍的外链。
-    link.removeAttribute('href');
-  }
-}
-
-/** 抽屉打开时把背景设为 inert，避免 Tab/读屏进入被遮挡内容。 */
-function setBackgroundInert(inert) {
-  document.querySelectorAll('body > header, body > main, body > footer').forEach((node) => {
-    node.inert = inert;
-  });
-}
-
-async function openTeam(code, name) {
-  const drawer = $('drawer');
-  if (drawer.hidden) state.lastFocus = document.activeElement;
-  drawer.hidden = false;
-  document.body.classList.add('drawer-open');
-  setBackgroundInert(true);
-  $('drawer-title').textContent = name || '队伍';
-  $('drawer-meta').textContent = '';
-  $('drawer-body').innerHTML = '<p class="muted">正在载入队伍资料…</p>';
-  $('drawer-link').hidden = true;
-  drawer.querySelector('.drawer-panel')?.focus();
-
-  try {
-    // 先用 teams.json 渲染抽屉，不为一支队伍阻塞下载整份 events.json。
-    await ensureTeams();
-    const participantOf = (event) => event?.participants?.find((item) => (
-      (code && item.code === code) || (name && normalizeName(item.name) === normalizeName(name))
-    )) ?? null;
-    const event = currentEvent() ?? Object.values(state.events?.tournaments ?? {})[0] ?? null;
-    const participant = participantOf(event);
-    renderDrawer(findTeam(code, name ?? participant?.name), participant, event);
-    // events 尚未加载时后台补齐参赛队信息，抽屉关闭后不再回写。
-    if (!state.events) {
-      ensureEvents().then((events) => {
-        if (drawer.hidden) return;
-        const ev = currentEvent() ?? Object.values(events.tournaments ?? {})[0] ?? null;
-        const person = participantOf(ev);
-        if (person) renderDrawer(findTeam(code, name ?? person.name), person, ev);
-      }).catch(() => {});
-    }
-  } catch (error) {
-    $('drawer-body').innerHTML = `<p class="error">队伍资料加载失败：${esc(error.message)}</p>`;
-  }
-}
-
-function closeDrawer() {
-  const drawer = $('drawer');
-  if (drawer.hidden) return;
-  drawer.hidden = true;
-  document.body.classList.remove('drawer-open');
-  setBackgroundInert(false);
-  if (state.lastFocus?.focus) state.lastFocus.focus();
-  state.lastFocus = null;
 }
 
 function renderScopeNote(window, count) {
@@ -867,8 +562,8 @@ function renderScopeNote(window, count) {
   $('scope-note').textContent = `显示 ${label(window.start)}–${label(window.end)} 的比赛；时间待定的比赛单独列出${suffix}`;
 }
 
-function render() {
-  const data = state.data;
+function renderSchedule() {
+  const data = store.schedule;
   if (!data) return;
   const window = scheduleWindow();
   const filtered = data.matches.filter((match) => (
@@ -917,8 +612,8 @@ function buildOptions(data) {
 }
 
 function renderUpdated() {
-  if (!state.data?.generatedAt) return;
-  const diff = Date.now() - Date.parse(state.data.generatedAt);
+  if (!store.schedule?.generatedAt) return;
+  const diff = Date.now() - Date.parse(store.schedule.generatedAt);
   const minutes = Math.max(0, Math.round(diff / 60000));
   let label;
   if (minutes < 1) label = '刚刚更新';
@@ -928,15 +623,705 @@ function renderUpdated() {
   $('updated').textContent = stale ? `${label}（可能已过期）` : label;
 }
 
-async function load(bustCache = false) {
-  const errorBox = $('error');
+/* ---------- 赛程镜头内嵌的赛事详情面板 ---------- */
+
+function currentEvent() {
+  return store.events?.tournaments?.[state.tournament] ?? null;
+}
+
+async function refreshEventPanel() {
+  const panel = $('event-panel');
+  if (!state.tournament) {
+    panel.hidden = true;
+    panel.innerHTML = '';
+    return;
+  }
+  panel.hidden = false;
+  panel.innerHTML = '<p class="panel-loading">正在载入赛事详情…</p>';
   try {
-    if (bustCache) {
-      state.events = null;
-      state.eventsPromise = null;
-      state.teams = null;
-      state.teamsPromise = null;
+    const events = await ensureEvents();
+    const event = events.tournaments?.[state.tournament];
+    if (!event) {
+      panel.hidden = true;
+      return;
     }
+    renderEventPanel(event);
+  } catch (error) {
+    panel.innerHTML = `<p class="error">赛事详情加载失败：${esc(error.message)}</p>`;
+  }
+}
+
+function renderEventPanel(event) {
+  const panel = $('event-panel');
+  const meta = event.meta ?? {};
+  const status = eventStatus(meta);
+  const statusChip = `<span class="event-status ${status.key}">${status.label}</span>`;
+  const facts = [];
+  if (meta.organizer) facts.push(['主办', meta.organizer]);
+  if (meta.type) {
+    facts.push(['形式', meta.type === 'Offline' ? '线下' : meta.type === 'Online' ? '线上' : meta.type]);
+  }
+  if (meta.prizePoolUsd != null) facts.push(['总奖金', formatUsd(meta.prizePoolUsd)]);
+  if (meta.teamNumber) facts.push(['队伍', `${meta.teamNumber} 支`]);
+  if (meta.startDate || meta.endDate) facts.push(['日期', `${meta.startDate ?? '?'} → ${meta.endDate ?? '?'}`]);
+  const place = [meta.city, meta.country].filter(Boolean).join('、');
+  if (place) facts.push(['地点', place]);
+  if (meta.venue) facts.push(['场馆', meta.venue]);
+  if (meta.publisherTier) facts.push(['级别', meta.publisherTier]);
+
+  const factsHtml = facts.map(([label, value]) =>
+    `<div class="fact"><span class="fact-label">${esc(label)}</span><span class="fact-value">${esc(value)}</span></div>`).join('');
+
+  const mapPool = (event.mapPool ?? []).length
+    ? `<div class="map-pool"><span class="fact-label">地图池</span>${event.mapPool.map((map) => `<span class="map-chip">${esc(map)}</span>`).join('')}</div>`
+    : '';
+
+  const withLogo = (event.participants ?? []).filter((team) => team.logoPath);
+  const shownLogos = withLogo.slice(0, 24);
+  const logoStrip = shownLogos.length
+    ? `<div class="team-strip">
+        <span class="fact-label">参赛队伍</span>
+        <div class="team-strip-logos">
+          ${shownLogos.map((team) => `<button class="strip-item" type="button"
+            data-open-team="${esc(team.code ?? '')}" data-team-name="${esc(team.name)}"
+            title="${esc(team.name)}" aria-label="查看 ${esc(team.name)}">${teamLogo(team.logoPath, team.name, 'strip-logo')}</button>`).join('')}
+          ${withLogo.length > shownLogos.length ? `<span class="strip-more">+${withLogo.length - shownLogos.length}</span>` : ''}
+        </div>
+      </div>`
+    : '';
+
+  const prize = event.prizes?.slots?.length
+    ? `<details class="prize-box"><summary>奖金分配${event.prizes.consistent === false ? '（估算）' : ''}</summary>
+        <div class="table-wrap"><table class="prize-table">
+          <thead><tr><th>名次</th><th>奖金</th><th>队伍数</th></tr></thead>
+          <tbody>${event.prizes.slots.map((slot) => `
+            <tr><td>${esc(slot.place)}</td><td>${formatUsd(slot.usd)}</td><td>${slot.count}</td></tr>
+          `).join('')}</tbody>
+        </table></div>
+      </details>`
+    : '';
+
+  panel.innerHTML = `
+    <div class="event-head">
+      <div class="event-title-line">
+        <h2>${esc(event.name)}</h2>
+        ${statusChip}
+        ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
+        ${meta.publisherTier ? `<span class="tag">${esc(meta.publisherTier)}</span>` : ''}
+        <a class="event-open-link" href="${hashPath('event', event.id)}">打开赛事档案 →</a>
+      </div>
+      <div class="event-facts">${factsHtml}</div>
+      ${mapPool}
+      ${logoStrip}
+    </div>
+    ${prize}`;
+}
+
+/* ---------- 赛事列表 / 赛事档案 ---------- */
+
+async function renderEventsView() {
+  const grid = $('event-grid');
+  // 卡片所需字段 events.json 全都有，不再并行下载整份 schedule.json。
+  const events = await ensureEvents();
+  const tournaments = Object.values(events.tournaments ?? {});
+  $('events-status').textContent = tournaments.length ? `共 ${tournaments.length} 项已登记赛事` : '';
+  if (tournaments.length === 0) {
+    grid.innerHTML = '<p class="muted">暂无已登记赛事。</p>';
+    return;
+  }
+  grid.innerHTML = tournaments.map((event) => {
+    const meta = event.meta ?? event;
+    const status = eventStatus(meta);
+    const participants = event.participants ?? [];
+    const logos = participants.filter((team) => team.logoPath).slice(0, 12);
+    return `
+      <a class="event-card" href="${hashPath('event', event.id)}">
+        <div class="event-card-head">
+          <span class="event-status ${status.key}">${status.label}</span>
+          ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
+        </div>
+        <h2>${esc(event.name)}</h2>
+        <p class="event-card-dates">${esc(dateRange(meta))}</p>
+        <div class="event-card-facts">
+          <span>${esc([meta.city, meta.country].filter(Boolean).join('、') || '地点待定')}</span>
+          <span>${meta.prizePoolUsd != null ? formatUsd(meta.prizePoolUsd) : '奖金待定'}</span>
+          <span>${meta.teamNumber ? `${meta.teamNumber} 支队伍` : '队伍待定'}</span>
+        </div>
+        <div class="event-card-logos">
+          ${logos.map((team) => teamLogo(team.logoPath, team.name, 'event-card-logo')).join('')}
+          ${participants.length > logos.length ? `<span class="strip-more">+${participants.length - logos.length}</span>` : ''}
+        </div>
+        <span class="event-card-more">查看赛事 →</span>
+      </a>`;
+  }).join('');
+}
+
+function fact(label, value) {
+  if (!value) return '';
+  return `<div class="fact"><span class="fact-label">${esc(label)}</span><span class="fact-value">${esc(value)}</span></div>`;
+}
+
+function renderEventHero(event, summary) {
+  const meta = event.meta ?? summary;
+  $('event-hero').innerHTML = `
+    <section class="event-panel">
+      <div class="event-head">
+        <div class="event-title-line">
+          <h2 class="view-title">${esc(event.name)}</h2>
+          ${eventStatusChip(meta)}
+          ${event.tier ? `<span class="tier ${tierClass(event.tier)}">${esc(event.tier)} 级</span>` : ''}
+          ${meta.publisherTier ? `<span class="tag">${esc(meta.publisherTier)}</span>` : ''}
+        </div>
+        <div class="event-facts">
+          ${fact('日期', dateRange(meta))}
+          ${fact('地点', [meta.city, meta.country].filter(Boolean).join('、') || '待定')}
+          ${meta.venue ? fact('场馆', meta.venue) : ''}
+          ${meta.organizer ? fact('主办', meta.organizer) : ''}
+          ${meta.prizePoolUsd != null ? fact('总奖金', formatUsd(meta.prizePoolUsd)) : ''}
+          ${meta.teamNumber ? fact('队伍', `${meta.teamNumber} 支`) : ''}
+        </div>
+        ${(event.mapPool ?? []).length ? `<div class="map-pool"><span class="fact-label">地图池</span>${event.mapPool.map((map) => `<span class="map-chip">${esc(map)}</span>`).join('')}</div>` : ''}
+        ${teamStrip(event.participants)}
+        <div class="hero-actions">
+          ${safeLink(`https://liquipedia.net/counterstrike/${encodeURI(event.eventPage ?? '')}`)
+            ? `<a class="ghost-btn" href="${esc(`https://liquipedia.net/counterstrike/${encodeURI(event.eventPage ?? '')}`)}" target="_blank" rel="noopener">在 Liquipedia 查看</a>` : ''}
+        </div>
+      </div>
+    </section>`;
+}
+
+function teamStrip(participants, limit = 24) {
+  const withLogo = (participants ?? []).filter((team) => team.logoPath);
+  if (withLogo.length === 0) return '';
+  const shown = withLogo.slice(0, limit);
+  return `
+    <div class="team-strip">
+      <span class="fact-label">参赛队伍</span>
+      <div class="team-strip-logos">
+        ${shown.map((team) => `<a class="strip-item" href="${hashPath('team', team.code ?? '')}"
+          title="${esc(team.name)}" aria-label="查看 ${esc(team.name)}">${teamLogo(team.logoPath, team.name, 'strip-logo')}</a>`).join('')}
+        ${withLogo.length > shown.length ? `<span class="strip-more">+${withLogo.length - shown.length}</span>` : ''}
+      </div>
+    </div>`;
+}
+
+function stageTabs(stages, activeIndex) {
+  if (stages.length <= 1) return '';
+  return `<div class="stage-tabs">${stages.map((stage, index) => `
+    <button class="chip-btn${index === activeIndex ? ' active' : ''}" type="button" data-stage="${index}"
+      aria-pressed="${index === activeIndex}">${esc(stage.name)}</button>`).join('')}</div>`;
+}
+
+function renderStandingsTable(stage) {
+  const rows = stage?.standings?.rows ?? [];
+  if (rows.length === 0) return '<p class="muted">该阶段暂无已结束的比赛。</p>';
+  return `
+    <div class="table-wrap"><table class="standings-table">
+      <thead><tr><th>#</th><th>队伍</th><th>胜-负</th><th>地图</th><th>状态</th></tr></thead>
+      <tbody>${rows.map((row) => {
+    const cls = row.status === '晋级' ? 'advance' : row.status === '淘汰' ? 'out' : 'pending';
+    return `<tr>
+        <td class="rank">${row.rank}</td>
+        <td class="standings-team">${teamAnchor(row.code, row.name)}</td>
+        <td class="record">${row.wins}-${row.losses}</td>
+        <td class="maptally">${row.mapWins}-${row.mapLosses}</td>
+        <td><span class="status-chip ${cls}">${esc(row.status)}</span></td>
+      </tr>`;
+  }).join('')}</tbody>
+    </table></div>
+    <p class="note">依据已结束比赛自动统计（${stage.standings.winsNeeded} 胜晋级），非官方排名。</p>`;
+}
+
+function renderBracket(stage) {
+  const bracket = stage?.bracket;
+  if (!bracket) return '<p class="muted">暂无淘汰赛对阵。</p>';
+  return `<div class="bracket-scroll"><div class="bracket">${bracket.rounds.map((round) => `
+    <div class="bracket-col">
+      <h4 class="bracket-round">${esc(round.name)}</h4>
+      <div class="bracket-matches">
+        ${round.matches.map((match) => {
+    const finished = match.finished || match.winner != null;
+    const when = match.date?.startUtc
+      ? `${dayLabel(match.date.startUtc)} ${timeFmt.format(new Date(match.date.startUtc))}`
+      : '时间待定';
+    const hltv = match.hltv
+      ? `<a href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV</a>`
+      : '';
+    return `<div class="bracket-match">
+          <div class="bracket-side${match.winner === 0 ? ' win' : ''}"><span>${esc(match.team1Name)}</span><span class="bracket-score">${finished ? match.score1 : '–'}</span></div>
+          <div class="bracket-side${match.winner === 1 ? ' win' : ''}"><span>${esc(match.team2Name)}</span><span class="bracket-score">${finished ? match.score2 : '–'}</span></div>
+          <div class="bracket-meta">${esc(when)}${match.bestOf ? ` · BO${match.bestOf}` : ''} ${hltv}</div>
+        </div>`;
+  }).join('')}
+      </div>
+    </div>`).join('')}</div></div>`;
+}
+
+function renderPrizes(prizes) {
+  if (!prizes?.slots?.length) return '<p class="muted">暂无奖金分配数据。</p>';
+  return `
+    <div class="table-wrap"><table class="prize-table">
+      <thead><tr><th>名次</th><th>奖金</th><th>队伍数</th></tr></thead>
+      <tbody>${prizes.slots.map((slot) => `
+        <tr><td>${esc(slot.place)}</td><td>${formatUsd(slot.usd)}</td><td>${slot.count}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function renderPlacements(event) {
+  const rows = event.placements ?? [];
+  if (rows.length === 0) return '<p class="muted">暂无奖金归属数据。</p>';
+  const placed = rows.filter((row) => row.place != null).length;
+  return `
+    <div class="table-wrap"><table class="standings-table awards-table">
+      <thead><tr><th>名次</th><th>队伍</th><th>奖金</th><th>阶段</th></tr></thead>
+      <tbody>${rows.map((row) => `
+        <tr class="${row.place == null ? 'is-pending' : ''}">
+          <td class="award-place">${esc(row.placeLabel)}</td>
+          <td class="standings-team">${teamAnchor(row.code, row.name)}</td>
+          <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td>
+          <td class="award-stage">${row.stage ? esc(row.stage) : (row.place == null ? '待定' : '')}</td>
+        </tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">已推导 ${placed} / ${rows.length} 支队伍的名次：依据已结束的淘汰赛对阵反推，再按奖金分配表匹配；未结束或瑞士轮淘汰的队伍显示「待定」。</p>`;
+}
+
+function matchLine(match) {
+  const teams = `<span class="ml-names">${esc(match.team1.name)} <span class="ml-score">${match.status === 'finished' ? `${match.score1} : ${match.score2}` : 'vs'}</span> ${esc(match.team2.name)}</span>`;
+  const maps = (match.maps ?? []).length
+    ? `<span class="ml-maps">${match.maps.map((map) => `${esc(map.name)} ${map.score1}:${map.score2}`).join(' · ')}</span>`
+    : '';
+  return `
+    <a class="match-line${match.status === 'finished' ? ' is-finished' : ''}" href="${hashPath('match', match.id)}">
+      <span class="ml-when">${esc(matchWhen(match))}</span>
+      <span class="ml-teams">${teams}${maps}</span>
+      <span class="ml-meta">${match.bestOf ? `BO${match.bestOf}` : ''}${match.stage ? ` · ${esc(match.stage)}` : ''}</span>
+      ${statusBadge(match.status)}
+    </a>`;
+}
+
+function renderEventMatchGroups(matches) {
+  if (matches.length === 0) return '<p class="muted">该赛事暂无赛程数据。</p>';
+  const today = dayKey(Date.now());
+  const groups = new Map();
+  for (const match of matches) {
+    const key = match.startUtc ? dayKey(Date.parse(match.startUtc)) : 'tbd';
+    if (!groups.has(key)) groups.set(key, { key, matches: [] });
+    groups.get(key).matches.push(match);
+  }
+  const list = [...groups.values()];
+  list.sort((a, b) => {
+    if (a.key === 'tbd') return 1;
+    if (b.key === 'tbd') return -1;
+    return a.key.localeCompare(b.key);
+  });
+  return list.map((group) => {
+    const first = group.matches.find((match) => match.startUtc);
+    const title = group.key === 'tbd' || !first ? '时间待定' : dayLabel(Date.parse(first.startUtc));
+    const date = group.key === 'tbd' ? '' : first ? dateFmt.format(new Date(first.startUtc)) : '';
+    return `
+      <section class="day-group">
+        <h2 class="day-header"><span class="day-title">${esc(title)}</span>
+          ${date ? `<span class="day-date">${esc(date)}</span>` : ''}
+          <span class="day-count">${group.matches.length} 场</span>
+        </h2>
+        <div class="match-lines">${group.matches.map(matchLine).join('')}</div>
+      </section>`;
+  }).join('');
+}
+
+function renderEventOverview(event) {
+  const stages = (event.stages ?? []).filter((stage) => stage.standings || stage.bracket);
+  if (stages.length === 0) return '<p class="muted">暂无阶段数据。</p>';
+  const index = Math.min(state.stageIndex, stages.length - 1);
+  const stage = stages[index];
+  const leftTitle = stage.standings ? '积分榜' : '淘汰赛';
+  const rightTitle = stage.standings && stage.bracket ? '淘汰赛对阵' : '奖金分配';
+  const rightBody = stage.standings && stage.bracket
+    ? renderBracket(stage)
+    : renderPrizes(event.prizes);
+  return `${stageTabs(stages, index)}
+    <div class="overview-grid">
+      <section class="detail-section">
+        <h3 class="detail-title">${leftTitle}</h3>
+        ${stage.standings ? renderStandingsTable(stage) : renderBracket(stage)}
+      </section>
+      <aside class="detail-section">
+        <h3 class="detail-title">${rightTitle}</h3>
+        ${rightBody}
+      </aside>
+    </div>`;
+}
+
+function renderEventData(event) {
+  const matches = (store.schedule.matches ?? []).filter((match) => match.tournamentId === event.id);
+  const records = new Map();
+  for (const match of matches) {
+    if (match.status !== 'finished') continue;
+    for (const side of [1, 2]) {
+      const team = side === 1 ? match.team1 : match.team2;
+      if (!team.code) continue;
+      if (!records.has(team.code)) {
+        records.set(team.code, { code: team.code, name: team.name, wins: 0, losses: 0 });
+      }
+      const row = records.get(team.code);
+      const won = (match.winner === 0 && side === 1) || (match.winner === 1 && side === 2);
+      if (match.winner == null) continue;
+      if (won) row.wins += 1;
+      else row.losses += 1;
+    }
+  }
+  const rows = [...records.values()].sort((a, b) => b.wins - a.wins || a.losses - b.losses || a.name.localeCompare(b.name));
+  return `
+    <div class="overview-grid">
+      <section class="detail-section">
+        <h3 class="detail-title">奖金归属</h3>
+        ${renderPlacements(event)}
+      </section>
+      <aside class="detail-section">
+        <h3 class="detail-title">赛事战绩</h3>
+        ${rows.length ? `<div class="table-wrap"><table class="standings-table">
+          <thead><tr><th>队伍</th><th>胜-负</th><th>胜率</th></tr></thead>
+          <tbody>${rows.map((row) => {
+    const played = row.wins + row.losses;
+    return `<tr><td class="standings-team">${teamAnchor(row.code, row.name)}</td>
+              <td class="record">${row.wins}-${row.losses}</td>
+              <td class="maptally">${played ? Math.round((row.wins / played) * 100) : 0}%</td></tr>`;
+  }).join('')}</tbody>
+        </table></div>` : '<p class="muted">暂无已结束比赛。</p>'}
+        <h3 class="detail-title">奖金分配</h3>
+        ${renderPrizes(event.prizes)}
+      </aside>
+    </div>`;
+}
+
+async function renderEventView(id) {
+  if (!id || !Object.hasOwn(await ensureEvents().then((data) => data.tournaments ?? {}), id)) {
+    throw new Error('未找到该赛事');
+  }
+  const [schedule, events] = await Promise.all([ensureSchedule(), ensureEvents()]);
+  const event = events.tournaments[id];
+  const summary = schedule.tournaments?.find((item) => item.id === id) ?? event;
+
+  renderEventHero(event, summary);
+
+  const tabs = [['overview', '概览'], ['matches', '赛程'], ['data', '数据']];
+  if (!['overview', 'matches', 'data'].includes(state.eventTab)) state.eventTab = 'overview';
+  $('event-tabs').innerHTML = tabs.map(([key, label]) => `
+    <button class="panel-tab" type="button" role="tab" data-tab="${key}" aria-controls="event-body" aria-selected="${key === state.eventTab}">${label}</button>`).join('');
+  state.stageIndex = 0;
+  renderEventTab(event, schedule);
+}
+
+function renderEventTab(event, schedule) {
+  document.querySelectorAll('.panel-tab').forEach((button) => {
+    button.setAttribute('aria-selected', String(button.dataset.tab === state.eventTab));
+  });
+  const body = $('event-body');
+  if (state.eventTab === 'matches') {
+    body.innerHTML = renderEventMatchGroups((schedule.matches ?? []).filter((match) => match.tournamentId === event.id));
+  } else if (state.eventTab === 'data') {
+    body.innerHTML = renderEventData(event);
+  } else {
+    body.innerHTML = renderEventOverview(event);
+  }
+}
+
+/* ---------- 战队列表 / 战队档案 ---------- */
+
+async function renderTeamsView() {
+  const [schedule, teamsData] = await Promise.all([ensureSchedule(), ensureTeams()]);
+  const teams = Object.values(teamsData.teams ?? {})
+    .filter((team) => team.name)
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+  const regions = [...new Set(teams.map((team) => regionKey(team.region)).filter(Boolean))].sort();
+  $('team-region').innerHTML = '<option value="">全部赛区</option>'
+    + regions.map((region) => `<option value="${esc(region)}">${esc(regionLabel(region))}</option>`).join('');
+
+  const renderList = () => {
+    const query = $('team-search').value.trim().toLowerCase();
+    const region = $('team-region').value;
+    const list = teams.filter((team) => (
+      (!region || regionKey(team.region) === region)
+      && (!query || team.name.toLowerCase().includes(query) || String(team.code).toLowerCase().includes(query))
+    ));
+    $('team-grid').innerHTML = list.length ? list.map((team) => {
+      const record = recordFor(team.code);
+      const roster = (team.squad ?? []).length;
+      const logo = team.logoPath ?? schedule.teams?.[team.code]?.logoPath;
+      return `
+        <a class="team-card" href="${hashPath('team', team.code ?? '')}">
+          ${teamLogo(logo, team.name, 'team-card-logo')}
+          <span class="team-card-main">
+            <span class="team-card-name">${esc(team.name)}</span>
+            <span class="team-card-meta">${esc(regionLabel(regionKey(team.region)) || '赛区待定')}${roster ? ` · ${roster} 人阵容` : ''}</span>
+          </span>
+          <span class="team-card-record">${record.total ? `${record.wins}-${record.losses}` : '—'}</span>
+        </a>`;
+    }).join('') : '<p class="muted">没有符合条件的战队。</p>';
+    $('team-filter-status').textContent = list.length ? `共 ${list.length} 支战队` : '没有符合条件的战队';
+  };
+
+  const search = $('team-search');
+  const regionSelect = $('team-region');
+  // 视图反复进入时避免重复绑定：先克隆替换监听器。
+  const freshSearch = search.cloneNode(true);
+  const freshRegion = regionSelect.cloneNode(true);
+  search.replaceWith(freshSearch);
+  regionSelect.replaceWith(freshRegion);
+  freshSearch.addEventListener('input', renderList);
+  freshRegion.addEventListener('change', renderList);
+  renderList();
+}
+
+async function renderTeamView(code) {
+  const [schedule, events, teamsData] = await Promise.all([ensureSchedule(), ensureEvents(), ensureTeams()]);
+  const team = findTeam(code);
+  if (!team) throw new Error('未找到该战队');
+  const teamCode = team.code;
+  const record = recordFor(teamCode);
+  const standings = standingRowsFor(teamCode);
+  const honors = [];
+  for (const event of Object.values(events.tournaments ?? {})) {
+    for (const row of event.placements ?? []) {
+      if (row.code === teamCode && row.place != null) honors.push({ event, row });
+    }
+  }
+
+  $('team-hero').innerHTML = `
+    <section class="event-panel">
+      <div class="team-hero">
+        ${teamLogo(team.logoPath ?? schedule.teams?.[teamCode]?.logoPath, team.name, 'team-hero-logo')}
+        <div class="team-hero-main">
+          <p class="eyebrow">TEAM</p>
+          <h2 class="view-title">${esc(team.name)}</h2>
+          <p class="team-hero-meta">${esc([regionLabel(regionKey(team.region)), team.location, team.location2].filter(Boolean).filter((item, index, list) => list.indexOf(item) === index).join(' · ') || '暂无地区信息')}</p>
+          <div class="event-facts">
+            ${team.created ? fact('成立', team.created) : ''}
+            ${record.total ? fact('近期战绩', `${record.wins} 胜 ${record.losses} 负`) : ''}
+            ${team.coaches?.length ? fact('教练', team.coaches.join(' / ')) : ''}
+          </div>
+          <div class="hero-actions">
+            ${team.twitter ? `<a class="ghost-btn" href="${esc(team.twitter)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}
+            ${team.website?.url ? `<a class="ghost-btn" href="${esc(team.website.url)}" target="_blank" rel="noopener">${esc(team.website.label || '官网')}</a>` : ''}
+            <a class="ghost-btn" href="${esc(`https://liquipedia.net/counterstrike/${encodeURI(team.page ?? '')}`)}" target="_blank" rel="noopener">Liquipedia</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  const recent = recentFor(teamCode, 8);
+  $('team-body').innerHTML = `
+    <section class="detail-section">
+      <h3 class="detail-title">阵容</h3>
+      ${(team.squad ?? []).length ? `<ul class="roster-list">${team.squad.map((player) => `
+        <li class="roster-item">
+          <span class="p-flag">${esc((player.flag ?? '').toUpperCase() || '—')}</span>
+          <span class="p-id">${esc(player.id)}</span>
+          ${player.fullName ? `<span class="p-name">${esc(player.fullName)}</span>` : ''}
+          ${player.role || player.igl ? `<span class="p-roles">${esc(player.igl ? 'IGL' : player.role)}</span>` : ''}
+        </li>`).join('')}</ul>` : '<p class="muted">暂无阵容信息。</p>'}
+      <h3 class="detail-title">近期比赛</h3>
+      ${recent.length ? `<ul class="recent-list">${recent.map((item) => `
+        <li class="recent-item ${item.won == null ? '' : item.won ? 'win' : 'loss'}">
+          <a class="recent-date" href="${hashPath('match', item.id)}">${item.ms ? shortFmt.format(new Date(item.ms)) : '—'}</a>
+          <span class="recent-opp">vs ${esc(item.opponent)}</span>
+          <span class="recent-score">${item.own}:${item.other}</span>
+          <span class="recent-result">${item.won == null ? '—' : item.won ? '胜' : '负'}</span>
+        </li>`).join('')}</ul>` : '<p class="muted">暂无已结束比赛。</p>'}
+    </section>
+    <aside class="detail-section">
+      <h3 class="detail-title">赛事表现</h3>
+      ${standings.length ? standings.map((item) => `
+        <p class="drawer-record">${esc(item.event.name)} · ${esc(item.stage.name)}：
+          <strong>#${item.row.rank}</strong> · ${esc(item.row.status)}</p>`).join('') : '<p class="muted">暂无赛事排名。</p>'}
+      <h3 class="detail-title">历史名次</h3>
+      ${honors.length ? `<div class="table-wrap"><table class="standings-table">
+        <thead><tr><th>名次</th><th>赛事</th><th>奖金</th></tr></thead>
+        <tbody>${honors.map(({ event, row }) => `
+          <tr><td class="award-place">${esc(row.placeLabel)}</td>
+            <td><a class="team-link" href="${hashPath('event', event.id)}">${esc(event.name)}</a></td>
+            <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td></tr>`).join('')}</tbody>
+      </table></div>` : '<p class="muted">该队暂无已产生的赛事名次。</p>'}
+      <p class="note">名次依据已结束的淘汰赛对阵推导；未产生结果时显示为空。</p>
+    </aside>`;
+}
+
+/* ---------- 比赛档案 ---------- */
+
+function recordText(code) {
+  if (!code) return '';
+  const record = recordFor(code);
+  return record.total ? `${record.wins} 胜 ${record.losses} 负` : '暂无战绩';
+}
+
+function recordBlock(code, name, excludeId) {
+  if (!code) return '';
+  const record = recordFor(code);
+  const recent = recentFor(code, 5, excludeId);
+  return `
+    <div class="record-block">
+      <div class="record-block-head">
+        <h4>${teamAnchor(code, name)}</h4>
+        <span>${record.wins} 胜 ${record.losses} 负</span>
+      </div>
+      ${recent.length ? `<ul class="recent-list">${recent.map((item) => `
+        <li class="recent-item ${item.won == null ? '' : item.won ? 'win' : 'loss'}">
+          <span class="recent-date">${item.ms ? shortFmt.format(new Date(item.ms)) : '—'}</span>
+          <span class="recent-opp">vs ${esc(item.opponent)}</span>
+          <span class="recent-score">${item.own}:${item.other}</span>
+          <span class="recent-result">${item.won == null ? '—' : item.won ? '胜' : '负'}</span>
+        </li>`).join('')}</ul>` : '<p class="muted">暂无近期战绩。</p>'}
+    </div>`;
+}
+
+async function renderMatchView(id) {
+  // 比赛行已带 tournamentId/tournamentName，无需为赛事名加载整份 events.json。
+  const schedule = await ensureSchedule();
+  const match = (schedule.matches ?? []).find((item) => item.id === id);
+  if (!match) throw new Error('未找到该场比赛');
+  const eventId = match.tournamentId || '';
+  const eventName = match.tournamentName || eventId;
+
+  const score = match.status === 'finished'
+    ? `<span class="score-num">${match.score1}</span><span class="score-sep">:</span><span class="score-num">${match.score2}</span>`
+    : '<span class="score-vs">VS</span>';
+  const liquipedia = safeLink(match.pageUrl);
+  $('match-hero').innerHTML = `
+    <section class="event-panel">
+      <div class="match-hero-top">
+        <h2 class="sr-only">${esc(match.team1.name)} vs ${esc(match.team2.name)}</h2>
+        <a class="back-link" href="${eventId ? hashPath('event', eventId) : '#/'}">${eventId ? `← ${esc(eventName)}` : '← 返回赛程'}</a>
+        <span class="match-hero-tags">${statusBadge(match)}${match.bestOf ? `<span class="bo-tag">BO${match.bestOf}</span>` : ''}</span>
+      </div>
+      <div class="scoreboard">
+        <div class="score-team">
+          ${teamLogo(teamLogoFor(match.team1.code), match.team1.name, 'score-logo')}
+          <div class="score-team-name">${teamAnchor(match.team1.code, match.team1.name)}</div>
+          <div class="score-team-meta">${recordText(match.team1.code)}</div>
+        </div>
+        <div class="score-center">
+          <div class="score-line">${score}</div>
+          <div class="score-when">${esc(matchWhen(match))}</div>
+          <div class="score-stage">${esc([match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · '))}</div>
+        </div>
+        <div class="score-team">
+          ${teamLogo(teamLogoFor(match.team2.code), match.team2.name, 'score-logo')}
+          <div class="score-team-name">${teamAnchor(match.team2.code, match.team2.name)}</div>
+          <div class="score-team-meta">${recordText(match.team2.code)}</div>
+        </div>
+      </div>
+      ${match.comment ? `<p class="match-comment">备注：${esc(match.comment)}</p>` : ''}
+      ${match.walkover ? '<p class="match-comment">本场判定为弃权。</p>' : ''}
+      <div class="hero-actions">
+        ${match.hltv ? `<a class="ghost-btn" href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV 比赛页</a>` : ''}
+        ${liquipedia ? `<a class="ghost-btn" href="${esc(liquipedia)}" target="_blank" rel="noopener">Liquipedia 页面</a>` : ''}
+      </div>
+    </section>`;
+
+  const maps = (match.maps ?? []).map((map) => {
+    const url = mapStatsUrl(map);
+    return `
+      <div class="map-row">
+        <span class="map-row-name">${esc(map.name || '地图')}</span>
+        <span class="map-row-score${map.score1 > map.score2 ? ' win1' : map.score2 > map.score1 ? ' win2' : ''}">${map.score1} : ${map.score2}</span>
+        <span class="map-row-half">${esc(mapHalfHint(map) || '半场数据待补')}</span>
+        ${url ? `<a class="map-row-link" href="${url}" target="_blank" rel="noopener">HLTV 单图数据</a>` : '<span class="map-row-link muted">暂无单图数据</span>'}
+      </div>`;
+  }).join('');
+  $('match-body').innerHTML = `
+    <div class="overview-grid">
+      <section class="detail-section">
+        <h3 class="detail-title">地图与比分</h3>
+        ${maps ? `<div class="map-list">${maps}</div>` : '<p class="muted">暂无地图明细。</p>'}
+        <p class="note">Liquipedia 不提供本场选手 K-D/ADR/KAST 等单图统计，也不提供 BP/veto；有单图数据的地图会给出「HLTV 单图数据」链接。</p>
+      </section>
+      <aside class="detail-section">
+        <h3 class="detail-title">比赛信息</h3>
+        <div class="event-facts">
+          ${fact('赛事', eventName || '待定')}
+          ${fact('阶段', match.stage || '待定')}
+          ${fact('时间', matchWhen(match))}
+          ${fact('赛制', match.bestOf ? `BO${match.bestOf}` : '待定')}
+          ${fact('状态', match.status === 'finished' ? '已结束' : match.status === 'upcoming' ? '未开始' : '待定')}
+          ${fact('源时区', match.timezone?.abbr ?? 'UTC')}
+        </div>
+        ${recordBlock(match.team1.code, match.team1.name, match.id)}
+        ${recordBlock(match.team2.code, match.team2.name, match.id)}
+      </aside>
+    </div>`;
+}
+
+/* ---------- 路由 ---------- */
+
+const VIEWS = ['schedule', 'events', 'event', 'teams', 'team', 'match'];
+
+function parseRoute() {
+  const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const parts = hash.split('/').filter(Boolean);
+  const view = VIEWS.includes(parts[0] ?? '') ? parts[0] : 'schedule';
+  return { view, id: parts[1] ?? '', arg: parts[2] ?? '' };
+}
+
+function showView(name) {
+  for (const view of VIEWS) {
+    const node = $(`view-${view}`);
+    if (node) node.hidden = view !== name;
+  }
+  const navKey = name === 'event' ? 'events'
+    : name === 'team' ? 'teams'
+      : name === 'match' ? 'schedule'
+        : name === 'fav' ? 'fav'
+          : name;
+  document.querySelectorAll('.site-nav [data-route]').forEach((button) => {
+    const active = button.dataset.route === (navKey === 'schedule' ? '#/' : `#/${navKey}`);
+    if (active) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+}
+
+function setViewError(message) {
+  const box = $('error');
+  if (message) {
+    box.hidden = false;
+    box.textContent = message;
+  } else {
+    box.hidden = true;
+    box.textContent = '';
+  }
+}
+
+async function renderRoute() {
+  state.route = parseRoute();
+  const { view, id } = state.route;
+  showView(view === 'fav' ? 'schedule' : view);
+  setViewError('');
+  try {
+    if (view === 'schedule' || view === 'fav') {
+      state.favOnly = view === 'fav';
+      await ensureSchedule();
+      renderSchedule();
+      refreshEventPanel();
+    } else if (view === 'events') {
+      await renderEventsView();
+    } else if (view === 'event') {
+      await renderEventView(id);
+    } else if (view === 'teams') {
+      await renderTeamsView();
+    } else if (view === 'team') {
+      await renderTeamView(id);
+    } else if (view === 'match') {
+      await renderMatchView(id);
+    }
+  } catch (error) {
+    setViewError(`加载失败：${error.message}`);
+  }
+}
+
+/* ---------- 数据加载与轮询 ---------- */
+
+async function load(bustCache = false) {
+  try {
+    if (bustCache) invalidate();
     // 轮询不再强制绕缓存：no-cache 会带条件请求，内容未变时拿 304，省下数百 KB。
     const res = await fetch(`${DATA_URL}${bustCache ? `?t=${Date.now()}` : ''}`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -945,20 +1330,18 @@ async function load(bustCache = false) {
     for (const match of data.matches ?? []) {
       if (match.status === 'live') match.status = 'unknown';
     }
-    const previousGeneratedAt = state.data?.generatedAt ?? null;
-    state.data = data;
-    errorBox.hidden = true;
+    const previousGeneratedAt = store.schedule?.generatedAt ?? null;
+    store.schedule = data;
+    store.fetchedAt.schedule = Date.now();
     // generatedAt 未变说明内容完全一致（同内容会沿用旧时间戳），无需重建选项和重绘 170 场。
     if (!bustCache && previousGeneratedAt && data.generatedAt === previousGeneratedAt) {
       renderUpdated();
       return;
     }
-    // 赛程内容变了：赛事详情/队伍缓存必须失效，否则长开标签页的赛事面板会一直用
+    // 赛程内容变了：赛事详情/队伍缓存必须失效，否则长开标签页会一直用
     // 会话起点的旧数据，自动新增的赛事还会在旧 events 里查不到而被静默隐藏。
-    state.events = null;
-    state.eventsPromise = null;
-    state.teams = null;
-    state.teamsPromise = null;
+    invalidate('events');
+    invalidate('teams');
     buildOptions(data);
     // 只有一个赛事时默认选中；仅首次自动选择，不能覆盖用户手动切的“全部赛事”。
     if (!state.autoSelected && !state.tournament && data.tournaments.length === 1) {
@@ -966,46 +1349,39 @@ async function load(bustCache = false) {
       state.tournament = data.tournaments[0].id;
       $('tournament').value = state.tournament;
     }
-    render();
     renderUpdated();
     document.title = data.tournaments.length === 1
-      ? `${data.tournaments[0].name} · CS2 赛事日程`
-      : 'CS2 赛事日程';
-    refreshEventPanel();
+      ? `${data.tournaments[0].name} · CS2 赛程台`
+      : 'CS2 赛程台';
+    await renderRoute();
   } catch (error) {
-    errorBox.hidden = false;
-    errorBox.textContent = `数据加载失败：${error.message}。请稍后刷新。`;
+    setViewError(`数据加载失败：${error.message}。请稍后刷新。`);
     $('updated').textContent = '数据不可用';
   }
 }
+
+/* ---------- 事件绑定 ---------- */
 
 let searchTimer;
 $('search').addEventListener('input', (event) => {
   state.query = event.target.value.trim().toLowerCase();
   state.finishedLimit = FINISHED_PAGE;
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(render, 120);
+  searchTimer = setTimeout(renderSchedule, 120);
 });
 
 $('tournament').addEventListener('change', (event) => {
   state.tournament = event.target.value;
   state.finishedLimit = FINISHED_PAGE;
   state.stageIndex = 0;
-  render();
+  renderSchedule();
   refreshEventPanel();
 });
 
 $('team').addEventListener('change', (event) => {
   state.team = event.target.value;
   state.finishedLimit = FINISHED_PAGE;
-  render();
-});
-
-$('fav-only').addEventListener('click', (event) => {
-  state.favOnly = !state.favOnly;
-  event.currentTarget.setAttribute('aria-pressed', String(state.favOnly));
-  state.finishedLimit = FINISHED_PAGE;
-  render();
+  renderSchedule();
 });
 
 document.querySelectorAll('[data-range]').forEach((button) => {
@@ -1018,24 +1394,31 @@ document.querySelectorAll('[data-range]').forEach((button) => {
       item.setAttribute('aria-pressed', String(item.dataset.range === raw));
     });
     state.finishedLimit = FINISHED_PAGE;
-    render();
+    renderSchedule();
   });
 });
 
 $('more-finished').addEventListener('click', () => {
   state.finishedLimit += FINISHED_PAGE;
-  render();
+  renderSchedule();
 });
 
 $('refresh').addEventListener('click', () => load(true));
 
 document.addEventListener('click', (event) => {
+  const routeButton = event.target.closest('.site-nav [data-route]');
+  if (routeButton) {
+    const target = routeButton.dataset.route;
+    if (location.hash !== target) location.hash = target;
+    return;
+  }
+
   const statusTab = event.target.closest('.status-tab');
   if (statusTab) {
     if (state.status === statusTab.dataset.status) return;
     state.status = statusTab.dataset.status;
     state.finishedLimit = FINISHED_PAGE;
-    render();
+    renderSchedule();
     return;
   }
 
@@ -1046,42 +1429,64 @@ document.addEventListener('click', (event) => {
     if (favorites.has(code)) favorites.delete(code);
     else favorites.add(code);
     saveFavorites();
-    render();
+    // 不整页重绘：就地更新星标与行高亮，键盘焦点不丢（原整表 innerHTML 重建会销毁按钮）。
+    updateFavDom(code);
+    if (state.favOnly) {
+      // 关注镜头下增删会改变集合本身，必须重排。
+      renderSchedule();
+    }
     return;
   }
 
-  const closeButton = event.target.closest('#drawer-close, [data-close-drawer]');
-  if (closeButton) {
-    closeDrawer();
+  const eventTabButton = event.target.closest('#event-tabs [data-tab]');
+  if (eventTabButton) {
+    state.eventTab = eventTabButton.dataset.tab;
+    const route = parseRoute();
+    if (route.view === 'event') {
+      ensureEvents().then((events) => {
+        const event = events.tournaments?.[route.id];
+        if (event) renderEventTab(event, store.schedule);
+      }).catch(() => {});
+    }
     return;
   }
 
-  const tabButton = event.target.closest('[data-event-tab]');
-  if (tabButton) {
-    state.eventTab = tabButton.dataset.eventTab;
-    renderEventTab();
-    return;
-  }
-
-  const stageButton = event.target.closest('[data-stage-index]');
+  const stageButton = event.target.closest('#event-body [data-stage]');
   if (stageButton) {
-    state.stageIndex = Number(stageButton.dataset.stageIndex);
-    renderEventTab();
+    state.stageIndex = Number(stageButton.dataset.stage);
+    const route = parseRoute();
+    if (route.view === 'event') {
+      ensureEvents().then((events) => {
+        const event = events.tournaments?.[route.id];
+        if (event) renderEventTab(event, store.schedule);
+      }).catch(() => {});
+    }
     return;
   }
 
   const teamButton = event.target.closest('[data-open-team]');
   if (teamButton) {
-    openTeam(teamButton.dataset.openTeam ?? '', teamButton.dataset.teamName ?? '');
+    const code = teamButton.dataset.openTeam ?? '';
+    // 没有代号就按名字检索档案；找不到时留在原地。
+    if (code) location.hash = hashPath('team', code);
   }
 });
 
+/** 收藏切换的就地 DOM 更新：星标状态 + 所在行的 is-fav 高亮。 */
+function updateFavDom(code) {
+  const fav = favorites.has(code);
+  document.querySelectorAll(`.fav-btn[data-code="${CSS.escape(code)}"]`).forEach((button) => {
+    button.setAttribute('aria-pressed', String(fav));
+    button.setAttribute('aria-label', `${fav ? '取消关注' : '关注'} ${button.dataset.teamName ?? ''}`);
+  });
+  document.querySelectorAll('.match-row[data-team-codes]').forEach((row) => {
+    const codes = (row.dataset.teamCodes ?? '').split(' ').filter(Boolean);
+    const highlight = codes.some((item) => favorites.has(item));
+    row.classList.toggle('is-fav', highlight);
+  });
+}
+
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !$('drawer').hidden) {
-    event.preventDefault();
-    closeDrawer();
-    return;
-  }
   if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight')
     && event.target.closest('.status-tab')) {
     const tabs = [...document.querySelectorAll('.status-tab')];
@@ -1097,6 +1502,10 @@ document.addEventListener('keydown', (event) => {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') renderUpdated();
+});
+
+window.addEventListener('hashchange', () => {
+  renderRoute();
 });
 
 if ('serviceWorker' in navigator) {

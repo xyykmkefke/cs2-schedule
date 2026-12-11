@@ -1,19 +1,18 @@
-const CACHE = 'cs2-schedule-v1.6.5-4';
+const CACHE = 'cs2-schedule-v1.7.0-2';
 // 核心外壳失败会让离线站点不可用；图标/manifest 失败可以运行时补救。
+// 单页化后只有 index.html 一个外壳；显示字体打包进预缓存，离线首屏不再回退系统字体。
 const CORE = [
   './',
   './index.html',
-  './events.html',
-  './event.html',
-  './match.html',
-  './teams.html',
-  './team.html',
-  './app.css?v=1.6.5-4',
-  './app.js?v=1.6.5-4',
-  './pages.js?v=1.6.5-4',
+  './app.css?v=1.7.0-2',
+  './app.js?v=1.7.0-2',
+  './fonts/barlow-condensed-latin-400-normal.woff2',
+  './fonts/barlow-condensed-latin-700-normal.woff2',
 ];
 const SHELL = [
   ...CORE,
+  './fonts/barlow-condensed-latin-ext-400-normal.woff2',
+  './fonts/barlow-condensed-latin-ext-700-normal.woff2',
   './manifest.webmanifest',
   './icon.svg',
   './icon-180.png',

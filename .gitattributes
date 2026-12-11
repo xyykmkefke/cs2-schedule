@@ -1,0 +1,11 @@
+# 统一行尾为 LF：Windows 上 core.autocrlf 会把工作区洗成 CRLF，导致磁盘字节
+# 与 git 索引不一致；打包字体、比对缓存清单时都会被这一点坑。与 bangumi 同款约定。
+* text=auto eol=lf
+
+# 二进制文件不要做行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
