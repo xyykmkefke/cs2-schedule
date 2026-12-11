@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T09:43:26.715Z",
+  "generatedAt": "2026-12-11T03:33:41.250Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 14,
-    "finished": 207,
-    "unknown": 2
+    "upcoming": 10,
+    "finished": 213,
+    "unknown": 3
   },
   "tournaments": [
     {
@@ -7468,7 +7468,7 @@
       "stage": "Playoffs",
       "round": 1,
       "tier": "S",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-10T09:00:00.000Z",
       "dateRaw": "December 10, 2026 - 17:00 {{Abbr/SGT}}",
       "timezone": {
@@ -7477,16 +7477,16 @@
         "certain": true
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "g2",
         "name": "G2 Esports",
         "page": "G2_Esports",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "nip",
@@ -7494,7 +7494,38 @@
         "page": "Ninjas_in_Pyjamas",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Nuke",
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 6,
+            "t1ct": 7,
+            "t2t": 5,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "246234"
+        },
+        {
+          "name": "Anubis",
+          "score1": 13,
+          "score2": 9,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 5,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "246239"
+        }
+      ],
       "hltv": "2400789",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs"
     },
@@ -7506,25 +7537,25 @@
       "stage": "Playoffs",
       "round": 1,
       "tier": "S",
-      "status": "upcoming",
-      "startUtc": "2026-12-10T12:00:00.000Z",
-      "dateRaw": "December 10, 2026 - 20:00 {{Abbr/SGT}}",
+      "status": "finished",
+      "startUtc": "2026-12-10T12:25:00.000Z",
+      "dateRaw": "December 10, 2026 - 20:25 {{Abbr/SGT}}",
       "timezone": {
         "abbr": "SGT",
         "offsetHours": 8,
         "certain": true
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "navi",
         "name": "Natus Vincere",
         "page": "Natus_Vincere",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "fut",
@@ -7532,7 +7563,38 @@
         "page": "FUT_Esports",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 6,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "246246"
+        },
+        {
+          "name": "Dust II",
+          "score1": 13,
+          "score2": 11,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 5,
+            "t1ct": 8,
+            "t2t": 4,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "246248"
+        }
+      ],
       "hltv": "2400790",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs"
     },
@@ -7597,15 +7659,15 @@
       "walkover": false,
       "comment": null,
       "team1": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "g2",
+        "name": "G2 Esports",
+        "page": "G2_Esports",
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "navi",
+        "name": "Natus Vincere",
+        "page": "Natus_Vincere",
         "score": 0
       },
       "maps": [],
@@ -16002,25 +16064,25 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "upcoming",
-      "startUtc": "2026-12-10T15:00:00.000Z",
-      "dateRaw": "December 10, 2026 - 16:00 {{Abbr/CET}}",
+      "status": "finished",
+      "startUtc": "2026-12-10T15:10:00.000Z",
+      "dateRaw": "December 10, 2026 - 16:10 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
+      "score1": 2,
       "score2": 0,
-      "winner": null,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "nv",
         "name": "ENVY",
         "page": "ENVY",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "johnny speeds",
@@ -16028,7 +16090,38 @@
         "page": "Johnny_Speeds",
         "score": 0
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 9,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 4,
+            "t2ct": 5
+          },
+          "overtime": [],
+          "stats": "246250"
+        },
+        {
+          "name": "Inferno",
+          "score1": 13,
+          "score2": 6,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": "246252"
+        }
+      ],
       "hltv": "2400857",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
@@ -16154,33 +16247,79 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "upcoming",
-      "startUtc": "2026-12-10T18:00:00.000Z",
-      "dateRaw": "December 10, 2026 - 19:00 {{Abbr/CET}}",
+      "status": "finished",
+      "startUtc": "2026-12-10T18:20:00.000Z",
+      "dateRaw": "December 10, 2026 - 19:20 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
         "certain": false
       },
       "bestOf": 3,
-      "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score1": 2,
+      "score2": 1,
+      "winner": 0,
       "walkover": false,
       "comment": null,
       "team1": {
         "code": "apogee",
         "name": "Betclic Apogee Esports",
         "page": "Betclic_Apogee_Esports",
-        "score": 0
+        "score": 2
       },
       "team2": {
         "code": "ex-astral",
         "name": "ex-ASTRAL Esports",
         "page": "Ex-ASTRAL_Esports",
-        "score": 0
+        "score": 1
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 10,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 7,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "246253"
+        },
+        {
+          "name": "Anubis",
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 5,
+            "t1ct": 4,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "246254"
+        },
+        {
+          "name": "Nuke",
+          "score1": 13,
+          "score2": 11,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 8,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 4
+          },
+          "overtime": [],
+          "stats": "246255"
+        }
+      ],
       "hltv": "2400858",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
@@ -16192,9 +16331,9 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "upcoming",
-      "startUtc": "2026-12-10T12:00:00.000Z",
-      "dateRaw": "December 10, 2026 - 13:00 {{Abbr/CET}}",
+      "status": "finished",
+      "startUtc": "2026-12-10T12:30:00.000Z",
+      "dateRaw": "December 10, 2026 - 13:30 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
@@ -16202,8 +16341,8 @@
       },
       "bestOf": 3,
       "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -16216,9 +16355,40 @@
         "code": "ex-rustec",
         "name": "ex-RUSTEC",
         "page": "Ex-RUSTEC",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Inferno",
+          "score1": 6,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 4,
+            "t1ct": 2,
+            "t2t": 5,
+            "t2ct": 8
+          },
+          "overtime": [],
+          "stats": "246245"
+        },
+        {
+          "name": "Nuke",
+          "score1": 5,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 0,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "246247"
+        }
+      ],
       "hltv": "2400856",
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     },
@@ -16268,12 +16438,96 @@
       "stage": "Main Event",
       "round": 1,
       "tier": "B",
-      "status": "unknown",
+      "status": "finished",
       "startUtc": "2026-12-10T09:00:00.000Z",
       "dateRaw": "December 10, 2026 - 10:00 {{Abbr/CET}}",
       "timezone": {
         "abbr": "CET",
         "offsetHours": 1,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 2,
+      "score2": 1,
+      "winner": 0,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "acend",
+        "name": "Acend",
+        "page": "Acend",
+        "score": 2
+      },
+      "team2": {
+        "code": "nice try",
+        "name": "Nice Try",
+        "page": "Nice_Try",
+        "score": 1
+      },
+      "maps": [
+        {
+          "name": "Ancient",
+          "score1": 13,
+          "score2": 9,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 4,
+            "t1ct": 9,
+            "t2t": 1,
+            "t2ct": 8
+          },
+          "overtime": [],
+          "stats": "246236"
+        },
+        {
+          "name": "Mirage",
+          "score1": 6,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 1,
+            "t1ct": 5,
+            "t2t": 7,
+            "t2ct": 6
+          },
+          "overtime": [],
+          "stats": "246240"
+        },
+        {
+          "name": "Dust II",
+          "score1": 13,
+          "score2": 2,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 10,
+            "t2t": 2,
+            "t2ct": 0
+          },
+          "overtime": [],
+          "stats": "246243"
+        }
+      ],
+      "hltv": "2400855",
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:na:nv-tbd",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 2,
+      "tier": "B",
+      "status": "unknown",
+      "startUtc": null,
+      "dateRaw": "",
+      "timezone": {
+        "abbr": null,
+        "offsetHours": null,
         "certain": false
       },
       "bestOf": 3,
@@ -16283,19 +16537,95 @@
       "walkover": false,
       "comment": null,
       "team1": {
+        "code": "nv",
+        "name": "ENVY",
+        "page": "ENVY",
+        "score": 0
+      },
+      "team2": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "maps": [],
+      "hltv": null,
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:na:apogee-ex-rustec",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 2,
+      "tier": "B",
+      "status": "unknown",
+      "startUtc": null,
+      "dateRaw": "",
+      "timezone": {
+        "abbr": null,
+        "offsetHours": null,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "apogee",
+        "name": "Betclic Apogee Esports",
+        "page": "Betclic_Apogee_Esports",
+        "score": 0
+      },
+      "team2": {
+        "code": "ex-rustec",
+        "name": "ex-RUSTEC",
+        "page": "Ex-RUSTEC",
+        "score": 0
+      },
+      "maps": [],
+      "hltv": null,
+      "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
+    },
+    {
+      "id": "cct-europe-2026-series-16:na:tbd-acend",
+      "tournamentId": "cct-europe-2026-series-16",
+      "tournamentName": "CCT Europe 2026 Series #16",
+      "tournamentPage": "CCT/2026/Europe/Series_16",
+      "stage": "Main Event",
+      "round": 2,
+      "tier": "B",
+      "status": "unknown",
+      "startUtc": null,
+      "dateRaw": "",
+      "timezone": {
+        "abbr": null,
+        "offsetHours": null,
+        "certain": false
+      },
+      "bestOf": 3,
+      "score1": 0,
+      "score2": 0,
+      "winner": null,
+      "walkover": false,
+      "comment": null,
+      "team1": {
+        "code": "tbd",
+        "name": "待定",
+        "page": null,
+        "score": 0
+      },
+      "team2": {
         "code": "acend",
         "name": "Acend",
         "page": "Acend",
         "score": 0
       },
-      "team2": {
-        "code": "nice try",
-        "name": "Nice Try",
-        "page": "Nice_Try",
-        "score": 0
-      },
       "maps": [],
-      "hltv": "2400855",
+      "hltv": null,
       "pageUrl": "https://liquipedia.net/counterstrike/CCT/2026/Europe/Series_16"
     }
   ]
