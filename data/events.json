@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:33:41.250Z",
+  "generatedAt": "2026-12-11T20:57:38.687Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -3559,20 +3559,76 @@
                   {
                     "team1": "furia",
                     "team2": "spirit",
-                    "finished": false,
+                    "finished": true,
                     "date": {
-                      "startUtc": 1796990400000,
-                      "raw": "December 11, 2026 - 20:00 {{Abbr/SGT}}",
+                      "startUtc": 1796992800000,
+                      "raw": "December 11, 2026 - 20:40 {{Abbr/SGT}}",
                       "tzAbbr": "SGT",
                       "offsetHours": 8,
                       "certain": true
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Ancient",
+                        "score1": 10,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246278",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 3,
+                          "t1ct": 7,
+                          "t2t": 5,
+                          "t2ct": 8
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 16,
+                        "score2": 14,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246283",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 9,
+                          "t1ct": 3,
+                          "t2t": 9,
+                          "t2ct": 3
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 2,
+                            "t1ct": 2,
+                            "t2t": 1,
+                            "t2ct": 1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Mirage",
+                        "score1": 13,
+                        "score2": 8,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246286",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 2
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 2,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400792",
                     "walkover": false,
                     "comment": null,
@@ -3583,7 +3639,7 @@
                   {
                     "team1": "1w",
                     "team2": "vit",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796979600000,
                       "raw": "December 11, 2026 - 17:00 {{Abbr/SGT}}",
@@ -3591,12 +3647,45 @@
                       "offsetHours": 8,
                       "certain": true
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Cache",
+                        "score1": 13,
+                        "score2": 11,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246272",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 4,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Inferno",
+                        "score1": 13,
+                        "score2": 7,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246275",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 0,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
+                    "score1": 2,
                     "score2": 0,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400791",
                     "walkover": false,
                     "comment": null,
@@ -3725,8 +3814,8 @@
                 "name": "半决赛",
                 "matches": [
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "furia",
+                    "team2": "1w",
                     "finished": false,
                     "date": {
                       "startUtc": 1797076800000,
@@ -3745,8 +3834,8 @@
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M1",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "FURIA",
+                    "team2Name": "1w Team"
                   },
                   {
                     "team1": "g2",
@@ -3854,6 +3943,26 @@
           "name": "Ninjas in Pyjamas",
           "page": "Ninjas_in_Pyjamas",
           "logoPath": "data/logos/nip.png",
+          "place": 5,
+          "placeLabel": "5-8",
+          "prizeUsd": 45000,
+          "stage": "Playoffs"
+        },
+        {
+          "code": "spirit",
+          "name": "Team Spirit",
+          "page": "Team_Spirit",
+          "logoPath": "data/logos/spirit.png",
+          "place": 5,
+          "placeLabel": "5-8",
+          "prizeUsd": 45000,
+          "stage": "Playoffs"
+        },
+        {
+          "code": "vit",
+          "name": "Team Vitality",
+          "page": "Team_Vitality",
+          "logoPath": "data/logos/vit.png",
           "place": 5,
           "placeLabel": "5-8",
           "prizeUsd": 45000,
@@ -4104,26 +4213,6 @@
           "name": "Team Liquid",
           "page": "Team_Liquid",
           "logoPath": "data/logos/tl.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "spirit",
-          "name": "Team Spirit",
-          "page": "Team_Spirit",
-          "logoPath": "data/logos/spirit.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "vit",
-          "name": "Team Vitality",
-          "page": "Team_Vitality",
-          "logoPath": "data/logos/vit.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -10859,7 +10948,7 @@
                   {
                     "team1": "unity.sk",
                     "team2": "phantom",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796990400000,
                       "raw": "December 11, 2026 - 13:00 {{Abbr/CET}}",
@@ -10867,12 +10956,74 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Mirage",
+                        "score1": 13,
+                        "score2": 8,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246277",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 7,
+                          "t2t": 2,
+                          "t2ct": 6
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Anubis",
+                        "score1": 15,
+                        "score2": 19,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246280",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 6
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 1,
+                            "t1ct": 2,
+                            "t2t": 1,
+                            "t2ct": 2
+                          },
+                          {
+                            "t1t": 0,
+                            "t1ct": 0,
+                            "t2t": 1,
+                            "t2ct": 3
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 13,
+                        "score2": 8,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246285",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 4,
+                          "t2ct": 4
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 2,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400860",
                     "walkover": false,
                     "comment": null,
@@ -10883,20 +11034,53 @@
                   {
                     "team1": "metizport",
                     "team2": "donstu",
-                    "finished": false,
+                    "finished": true,
                     "date": {
-                      "startUtc": 1797012000000,
-                      "raw": "December 11, 2026 - 19:00 {{Abbr/CET}}",
+                      "startUtc": 1797012900000,
+                      "raw": "December 11, 2026 - 19:15 {{Abbr/CET}}",
                       "tzAbbr": "CET",
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Anubis",
+                        "score1": 13,
+                        "score2": 8,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246295",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 2
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Inferno",
+                        "score1": 13,
+                        "score2": 3,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246296",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 10,
+                          "t1ct": 3,
+                          "t2t": 1,
+                          "t2ct": 2
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
+                    "score1": 2,
                     "score2": 0,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400862",
                     "walkover": false,
                     "comment": null,
@@ -10907,20 +11091,66 @@
                   {
                     "team1": "infinite",
                     "team2": "hype tech",
-                    "finished": false,
+                    "finished": true,
                     "date": {
-                      "startUtc": 1797001200000,
-                      "raw": "December 11, 2026 - 16:00 {{Abbr/CET}}",
+                      "startUtc": 1797003600000,
+                      "raw": "December 11, 2026 - 16:40 {{Abbr/CET}}",
                       "tzAbbr": "CET",
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Cache",
+                        "score1": 13,
+                        "score2": 5,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246287",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 4,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 19,
+                        "score2": 15,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246291",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 7,
+                          "t2t": 5,
+                          "t2ct": 7
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 2,
+                            "t1ct": 1,
+                            "t2t": 2,
+                            "t2ct": 1
+                          },
+                          {
+                            "t1t": 3,
+                            "t1ct": 1,
+                            "t2t": 0,
+                            "t2ct": 0
+                          }
+                        ]
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
+                    "score1": 2,
                     "score2": 0,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400861",
                     "walkover": false,
                     "comment": null,
@@ -11061,7 +11291,7 @@
                   {
                     "team1": "nuclear tigeres",
                     "team2": "ex-butterfly",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1796979600000,
                       "raw": "December 11, 2026 - 10:00 {{Abbr/CET}}",
@@ -11069,12 +11299,52 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Dust II",
+                        "score1": 16,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246271",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 8,
+                          "t2t": 4,
+                          "t2ct": 8
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 2,
+                            "t1ct": 2,
+                            "t2t": 1,
+                            "t2ct": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 13,
+                        "score2": 10,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246274",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 9,
+                          "t2t": 2,
+                          "t2ct": 8
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
+                    "score1": 2,
                     "score2": 0,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400859",
                     "walkover": false,
                     "comment": null,
@@ -11163,13 +11433,13 @@
                 "matches": [
                   {
                     "team1": "nv",
-                    "team2": "tbd",
+                    "team2": "unity.sk",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1797076800000,
+                      "raw": "December 12, 2026 - 13:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -11178,22 +11448,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400864",
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M1",
                     "team1Name": "ENVY",
-                    "team2Name": "待定"
+                    "team2Name": "UNiTY esports"
                   },
                   {
-                    "team1": "tbd",
-                    "team2": "tbd",
+                    "team1": "metizport",
+                    "team2": "infinite",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1797098400000,
+                      "raw": "December 12, 2026 - 19:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -11202,22 +11472,22 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400866",
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M2",
-                    "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team1Name": "Metizport",
+                    "team2Name": "INFINITE"
                   },
                   {
                     "team1": "apogee",
                     "team2": "ex-rustec",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1797087600000,
+                      "raw": "December 12, 2026 - 16:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -11226,7 +11496,7 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400865",
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M3",
@@ -11234,14 +11504,14 @@
                     "team2Name": "ex-RUSTEC"
                   },
                   {
-                    "team1": "tbd",
+                    "team1": "nuclear tigeres",
                     "team2": "acend",
                     "finished": false,
                     "date": {
-                      "startUtc": null,
-                      "raw": "",
-                      "tzAbbr": null,
-                      "offsetHours": null,
+                      "startUtc": 1797066000000,
+                      "raw": "December 12, 2026 - 10:00 {{Abbr/CET}}",
+                      "tzAbbr": "CET",
+                      "offsetHours": 1,
                       "certain": false
                     },
                     "maps": [],
@@ -11250,11 +11520,11 @@
                     "score1": 0,
                     "score2": 0,
                     "winner": null,
-                    "hltv": null,
+                    "hltv": "2400863",
                     "walkover": false,
                     "comment": null,
                     "slot": "R2M4",
-                    "team1Name": "待定",
+                    "team1Name": "Nuclear TigeRES",
                     "team2Name": "Acend"
                   }
                 ]
@@ -11349,9 +11619,29 @@
       ],
       "placements": [
         {
+          "code": "donstu",
+          "name": "DONSTU Esports",
+          "page": "DONSTU_Esports",
+          "logoPath": "data/logos/donstu.png",
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
           "code": "ex-astral",
           "name": "ex-ASTRAL Esports",
           "page": "ex-ASTRAL_Esports",
+          "logoPath": null,
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
+          "code": "ex-butterfly",
+          "name": "ex-Butterfly",
+          "page": "ex-Butterfly",
           "logoPath": null,
           "place": 9,
           "placeLabel": "9-16",
@@ -11363,6 +11653,16 @@
           "name": "GenOne",
           "page": "GenOne",
           "logoPath": "data/logos/genone.png",
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
+          "code": "hype tech",
+          "name": "Hype Tech",
+          "page": "Hype_Tech",
+          "logoPath": null,
           "place": 9,
           "placeLabel": "9-16",
           "prizeUsd": null,
@@ -11383,6 +11683,16 @@
           "name": "Nice Try",
           "page": "Nice_Try",
           "logoPath": null,
+          "place": 9,
+          "placeLabel": "9-16",
+          "prizeUsd": null,
+          "stage": "Main Event"
+        },
+        {
+          "code": "phantom",
+          "name": "Phantom Esports",
+          "page": "Phantom_Esports",
+          "logoPath": "data/logos/phantom.png",
           "place": 9,
           "placeLabel": "9-16",
           "prizeUsd": null,
@@ -11429,30 +11739,10 @@
           "stage": null
         },
         {
-          "code": "donstu",
-          "name": "DONSTU Esports",
-          "page": "DONSTU_Esports",
-          "logoPath": "data/logos/donstu.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "nv",
           "name": "ENVY",
           "page": "ENVY",
           "logoPath": "data/logos/nv.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "ex-butterfly",
-          "name": "ex-Butterfly",
-          "page": "ex-Butterfly",
-          "logoPath": null,
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -11473,16 +11763,6 @@
           "name": "FORZE Reload",
           "page": "FORZE_Reload",
           "logoPath": "data/logos/forze-reload.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "hype tech",
-          "name": "Hype Tech",
-          "page": "Hype_Tech",
-          "logoPath": null,
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -11553,16 +11833,6 @@
           "name": "Nuclear TigeRES",
           "page": "Nuclear_TigeRES",
           "logoPath": "data/logos/nuclear-tigeres.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "phantom",
-          "name": "Phantom Esports",
-          "page": "Phantom_Esports",
-          "logoPath": "data/logos/phantom.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
