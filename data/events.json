@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:57:38.687Z",
+  "generatedAt": "2026-12-12T11:11:02.657Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -3840,7 +3840,7 @@
                   {
                     "team1": "g2",
                     "team2": "navi",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1797066000000,
                       "raw": "December 12, 2026 - 17:00 {{Abbr/SGT}}",
@@ -3848,12 +3848,45 @@
                       "offsetHours": 8,
                       "certain": true
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Mirage",
+                        "score1": 9,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246307",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 3,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 4,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246309",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 3,
+                          "t1ct": 1,
+                          "t2t": 4,
+                          "t2ct": 9
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
                     "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score2": 2,
+                    "winner": 1,
                     "hltv": "2400793",
                     "walkover": false,
                     "comment": null,
@@ -3869,7 +3902,7 @@
                 "matches": [
                   {
                     "team1": "tbd",
-                    "team2": "tbd",
+                    "team2": "navi",
                     "finished": false,
                     "date": {
                       "startUtc": 1797156000000,
@@ -3889,7 +3922,7 @@
                     "comment": null,
                     "slot": "R3M1",
                     "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team2Name": "Natus Vincere"
                   }
                 ]
               },
@@ -3899,7 +3932,7 @@
                 "matches": [
                   {
                     "team1": "tbd",
-                    "team2": "tbd",
+                    "team2": "g2",
                     "finished": false,
                     "date": {
                       "startUtc": 1797143400000,
@@ -3919,7 +3952,7 @@
                     "comment": null,
                     "slot": "RxMTP",
                     "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team2Name": "G2 Esports"
                   }
                 ]
               }
@@ -3928,6 +3961,16 @@
         }
       ],
       "placements": [
+        {
+          "code": "g2",
+          "name": "G2 Esports",
+          "page": "G2_Esports",
+          "logoPath": "data/logos/g2.png",
+          "place": 3,
+          "placeLabel": "3-4",
+          "prizeUsd": 100000,
+          "stage": "Playoffs"
+        },
         {
           "code": "fut",
           "name": "FUT Esports",
@@ -4073,16 +4116,6 @@
           "name": "FURIA",
           "page": "FURIA",
           "logoPath": "data/logos/furia.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "g2",
-          "name": "G2 Esports",
-          "page": "G2_Esports",
-          "logoPath": "data/logos/g2.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
