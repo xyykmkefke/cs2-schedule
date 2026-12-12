@@ -1772,10 +1772,11 @@ a.recent-date:hover {
   .mr-tier {
     min-width: 32px;
   }
+  /* 触屏触控目标：详情箭头 44×44（原先 28×28 低于 44px 标准），仍靠右对齐、不动行内网格 */
   .mr-detail {
     justify-self: end;
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
   }
   .match-line {
     grid-template-columns: 1fr auto;
