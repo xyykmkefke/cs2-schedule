@@ -13,6 +13,7 @@
     "discover": "node scripts/discover.mjs",
     "auto-add": "node scripts/auto-add.mjs",
     "test": "node --test",
+    "e2e": "node scripts/e2e.mjs",
     "preview": "node scripts/serve.mjs"
   },
   "dependencies": {},
