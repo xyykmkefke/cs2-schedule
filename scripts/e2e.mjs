@@ -100,12 +100,22 @@ function profileDir() {
 
 /* ---------- 最小 CDP 客户端 ---------- */
 
+const CDP_TIMEOUT_MS = 15000;
+
 class Cdp {
   constructor(ws) {
     this.ws = ws;
     this.nextId = 0;
     this.pending = new Map();
     this.handlers = new Set();
+    // 连接断开时把在途请求全部 reject：否则浏览器崩溃后 await 永远不 settle，
+    // 整套 E2E 挂死到 CI 超时（2026-12-12 审查）。
+    const failAll = (reason) => {
+      for (const entry of this.pending.values()) entry.reject(new Error(reason));
+      this.pending.clear();
+    };
+    ws.addEventListener('close', () => failAll('CDP 连接已关闭'));
+    ws.addEventListener('error', () => failAll('CDP 连接出错'));
     ws.addEventListener('message', (event) => {
       const msg = JSON.parse(event.data);
       if (msg.id != null && this.pending.has(msg.id)) {
@@ -122,8 +132,24 @@ class Cdp {
   send(method, params = {}, sessionId) {
     const id = ++this.nextId;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject, method });
-      this.ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
+      // 单条命令超时：浏览器无响应时快速失败，而不是挂死等 CI 超时。
+      const timer = setTimeout(() => {
+        if (!this.pending.has(id)) return;
+        this.pending.delete(id);
+        reject(new Error(`${method} 超时（${CDP_TIMEOUT_MS}ms）`));
+      }, CDP_TIMEOUT_MS);
+      this.pending.set(id, {
+        resolve: (value) => { clearTimeout(timer); resolve(value); },
+        reject: (error) => { clearTimeout(timer); reject(error); },
+        method,
+      });
+      try {
+        this.ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
+      } catch (error) {
+        clearTimeout(timer);
+        this.pending.delete(id);
+        reject(error);
+      }
     });
   }
 
@@ -225,6 +251,10 @@ const RANK = { upcoming: 0, unknown: 1, finished: 2 };
 const TZ = 'Asia/Shanghai';
 const keyFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
 const dayKey = (ms) => keyFmt.format(new Date(ms));
+// 基准时间：页面与 Node 两侧共用。页面在渲染时算一次时间窗并冻结（app.js scheduleWindow），
+// 而断言在之后才执行；跨本地零点时两侧会不一致导致假失败（2026-12-12 审查）。
+// main() 里会把页面时钟也冻结到这个值，两侧从此严格一致。
+const BASE_TS = Date.now();
 
 const haystack = (match) => [match.team1.name, match.team2.name, match.tournamentName, match.stage].join(' ').toLowerCase();
 
@@ -254,7 +284,7 @@ function sortMatches(list) {
 }
 
 function groupMatches(list) {
-  const today = dayKey(Date.now());
+  const today = dayKey(BASE_TS);
   const groups = new Map();
   for (const match of list) {
     const key = match.startUtc ? dayKey(Date.parse(match.startUtc)) : 'tbd';
@@ -301,7 +331,7 @@ function expectedView(filtered, status = 'all', finishedLimit = FINISHED_PAGE) {
 function windowFiltered(range) {
   if (range === 'all') return allMatches;
   const preset = range === 7 ? { past: 1, future: 7 } : { past: 1, future: 3 };
-  const now = Date.now();
+  const now = BASE_TS;
   const start = dayKey(now - preset.past * 86400000);
   const end = dayKey(now + preset.future * 86400000);
   return allMatches.filter((match) => {
@@ -936,6 +966,18 @@ async function main() {
     await page.send('Page.enable');
     await page.send('Runtime.enable');
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    // 冻结页面时钟到 BASE_TS（见上方 BASE_TS 注释）：跨零点不再产生假失败。
+    await page.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `(() => {
+        const FIXED = ${BASE_TS};
+        const RealDate = Date;
+        class FrozenDate extends RealDate {
+          constructor(...args) { if (args.length === 0) super(FIXED); else super(...args); }
+          static now() { return FIXED; }
+        }
+        window.Date = FrozenDate;
+      })()`,
+    });
     await page.send('Page.navigate', { url: `http://127.0.0.1:${httpPort}/#/` });
 
     const ctx = createRunner(page);
@@ -980,6 +1022,9 @@ async function main() {
     for (const item of failed) console.log(`  - [${item.group}] ${item.name}：${item.detail}`);
   }
   process.exitCode = failed.length ? 1 : 0;
+  // 显式退出：浏览器句柄 / stderr 管道 / server 可能仍吊着事件循环，
+  // 只设 exitCode 会让进程挂到 CI 超时（2026-12-12 审查）。
+  setImmediate(() => process.exit(process.exitCode));
 }
 
 await main();
