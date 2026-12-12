@@ -44,6 +44,8 @@
   --panel: #14161b;
   --panel-2: #1c1f26;
   --line: #2a2e37;
+  /* 次要控件图标色（未收藏星标等）：对 --panel 约 3:1，够看见又不与队名争视线 */
+  --icon-dim: #5a6272;
   --text: #f2f4f7;
   --muted: #8b93a1;
   --tier-s: #e8b33c;
@@ -145,8 +147,8 @@ textarea {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .brand {
@@ -240,7 +242,7 @@ textarea {
 /* ---------- 主体 ---------- */
 
 main.wrap {
-  padding-top: 16px;
+  padding-top: 10px;
   padding-bottom: 48px;
 }
 
@@ -272,12 +274,12 @@ main.wrap {
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  padding: 10px 12px;
+  padding: 7px 10px;
   background: var(--panel);
   border: 1px solid var(--line);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .field {
@@ -291,14 +293,14 @@ main.wrap {
 
 .field input[type='search'] {
   width: 100%;
-  min-height: 38px;
+  min-height: 34px;
   border: 1px solid var(--line);
   background: var(--panel-2);
   padding: 0 10px;
 }
 
 .field select {
-  min-height: 38px;
+  min-height: 34px;
   border: 1px solid var(--line);
   background: var(--panel-2);
   padding: 0 8px;
@@ -335,8 +337,8 @@ main.wrap {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 6px 14px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
   background: var(--panel-2);
   border: 1px solid var(--line);
   border-left: 6px solid var(--tier-s);
@@ -362,7 +364,7 @@ main.wrap {
 .next-teams {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 26px;
+  font-size: 22px;
   letter-spacing: 0.04em;
 }
 
@@ -382,7 +384,7 @@ main.wrap {
   border: none;
   background: transparent;
   color: var(--muted);
-  padding: 9px 14px;
+  padding: 6px 12px;
   margin-bottom: -1px;
   border-bottom: 3px solid transparent;
 }
@@ -402,21 +404,21 @@ main.wrap {
 .scope-note {
   color: var(--muted);
   font-size: 12px;
-  margin: 8px 0;
+  margin: 4px 0;
 }
 
 /* ---------- 记分牌行：主行「时间 / 两队 / 比分 / 等级」+ 次行「赛事 · 阶段 / 地图 / 状态」 ---------- */
 
 .day-group {
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
 .day-header {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 8px;
-  padding: 10px 12px;
+  margin: 0 0 6px;
+  padding: 6px 10px;
   background: var(--panel-2);
   border-left: 6px solid var(--line);
 }
@@ -424,14 +426,20 @@ main.wrap {
 .day-title {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18px;
   letter-spacing: 0.1em;
 }
 
+/* 日期与星期是同一段文本（脚本未拆元素），先用字距缓解「12/13周日」的挤压；
+   真正的词间距要等 app.js 把星期拆成独立 span 后再加（见交付说明）。 */
 .day-date,
 .day-count {
   color: var(--muted);
   font-size: 12px;
+}
+
+.day-date {
+  letter-spacing: 0.06em;
 }
 
 /* 场数做成计数牌：组标题与行之间拉开一级 */
@@ -446,7 +454,7 @@ main.wrap {
 .match-rows {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .match-lines {
@@ -460,10 +468,10 @@ main.wrap {
   grid-template-areas:
     'time t1 series t2 tier detail'
     'meta meta meta meta tier detail';
-  gap: 5px 10px;
+  gap: 2px 10px;
   align-items: center;
-  min-height: 64px;
-  padding: 9px 12px;
+  min-height: 46px;
+  padding: 3px 12px;
   border: 1px solid var(--line);
   background: var(--panel);
   animation: band-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -529,6 +537,8 @@ main.wrap {
   min-width: 0;
 }
 
+/* 记分牌对齐：主队整体靠右贴比分、客队整体靠左贴比分。
+   队名不撑满列宽（flex: 0 1 auto），按钮自带的 UA text-align:center 也就无处制造空洞。 */
 .mr-side.left {
   grid-area: t1;
   justify-content: flex-end;
@@ -538,21 +548,54 @@ main.wrap {
 .mr-side.right {
   grid-area: t2;
   justify-content: flex-start;
+  text-align: left;
+}
+
+.mr-side.left .mr-name {
+  text-align: right;
+}
+
+.mr-side.right .mr-name {
+  text-align: left;
 }
 
 /* 行内 logo 比通用 28px 小一档：给队名让出宽度 */
 .mr-side .team-logo {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
+/* 星标属于「队」而不是「场」：它紧贴队名排布（见 .mr-side 的对齐），
+   悬停/聚焦时把脚本已写入的 aria-label 原样显示出来，语义不再靠猜。 */
 .fav-btn {
+  position: relative;
   border: none;
   background: transparent;
-  color: var(--line);
+  color: var(--icon-dim);
   font-size: 15px;
   line-height: 1;
   padding: 6px;
+}
+
+.fav-btn:hover::after,
+.fav-btn:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .fav-btn[aria-pressed='true'] {
@@ -582,13 +625,13 @@ main.wrap {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  /* 队名可伸缩：否则 flex 溢出时名称整体被挤出可视区（移动端首行队名消失的根因） */
-  flex: 1 1 auto;
+  /* 队名贴着自己的队标：只按内容取宽，不再撑满整列（撑满时 UA 的 text-align:center 会在队名与队标之间留出空洞） */
+  flex: 0 1 auto;
   min-width: 0;
   /* 队名是主行主体：压缩无衬线 700（宪章 §4），窄屏下再放开两行 */
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 19px;
   letter-spacing: 0.02em;
   line-height: 1.15;
 }
@@ -656,7 +699,7 @@ main.wrap {
   grid-area: series;
   text-align: center;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -834,7 +877,7 @@ main.wrap {
   align-items: center;
   justify-content: center;
   width: 28px;
-  height: 40px;
+  height: 34px;
   color: var(--muted);
   text-decoration: none;
   border: 1px solid var(--line);
