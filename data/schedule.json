@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:57:38.687Z",
+  "generatedAt": "2026-12-12T11:11:02.657Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -8,9 +8,9 @@
   },
   "timezoneDefault": "Asia/Shanghai",
   "counts": {
-    "upcoming": 8,
-    "finished": 219,
-    "unknown": 0
+    "upcoming": 6,
+    "finished": 220,
+    "unknown": 1
   },
   "tournaments": [
     {
@@ -7728,7 +7728,7 @@
       "stage": "Playoffs",
       "round": 2,
       "tier": "S",
-      "status": "upcoming",
+      "status": "finished",
       "startUtc": "2026-12-12T09:00:00.000Z",
       "dateRaw": "December 12, 2026 - 17:00 {{Abbr/SGT}}",
       "timezone": {
@@ -7738,8 +7738,8 @@
       },
       "bestOf": 3,
       "score1": 0,
-      "score2": 0,
-      "winner": null,
+      "score2": 2,
+      "winner": 1,
       "walkover": false,
       "comment": null,
       "team1": {
@@ -7752,9 +7752,40 @@
         "code": "navi",
         "name": "Natus Vincere",
         "page": "Natus_Vincere",
-        "score": 0
+        "score": 2
       },
-      "maps": [],
+      "maps": [
+        {
+          "name": "Mirage",
+          "score1": 9,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "ct",
+          "half": {
+            "t1t": 3,
+            "t1ct": 6,
+            "t2t": 6,
+            "t2ct": 7
+          },
+          "overtime": [],
+          "stats": "246307"
+        },
+        {
+          "name": "Dust II",
+          "score1": 4,
+          "score2": 13,
+          "finished": true,
+          "firstSide": "t",
+          "half": {
+            "t1t": 3,
+            "t1ct": 1,
+            "t2t": 4,
+            "t2ct": 9
+          },
+          "overtime": [],
+          "stats": "246309"
+        }
+      ],
       "hltv": "2400793",
       "pageUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs"
     },
@@ -7787,9 +7818,9 @@
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "navi",
+        "name": "Natus Vincere",
+        "page": "Natus_Vincere",
         "score": 0
       },
       "maps": [],
@@ -7825,9 +7856,9 @@
         "score": 0
       },
       "team2": {
-        "code": "tbd",
-        "name": "待定",
-        "page": null,
+        "code": "g2",
+        "name": "G2 Esports",
+        "page": "G2_Esports",
         "score": 0
       },
       "maps": [],
@@ -16892,7 +16923,7 @@
       "stage": "Main Event",
       "round": 2,
       "tier": "B",
-      "status": "upcoming",
+      "status": "unknown",
       "startUtc": "2026-12-12T09:00:00.000Z",
       "dateRaw": "December 12, 2026 - 10:00 {{Abbr/CET}}",
       "timezone": {

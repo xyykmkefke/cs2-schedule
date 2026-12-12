@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:08:12.252Z",
+  "generatedAt": "2026-12-12T11:11:02.657Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -23,6 +23,7 @@
       "website": null,
       "image": "TPuDCATb TPu orig lightmode.png",
       "logoPath": "data/logos/33.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "executor",
@@ -86,6 +87,7 @@
       },
       "image": "MOUZ full allmode.png",
       "logoPath": "data/logos/mouz.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "torzsi",
@@ -159,6 +161,7 @@
       },
       "image": "Team Vitality 2026 full lightmode.png",
       "logoPath": "data/logos/vit.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "apEX",
@@ -232,6 +235,7 @@
       },
       "image": "FURIA Esports full lightmode.png",
       "logoPath": "data/logos/furia.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "yuurih",
@@ -301,6 +305,7 @@
       "website": null,
       "image": "Aurora Gaming 2025 full allmode.png",
       "logoPath": "data/logos/aurora.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "XANTARES",
@@ -374,6 +379,7 @@
       },
       "image": "Team Spirit 2022 full lightmode.png",
       "logoPath": "data/logos/spirit.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "magixx",
@@ -441,6 +447,7 @@
       "website": null,
       "image": null,
       "logoPath": null,
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "s1ren",
@@ -514,13 +521,14 @@
       },
       "image": "Team Falcons 2022 full lightmode.png",
       "logoPath": "data/logos/falcons.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "NiKo",
           "fullName": "Nikola Kovač",
           "flag": "ba",
-          "role": null,
-          "igl": false,
+          "role": "IGL",
+          "igl": true,
           "status": null,
           "played": null,
           "team": null
@@ -544,26 +552,6 @@
           "status": null,
           "played": null,
           "team": null
-        },
-        {
-          "id": "kyousuke",
-          "fullName": "Maksim Lukin",
-          "flag": "ru",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "karrigan",
-          "fullName": "Finn Andersen",
-          "flag": "dk",
-          "role": "IGL",
-          "igl": true,
-          "status": null,
-          "played": null,
-          "team": null
         }
       ]
     },
@@ -583,6 +571,7 @@
       "website": null,
       "image": "Legacy full lightmode.png",
       "logoPath": "data/logos/legacy.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "latto",
@@ -656,6 +645,7 @@
       },
       "image": "Futbolist 2021 lightmode.png",
       "logoPath": "data/logos/fut.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "dem0n",
@@ -728,6 +718,7 @@
       },
       "image": "Nemiga Gaming 2020 red full allmode.png",
       "logoPath": "data/logos/nemiga.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "khaN",
@@ -801,6 +792,7 @@
       },
       "image": "G2 Esports 2020 full lightmode.png",
       "logoPath": "data/logos/g2.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "huNter-",
@@ -870,6 +862,7 @@
       "website": null,
       "image": "1win Team 2024 allmode.png",
       "logoPath": "data/logos/1w.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "nafany",
@@ -942,6 +935,7 @@
       },
       "image": "Natus Vincere 2021 lightmode.png",
       "logoPath": "data/logos/navi.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "b1t",
@@ -1015,6 +1009,7 @@
       },
       "image": "Astralis 2020 full allmode.png",
       "logoPath": "data/logos/astralis.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Staehr",
@@ -1077,6 +1072,7 @@
       },
       "image": "The MongolZ 2024 03 allmode.png",
       "logoPath": "data/logos/mongolz.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "bLitz",
@@ -1151,6 +1147,7 @@
       },
       "image": "MIBR 2018 lightmode.png",
       "logoPath": "data/logos/mibr.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "insani",
@@ -1224,6 +1221,7 @@
       },
       "image": "Ninjas in Pyjamas 2021 full lightmode.png",
       "logoPath": "data/logos/nip.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "sjuush",
@@ -1293,6 +1291,7 @@
       "website": null,
       "image": "PARIVISION allmode.png",
       "logoPath": "data/logos/pvision.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Jame",
@@ -1366,6 +1365,7 @@
       },
       "image": "HEROIC 2024 full lightmode.png",
       "logoPath": "data/logos/heroic.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "nilo",
@@ -1438,6 +1438,7 @@
       },
       "image": "FaZe Esports 2026 full lightmode.png",
       "logoPath": "data/logos/faze.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "frozen",
@@ -1510,6 +1511,7 @@
       },
       "image": "Team Liquid 2024 full lightmode.png",
       "logoPath": "data/logos/tl.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "NAF",
@@ -1583,6 +1585,7 @@
       },
       "image": "Eternal Fire 2023 allmode.png",
       "logoPath": "data/logos/ef.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "jottAAA",
@@ -1656,6 +1659,7 @@
       },
       "image": "100 Thieves full lightmode.png",
       "logoPath": "data/logos/100t.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "rain",
@@ -1729,6 +1733,7 @@
       },
       "image": "9z Team 2026 lightmode.png",
       "logoPath": "data/logos/9z.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "max",
@@ -1792,6 +1797,7 @@
       },
       "image": "M80 2023 allmode.png",
       "logoPath": "data/logos/m80.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Swisher",
@@ -1865,6 +1871,7 @@
       },
       "image": "DENDELE CS allmode.png",
       "logoPath": "data/logos/dendele.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "gafolo",
@@ -1934,6 +1941,7 @@
       "website": null,
       "image": "Imperial Esports 2025 allmode.png",
       "logoPath": "data/logos/imp.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "VINI",
@@ -2006,6 +2014,7 @@
       },
       "image": "Wildcard 2024 full lightmode.png",
       "logoPath": "data/logos/wildcard.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "reck",
@@ -2069,6 +2078,7 @@
       },
       "image": "BC.Game Esports 2025 full lightmode.png",
       "logoPath": "data/logos/gosh.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "s1mple",
@@ -2141,6 +2151,7 @@
       },
       "image": "FlyQuest 2021 full allmode.png",
       "logoPath": "data/logos/fq.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "INS",
@@ -2208,6 +2219,7 @@
       "website": null,
       "image": "CW allmode.png",
       "logoPath": "data/logos/chinggis.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "ROUX",
@@ -2278,6 +2290,7 @@
       "website": null,
       "image": "Lynn Vision Gaming 2024 full allmode.png",
       "logoPath": "data/logos/lvg.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "westmelon",
@@ -2350,6 +2363,7 @@
       },
       "image": "Nuclear TigeRES full lightmode.png",
       "logoPath": "data/logos/nuclear-tigeres.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "senka",
@@ -2422,6 +2436,7 @@
       },
       "image": "Infinite Gaming allmode.png",
       "logoPath": "data/logos/infinite.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "sl3nd",
@@ -2491,6 +2506,7 @@
       "website": null,
       "image": "WBT allmode.png",
       "logoPath": "data/logos/wbt.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "DemQQ",
@@ -2563,6 +2579,7 @@
       },
       "image": "Acend full lightmode.png",
       "logoPath": "data/logos/acend.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "SPELLAN",
@@ -2633,6 +2650,7 @@
       },
       "image": "GenOne full lightmode.png",
       "logoPath": "data/logos/genone.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Brooxsy",
@@ -2711,6 +2729,7 @@
       },
       "image": "UNiTY esports allmode.png",
       "logoPath": "data/logos/unity-sk.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "M1key",
@@ -2778,6 +2797,7 @@
       "website": null,
       "image": null,
       "logoPath": null,
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "4X1s",
@@ -2845,6 +2865,7 @@
       "website": null,
       "image": "aimclub lightmode.png",
       "logoPath": "data/logos/aimclub-ro.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Chill",
@@ -2918,6 +2939,7 @@
       },
       "image": "FORZE Reload allmode.png",
       "logoPath": "data/logos/forze-reload.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "KusMe",
@@ -3009,6 +3031,7 @@
       "website": null,
       "image": "BAKS Esports 2025 lightmode.png",
       "logoPath": "data/logos/baks.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "turbo",
@@ -3113,6 +3136,7 @@
       },
       "image": "L&G 2023 allmode.png",
       "logoPath": "data/logos/leo-team.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "leen",
@@ -3138,16 +3162,6 @@
           "id": "aimy",
           "fullName": "Jakub Kleczkowski",
           "flag": "pl",
-          "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "Tarkky",
-          "fullName": "Julien Buzogany",
-          "flag": "fr",
           "role": null,
           "igl": false,
           "status": null,
@@ -3185,6 +3199,7 @@
       },
       "image": "Team Spirit Academy 2021 full lightmode.png",
       "logoPath": "data/logos/spirit-academy.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Kiryasoo",
@@ -3341,6 +3356,7 @@
       },
       "image": "Alliance 2024 full allmode.png",
       "logoPath": "data/logos/alliance.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "avid",
@@ -3391,6 +3407,16 @@
           "status": null,
           "played": null,
           "team": null
+        },
+        {
+          "id": "PlesseN",
+          "fullName": "Niclas Plessen",
+          "flag": "se",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
         }
       ]
     },
@@ -3413,6 +3439,7 @@
       },
       "image": "B8 lightmode.png",
       "logoPath": "data/logos/b8.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "npl",
@@ -3486,6 +3513,7 @@
       },
       "image": "Betclic Apogee Esports full lightmode.png",
       "logoPath": "data/logos/apogee.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Prism",
@@ -3559,6 +3587,7 @@
       },
       "image": "BIG 2020 full lightmode.png",
       "logoPath": "data/logos/big.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "tabseN",
@@ -3632,6 +3661,7 @@
       },
       "image": "Team Brute 2020 lightmode.png",
       "logoPath": "data/logos/brute.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "nbqq",
@@ -3685,6 +3715,7 @@
       },
       "image": "ENVY 2025 full lightmode.png",
       "logoPath": "data/logos/nv.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Lucky",
@@ -3757,6 +3788,7 @@
       },
       "image": "EYEBALLERS 2023 full allmode.png",
       "logoPath": "data/logos/eyeballers.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "JW",
@@ -3819,6 +3851,7 @@
       },
       "image": "Fnatic 2020 full lightmode.png",
       "logoPath": "data/logos/fnc.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "fear",
@@ -3892,6 +3925,7 @@
       },
       "image": "GamerLegion 2026 allmode.png",
       "logoPath": "data/logos/gl.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Tauson",
@@ -3959,6 +3993,7 @@
       "website": null,
       "image": "Iberian Soul allmode.png",
       "logoPath": "data/logos/iberian-soul.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "mopoz",
@@ -4022,7 +4057,7 @@
       "location2": "Ukraine",
       "created": "2025-01-17",
       "coaches": [
-        "stikle-"
+        "jR"
       ],
       "twitter": "https://x.com/InCircleEsports",
       "website": {
@@ -4031,6 +4066,7 @@
       },
       "image": "Inner Circle 2025 allmode.png",
       "logoPath": "data/logos/ic.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Dawy",
@@ -4094,6 +4130,7 @@
       },
       "image": "Metizport 2025 allmode.png",
       "logoPath": "data/logos/metizport.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Plopski",
@@ -4166,6 +4203,7 @@
       },
       "image": "Nexus Gaming 2020 allmode.png",
       "logoPath": "data/logos/nexus.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "s0und",
@@ -4255,6 +4293,7 @@
       },
       "image": "Sangal Esports 2020 allmode.png",
       "logoPath": "data/logos/sangal.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "R4DYX",
@@ -4325,6 +4364,7 @@
       },
       "image": "SAW 2023 full lightmode.png",
       "logoPath": "data/logos/saw.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "ewjerkz",
@@ -4414,6 +4454,7 @@
       },
       "image": "Phantom Esports full lightmode.png",
       "logoPath": "data/logos/phantom.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Kylar",
@@ -4518,6 +4559,7 @@
       },
       "image": null,
       "logoPath": null,
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "draken",
@@ -4588,6 +4630,7 @@
       },
       "image": "BASEMENT BOYS lightmode.png",
       "logoPath": "data/logos/basement-boys.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "Tr0ublE",
@@ -4657,6 +4700,7 @@
       "website": null,
       "image": "Donstu Esports lightmode.png",
       "logoPath": "data/logos/donstu.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "gleb86rus",
@@ -4727,6 +4771,7 @@
       },
       "image": "MOUZ full allmode.png",
       "logoPath": "data/logos/mnxt.png",
+      "logoAttempts": 0,
       "squad": [
         {
           "id": "ay0k",
@@ -4794,6 +4839,7 @@
       "website": null,
       "image": null,
       "logoPath": null,
+      "logoAttempts": 0,
       "squad": []
     },
     "lir": {
