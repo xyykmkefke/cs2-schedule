@@ -405,18 +405,18 @@ main.wrap {
   margin: 8px 0;
 }
 
-/* ---------- 记分牌行：8 列 grid，行高 56px ---------- */
+/* ---------- 记分牌行：主行「时间 / 两队 / 比分 / 等级」+ 次行「赛事 · 阶段 / 地图 / 状态」 ---------- */
 
 .day-group {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .day-header {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 6px;
-  padding: 8px 12px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
   background: var(--panel-2);
   border-left: 6px solid var(--line);
 }
@@ -424,8 +424,8 @@ main.wrap {
 .day-title {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 19px;
-  letter-spacing: 0.08em;
+  font-size: 20px;
+  letter-spacing: 0.1em;
 }
 
 .day-date,
@@ -434,11 +434,21 @@ main.wrap {
   font-size: 12px;
 }
 
+/* 场数做成计数牌：组标题与行之间拉开一级 */
 .day-count {
   margin-left: auto;
+  border: 1px solid var(--line);
+  padding: 1px 8px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 
-.match-rows,
+/* 只有赛程列表分行；赛事档案内的小行仍是连边框（margin-top:-1px） */
+.match-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .match-lines {
   display: flex;
   flex-direction: column;
@@ -446,13 +456,15 @@ main.wrap {
 
 .match-row {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 110px minmax(0, 1fr) 190px 92px 230px 36px;
-  gap: 0 10px;
+  grid-template-columns: 60px minmax(0, 1fr) 100px minmax(0, 1fr) auto 30px;
+  grid-template-areas:
+    'time t1 series t2 tier detail'
+    'meta meta meta meta tier detail';
+  gap: 5px 10px;
   align-items: center;
-  min-height: 56px;
-  padding: 6px 12px;
+  min-height: 64px;
+  padding: 9px 12px;
   border: 1px solid var(--line);
-  border-top: none;
   background: var(--panel);
   animation: band-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -468,10 +480,6 @@ main.wrap {
   }
 }
 
-.match-row:first-child {
-  border-top: 1px solid var(--line);
-}
-
 .match-row.is-fav {
   border-left: 3px solid var(--tier-s);
 }
@@ -480,53 +488,62 @@ main.wrap {
   background: color-mix(in srgb, var(--panel) 88%, var(--bg));
 }
 
+/* 时间列只留时钟与相对时间：BO 与日期不再挤在主行 */
 .mr-time {
+  grid-area: time;
   display: flex;
   flex-direction: column;
+  gap: 2px;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 
 .mr-clock {
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text);
 }
 
 .mr-clock.uncertain {
   color: var(--muted);
-}
-
-.mr-sub {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 11px;
-  color: var(--muted);
+  font-weight: 400;
 }
 
 .mr-bo {
+  flex: 0 0 auto;
   border: 1px solid var(--line);
   padding: 0 4px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 11px;
   color: var(--muted);
 }
 
 .mr-rel {
   color: var(--tier-s);
+  font-size: 11px;
 }
 
 .mr-side {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .mr-side.left {
+  grid-area: t1;
   justify-content: flex-end;
   text-align: right;
 }
 
 .mr-side.right {
+  grid-area: t2;
   justify-content: flex-start;
+}
+
+/* 行内 logo 比通用 28px 小一档：给队名让出宽度 */
+.mr-side .team-logo {
+  width: 24px;
+  height: 24px;
 }
 
 .fav-btn {
@@ -568,6 +585,12 @@ main.wrap {
   /* 队名可伸缩：否则 flex 溢出时名称整体被挤出可视区（移动端首行队名消失的根因） */
   flex: 1 1 auto;
   min-width: 0;
+  /* 队名是主行主体：压缩无衬线 700（宪章 §4），窄屏下再放开两行 */
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
 .team-logo,
@@ -628,10 +651,13 @@ main.wrap {
   height: 64px;
 }
 
+/* 比分列固定 100px：各行是独立 grid，列宽必须写死，否则 2:0 与 10:9 会让两侧队名列错位 */
 .mr-series {
+  grid-area: series;
   text-align: center;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  font-size: 20px;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .mr-s {
@@ -651,19 +677,17 @@ main.wrap {
 
 .mr-vs {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
 }
 
 .mr-maps {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   gap: 4px;
   min-width: 0;
   font-size: 11px;
-}
-
-.mr-empty {
-  color: var(--muted);
 }
 
 .map-chip {
@@ -697,9 +721,10 @@ main.wrap {
 
 .mr-badges {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  align-items: flex-start;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
 }
 
 .badge {
@@ -728,13 +753,24 @@ main.wrap {
   border-color: var(--bad);
 }
 
-.mr-event {
+/* 次行：赛事 · 阶段 / 地图 / 状态；赛事名先压缩，阶段不缩 */
+.mr-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
   min-width: 0;
   font-size: 12px;
   color: var(--muted);
+}
+
+.mr-event {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -742,6 +778,11 @@ main.wrap {
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mr-event .event-stage {
+  flex: 0 0 auto;
   white-space: nowrap;
 }
 
@@ -773,7 +814,22 @@ main.wrap {
   color: var(--tier-b);
 }
 
+/* 行内等级：贯穿整行的色块（宪章 §3「等级色是主视觉」），放在 .tier 之后以覆盖尺寸 */
+.mr-tier {
+  grid-area: tier;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 0 8px 0 9px;
+  font-size: 17px;
+  line-height: 1;
+}
+
 .mr-detail {
+  grid-area: detail;
+  align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1667,21 +1723,19 @@ a.recent-date:hover {
 
 @media (max-width: 820px) {
   .match-row {
-    grid-template-columns: 70px minmax(0, 1fr) 90px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr) 84px minmax(0, 1fr) auto 30px;
     grid-template-areas:
-      'time t1 series t2'
-      'maps maps badges badges'
-      'event event event detail';
-    row-gap: 6px;
+      'time t1 series t2 tier detail'
+      'meta meta meta meta meta detail';
+    gap: 6px 8px;
   }
-  .mr-time { grid-area: time; }
-  .mr-side.left { grid-area: t1; }
-  .mr-series { grid-area: series; }
-  .mr-side.right { grid-area: t2; }
-  .mr-maps { grid-area: maps; }
-  .mr-badges { grid-area: badges; flex-direction: row; }
-  .mr-event { grid-area: event; }
-  .mr-detail { grid-area: detail; justify-self: end; }
+  /* 窄屏队名放开两行：整段省略号不如两行可读 */
+  .mr-name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
   .overview-grid,
   .team-body-grid {
     grid-template-columns: 1fr;
@@ -1697,6 +1751,32 @@ a.recent-date:hover {
 }
 
 @media (max-width: 640px) {
+  /* 手机：两队各占一行、比分在右侧跨两行居中；时间与等级同样跨两行 */
+  .match-row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'time t1 series tier'
+      'time t2 series tier'
+      'meta meta meta detail';
+    gap: 6px 8px;
+    padding: 8px 10px;
+  }
+  .mr-side.left {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .mr-series {
+    align-self: center;
+  }
+  .mr-tier {
+    min-width: 32px;
+  }
+  .mr-detail {
+    justify-self: end;
+    width: 28px;
+    height: 28px;
+  }
   .match-line {
     grid-template-columns: 1fr auto;
   }

@@ -447,13 +447,12 @@ function groupMatches(matches) {
 /** 单场比赛的记分牌行：8 列网格，胜方亮底条，等级色块在左缘。 */
 function matchCard(match) {
   const fav = favorites.has(match.team1.code) || favorites.has(match.team2.code);
-  const tier = match.tier ? `<span class="tier ${tierClass(match.tier)}">${esc(match.tier)}</span>` : '';
+  const tier = match.tier ? `<span class="tier ${tierClass(match.tier)} mr-tier">${esc(match.tier)}</span>` : '';
   const stage = [match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · ');
   const rel = relativeLabel(match);
   const time = match.startUtc
     ? `<span class="mr-clock">${timeFmt.format(new Date(match.startUtc))}</span>`
     : '<span class="mr-clock uncertain">待定</span>';
-  const date = match.startUtc ? shortFmt.format(new Date(match.startUtc)) : '';
   const bo = match.bestOf ? `<span class="mr-bo">BO${match.bestOf}</span>` : '';
   const series = match.status === 'finished'
     ? `<span class="mr-s${match.winner === 0 ? ' win' : ''}">${match.score1}</span><span class="mr-colon">:</span><span class="mr-s${match.winner === 1 ? ' win' : ''}">${match.score2}</span>`
@@ -476,13 +475,16 @@ function matchCard(match) {
   return `
     <article class="match-row${fav ? ' is-fav' : ''}${match.status === 'finished' ? ' is-finished' : ''}"
       data-team-codes="${esc(match.team1.code)} ${esc(match.team2.code)}">
-      <div class="mr-time">${time}<span class="mr-sub">${bo}${date ? `<span class="mr-date">${date}</span>` : ''}</span>${rel ? `<span class="mr-rel">${rel}</span>` : ''}</div>
+      <div class="mr-time">${time}${rel ? `<span class="mr-rel">${rel}</span>` : ''}</div>
       ${matchSide(match.team1, 'left')}
       <div class="mr-series">${series}</div>
       ${matchSide(match.team2, 'right')}
-      <div class="mr-maps">${maps || '<span class="mr-empty">地图待定</span>'}${comment}</div>
-      <div class="mr-badges">${walkover}${statusBadge(match)}</div>
-      <div class="mr-event">${tier}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? ` · ${esc(stage)}` : ''}</div>
+      <div class="mr-meta">
+        <div class="mr-event">${bo}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? `<span class="event-stage">· ${esc(stage)}</span>` : ''}</div>
+        <div class="mr-maps">${maps}${comment}</div>
+        <div class="mr-badges">${walkover}${statusBadge(match)}</div>
+      </div>
+      ${tier}
       <a class="mr-detail" href="${hashPath('match', match.id)}" aria-label="查看比赛详情">›</a>
     </article>`;
 }
