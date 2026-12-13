@@ -1856,6 +1856,72 @@ a.recent-date:hover {
   }
 }
 
+/* ---------- 触屏命中区（pointer:coarse 或窄屏） ---------- */
+
+/* 地图芯片 76×18、最近日期 35×14、星标 27px、页脚链接 60×15 都低于 44px 触控标准：
+   统一补到 44×44 命中区。只改命中区，视觉仍靠边框与字号，行内网格不动。 */
+@media (pointer: coarse), (max-width: 768px) {
+  .map-chip,
+  .recent-date,
+  .fav-btn,
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* 芯片与星标保留原有内边距，避免 44px 命中区把文字挤偏 */
+  .map-chip {
+    padding: 1px 6px;
+  }
+  .fav-btn {
+    padding: 6px;
+  }
+  /* 队名是手机上的主导航目标（点开战队档案）：用 padding + 负 margin 把命中区撑到 44px，
+     视觉行高不变，也不会与左右相邻的星标命中区横向重叠；短队名补 min-width 保证宽度也达标。 */
+  .team-link.mr-name {
+    padding: 11px 0;
+    margin: -11px 0;
+    min-width: 44px;
+  }
+}
+
+/* ---------- 桌面行内空洞 ---------- */
+
+/* 行内容（时间 + 两队 + 比分 + 等级 + 箭头）只有 ~560px，却铺满 1148px：
+   时间与主队之间、客队与等级之间各空 ~300px。把赛程列表收成 900px 居中列，
+   两侧留白降到 ~180px（< 200px）；比分列仍是固定 100px 且两侧等宽，跨行对齐不变。 */
+@media (min-width: 960px) {
+  #match-list {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- 右栏空态占位 ---------- */
+
+/* 空态给占位说明块（虚线框 + 标题 + 说明），而不是裸文本一行 */
+.empty-hint {
+  border: 1px dashed var(--line);
+  background: var(--panel-2);
+  padding: 12px 14px;
+  margin: 0 0 14px;
+}
+
+.empty-hint-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-hint-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* ---------- 减少动态效果 ---------- */
 
 @media (prefers-reduced-motion: reduce) {

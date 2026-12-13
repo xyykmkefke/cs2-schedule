@@ -203,6 +203,8 @@ function teamLogoFor(code) {
 function initials(name) {
   const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '?';
+  // 占位队名「待定」的首字母徽标会把队名原样再写一遍：换成问号，队名已经说过一次了。
+  if (parts.length === 1 && parts[0] === '待定') return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
@@ -253,6 +255,12 @@ function statusBadge(matchOrStatus) {
   };
   const [cls, text] = map[status] ?? map.unknown;
   return `<span class="badge ${cls}">${text}</span>`;
+}
+
+/** 队名占位「待定」与状态章同时出现时只保留队名占位：状态章不再把同一件事说第二遍。 */
+function matchStatusBadge(match) {
+  const placeholder = [match.team1?.name, match.team2?.name].includes('待定');
+  return placeholder ? '' : statusBadge(match);
 }
 
 /** 地图半场提示：按首发方还原「上半 / 下半」。 */
@@ -490,7 +498,7 @@ function matchCard(match) {
       <div class="mr-meta">
         <div class="mr-event">${bo}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? `<span class="event-stage">· ${esc(stage)}</span>` : ''}</div>
         <div class="mr-maps">${maps}${comment}</div>
-        <div class="mr-badges">${walkover}${statusBadge(match)}</div>
+        <div class="mr-badges">${walkover}${matchStatusBadge(match)}</div>
       </div>
       ${tier}
       <a class="mr-detail" href="${hashPath('match', match.id)}" aria-label="查看比赛详情">›</a>
@@ -905,7 +913,7 @@ function matchLine(match) {
       <span class="ml-when">${esc(matchWhen(match))}</span>
       <span class="ml-teams">${teams}${maps}</span>
       <span class="ml-meta">${match.bestOf ? `BO${match.bestOf}` : ''}${match.stage ? ` · ${esc(match.stage)}` : ''}</span>
-      ${statusBadge(match.status)}
+      ${matchStatusBadge(match)}
     </a>`;
 }
 
@@ -1083,6 +1091,37 @@ async function renderTeamsView() {
   renderList();
 }
 
+/** 阵容里的角色缩写 → 中文说明：span 上挂 title，页面另有一行图例。 */
+const ROLE_LABELS = {
+  IGL: '指挥（In-Game Leader）',
+  'Stand-in': '替补',
+  Loan: '租借',
+  Trial: '试训',
+};
+
+/** 国籍缩写（SE/CZ/CA/PL…）是 ISO 3166-1 alpha-2：用 Intl.DisplayNames 还原国名，不支持时留空。 */
+const regionNames = (() => {
+  try {
+    return new Intl.DisplayNames(['zh-CN'], { type: 'region' });
+  } catch {
+    return null;
+  }
+})();
+
+function countryName(code) {
+  if (!code || !regionNames) return '';
+  try {
+    return regionNames.of(String(code).toUpperCase()) || '';
+  } catch {
+    return '';
+  }
+}
+
+/** 右栏空态：占位说明块（虚线框 + 标题 + 说明），而不是裸文本一行。 */
+function emptyHint(title, text) {
+  return `<div class="empty-hint"><p class="empty-hint-title">${esc(title)}</p><p class="empty-hint-text">${esc(text)}</p></div>`;
+}
+
 async function renderTeamView(code) {
   const [schedule, events, teamsData] = await Promise.all([ensureSchedule(), ensureEvents(), ensureTeams()]);
   const team = findTeam(code);
@@ -1112,7 +1151,7 @@ async function renderTeamView(code) {
           </div>
           <div class="hero-actions">
             ${team.twitter ? `<a class="ghost-btn" href="${esc(team.twitter)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}
-            ${team.website?.url ? `<a class="ghost-btn" href="${esc(team.website.url)}" target="_blank" rel="noopener">${esc(team.website.label || '官网')}</a>` : ''}
+            ${team.website?.url ? `<a class="ghost-btn" href="${esc(team.website.url)}" target="_blank" rel="noopener" title="${esc(team.website.url)}">官网</a>` : ''}
             <a class="ghost-btn" href="${esc(`https://liquipedia.net/counterstrike/${encodeURI(team.page ?? '')}`)}" target="_blank" rel="noopener">Liquipedia</a>
           </div>
         </div>
@@ -1123,13 +1162,20 @@ async function renderTeamView(code) {
   $('team-body').innerHTML = `
     <section class="detail-section">
       <h3 class="detail-title">阵容</h3>
-      ${(team.squad ?? []).length ? `<ul class="roster-list">${team.squad.map((player) => `
+      ${(team.squad ?? []).length ? `<ul class="roster-list">${team.squad.map((player) => {
+        const flag = (player.flag ?? '').toUpperCase();
+        const flagName = countryName(flag);
+        const role = player.igl ? 'IGL' : player.role;
+        const roleName = ROLE_LABELS[role] ?? '';
+        return `
         <li class="roster-item">
-          <span class="p-flag">${esc((player.flag ?? '').toUpperCase() || '—')}</span>
+          <span class="p-flag"${flagName ? ` title="${esc(flagName)}"` : ''}>${esc(flag || '—')}</span>
           <span class="p-id">${esc(player.id)}</span>
           ${player.fullName ? `<span class="p-name">${esc(player.fullName)}</span>` : ''}
-          ${player.role || player.igl ? `<span class="p-roles">${esc(player.igl ? 'IGL' : player.role)}</span>` : ''}
-        </li>`).join('')}</ul>` : '<p class="muted">暂无阵容信息。</p>'}
+          ${role ? `<span class="p-roles"${roleName ? ` title="${esc(roleName)}"` : ''}>${esc(role)}</span>` : ''}
+        </li>`;
+      }).join('')}</ul>
+      <p class="note">缩写：左侧两字母是国籍（ISO 3166-1，悬停看国名）；角色 IGL 指挥 · Stand-in 替补 · Loan 租借 · Trial 试训。</p>` : '<p class="muted">暂无阵容信息。</p>'}
       <h3 class="detail-title">近期比赛</h3>
       ${recent.length ? `<ul class="recent-list">${recent.map((item) => `
         <li class="recent-item ${item.won == null ? '' : item.won ? 'win' : 'loss'}">
@@ -1143,7 +1189,7 @@ async function renderTeamView(code) {
       <h3 class="detail-title">赛事表现</h3>
       ${standings.length ? standings.map((item) => `
         <p class="drawer-record">${esc(item.event.name)} · ${esc(item.stage.name)}：
-          <strong>#${item.row.rank}</strong> · ${esc(item.row.status)}</p>`).join('') : '<p class="muted">暂无赛事排名。</p>'}
+          <strong>#${item.row.rank}</strong> · ${esc(item.row.status)}</p>`).join('') : emptyHint('暂无赛事排名', '这支队伍还没有进入任何已结束的赛事排名。')}
       <h3 class="detail-title">历史名次</h3>
       ${honors.length ? `<div class="table-wrap"><table class="standings-table">
         <thead><tr><th>名次</th><th>赛事</th><th>奖金</th></tr></thead>
@@ -1151,7 +1197,7 @@ async function renderTeamView(code) {
           <tr><td class="award-place">${esc(row.placeLabel)}</td>
             <td><a class="team-link" href="${hashPath('event', event.id)}">${esc(event.name)}</a></td>
             <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td></tr>`).join('')}</tbody>
-      </table></div>` : '<p class="muted">该队暂无已产生的赛事名次。</p>'}
+      </table></div>` : emptyHint('暂无历史名次', '该队暂无已产生的赛事名次。')}
       <p class="note">名次依据已结束的淘汰赛对阵推导；未产生结果时显示为空。</p>
     </aside>`;
 }
