@@ -193,7 +193,7 @@ test('按需懒取：比赛档案不下载整份 events，赛事卡片不下载�
 });
 
 test('hash 路由覆盖六个视图，未知路由回退赛程', () => {
-  assert.match(appJs, /const VIEWS = \['schedule', 'events', 'event', 'teams', 'team', 'match'\]/);
+  assert.match(appJs, /const VIEWS = \['schedule', 'fav', 'events', 'event', 'teams', 'team', 'match'\]/);
   assert.match(appJs, /window\.addEventListener\('hashchange'/);
   assert.match(appJs, /VIEWS\.includes\(parts\[0\] \?\? ''\) \? parts\[0\] : 'schedule'/);
 });

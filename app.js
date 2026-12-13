@@ -1309,7 +1309,7 @@ async function renderMatchView(id) {
 
 /* ---------- 路由 ---------- */
 
-const VIEWS = ['schedule', 'events', 'event', 'teams', 'team', 'match'];
+const VIEWS = ['schedule', 'fav', 'events', 'event', 'teams', 'team', 'match'];
 
 function parseRoute() {
   const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
@@ -1319,15 +1319,15 @@ function parseRoute() {
 }
 
 function showView(name) {
+  const panel = name === 'fav' ? 'schedule' : name;
   for (const view of VIEWS) {
     const node = $(`view-${view}`);
-    if (node) node.hidden = view !== name;
+    if (node) node.hidden = view !== panel;
   }
   const navKey = name === 'event' ? 'events'
     : name === 'team' ? 'teams'
       : name === 'match' ? 'schedule'
-        : name === 'fav' ? 'fav'
-          : name;
+        : name;
   document.querySelectorAll('.site-nav [data-route]').forEach((button) => {
     const active = button.dataset.route === (navKey === 'schedule' ? '#/' : `#/${navKey}`);
     if (active) button.setAttribute('aria-current', 'true');
@@ -1349,7 +1349,7 @@ function setViewError(message) {
 async function renderRoute() {
   state.route = parseRoute();
   const { view, id } = state.route;
-  showView(view === 'fav' ? 'schedule' : view);
+  showView(view);
   setViewError('');
   try {
     if (view === 'schedule' || view === 'fav') {

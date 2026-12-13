@@ -10,7 +10,6 @@
  *   E2E_BROWSER / CHROME_BIN / EDGE_BIN   指定浏览器可执行文件
  *   E2E_HTTP_PORTS   静态服务候选端口（默认 8760,8761,8762）
  *   E2E_CDP_PORTS    调试端口候选（默认 9371,9372,9373）
- *   E2E_KNOWN_DEFECTS=1  额外运行已知缺陷探针（#/fav 关注镜头，应用修好前预期 FAIL）
  * 退出码：0 = 全部断言通过；1 = 有断言失败或环境不可用（CI 门禁不会绿）。
  *
  * 浏览器 profile 落在 BOX_AGENT_SCRATCH_DIR（存在时）或仓库内临时目录，脚本不删除任何文件。
@@ -852,22 +851,20 @@ async function groupD(page, ctx) {
 }
 
 /**
- * 已知缺陷探针（默认不运行）：`#/fav` 关注镜头当前是坏的——app.js 的 VIEWS 不含 'fav'，
- * parseRoute() 把 `#/fav` 解析成 schedule，state.favOnly 永远为 false，「关注」按钮只是重绘全量赛程。
- * 修好之前本组预期 FAIL；设 E2E_KNOWN_DEFECTS=1 复现。
+ * F 组：关注镜头（#/fav 只保留已收藏队伍比赛，且导播切镜唯一高亮 #/fav）。
  */
-async function groupKnownDefects(page, ctx) {
-  console.log('\n▶ K 已知缺陷（仅 E2E_KNOWN_DEFECTS=1 运行；应用修好前预期 FAIL）');
+async function groupFavView(page, ctx) {
+  console.log('\n▶ F 关注镜头（#/fav 路由与过滤）');
   await page.eval(`localStorage.setItem('cs2.favTeams', '[]')`);
   await page.reload();
-  await ctx.ready('已知缺陷场景重载');
+  await ctx.ready('关注镜头场景重载');
   await ctx.reset();
 
   const favCounts = expectedCounts(filterMatches({ favOnly: true, favs: new Set([TOP_TEAM.code]) }));
   const teamFiltered = filterMatches({ team: TOP_TEAM.code });
   const starExpr = `document.querySelector('#match-list .fav-btn[data-code="' + CSS.escape(${JSON.stringify(TOP_TEAM.code)}) + '"]')`;
 
-  await check('K', '关注镜头：#/fav 应只保留已收藏队伍的比赛并高亮「关注」镜头', async () => {
+  await check('F', '关注镜头：#/fav 应只保留已收藏队伍的比赛并高亮「关注」镜头', async () => {
     await page.setValue('team', TOP_TEAM.code, 'change');
     await page.waitFor(`window.__e2e.counts().all === ${teamFiltered.length}`, `队伍筛选后计数应为 ${teamFiltered.length}`);
     await page.clickExpr(starExpr);
@@ -997,7 +994,7 @@ async function main() {
     await groupB(page, ctx);
     await groupC(page, ctx);
     await groupD(page, ctx);
-    if (process.env.E2E_KNOWN_DEFECTS === '1') await groupKnownDefects(page, ctx);
+    await groupFavView(page, ctx);
 
     await check('Z', '全程无未捕获异常', async () => {
       if (exceptions.length) throw new Error(`捕获到 ${exceptions.length} 个未捕获异常，首个：${exceptions[0]}`);
