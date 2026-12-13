@@ -430,8 +430,8 @@ main.wrap {
   letter-spacing: 0.1em;
 }
 
-/* 日期与星期是同一段文本（脚本未拆元素），先用字距缓解「12/13周日」的挤压；
-   真正的词间距要等 app.js 把星期拆成独立 span 后再加（见交付说明）。 */
+/* 日期与星期已由 app.js 拆成两个 span：星期用 margin-left 给真正的词间距，
+   不再靠字距硬撑「12/13周日」的挤压。 */
 .day-date,
 .day-count {
   color: var(--muted);
@@ -439,7 +439,11 @@ main.wrap {
 }
 
 .day-date {
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+}
+
+.day-week {
+  margin-left: 6px;
 }
 
 /* 场数做成计数牌：组标题与行之间拉开一级 */

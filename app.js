@@ -114,6 +114,14 @@ const dateFmt = new Intl.DateTimeFormat('zh-CN', {
 const shortFmt = new Intl.DateTimeFormat('zh-CN', {
   timeZone: TZ, month: '2-digit', day: '2-digit',
 });
+const weekFmt = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: TZ, weekday: 'short',
+});
+/** 日期与星期拆成两个 span：同一文本节点里 CSS 插不进词间距（「12/13周日」会挤成一团）。 */
+function dayDateHtml(ms) {
+  const d = new Date(ms);
+  return `<span class="day-date">${esc(shortFmt.format(d))}<span class="day-week">${esc(weekFmt.format(d))}</span></span>`;
+}
 const keyFmt = new Intl.DateTimeFormat('en-CA', {
   timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -512,12 +520,12 @@ function groupsHtml(groups) {
     } else {
       const ms = Date.parse(first.startUtc);
       title = dayLabel(ms);
-      if (['今天', '明天', '昨天'].includes(title)) date = dateFmt.format(new Date(ms));
+      if (['今天', '明天', '昨天'].includes(title)) date = dayDateHtml(ms);
     }
     return `
       <section class="day-group">
         <h2 class="day-header"><span class="day-title">${esc(title)}</span>
-          ${date ? `<span class="day-date">${esc(date)}</span>` : ''}
+          ${date}
           <span class="day-count">${group.matches.length} 场</span>
         </h2>
         <div class="match-rows">${group.matches.map(matchCard).join('')}</div>
@@ -919,11 +927,11 @@ function renderEventMatchGroups(matches) {
   return list.map((group) => {
     const first = group.matches.find((match) => match.startUtc);
     const title = group.key === 'tbd' || !first ? '时间待定' : dayLabel(Date.parse(first.startUtc));
-    const date = group.key === 'tbd' ? '' : first ? dateFmt.format(new Date(first.startUtc)) : '';
+    const dateHtml = group.key === 'tbd' || !first ? '' : dayDateHtml(Date.parse(first.startUtc));
     return `
       <section class="day-group">
         <h2 class="day-header"><span class="day-title">${esc(title)}</span>
-          ${date ? `<span class="day-date">${esc(date)}</span>` : ''}
+          ${dateHtml}
           <span class="day-count">${group.matches.length} 场</span>
         </h2>
         <div class="match-lines">${group.matches.map(matchLine).join('')}</div>
