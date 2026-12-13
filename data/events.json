@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:58:33.650Z",
+  "generatedAt": "2026-12-13T17:51:52.033Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -3936,20 +3936,85 @@
                   {
                     "team1": "furia",
                     "team2": "navi",
-                    "finished": false,
+                    "finished": true,
                     "date": {
-                      "startUtc": 1797156000000,
-                      "raw": "December 13, 2026 - 18:00 {{Abbr/SGT}}",
+                      "startUtc": 1797158700000,
+                      "raw": "December 13, 2026 - 18:45 {{Abbr/SGT}}",
                       "tzAbbr": "SGT",
                       "offsetHours": 8,
                       "certain": true
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Dust II",
+                        "score1": 13,
+                        "score2": 5,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246340",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 10,
+                          "t1ct": 3,
+                          "t2t": 3,
+                          "t2ct": 2
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 13,
+                        "score2": 7,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246342",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 9,
+                          "t2t": 3,
+                          "t2ct": 4
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Inferno",
+                        "score1": 8,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246344",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 4,
+                          "t2t": 5,
+                          "t2ct": 8
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Cache",
+                        "score1": 13,
+                        "score2": 4,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246346",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 9,
+                          "t2t": 3,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 5,
                     "bestOf": 5,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 3,
+                    "score2": 1,
+                    "winner": 0,
                     "hltv": "2400796",
                     "walkover": false,
                     "comment": null,
@@ -3966,7 +4031,7 @@
                   {
                     "team1": "1w",
                     "team2": "g2",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1797143400000,
                       "raw": "December 13, 2026 - 14:30 {{Abbr/SGT}}",
@@ -3974,12 +4039,61 @@
                       "offsetHours": 8,
                       "certain": true
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Mirage",
+                        "score1": 13,
+                        "score2": 9,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246337",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 7,
+                          "t2t": 3,
+                          "t2ct": 6
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 6,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246338",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 1,
+                          "t1ct": 5,
+                          "t2t": 7,
+                          "t2ct": 6
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 11,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246339",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 7
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 1,
+                    "score2": 2,
+                    "winner": 1,
                     "hltv": "2400795",
                     "walkover": false,
                     "comment": null,
@@ -3995,12 +4109,32 @@
       ],
       "placements": [
         {
+          "code": "furia",
+          "name": "FURIA",
+          "page": "FURIA",
+          "logoPath": "data/logos/furia.png",
+          "place": 1,
+          "placeLabel": "1",
+          "prizeUsd": 500000,
+          "stage": "Playoffs"
+        },
+        {
+          "code": "navi",
+          "name": "Natus Vincere",
+          "page": "Natus_Vincere",
+          "logoPath": "data/logos/navi.png",
+          "place": 2,
+          "placeLabel": "2",
+          "prizeUsd": 170000,
+          "stage": "Playoffs"
+        },
+        {
           "code": "g2",
           "name": "G2 Esports",
           "page": "G2_Esports",
           "logoPath": "data/logos/g2.png",
           "place": 3,
-          "placeLabel": "3-4",
+          "placeLabel": "3",
           "prizeUsd": 100000,
           "stage": "Playoffs"
         },
@@ -4009,9 +4143,9 @@
           "name": "The One",
           "page": "The_One",
           "logoPath": "data/logos/1w.png",
-          "place": 3,
-          "placeLabel": "3-4",
-          "prizeUsd": 100000,
+          "place": 4,
+          "placeLabel": "4",
+          "prizeUsd": 60000,
           "stage": "Playoffs"
         },
         {
@@ -4155,16 +4289,6 @@
           "stage": null
         },
         {
-          "code": "furia",
-          "name": "FURIA",
-          "page": "FURIA",
-          "logoPath": "data/logos/furia.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "gosh",
           "name": "GOSH",
           "page": "GOSH",
@@ -4239,16 +4363,6 @@
           "name": "MOUZ",
           "page": "MOUZ",
           "logoPath": "data/logos/mouz.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "navi",
-          "name": "Natus Vincere",
-          "page": "Natus_Vincere",
-          "logoPath": "data/logos/navi.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -11765,11 +11879,51 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Inferno",
+                        "score1": 13,
+                        "score2": 9,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246347",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 6,
+                          "t2t": 4,
+                          "t2ct": 5
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Cache",
+                        "score1": 12,
+                        "score2": 16,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246348",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 6,
+                          "t2t": 6,
+                          "t2ct": 6
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 0,
+                            "t1ct": 0,
+                            "t2t": 1,
+                            "t2ct": 3
+                          }
+                        ]
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
+                    "score1": 1,
+                    "score2": 1,
                     "winner": null,
                     "hltv": "2400867",
                     "walkover": false,
@@ -11781,7 +11935,7 @@
                   {
                     "team1": "ex-rustec",
                     "team2": "nuclear tigeres",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1797159600000,
                       "raw": "December 13, 2026 - 12:00 {{Abbr/CET}}",
@@ -11789,12 +11943,61 @@
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Inferno",
+                        "score1": 13,
+                        "score2": 5,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246341",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 5,
+                          "t1ct": 8,
+                          "t2t": 4,
+                          "t2ct": 1
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Nuke",
+                        "score1": 8,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246343",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 2,
+                          "t2t": 7,
+                          "t2ct": 6
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Anubis",
+                        "score1": 5,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246345",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 2,
+                          "t1ct": 3,
+                          "t2t": 3,
+                          "t2ct": 10
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 1,
+                    "score2": 2,
+                    "winner": 1,
                     "hltv": "2400868",
                     "walkover": false,
                     "comment": null,
@@ -11810,11 +12013,11 @@
                 "matches": [
                   {
                     "team1": "tbd",
-                    "team2": "tbd",
+                    "team2": "nuclear tigeres",
                     "finished": false,
                     "date": {
-                      "startUtc": 1797181200000,
-                      "raw": "December 13, 2026 - 18:00 {{Abbr/CET}}",
+                      "startUtc": 1797183000000,
+                      "raw": "December 13, 2026 - 18:30 {{Abbr/CET}}",
                       "tzAbbr": "CET",
                       "offsetHours": 1,
                       "certain": false
@@ -11830,7 +12033,7 @@
                     "comment": null,
                     "slot": "R4M1",
                     "team1Name": "待定",
-                    "team2Name": "待定"
+                    "team2Name": "Nuclear TigeRES"
                   }
                 ]
               }
@@ -11839,6 +12042,16 @@
         }
       ],
       "placements": [
+        {
+          "code": "ex-rustec",
+          "name": "ex-RUSTEC",
+          "page": "ex-RUSTEC",
+          "logoPath": null,
+          "place": 3,
+          "placeLabel": "3-4",
+          "prizeUsd": 2500,
+          "stage": "Main Event"
+        },
         {
           "code": "acend",
           "name": "Acend",
@@ -11984,16 +12197,6 @@
           "name": "ENVY",
           "page": "ENVY",
           "logoPath": "data/logos/nv.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "ex-rustec",
-          "name": "ex-RUSTEC",
-          "page": "ex-RUSTEC",
-          "logoPath": null,
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
