@@ -1878,23 +1878,53 @@ a.recent-date:hover {
   .fav-btn {
     padding: 6px;
   }
-  /* 队名是手机上的主导航目标（点开战队档案）：用 padding + 负 margin 把命中区撑到 44px，
-     视觉行高不变，也不会与左右相邻的星标命中区横向重叠；短队名补 min-width 保证宽度也达标。 */
-  .team-link.mr-name {
+  /* 队名与赛事名链接（点开战队档案 / 赛事页）：用 padding + 负 margin 把命中区撑到 44px，
+     视觉行高不变，也不会与左右相邻的星标命中区横向重叠；短队名补 min-width 保证宽度也达标。
+     行高固定 22px：队名 19px 与赛事名 12px 两种字号下，22 + 11×2 都正好 44px。 */
+  .team-link {
+    line-height: 22px;
     padding: 11px 0;
     margin: -11px 0;
     min-width: 44px;
+  }
+
+  /* 窄屏 11px 的徽标类统一提到 12px（移动端中文最小可读字号）：
+     eyebrow / mr-rel / mr-bo / badge / map-chip / fineprint，共 45 个节点 */
+  .eyebrow,
+  .mr-rel,
+  .mr-bo,
+  .badge,
+  .map-chip,
+  .fineprint {
+    font-size: 12px;
+  }
+
+  /* 详情箭头：44×44 原本只在 ≤640px 生效，横屏手机与平板（触摸但更宽）也要达标 */
+  .mr-detail {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* 工具栏与状态页签：横屏手机 / 平板上仍是 31–35px 的桌面密度。
+     搜索框要用 .field input[type='search']（属性选择器）才盖得过基线的同名规则。 */
+  .status-tab,
+  .ghost-btn,
+  .field input[type='search'],
+  .field select,
+  .range-tabs button {
+    min-height: 44px;
   }
 }
 
 /* ---------- 桌面行内空洞 ---------- */
 
 /* 行内容（时间 + 两队 + 比分 + 等级 + 箭头）只有 ~560px，却铺满 1148px：
-   时间与主队之间、客队与等级之间各空 ~300px。把赛程列表收成 900px 居中列，
-   两侧留白降到 ~180px（< 200px）；比分列仍是固定 100px 且两侧等宽，跨行对齐不变。 */
+   时间与主队之间、客队与等级之间各空 ~300px。把赛程列表收成 860px 居中列，
+   实测左空洞 192–211px → 172–191px（全部 < 200px）；比分列仍是固定 100px 且两侧等宽，
+   跨行对齐不变。 */
 @media (min-width: 960px) {
   #match-list {
-    max-width: 900px;
+    max-width: 860px;
     margin-inline: auto;
   }
 }
