@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:51:52.033Z",
+  "generatedAt": "2026-12-14T07:59:01.544Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -11871,7 +11871,7 @@
                   {
                     "team1": "nv",
                     "team2": "infinite",
-                    "finished": false,
+                    "finished": true,
                     "date": {
                       "startUtc": 1797170400000,
                       "raw": "December 13, 2026 - 15:00 {{Abbr/CET}}",
@@ -11918,13 +11918,29 @@
                             "t2ct": 3
                           }
                         ]
+                      },
+                      {
+                        "name": "Dust II",
+                        "score1": 13,
+                        "score2": 6,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246350",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 4,
+                          "t1ct": 9,
+                          "t2t": 3,
+                          "t2ct": 3
+                        },
+                        "overtime": []
                       }
                     ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 1,
+                    "score1": 2,
                     "score2": 1,
-                    "winner": null,
+                    "winner": 0,
                     "hltv": "2400867",
                     "walkover": false,
                     "comment": null,
@@ -12012,27 +12028,83 @@
                 "name": "决赛",
                 "matches": [
                   {
-                    "team1": "tbd",
+                    "team1": "nv",
                     "team2": "nuclear tigeres",
-                    "finished": false,
+                    "finished": true,
                     "date": {
-                      "startUtc": 1797183000000,
-                      "raw": "December 13, 2026 - 18:30 {{Abbr/CET}}",
+                      "startUtc": 1797183900000,
+                      "raw": "December 13, 2026 - 18:45 {{Abbr/CET}}",
                       "tzAbbr": "CET",
                       "offsetHours": 1,
                       "certain": false
                     },
-                    "maps": [],
+                    "maps": [
+                      {
+                        "name": "Anubis",
+                        "score1": 16,
+                        "score2": 12,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246351",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 8,
+                          "t1ct": 4,
+                          "t2t": 8,
+                          "t2ct": 4
+                        },
+                        "overtime": [
+                          {
+                            "t1t": 1,
+                            "t1ct": 3,
+                            "t2t": 0,
+                            "t2ct": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Cache",
+                        "score1": 10,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246354",
+                        "firstSide": "t",
+                        "half": {
+                          "t1t": 7,
+                          "t1ct": 3,
+                          "t2t": 8,
+                          "t2ct": 5
+                        },
+                        "overtime": []
+                      },
+                      {
+                        "name": "Ancient",
+                        "score1": 10,
+                        "score2": 13,
+                        "finished": true,
+                        "hasAny": true,
+                        "stats": "246356",
+                        "firstSide": "ct",
+                        "half": {
+                          "t1t": 6,
+                          "t1ct": 4,
+                          "t2t": 8,
+                          "t2ct": 5
+                        },
+                        "overtime": []
+                      }
+                    ],
                     "mapSlots": 3,
                     "bestOf": 3,
-                    "score1": 0,
-                    "score2": 0,
-                    "winner": null,
+                    "score1": 1,
+                    "score2": 2,
+                    "winner": 1,
                     "hltv": "2400869",
                     "walkover": false,
                     "comment": null,
                     "slot": "R4M1",
-                    "team1Name": "待定",
+                    "team1Name": "ENVY",
                     "team2Name": "Nuclear TigeRES"
                   }
                 ]
@@ -12043,10 +12115,40 @@
       ],
       "placements": [
         {
+          "code": "nuclear tigeres",
+          "name": "Nuclear TigeRES",
+          "page": "Nuclear_TigeRES",
+          "logoPath": "data/logos/nuclear-tigeres.png",
+          "place": 1,
+          "placeLabel": "1",
+          "prizeUsd": 10000,
+          "stage": "Main Event"
+        },
+        {
+          "code": "nv",
+          "name": "ENVY",
+          "page": "ENVY",
+          "logoPath": "data/logos/nv.png",
+          "place": 2,
+          "placeLabel": "2",
+          "prizeUsd": 5000,
+          "stage": "Main Event"
+        },
+        {
           "code": "ex-rustec",
           "name": "ex-RUSTEC",
           "page": "ex-RUSTEC",
           "logoPath": null,
+          "place": 3,
+          "placeLabel": "3-4",
+          "prizeUsd": 2500,
+          "stage": "Main Event"
+        },
+        {
+          "code": "infinite",
+          "name": "INFINITE",
+          "page": "INFINITE",
+          "logoPath": "data/logos/infinite.png",
           "place": 3,
           "placeLabel": "3-4",
           "prizeUsd": 2500,
@@ -12193,30 +12295,10 @@
           "stage": null
         },
         {
-          "code": "nv",
-          "name": "ENVY",
-          "page": "ENVY",
-          "logoPath": "data/logos/nv.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
           "code": "forze reload",
           "name": "FORZE Reload",
           "page": "FORZE_Reload",
           "logoPath": "data/logos/forze-reload.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "infinite",
-          "name": "INFINITE",
-          "page": "INFINITE",
-          "logoPath": "data/logos/infinite.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
@@ -12257,16 +12339,6 @@
           "name": "MOUZ NXT",
           "page": "MOUZ_NXT",
           "logoPath": "data/logos/mnxt.png",
-          "place": null,
-          "placeLabel": "待定",
-          "prizeUsd": null,
-          "stage": null
-        },
-        {
-          "code": "nuclear tigeres",
-          "name": "Nuclear TigeRES",
-          "page": "Nuclear_TigeRES",
-          "logoPath": "data/logos/nuclear-tigeres.png",
           "place": null,
           "placeLabel": "待定",
           "prizeUsd": null,
