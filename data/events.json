@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:59:01.544Z",
+  "generatedAt": "2026-12-16T22:13:35.639Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -9969,14 +9969,14 @@
               "team": null
             },
             {
-              "id": "zogeN",
+              "id": "kr1vda",
               "fullName": null,
               "flag": null,
               "role": null,
               "igl": false,
               "status": null,
               "played": null,
-              "team": null
+              "team": "basement boys"
             },
             {
               "id": "WOLF",
@@ -9989,14 +9989,14 @@
               "team": null
             },
             {
-              "id": "kr1vda",
+              "id": "zogeN",
               "fullName": null,
               "flag": null,
               "role": null,
               "igl": false,
-              "status": "sub",
+              "status": "former",
               "played": null,
-              "team": "basement boys"
+              "team": null
             }
           ],
           "qualification": "eu",
@@ -10205,6 +10205,16 @@
               "role": "coach",
               "igl": false,
               "status": null,
+              "played": null,
+              "team": null
+            },
+            {
+              "id": "NickelBack",
+              "fullName": null,
+              "flag": null,
+              "role": null,
+              "igl": false,
+              "status": "sub",
               "played": null,
               "team": null
             }
