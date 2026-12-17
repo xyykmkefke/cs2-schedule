@@ -1535,9 +1535,11 @@ function updateFavDom(code) {
     button.setAttribute('aria-pressed', String(fav));
     button.setAttribute('aria-label', `${fav ? '取消关注' : '关注'} ${button.dataset.teamName ?? ''}`);
   });
-  document.querySelectorAll('.match-row[data-team-codes]').forEach((row) => {
-    const codes = (row.dataset.teamCodes ?? '').split(' ').filter(Boolean);
-    const highlight = codes.some((item) => favorites.has(item));
+  // 按行内星标的 data-code 直接判断，避免用空格拆分 data-team-codes：
+  // 队伍代号可能含空格（如 "nuclear tigeres"），拆分后永远匹配不到，行高亮会失效。
+  document.querySelectorAll('.match-row').forEach((row) => {
+    const highlight = [...row.querySelectorAll('.fav-btn[data-code]')]
+      .some((button) => favorites.has(button.dataset.code));
     row.classList.toggle('is-fav', highlight);
   });
 }

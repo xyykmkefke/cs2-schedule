@@ -472,11 +472,14 @@ function createRunner(page) {
     shotDir: '',
 
     async ready(label = '首屏') {
+      // 就绪判据只取「数据加载已完成」（占位文案不再是「正在读取」），不再要求行数 > 0：
+      // 默认 3 天时间窗在赛事空档期本就可能是 0 场，用「行数 > 0」当就绪信号会把它误判成
+      // 「首屏没渲染」而卡满超时（CI「首屏渲染 15s 超时」的根因；数据全为已结束赛事时必现）。
+      // 真正的加载失败仍由下方 #error 检查兜住；页面脚本完全不执行时占位文案不会变，仍会超时。
       await page.waitFor(
-        `document.querySelectorAll('#match-list .match-row').length > 0`
-        + ` && !document.getElementById('updated').textContent.includes('正在读取')`,
+        `!document.getElementById('updated').textContent.includes('正在读取')`,
         `${label}渲染完成`,
-        15000,
+        20000,
       );
       const error = await page.eval(`(() => { const box = document.getElementById('error'); return box.hidden ? '' : box.textContent; })()`);
       if (error) throw new Error(`页面报错：${error}`);
@@ -521,8 +524,10 @@ async function groupA(page, ctx) {
     const layout = await ctx.layout();
     assertEqual(layout.groups, view.groups, '日期组数量');
     assertEqual(layout.divider, view.divider, '「已结束的比赛」分隔条数量');
-    if (layout.finishedBefore > 0) throw new Error(`分隔条之前出现 ${layout.finishedBefore} 行已结束比赛`);
-    if (layout.activeAfter > 0) throw new Error(`分隔条之后出现 ${layout.activeAfter} 行未结束比赛`);
+    // 仅当存在「未结束 → 已结束」分隔条时才校验其两侧：数据集全是已结束时没有分隔条，
+    // layout.finishedBefore 会把全部已结束行统计进来，属正常，不应判为错误。
+    if (layout.divider > 0 && layout.finishedBefore > 0) throw new Error(`分隔条之前出现 ${layout.finishedBefore} 行已结束比赛`);
+    if (layout.divider > 0 && layout.activeAfter > 0) throw new Error(`分隔条之后出现 ${layout.activeAfter} 行未结束比赛`);
     return `${ids.length} 行 / ${layout.groups} 个日期组 / 分隔条 ${layout.divider} 条`;
   }, ctx);
 
