@@ -638,6 +638,7 @@ function renderUpdated() {
   else if (minutes < 60) label = `${minutes} 分钟前更新`;
   else label = `${Math.round(minutes / 60)} 小时前更新`;
   const stale = minutes > 360;
+  $('updated').dataset.stale = stale ? '1' : '0';
   $('updated').textContent = stale ? `${label}（可能已过期）` : label;
 }
 
@@ -1460,6 +1461,15 @@ $('more-finished').addEventListener('click', () => {
 });
 
 $('refresh').addEventListener('click', () => load(true));
+
+// 空态引导：当前时间范围内没有比赛时，给一个「查看全部」的下一步动作，
+// 而不是只留一句「没有符合条件的比赛」。复用顶部「全部」范围按钮的既有逻辑。
+const emptyAllBtn = document.getElementById('emptyAll');
+if (emptyAllBtn) {
+  emptyAllBtn.addEventListener('click', () => {
+    document.querySelector('[data-range="all"]').click();
+  });
+}
 
 document.addEventListener('click', (event) => {
   const routeButton = event.target.closest('.site-nav [data-route]');

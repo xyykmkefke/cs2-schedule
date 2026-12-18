@@ -30,7 +30,7 @@
         <button type="button" data-route="#/fav">关注</button>
       </nav>
       <div class="meta">
-        <span id="updated" class="updated">正在读取数据…</span>
+        <span id="updated" class="updated" role="status" aria-live="polite">正在读取数据…</span>
         <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据">刷新</button>
       </div>
     </div>
@@ -82,7 +82,11 @@
       <div id="match-list" class="match-list" role="tabpanel" aria-label="比赛列表"></div>
       <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
 
-      <p id="empty" class="empty" hidden>没有符合条件的比赛。</p>
+      <div id="empty" class="empty-state" hidden>
+        <p class="empty-title">这个时间范围内还没有比赛</p>
+        <p class="empty-hint-text">当前按所选时间范围显示赛程。放宽到「全部」可以看到所有已登记的比赛，或清空上方筛选条件。</p>
+        <button id="emptyAll" class="empty-action" type="button">查看全部比赛</button>
+      </div>
 
       <section id="event-panel" class="event-panel" aria-label="赛事详情" hidden></section>
     </section>

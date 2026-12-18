@@ -70,13 +70,13 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: calc(13px * var(--fs));
+  font-size: calc(16px * var(--fs));
 }
 
-/* 转播字号随指针精度微调：触屏略大（保留原守卫语义） */
+/* 转播字号随指针精度微调：触屏不得小于正文底线 16px（原 14px 会跌破可读底线） */
 @media (pointer: coarse) {
   html {
-    font-size: calc(14px * var(--fs));
+    font-size: calc(16px * var(--fs));
   }
 }
 
@@ -1962,4 +1962,242 @@ a.recent-date:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* ==========================================================================
+   2026-12-18 UX 优先重构
+   可读性 / 数字对齐 / 移动端记分牌卡片化 / 状态与空态。
+   只重构视觉与交互层，DOM 结构与类名保持不变（e2e 断言依赖它们）。
+   ========================================================================== */
+
+/* 1) 数字一律等宽对齐（比分 / 时间 / 计数 / 名次 / 地图半场 / 奖金） */
+.mr-clock, .mr-rel, .mr-bo, .mr-series, .mr-s, .mr-colon,
+.tab-count, .day-count, .bracket-score, .ml-score,
+.score-line, .score-num, .score-when, .recent-score,
+.standings-table .rank, .standings-table .record,
+.standings-table .maptally, .prize-table td, .award-prize,
+.p-flag, .map-row-score {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 2) 可读性底线：列表内辅助信息抬到 13–14px（原先大量 11–12px） */
+.mr-meta { font-size: 14px; }
+.mr-event .event-name { font-weight: 600; }
+.mr-maps { font-size: 13px; }
+.map-chip { font-size: 12.5px; }
+.mr-bo, .mr-rel { font-size: 12px; }
+.badge { font-size: 12px; }
+.mr-series { font-size: 22px; }
+.mr-name { font-size: 18px; }
+
+/* 3) 数据过期提示：暖色 + 圆点，比灰色的「（可能已过期）」更醒目 */
+.updated[data-stale="1"] { color: var(--tier-s); }
+.updated[data-stale="1"]::before {
+  content: "● ";
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+/* 4) 胜负不只靠颜色：胜方比分加粗 + 保留 4px 底条（语义冗余） */
+.mr-s.win { font-weight: 800; }
+
+/* 5) 空态：标题 + 说明 + 下一步按钮，而不是一行裸文本 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 44px 20px;
+  border: 1px dashed var(--line);
+  background: var(--panel-2);
+}
+.empty-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); }
+.empty-state .empty-hint-text {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.empty-action {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--tier-s);
+  background: transparent;
+  color: var(--tier-s);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.empty-action:hover { background: var(--tier-s); color: var(--bg); }
+
+/* 6) 移动端记分牌：从「8 列硬塞」改为卡片式三行
+      第 1 行：时间 · 等级 · 详情箭头
+      第 2 行：主队（右对齐贴比分） | 比分 | 客队（左对齐贴比分）
+      第 3 行：赛事 · 地图 · 状态
+   长队名不再在窄列里折断，横向不拥挤。 */
+@media (max-width: 640px) {
+  /* 筛选栏收成紧凑网格：搜索占满、两个下拉各半、范围占满 → 由 4 行降到 3 行 */
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .toolbar .field.search { grid-column: 1 / -1; }
+  .toolbar .field { display: flex; }
+  .toolbar .field select { width: 100%; }
+  .toolbar .range-tabs { grid-column: 1 / -1; }
+  .toolbar .range-tabs button { flex: 1; }
+
+  .match-row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      'time   tier   detail'
+      't1     series t2'
+      'meta   meta   meta';
+    gap: 10px;
+    padding: 12px;
+    min-height: 0;
+  }
+  .mr-time { flex-direction: row; align-items: baseline; gap: 8px; }
+  .mr-clock { font-size: 17px; }
+  .mr-tier { justify-self: center; align-self: center; min-width: 30px; min-height: 26px; }
+  .mr-detail { justify-self: end; align-self: center; width: 44px; height: 44px; }
+
+  .mr-side.left { justify-content: flex-end; text-align: right; }
+  .mr-side.right { justify-content: flex-start; text-align: left; }
+  .mr-side { gap: 5px; }
+  .mr-name {
+    font-size: 17px;
+    line-height: 1.2;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .mr-series { align-self: center; justify-self: center; font-size: 26px; }
+
+  .mr-meta {
+    gap: 6px 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .mr-badges { margin-left: auto; }
+}
+
+/* 7) 触屏（粗指针或窄屏）：关键文本不低于 14px、可点击不低于 44px */
+@media (pointer: coarse), (max-width: 768px) {
+  .mr-meta, .mr-maps { font-size: 14px; }
+  .map-chip, .badge { font-size: 13px; }
+}
+/* ==========================================================================
+   2026-12-18 · 第三轮 UX 收口
+   可读性底线（正文 16 / 辅助 13–14）、展示字号 clamp()、触控 44、反 AI 味、
+   移动端地图行降级。仅改视觉层，DOM 结构与类名保持不变。
+   ========================================================================== */
+
+/* A) 辅助信息字号抬到 13–14px（此前散落大量 11–12px，低于可读底线） */
+.meta,
+.scope-note,
+.event-card-dates,
+.event-card-facts,
+.event-card-more,
+.empty-hint-text,
+.note,
+.event-open-link,
+.score-team-meta,
+.score-stage {
+  font-size: 14px;
+}
+.day-date,
+.day-count,
+.mr-bo,
+.mr-rel,
+.badge,
+.map-chip,
+.fact-label,
+.fact-value,
+.tag,
+.status-chip,
+.strip-more,
+.team-card-meta,
+.map-row-half,
+.map-row-link,
+.p-flag,
+.p-name,
+.p-roles,
+.ml-when,
+.ml-maps,
+.ml-meta,
+.bracket-meta,
+.bracket-round,
+.event-status,
+.back-link,
+.fineprint,
+.chip-btn {
+  font-size: 13px;
+}
+
+/* B) 展示型字号用 clamp() 自适应：桌面到 390 平滑缩放，不再单一硬编码 px */
+.brand-title { font-size: clamp(19px, 3.2vw, 22px); }
+.view-title { font-size: clamp(24px, 5vw, 30px); }
+.day-title { font-size: clamp(16px, 3.4vw, 18px); }
+.next-teams { font-size: clamp(19px, 4.4vw, 22px); }
+.event-title-line h2 { font-size: clamp(22px, 4.4vw, 26px); }
+.event-card h2 { font-size: clamp(19px, 4vw, 22px); }
+.score-team-name { font-size: clamp(19px, 4.2vw, 22px); }
+.score-line { font-size: clamp(32px, 9vw, 40px); }
+
+/* C) 反 AI 味：收敛过宽的全大写字距与中文硬字距，眉标降为装饰性 12px */
+.eyebrow { font-size: 12px; letter-spacing: 0.12em; }
+.list-divider { letter-spacing: 0.06em; }
+
+/* D) 触控热区 ≥44×44：所有可点页签 / 按钮 / 输入，各视口一致；相邻星标与队名留 8px */
+.status-tab,
+.range-tabs button,
+.panel-tab,
+.chip-btn,
+.ghost-btn,
+.more-btn,
+.toggle-btn,
+.empty-action {
+  min-height: 44px;
+}
+.mr-side { gap: 8px; }
+
+/* E) 移动端比赛详情地图行降级：由 110px 双定宽列改为两列流式，390px 下不挤压 */
+@media (max-width: 720px) {
+  .map-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+  .map-row-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* F) 触屏兜底：关键控件维持 44px 热区（与既有 pointer:coarse 块叠加） */
+@media (pointer: coarse), (max-width: 768px) {
+  .status-tab,
+  .range-tabs button,
+  .ghost-btn {
+    min-height: 44px;
+  }
+}
+/* G) 表头与页脚小字回补到 13px；ghost 链接补内联弹性以吃到 44px 热区 */
+.standings-table th,
+.prize-table th,
+.site-footer {
+  font-size: 13px;
+}
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
