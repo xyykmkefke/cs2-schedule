@@ -1,0 +1,5 @@
+{
+  "rules": [
+    { "file": "package.json", "find": "\"version\": \"{old}\"", "replace": "\"version\": \"{new}\"" }
+  ]
+}
