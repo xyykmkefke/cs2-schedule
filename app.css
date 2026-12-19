@@ -1762,7 +1762,8 @@ a.recent-date:hover {
 }
 
 .fineprint {
-  color: color-mix(in srgb, var(--muted) 80%, transparent);
+  /* 细则文字全量 --muted：对 --panel 背景 5.85:1（原 80% 透明混色仅 4.19:1，不达 AA 4.5） */
+  color: var(--muted);
   font-size: 11px;
 }
 
