@@ -2202,3 +2202,13 @@ a.recent-date:hover {
   align-items: center;
   justify-content: center;
 }
+
+/* ===== 前端设计守则 §1 落地（2026-12-19）=====
+   1) 桌面命中区 ≥24×24 CSS px（WCAG 2.2 SC 2.5.8 AA）；触屏 44px 见上文媒体查询。
+   2) 触屏下品牌链接命中区补到 44px（实测 41px）。 */
+@media (min-width: 769px) and (pointer: fine) {
+  .site-footer a { display: inline-flex; align-items: center; min-height: 24px; }
+}
+@media (pointer: coarse), (max-width: 768px) {
+  .brand { min-height: 44px; }
+}
