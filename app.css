@@ -2016,7 +2016,7 @@ a.recent-date:hover {
 .empty-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); }
 .empty-state .empty-hint-text {
   margin: 0;
-  max-width: 46ch;
+  max-width: 30em;
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
@@ -2211,4 +2211,146 @@ a.recent-date:hover {
 }
 @media (pointer: coarse), (max-width: 768px) {
   .brand { min-height: 44px; }
+}
+/* ==========================================================================
+   2026-12-19 评审重要项修复（C-1 ~ C-12）
+   ========================================================================== */
+
+/* C-5 首屏加载骨架：数据到达前主区不是空白 */
+.boot-loading { padding: 14px 0; }
+.boot-text {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.skeleton-row {
+  height: 46px;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--panel) 0%, var(--panel-2) 50%, var(--panel) 100%);
+  background-size: 200% 100%;
+  animation: boot-shimmer 1.2s ease-in-out infinite;
+}
+@keyframes boot-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* C-1 收藏状态不只靠颜色：空心/实心星 + 外框与底色 */
+.fav-btn {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  border-radius: 0;
+}
+.fav-btn[aria-pressed='false'] { color: var(--muted); }
+.fav-btn[aria-pressed='false']:hover { color: var(--tier-s); }
+.fav-btn[aria-pressed='true'] {
+  color: var(--tier-s);
+  border-color: var(--tier-s);
+  background: color-mix(in srgb, var(--tier-s) 16%, var(--panel-2));
+}
+
+/* C-9 胜方队名 4px 底色条（宪章 §5），败方降调 */
+.mr-side.is-win .mr-name {
+  color: var(--text);
+  box-shadow: inset 0 -4px 0 0 var(--win);
+}
+.mr-side.is-lose .mr-name { color: var(--muted); }
+
+/* C-10 未开赛：比分列放倒计时 / 开赛时间，给主信息锚点 */
+.mr-countdown {
+  color: var(--tier-s);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* C-3 可点地图芯片常驻形态差异 + 半场 / 备注可展开 */
+.map-chip.has-link {
+  border-style: dashed;
+  border-color: var(--tier-b);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.chip-ext { color: var(--tier-b); font-size: 11px; line-height: 1; }
+.map-half,
+.mr-comment-details {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.map-half summary,
+.mr-comment-details summary {
+  cursor: pointer;
+  color: var(--tier-b);
+  padding: 1px 4px;
+}
+.map-half-val { margin-left: 4px; color: var(--text); }
+.mr-comment {
+  display: block;
+  color: var(--muted);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.mr-comment-details[open] { flex-basis: 100%; }
+
+/* C-4 刷新 loading 态 + 错误重试按钮 */
+#refresh[data-loading='1'] {
+  color: var(--tier-s);
+  border-color: var(--tier-s);
+  cursor: progress;
+}
+.error-retry {
+  margin-left: 10px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--bad);
+  background: transparent;
+  color: var(--bad);
+  font-size: 13px;
+}
+
+/* C-7 空态数据时间行（说明宽度已在基规则改为 30em） */
+.empty-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wide-empty { grid-column: 1 / -1; }
+
+/* C-12 赛事 / 战队空态复用 .empty-state 铺满栅格 */
+.event-grid .empty-state,
+.team-grid .empty-state { width: 100%; }
+
+/* C-8 移动端：筛选默认收起、头部压缩、空态按钮进首屏 */
+.filter-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+  .toolbar:not([data-open='1']) .field,
+  .toolbar:not([data-open='1']) .range-tabs { display: none; }
+  .site-header .eyebrow { display: none; }
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-nav button { white-space: nowrap; padding: 8px 12px; font-size: 15px; }
 }

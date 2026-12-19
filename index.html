@@ -39,9 +39,17 @@
   <main class="wrap">
     <h1 class="sr-only">CS2 赛程台</h1>
 
+    <div id="boot-loading" class="boot-loading">
+      <p class="boot-text" role="status">正在读取赛程…</p>
+      <div class="skeleton-row" aria-hidden="true"></div>
+      <div class="skeleton-row" aria-hidden="true"></div>
+      <div class="skeleton-row" aria-hidden="true"></div>
+    </div>
+
     <!-- 镜头：赛程（含关注过滤） -->
-    <section id="view-schedule" class="view" aria-label="赛程" hidden>
-      <section class="toolbar" aria-label="筛选">
+    <section id="view-schedule" class="view" tabindex="-1" aria-label="赛程" hidden>
+      <section class="toolbar" id="schedule-toolbar" aria-label="筛选">
+        <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="schedule-toolbar">筛选</button>
         <label class="field search">
           <span class="sr-only">搜索队伍或赛事</span>
           <input id="search" type="search" placeholder="搜索队伍 / 赛事…" autocomplete="off" />
@@ -82,30 +90,26 @@
       <div id="match-list" class="match-list" role="tabpanel" aria-label="比赛列表"></div>
       <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
 
-      <div id="empty" class="empty-state" hidden>
-        <p class="empty-title">这个时间范围内还没有比赛</p>
-        <p class="empty-hint-text">当前按所选时间范围显示赛程。放宽到「全部」可以看到所有已登记的比赛，或清空上方筛选条件。</p>
-        <button id="emptyAll" class="empty-action" type="button">查看全部比赛</button>
-      </div>
+      <div id="empty" class="empty-state" hidden></div>
 
       <section id="event-panel" class="event-panel" aria-label="赛事详情" hidden></section>
     </section>
 
     <!-- 镜头：赛事列表 -->
-    <section id="view-events" class="view" aria-label="赛事" hidden>
+    <section id="view-events" class="view" tabindex="-1" aria-label="赛事" hidden>
       <p id="events-status" class="scope-note" role="status"></p>
       <div id="event-grid" class="event-grid"></div>
     </section>
 
     <!-- 镜头：赛事详情 -->
-    <section id="view-event" class="view" aria-label="赛事详情" hidden>
+    <section id="view-event" class="view" tabindex="-1" aria-label="赛事详情" hidden>
       <div id="event-hero"></div>
       <div id="event-tabs" class="panel-tabs" role="tablist" aria-label="赛事详情"></div>
       <div id="event-body" class="tab-body"></div>
     </section>
 
     <!-- 镜头：战队列表 -->
-    <section id="view-teams" class="view" aria-label="战队" hidden>
+    <section id="view-teams" class="view" tabindex="-1" aria-label="战队" hidden>
       <section class="toolbar" aria-label="战队筛选">
         <label class="field search">
           <span class="sr-only">搜索战队</span>
@@ -121,13 +125,13 @@
     </section>
 
     <!-- 镜头：战队档案（全屏，替代原抽屉） -->
-    <section id="view-team" class="view" aria-label="战队档案" hidden>
+    <section id="view-team" class="view" tabindex="-1" aria-label="战队档案" hidden>
       <div id="team-hero"></div>
       <div id="team-body" class="team-body-grid"></div>
     </section>
 
     <!-- 镜头：比赛详情 -->
-    <section id="view-match" class="view" aria-label="比赛详情" hidden>
+    <section id="view-match" class="view" tabindex="-1" aria-label="比赛详情" hidden>
       <div id="match-hero"></div>
       <div id="match-body" class="team-body-grid"></div>
     </section>
