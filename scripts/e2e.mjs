@@ -715,12 +715,17 @@ async function groupC(page, ctx) {
   }, ctx);
 
   await check('C', '战队档案面板：点击队名全屏打开，返回后赛程镜头与触发按钮完好', async () => {
+    // 赛程行里的队名是 <a class="team-link" href="#/team/{code}">（可中键/复制链接），
+    // 不是 [data-open-team] 按钮；后者只出现在赛事档案的队伍条里。断言跟随真实 DOM。
     const target = await page.eval(`(() => {
-      const button = document.querySelector('#match-list .match-row [data-open-team]');
-      return button ? { code: button.dataset.openTeam, name: button.dataset.teamName } : null;
+      const a = document.querySelector('#match-list .match-row a.team-link[href^="#/team/"]');
+      return a ? {
+        code: decodeURIComponent(a.getAttribute('href').slice('#/team/'.length)),
+        name: a.textContent.trim(),
+      } : null;
     })()`);
-    if (!target) throw new Error('赛程行里没有可点击的队名按钮');
-    await page.click('#match-list .match-row [data-open-team]');
+    if (!target) throw new Error('赛程行里没有可点击的队名链接');
+    await page.click('#match-list .match-row a.team-link[href^="#/team/"]');
     await page.waitFor(`location.hash === ${JSON.stringify(`#/team/${encodeURIComponent(target.code)}`)}`, `路由应切到 #/team/${target.code}`);
     await page.waitFor(`!document.getElementById('view-team').hidden && document.getElementById('view-schedule').hidden`, '战队档案应可见、赛程镜头应隐藏');
     const hero = await page.eval(`document.getElementById('team-hero').textContent`);
@@ -728,10 +733,13 @@ async function groupC(page, ctx) {
     const current = await page.eval(`[...document.querySelectorAll('.site-nav [data-route]')].filter((b) => b.getAttribute('aria-current') === 'true').map((b) => b.dataset.route)`);
     if (current.length !== 1 || current[0] !== '#/teams') throw new Error(`导播切镜高亮应唯一且为 #/teams，实际 ${JSON.stringify(current)}`);
     await page.eval('history.back()');
-    await page.waitFor(`location.hash === '#/' || location.hash === ''`, '返回后路由应回到赛程');
+    // 起点可能是 `#/?range=all`（reset 会切到全部范围），返回后带 query 回到赛程；
+    // 原断言写死 `#/`，会把正常的带参路由误判为失败。
+    await page.waitFor(`location.hash === '' || (location.hash.startsWith('#/') && !location.hash.startsWith('#/team/'))`, '返回后路由应回到赛程');
     await page.waitFor(`!document.getElementById('view-schedule').hidden && document.getElementById('view-team').hidden`, '赛程镜头应恢复、战队档案应隐藏');
-    const trigger = await page.eval(`window.__e2e.rows().some((row) => row.querySelector('[data-open-team="' + CSS.escape(${JSON.stringify(target.code)}) + '"]'))`);
-    if (!trigger) throw new Error(`返回后触发按钮（${target.name}）不在赛程列表里`);
+    const trigger = await page.eval(`window.__e2e.rows().some((row) => [...row.querySelectorAll('a.team-link[href^="#/team/"]')]
+      .some((a) => decodeURIComponent(a.getAttribute('href').slice('#/team/'.length)) === ${JSON.stringify(target.code)}))`);
+    if (!trigger) throw new Error(`返回后触发链接（${target.name}）不在赛程列表里`);
     return `打开 #/team/${target.code} → 返回赛程`;
   }, ctx);
 
@@ -877,6 +885,10 @@ async function groupFavView(page, ctx) {
     await ctx.reset();
     await page.click('.site-nav [data-route="#/fav"]');
     await page.waitFor(`location.hash === '#/fav'`, '路由应切到 #/fav');
+    // 进入 #/fav 时 applyQuery 会把范围重置为默认 3 天；当前数据是 12/17 的快照，
+    // 默认窗口内没有比赛，直接断言会把「时间窗为空」误判成「关注过滤失效」。先切到全部范围。
+    await page.click('[data-range="all"]');
+    await page.waitFor(`document.querySelector('[data-range="all"]')?.getAttribute('aria-pressed') === 'true'`, '关注镜头切到全部范围');
     await sleep(400);
     const state = await page.eval(`({
       counts: window.__e2e.counts(),

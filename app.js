@@ -525,9 +525,11 @@ function matchSide(team, align, result = '') {
       aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">${fav ? '★' : '☆'}</button>`;
   // 队名是真链接：可中键 / 新标签页 / 复制链接；与仓内 teamAnchor 同形。
   const name = teamAnchor(team.code, team.name, 'mr-name');
+  // DOM 顺序与视觉顺序一致：窄屏把队名挪到第二行时，右侧 star 必须在 name 之前，
+  // 否则 Tab 会先落到视觉上位于下一行的队名，再回到上一行的星标（WCAG 2.4.3）。
   const inner = align === 'left'
     ? `${star}${name}${teamLogo(logo, team.name)}`
-    : `${teamLogo(logo, team.name)}${name}${star}`;
+    : `${teamLogo(logo, team.name)}${star}${name}`;
   const cls = `mr-side ${align}${result ? ` is-${result}` : ''}`;
   return `<div class="${cls}">${inner}</div>`;
 }
