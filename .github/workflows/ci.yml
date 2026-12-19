@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
@@ -30,6 +32,21 @@ jobs:
 
       - name: 安装依赖
         run: npm ci
+
+      - name: 体积预算（index.html + app.js）
+        run: |
+          node -e '
+          const fs = require("fs");
+          const files = ["index.html", "app.js"];
+          const sum = files.reduce((s, f) => s + fs.statSync(f).size, 0);
+          const base = 74558;               // 2026-12-19 基线（index.html 7172 + app.js 67386）
+          const budget = Math.floor(base * 1.15);
+          console.log(`index.html + app.js = ${sum} B，预算 ${budget} B（基线 ${base} × 1.15）`);
+          if (sum > budget) {
+            console.error(`超体积预算：${sum} > ${budget}，请压缩或调整基线`);
+            process.exit(1);
+          }
+          '
 
       - name: 单元测试
         run: npm test
