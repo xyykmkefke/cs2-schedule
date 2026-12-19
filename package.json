@@ -16,8 +16,8 @@
     "e2e": "node scripts/e2e.mjs",
     "preview": "node scripts/serve.mjs"
   },
-  "dependencies": {},
   "devDependencies": {
-    "@fontsource/barlow-condensed": "^5.3.1"
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "axe-core": "^4.14.1"
   }
 }

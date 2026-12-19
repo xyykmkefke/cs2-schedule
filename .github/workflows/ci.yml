@@ -51,5 +51,8 @@ jobs:
       - name: 单元测试
         run: npm test
 
+      - name: 无障碍扫描（axe-core，WCAG 2 A/AA 报告模式，不设红）
+        run: node scripts/a11y.mjs
+
       - name: 浏览器端到端验收（无头 Chrome + CDP）
         run: npm run e2e
