@@ -18,10 +18,7 @@ const RANGE_PRESETS = {
 };
 /** 数据内存缓存 TTL：超过后下一次 ensure 重新拉取（原 pages.js cache{} 永不失效）。 */
 const DATA_TTL = 5 * 60 * 1000;
-const QUALIFICATION_LABELS = {
-  eu: '欧洲', am: '美洲', ap: '亚太', cn: '中国', as: '亚洲',
-  oce: '大洋洲', me: '中东', af: '非洲', sa: '南美', na: '北美',
-};
+
 const REGION_LABELS = {
   europe: '欧洲',
   'north america': '北美',
@@ -166,10 +163,6 @@ function tierClass(tier) {
   return ['S', 'A', 'B'].includes(key) ? `tier-${key.toLowerCase()}` : '';
 }
 
-function qualificationLabel(value) {
-  if (!value) return '';
-  return QUALIFICATION_LABELS[String(value).toLowerCase()] ?? String(value).toUpperCase();
-}
 
 function regionKey(value) {
   const key = String(value ?? '').trim().toLowerCase();
@@ -584,7 +577,7 @@ function renderSchedule() {
   const data = store.schedule;
   if (!data) return;
   const window = scheduleWindow();
-  const filtered = data.matches.filter((match) => (
+  const filtered = (data.matches ?? []).filter((match) => (
     matchesFilter(match) && inScheduleWindow(match, window)
   ));
   updateStatusTabs(filtered);
@@ -644,9 +637,6 @@ function renderUpdated() {
 
 /* ---------- 赛程镜头内嵌的赛事详情面板 ---------- */
 
-function currentEvent() {
-  return store.events?.tournaments?.[state.tournament] ?? null;
-}
 
 async function refreshEventPanel() {
   const panel = $('event-panel');
@@ -1128,6 +1118,9 @@ async function renderTeamView(code) {
   const team = findTeam(code);
   if (!team) throw new Error('未找到该战队');
   const teamCode = team.code;
+  // 社交/官网链接走协议白名单，避免数据被污染时 javascript: 伪协议写入 href。
+  const twitterUrl = safeLink(team.twitter);
+  const websiteUrl = safeLink(team.website?.url);
   const record = recordFor(teamCode);
   const standings = standingRowsFor(teamCode);
   const honors = [];
@@ -1151,8 +1144,8 @@ async function renderTeamView(code) {
             ${team.coaches?.length ? fact('教练', team.coaches.join(' / ')) : ''}
           </div>
           <div class="hero-actions">
-            ${team.twitter ? `<a class="ghost-btn" href="${esc(team.twitter)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}
-            ${team.website?.url ? `<a class="ghost-btn" href="${esc(team.website.url)}" target="_blank" rel="noopener" title="${esc(team.website.url)}">官网</a>` : ''}
+            ${twitterUrl ? `<a class="ghost-btn" href="${esc(twitterUrl)}" target="_blank" rel="noopener">X / Twitter</a>` : ''}
+            ${websiteUrl ? `<a class="ghost-btn" href="${esc(websiteUrl)}" target="_blank" rel="noopener" title="${esc(websiteUrl)}">官网</a>` : ''}
             <a class="ghost-btn" href="${esc(`https://liquipedia.net/counterstrike/${encodeURI(team.page ?? '')}`)}" target="_blank" rel="noopener">Liquipedia</a>
           </div>
         </div>
@@ -1312,9 +1305,22 @@ async function renderMatchView(id) {
 
 const VIEWS = ['schedule', 'fav', 'events', 'event', 'teams', 'team', 'match'];
 
+function decodeRoutePart(part) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return part;
+  }
+}
+
 function parseRoute() {
-  const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  const parts = hash.split('/').filter(Boolean);
+  // 先按分隔符切分再逐段解码：整串先解码会把 %2F 还原成 / 而错切段，
+  // 且遇到非法百分号编码（如 %E0%A4%A）会抛 URIError，故逐段容错。
+  const parts = location.hash
+    .replace(/^#\/?/, '')
+    .split('/')
+    .filter(Boolean)
+    .map(decodeRoutePart);
   const view = VIEWS.includes(parts[0] ?? '') ? parts[0] : 'schedule';
   return { view, id: parts[1] ?? '', arg: parts[2] ?? '' };
 }

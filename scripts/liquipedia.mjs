@@ -9,16 +9,20 @@ export const PAGE_BASE = 'https://liquipedia.net/counterstrike/';
 const USER_AGENT = 'CS2ScheduleBot/1.0 (+https://github.com/xyykmkefke/cs2-schedule)';
 export { USER_AGENT };
 
+/** 单次 HTTP 请求的兜底超时：上游挂起时不能让同步任务无限等待。 */
+const REQUEST_TIMEOUT_MS = 60000;
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function decodeEntities(text) {
+  // &amp; 必须最后解码：先解会把 &amp;lt; 这类双重编码再解成 <，造成二次解码。
   return text
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#0?39;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
-    .replace(/&nbsp;/g, ' ');
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
 }
 
 export class LiquipediaClient {
@@ -63,9 +67,11 @@ export class LiquipediaClient {
               'Content-Type': 'application/x-www-form-urlencoded',
             },
             body: encoded,
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
           })
           : await fetch(url, {
             headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
           });
         if (res.status === 429) {
           // 数据中心 IP 常被限流；优先遵守 Retry-After，否则指数退避。

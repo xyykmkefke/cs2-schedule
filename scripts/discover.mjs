@@ -27,10 +27,10 @@ const normPage = (page) => String(page ?? '').replace(/_/g, ' ').replace(/\s+/g,
 function decode(text) {
   return String(text ?? '')
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#0?39;/g, "'")
-    .replace(/&nbsp;/g, ' ');
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
 }
 
 function textOf(html) {
