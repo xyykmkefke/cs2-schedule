@@ -2354,3 +2354,72 @@ a.recent-date:hover {
   }
   .site-nav button { white-space: nowrap; padding: 8px 12px; font-size: 15px; }
 }
+
+/* ==========================================================================
+   2026-12-19 · Phase 1 视觉层 + Phase 2 体验层落地
+   全部追加在文件末尾，靠源顺序覆盖同特异性的旧规则；不改 DOM、不改数据层。
+   ========================================================================== */
+
+/* P1-4.4 折叠开关与外链角标字号：
+   `.chip-ext` 11px → 12px（守则 §1.1 绝对底线，range=all 下 31 处违规）；
+   「半场 / 备注」12px → 13px，与同行的 .map-chip 13px 对齐。
+   字号变化不影响命中区（summary 靠 padding 撑高，见 P2-3 / P2-4）。 */
+.chip-ext { font-size: 12px; }
+.map-half,
+.mr-comment-details { font-size: 13px; }
+
+/* P1-4.1 ≤640px 状态页签 2×2：默认视图下「待定 0」不再孤零零掉到第二行。
+   不做 4 列 —— 320px 下每列 72px 放不下「已结束 230」。
+   grid 下 .status-tab 的 margin-bottom:-1px 必须归零，否则与 border-bottom 叠加。 */
+@media (max-width: 640px) {
+  .status-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .status-tab { margin-bottom: 0; }
+}
+
+/* P1-4.2 ≤640px 空态垂直节奏压缩：把 .empty-action 从首屏底边拉回 320×640 之内。
+   不改文案、不改结构、不动 .empty-action 的 44px 高度、不删「数据时间 …」。 */
+@media (max-width: 640px) {
+  .empty-state { padding: 20px 16px; gap: 8px; }
+  .empty-state .empty-hint-text { line-height: 1.55; }
+  .empty-action { margin-top: 2px; }
+  .toolbar { margin: 8px 0; }
+}
+
+/* P1-4.3 ≤640px 队名独占一行满宽：logo 与星标共用上一行。
+   根因：`.mr-side` 不换行 + 队名盒在窄列里只剩 ≈50px，「Nuclear」单词本身 ≈57px
+   不可断行 → 单行溢出触发 text-overflow，两行各自带省略号；星标被挤出列造成 1px 横向溢出。
+   队名放回整列宽后零省略号、零溢出；`.mr-name` 的 -webkit-line-clamp:2 保留作兜底。 */
+@media (max-width: 640px) {
+  .mr-side { flex-wrap: wrap; row-gap: 2px; }
+  .mr-side .mr-name { order: 3; flex: 1 0 100%; text-align: inherit; }
+  .mr-side.left { justify-content: flex-end; }
+  .mr-side.right { justify-content: flex-start; }
+}
+
+/* P2-3 桌面细指针 ≥24×24（WCAG 2.2 SC 2.5.8 AA）
+   实测：summary 45×17 → 45×24、team-link 21 → 25、map-chip 20 → 26。 */
+@media (min-width: 769px) and (pointer: fine) {
+  .map-half > summary,
+  .mr-comment-details > summary { padding: 4px 4px; min-height: 24px; }
+  a.map-chip { padding: 4px 6px; min-height: 24px; }
+  a.team-link.mr-name { padding: 2px 0; min-height: 24px; }
+}
+
+/* P2-4 触屏 / 窄屏 ≥44×44。
+   `details.prize-box > summary`（赛事详情页「奖金分配」）此前无 44px 兜底，一并纳入。 */
+@media (pointer: coarse), (max-width: 768px) {
+  .map-half > summary,
+  .mr-comment-details > summary,
+  details.prize-box > summary { padding: 14px 4px; min-height: 44px; }
+  a.team-link.mr-name { min-height: 44px; }
+}
+
+/* P2-5 与 P1-4.3 配套：队名被 order:3 挪到独立一行后，既有的 `.team-link { margin: -11px 0 }`
+   会把 44px 命中区往上拉 11px，与上方 44px 星标重叠（实测 m390 / r320 各 24 处）。
+   min-height 与 P2-4 的触屏块重复声明一次，让本块自身即可自证 44px 命中区。 */
+@media (max-width: 640px) {
+  a.team-link.mr-name { margin: 0; min-height: 44px; }
+}
