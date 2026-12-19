@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:11:02.657Z",
+  "generatedAt": "2026-12-19T14:14:41.826Z",
   "source": {
     "name": "Liquipedia",
     "url": "https://liquipedia.net/counterstrike",
@@ -608,16 +608,6 @@
           "fullName": "Santino Rigal",
           "flag": "ar",
           "role": null,
-          "igl": false,
-          "status": null,
-          "played": null,
-          "team": null
-        },
-        {
-          "id": "ksloks",
-          "fullName": "Italo Meinberg",
-          "flag": "br",
-          "role": "Stand-in",
           "igl": false,
           "status": null,
           "played": null,
@@ -3024,9 +3014,7 @@
       "location": "Russia",
       "location2": "",
       "created": "2021-10-20",
-      "coaches": [
-        "XomA"
-      ],
+      "coaches": [],
       "twitter": "https://x.com/baks_esports",
       "website": null,
       "image": "BAKS Esports 2025 lightmode.png",
@@ -3126,9 +3114,7 @@
       "location": "Ukraine",
       "location2": "",
       "created": "2021-11-08",
-      "coaches": [
-        "rjy"
-      ],
+      "coaches": [],
       "twitter": "https://x.com/Leo_team_cs2_",
       "website": {
         "url": "https://lngcybersport.com/",
@@ -4307,7 +4293,7 @@
         },
         {
           "id": "Joey",
-          "fullName": "Yeray Perez",
+          "fullName": "Yeray Pérez",
           "flag": "es",
           "role": null,
           "igl": false,
@@ -4529,8 +4515,8 @@
       "code": "ex-rustec",
       "name": "ex-RUSTEC",
       "page": "ex-RUSTEC",
-      "region": "",
-      "location": "",
+      "region": "CIS",
+      "location": "Russia",
       "location2": "",
       "created": null,
       "coaches": [],
@@ -4538,7 +4524,49 @@
       "website": null,
       "image": null,
       "logoPath": null,
-      "squad": []
+      "logoAttempts": 0,
+      "squad": [
+        {
+          "id": "Brilliance",
+          "fullName": "Alexander Vysotsky",
+          "flag": "by",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": "rustec"
+        },
+        {
+          "id": "youka",
+          "fullName": "Anatoliy Aprosimov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "yiksrezo",
+          "fullName": "Vladimir Mitrofanov",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": null
+        },
+        {
+          "id": "Mokuj1n",
+          "fullName": "Roman Petrushenko",
+          "flag": "ru",
+          "role": null,
+          "igl": false,
+          "status": null,
+          "played": null,
+          "team": "cybershoke"
+        }
+      ]
     },
     "johnny speeds": {
       "key": "johnny speeds",
@@ -4663,9 +4691,9 @@
           "team": null
         },
         {
-          "id": "kr1vda",
-          "fullName": "Bohdan Kryvda",
-          "flag": "ua",
+          "id": "kAlash",
+          "fullName": "Altair Asqarov",
+          "flag": "kz",
           "role": null,
           "igl": false,
           "status": null,
@@ -4673,8 +4701,8 @@
           "team": null
         },
         {
-          "id": "kAlash",
-          "fullName": "Altair Asqarov",
+          "id": "neaLaN",
+          "fullName": "Sanjar Ishakov",
           "flag": "kz",
           "role": null,
           "igl": false,
