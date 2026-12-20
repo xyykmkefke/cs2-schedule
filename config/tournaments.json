@@ -44,19 +44,6 @@
       ]
     },
     {
-      "id": "journey-winter-2026",
-      "name": "Journey Winter 2026",
-      "eventPage": "Journey/2026/Winter",
-      "tier": "B",
-      "auto": true,
-      "stages": [
-        {
-          "page": "Journey/2026/Winter",
-          "name": "Main Event"
-        }
-      ]
-    },
-    {
       "id": "cct-europe-2026-series-16",
       "name": "CCT Europe 2026 Series #16",
       "eventPage": "CCT/2026/Europe/Series_16",
