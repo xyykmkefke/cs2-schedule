@@ -92,5 +92,5 @@
 
 - 视觉：token 换血（`--text-2` / `--panel-3` / `--line-2` / `--accent` / `--icon-dim #6b7486`）；「下一场」由 3 行 110px 压成单行 44px 字幕条；移动比赛行由 281px 压到 194px（R1 时间/比分/等级/详情 → R2 主队 → R3 客队 → R4 meta，`.mr-maps` ≤640 整块隐藏）；行框改「只留下边框」连续表；S 级实心斜切块、A/B 左色条、徽章左 2px 色条；hover 全部收进 `@media (hover: hover) and (pointer: fine)`（`unsafeHoverRules` 18 → 0）；11px 清零、字阶收敛到 12/14/16/20/28；≥960 `.wrap` 收窄到 892 单主轴。
 - 体验：`#updated` 移到页脚（保留 `role=status aria-live`，`#refresh` 加 `aria-describedby`）；`#scope-note` 去 `role=status` 并改短文案；「筛选」并入页签行（`.tabs-row`），收起态显示已启用条件数；页签 roving tabindex + ←/→ 扩展到赛事二级页签；IME `isComposing` 守卫（两处输入）；刷新用 `aria-disabled/aria-busy` 不用 `disabled`（焦点不掉 body）；重绘丢焦点时回落到视图容器；副视图命中区补齐（`.strip-item` / 表格里的队名链接 / 近期日期）。
-- 实测（ui-probe `--verify`，390）：顶部控制区 39.6% → 25.6%（216px）、APCA 低阈 224 → 17（残余全为 12px 计数与徽章）、热区拥挤 31 → 0、Tab 顺序撕裂 24 → 0、字号梯度 7 → 5、axe 0、WCAG AA 0、无横向溢出、CLS/TBT 0。软指标未达标：垂直对齐轴 15（目标 ≤10）、留白率 0.167（目标 ≥0.32）——与「首屏塞满 + 44px 热区」方向冲突，按软警告登记。
+- 实测（ui-probe `--verify`，390）：顶部控制区 39.6% → 25.6%（216px）、APCA 低阈 224 → 17（残余全为 12px 计数与徽章）、热区拥挤 31 → 0、Tab 顺序撕裂 24 → 0、字号梯度 7 → 5、axe 0、WCAG AA 0、无横向溢出、CLS/TBT 0。首屏完整比赛行 1 → 3（行 194px，三行底边 842 ≤ 844）。软指标未达标：垂直对齐轴 14（目标 ≤10）、留白率 0.172（目标 ≥0.32）——与「首屏塞满 + 44px 热区」方向冲突，按软警告登记。
 - 体积：`index.html + app.js` 87983 → 89094 B（+1111）。旧 CI 预算 85741 在 HEAD 就已超 2242 B，本轮按实测重校基线（见 `.github/workflows/ci.yml` 注释与 commit）。
