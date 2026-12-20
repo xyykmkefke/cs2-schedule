@@ -2423,3 +2423,89 @@ a.recent-date:hover {
 @media (max-width: 640px) {
   a.team-link.mr-name { margin: 0; min-height: 44px; }
 }
+
+/* ==========================================================================
+   ui-commercial-critic 精修（2026-12-20）
+   仅视觉层：样式化原生 select / 相邻热区间距 8px / 交互过渡 / 移动端状态页签
+   单行横向滚动 / 移动端头部两行（DOM 顺序=视觉顺序）/ 字号梯度收敛。
+   不改 DOM 结构、不改数据层、不改业务逻辑；保持转播包装（零圆角/斜切/无阴影）。
+   ========================================================================== */
+
+/* 1) 样式化原生 <select>：保留原生键盘与移动端滚轮无障碍，仅重绘外观（H03） */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%239aa0a6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px 16px;
+}
+
+/* 2) 相邻可点击元素间距 ≥8px（H06） */
+.site-nav { gap: 8px; }
+.status-tabs { gap: 8px; }
+
+/* 3) 交互过渡：仅颜色/透明度等合成属性，避免触发布局重排（A05） */
+button,
+a,
+.site-nav button,
+.status-tab,
+.ghost-btn,
+.range-tabs button,
+.field select,
+.empty-action,
+.chip-btn,
+.more-btn,
+.panel-tab {
+  transition:
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 4) 字号梯度收敛到 5 级：13 / 14 / 16 / 19 / 28（G04） */
+.ghost-btn { font-size: 13px; }
+.empty-meta { font-size: 13px; }
+.empty-title { font-size: 19px; }
+
+/* 5) 移动端：状态页签单行横向滚动（保留 44px 热区；320px 横向滚动不换行），
+      头部两行（品牌 / 镜头页签 + 更新时间·刷新），使 DOM 顺序与视觉顺序一致。 */
+@media (max-width: 640px) {
+  .status-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .status-tabs::-webkit-scrollbar { display: none; }
+  .status-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin-bottom: 0;
+    min-height: 44px;
+  }
+  .site-nav button { font-size: 16px; }
+
+  .site-header .wrap {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .brand { flex: 0 0 100%; min-height: 44px; }
+  .site-nav {
+    order: 2;
+    flex: 1 1 0%;
+    min-width: 0;
+    margin-left: 0;
+    gap: 8px;
+    overscroll-behavior-x: contain;
+  }
+  .meta { order: 3; flex: 0 0 auto; gap: 8px; }
+  .toolbar { margin: 6px 0; }
+}
