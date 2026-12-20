@@ -43,18 +43,30 @@
   --bg: #0c0d10;
   --panel: #14161b;
   --panel-2: #1c1f26;
-  --line: #2a2e37;
-  /* 次要控件图标色（未收藏星标等）：对 --panel 约 3:1，够看见又不与队名争视线 */
-  --icon-dim: #5a6272;
+  --panel-3: #232733;
+  --line: #2b3038;
+  --line-2: #3a4150;
+  /* 次要控件图标色（未收藏星标边框等）：对 --panel 3.85:1（非文本 3:1 达标） */
+  --icon-dim: #6b7486;
   --text: #f2f4f7;
-  --muted: #8b93a1;
+  --text-2: #cbd2dd;
+  --muted: #9aa3b2;
+  --accent: #e8b33c;
   --tier-s: #e8b33c;
-  --tier-a: #a06bff;
-  --tier-b: #3b9dff;
+  --tier-a: #9b7bd9;
+  --tier-b: #4a9ee8;
   --win: #3ddc84;
   /* 兼容旧类名的语义色 */
   --ok: var(--win);
   --bad: #ff6b5e;
+  /* 字阶 5 档：硬 px，不接 --fs（接上会随 --fs 放大 10%，破 216/194 的 4px 余量） */
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --font-num: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --ease-1: cubic-bezier(0.16, 1, 0.3, 1);
   --fs: 1;
   color-scheme: dark;
 }
@@ -174,7 +186,7 @@ textarea {
   margin: 0;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.28em;
   color: var(--muted);
 }
@@ -183,7 +195,7 @@ textarea {
   margin: 0;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 0.12em;
 }
 
@@ -201,14 +213,10 @@ textarea {
   color: var(--muted);
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: 0.14em;
   padding: 10px 14px;
   border-bottom: 3px solid transparent;
-}
-
-.site-nav button:hover {
-  color: var(--text);
 }
 
 .site-nav button[aria-current='true'] {
@@ -234,11 +242,6 @@ textarea {
   font-size: 12px;
 }
 
-.ghost-btn:hover {
-  border-color: var(--tier-s);
-  color: var(--tier-s);
-}
-
 /* ---------- 主体 ---------- */
 
 main.wrap {
@@ -253,7 +256,7 @@ main.wrap {
 .view-title {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 30px;
+  font-size: 28px;
   letter-spacing: 0.05em;
   margin: 0;
 }
@@ -364,7 +367,7 @@ main.wrap {
 .next-teams {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 0.04em;
 }
 
@@ -426,7 +429,7 @@ main.wrap {
 .day-title {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 0.1em;
 }
 
@@ -525,13 +528,13 @@ main.wrap {
   border: 1px solid var(--line);
   padding: 0 4px;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .mr-rel {
   color: var(--tier-s);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .mr-side {
@@ -576,12 +579,10 @@ main.wrap {
   border: none;
   background: transparent;
   color: var(--icon-dim);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   padding: 6px;
 }
-
-.fav-btn:hover::after,
 .fav-btn:focus-visible::after {
   content: attr(aria-label);
   position: absolute;
@@ -594,7 +595,7 @@ main.wrap {
   background: var(--panel-2);
   color: var(--text);
   font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.4;
@@ -603,10 +604,6 @@ main.wrap {
 }
 
 .fav-btn[aria-pressed='true'] {
-  color: var(--tier-s);
-}
-
-.fav-btn:hover {
   color: var(--tier-s);
 }
 
@@ -619,12 +616,6 @@ main.wrap {
   font-weight: 600;
 }
 
-.team-link:hover {
-  color: var(--tier-s);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .mr-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -635,7 +626,7 @@ main.wrap {
   /* 队名是主行主体：压缩无衬线 700（宪章 §4），窄屏下再放开两行 */
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 19px;
+  font-size: 20px;
   letter-spacing: 0.02em;
   line-height: 1.15;
 }
@@ -724,7 +715,7 @@ main.wrap {
 
 .mr-vs {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.14em;
 }
 
@@ -734,7 +725,7 @@ main.wrap {
   flex-wrap: wrap;
   gap: 4px;
   min-width: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .map-chip {
@@ -752,11 +743,6 @@ main.wrap {
 .map-chip.win2 {
   color: var(--text);
   border-color: var(--line);
-}
-
-.map-chip.has-link:hover {
-  border-color: var(--tier-s);
-  color: var(--tier-s);
 }
 
 .mr-comment {
@@ -777,7 +763,7 @@ main.wrap {
 .badge {
   border: 1px solid var(--line);
   padding: 0 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -840,7 +826,7 @@ main.wrap {
   padding: 1px 6px 1px 8px;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--text);
   background: var(--panel-2);
@@ -870,7 +856,7 @@ main.wrap {
   justify-content: center;
   min-width: 36px;
   padding: 0 8px 0 9px;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1;
 }
 
@@ -887,11 +873,6 @@ main.wrap {
   border: 1px solid var(--line);
 }
 
-.mr-detail:hover {
-  color: var(--tier-s);
-  border-color: var(--tier-s);
-}
-
 .list-divider {
   display: flex;
   align-items: center;
@@ -901,7 +882,7 @@ main.wrap {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
   letter-spacing: 0.2em;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .list-divider::before,
@@ -921,12 +902,6 @@ main.wrap {
   color: var(--text);
   padding: 9px 18px;
   min-height: 40px;
-}
-
-.more-btn:hover,
-.toggle-btn:hover {
-  border-color: var(--tier-s);
-  color: var(--tier-s);
 }
 
 .empty {
@@ -963,7 +938,7 @@ main.wrap {
   margin: 0;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 26px;
+  font-size: 28px;
   letter-spacing: 0.03em;
 }
 
@@ -971,10 +946,6 @@ main.wrap {
   color: var(--tier-b);
   text-decoration: none;
   font-size: 12px;
-}
-
-.event-open-link:hover {
-  text-decoration: underline;
 }
 
 .event-status {
@@ -1006,7 +977,7 @@ main.wrap {
   border: 1px solid var(--line);
   color: var(--muted);
   padding: 1px 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .event-facts {
@@ -1023,7 +994,7 @@ main.wrap {
 
 .fact-label {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -1061,7 +1032,7 @@ main.wrap {
 
 .strip-more {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .prize-box {
@@ -1098,10 +1069,6 @@ main.wrap {
   clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
 }
 
-.event-card:hover {
-  border-color: var(--tier-s);
-}
-
 .event-card-head {
   display: flex;
   align-items: center;
@@ -1112,7 +1079,7 @@ main.wrap {
   margin: 0;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 0.02em;
 }
 
@@ -1161,7 +1128,7 @@ main.wrap {
   border-bottom: 3px solid transparent;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.1em;
 }
 
@@ -1191,7 +1158,7 @@ main.wrap {
   margin: 0 0 10px;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 0.1em;
   color: var(--tier-s);
 }
@@ -1204,7 +1171,7 @@ main.wrap {
 .prize-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .standings-table th,
@@ -1220,7 +1187,7 @@ main.wrap {
 .prize-table th {
   color: var(--muted);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -1242,7 +1209,7 @@ main.wrap {
 .status-chip {
   border: 1px solid var(--line);
   padding: 0 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -1267,7 +1234,7 @@ main.wrap {
 
 .note {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1312,7 +1279,7 @@ main.wrap {
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .bracket-matches {
@@ -1357,7 +1324,7 @@ main.wrap {
   border-top: 1px solid var(--line);
   padding: 4px 10px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .bracket-meta a {
@@ -1382,11 +1349,6 @@ main.wrap {
 
 .match-line:first-child {
   border-top: 1px solid var(--line);
-}
-
-.match-line:hover {
-  border-color: var(--tier-s);
-  border-bottom-width: 1px;
 }
 
 .match-line + .match-line {
@@ -1418,12 +1380,12 @@ main.wrap {
 
 .ml-maps {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .ml-meta {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ---------- 战队网格 / 档案 ---------- */
@@ -1445,10 +1407,6 @@ main.wrap {
   color: inherit;
 }
 
-.team-card:hover {
-  border-color: var(--tier-s);
-}
-
 .team-card-main {
   display: flex;
   flex-direction: column;
@@ -1463,7 +1421,7 @@ main.wrap {
 
 .team-card-meta {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .team-card-record {
@@ -1522,7 +1480,7 @@ main.wrap {
 .p-flag {
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .p-id {
@@ -1536,7 +1494,7 @@ main.wrap {
 
 .p-roles {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   margin-left: auto;
 }
 
@@ -1553,11 +1511,6 @@ main.wrap {
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-size: 12px;
   text-decoration: none;
-}
-
-a.recent-date:hover {
-  color: var(--tier-s);
-  text-decoration: underline;
 }
 
 .recent-opp {
@@ -1599,11 +1552,7 @@ a.recent-date:hover {
 .back-link {
   color: var(--tier-b);
   text-decoration: none;
-  font-size: 13px;
-}
-
-.back-link:hover {
-  text-decoration: underline;
+  font-size: 14px;
 }
 
 .match-hero-tags {
@@ -1642,7 +1591,7 @@ a.recent-date:hover {
 .score-team-name {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 0.03em;
   text-align: center;
 }
@@ -1660,7 +1609,7 @@ a.recent-date:hover {
 .score-line {
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-weight: 700;
-  font-size: 40px;
+  font-size: 28px;
   line-height: 1;
 }
 
@@ -1675,7 +1624,7 @@ a.recent-date:hover {
 
 .score-vs {
   color: var(--muted);
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 0.2em;
 }
 
@@ -1683,7 +1632,7 @@ a.recent-date:hover {
   margin-top: 6px;
   color: var(--muted);
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .score-stage {
@@ -1739,10 +1688,6 @@ a.recent-date:hover {
   font-size: 12px;
 }
 
-.map-row-link:hover {
-  text-decoration: underline;
-}
-
 /* ---------- 页脚 ---------- */
 
 .site-footer {
@@ -1764,7 +1709,7 @@ a.recent-date:hover {
 .fineprint {
   /* 细则文字全量 --muted：对 --panel 背景 5.85:1（原 80% 透明混色仅 4.19:1，不达 AA 4.5） */
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ---------- 响应式 ---------- */
@@ -1984,18 +1929,18 @@ a.recent-date:hover {
 /* 2) 可读性底线：列表内辅助信息抬到 13–14px（原先大量 11–12px） */
 .mr-meta { font-size: 14px; }
 .mr-event .event-name { font-weight: 600; }
-.mr-maps { font-size: 13px; }
-.map-chip { font-size: 12.5px; }
+.mr-maps { font-size: 14px; }
+.map-chip { font-size: 12px; }
 .mr-bo, .mr-rel { font-size: 12px; }
 .badge { font-size: 12px; }
-.mr-series { font-size: 22px; }
-.mr-name { font-size: 18px; }
+.mr-series { font-size: 20px; }
+.mr-name { font-size: 20px; }
 
 /* 3) 数据过期提示：暖色 + 圆点，比灰色的「（可能已过期）」更醒目 */
 .updated[data-stale="1"] { color: var(--tier-s); }
 .updated[data-stale="1"]::before {
   content: "● ";
-  font-size: 10px;
+  font-size: 12px;
   vertical-align: middle;
 }
 
@@ -2013,7 +1958,7 @@ a.recent-date:hover {
   border: 1px dashed var(--line);
   background: var(--panel-2);
 }
-.empty-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); }
+.empty-title { margin: 0; font-size: 20px; font-weight: 700; color: var(--text); }
 .empty-state .empty-hint-text {
   margin: 0;
   max-width: 30em;
@@ -2031,7 +1976,6 @@ a.recent-date:hover {
   font-weight: 700;
   letter-spacing: 0.04em;
 }
-.empty-action:hover { background: var(--tier-s); color: var(--bg); }
 
 /* 6) 移动端记分牌：从「8 列硬塞」改为卡片式三行
       第 1 行：时间 · 等级 · 详情箭头
@@ -2062,7 +2006,7 @@ a.recent-date:hover {
     min-height: 0;
   }
   .mr-time { flex-direction: row; align-items: baseline; gap: 8px; }
-  .mr-clock { font-size: 17px; }
+  .mr-clock { font-size: 16px; }
   .mr-tier { justify-self: center; align-self: center; min-width: 30px; min-height: 26px; }
   .mr-detail { justify-self: end; align-self: center; width: 44px; height: 44px; }
 
@@ -2070,7 +2014,7 @@ a.recent-date:hover {
   .mr-side.right { justify-content: flex-start; text-align: left; }
   .mr-side { gap: 5px; }
   .mr-name {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.2;
     white-space: normal;
     display: -webkit-box;
@@ -2078,13 +2022,13 @@ a.recent-date:hover {
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
-  .mr-series { align-self: center; justify-self: center; font-size: 26px; }
+  .mr-series { align-self: center; justify-self: center; font-size: 28px; }
 
   .mr-meta {
     gap: 6px 10px;
     padding-top: 8px;
     border-top: 1px solid var(--line);
-    font-size: 13px;
+    font-size: 14px;
   }
   .mr-badges { margin-left: auto; }
 }
@@ -2092,7 +2036,7 @@ a.recent-date:hover {
 /* 7) 触屏（粗指针或窄屏）：关键文本不低于 14px、可点击不低于 44px */
 @media (pointer: coarse), (max-width: 768px) {
   .mr-meta, .mr-maps { font-size: 14px; }
-  .map-chip, .badge { font-size: 13px; }
+  .map-chip, .badge { font-size: 14px; }
 }
 /* ==========================================================================
    2026-12-18 · 第三轮 UX 收口
@@ -2139,18 +2083,18 @@ a.recent-date:hover {
 .back-link,
 .fineprint,
 .chip-btn {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* B) 展示型字号用 clamp() 自适应：桌面到 390 平滑缩放，不再单一硬编码 px */
-.brand-title { font-size: clamp(19px, 3.2vw, 22px); }
-.view-title { font-size: clamp(24px, 5vw, 30px); }
-.day-title { font-size: clamp(16px, 3.4vw, 18px); }
-.next-teams { font-size: clamp(19px, 4.4vw, 22px); }
-.event-title-line h2 { font-size: clamp(22px, 4.4vw, 26px); }
-.event-card h2 { font-size: clamp(19px, 4vw, 22px); }
-.score-team-name { font-size: clamp(19px, 4.2vw, 22px); }
-.score-line { font-size: clamp(32px, 9vw, 40px); }
+.brand-title { font-size: 20px; }
+.view-title { font-size: 28px; }
+.day-title { font-size: 20px; }
+.next-teams { font-size: 20px; }
+.event-title-line h2 { font-size: 28px; }
+.event-card h2 { font-size: 20px; }
+.score-team-name { font-size: 20px; }
+.score-line { font-size: 28px; }
 
 /* C) 反 AI 味：收敛过宽的全大写字距与中文硬字距，眉标降为装饰性 12px */
 .eyebrow { font-size: 12px; letter-spacing: 0.12em; }
@@ -2195,7 +2139,7 @@ a.recent-date:hover {
 .standings-table th,
 .prize-table th,
 .site-footer {
-  font-size: 13px;
+  font-size: 14px;
 }
 .ghost-btn {
   display: inline-flex;
@@ -2243,7 +2187,6 @@ a.recent-date:hover {
   border-radius: 0;
 }
 .fav-btn[aria-pressed='false'] { color: var(--muted); }
-.fav-btn[aria-pressed='false']:hover { color: var(--tier-s); }
 .fav-btn[aria-pressed='true'] {
   color: var(--tier-s);
   border-color: var(--tier-s);
@@ -2255,12 +2198,12 @@ a.recent-date:hover {
   color: var(--text);
   box-shadow: inset 0 -4px 0 0 var(--win);
 }
-.mr-side.is-lose .mr-name { color: var(--muted); }
+.mr-side.is-lose .mr-name { color: var(--text-2); }
 
 /* C-10 未开赛：比分列放倒计时 / 开赛时间，给主信息锚点 */
 .mr-countdown {
   color: var(--tier-s);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -2274,7 +2217,7 @@ a.recent-date:hover {
   align-items: center;
   gap: 3px;
 }
-.chip-ext { color: var(--tier-b); font-size: 11px; line-height: 1; }
+.chip-ext { color: var(--tier-b); font-size: 12px; line-height: 1; }
 .map-half,
 .mr-comment-details {
   display: inline-flex;
@@ -2311,7 +2254,7 @@ a.recent-date:hover {
   border: 1px solid var(--bad);
   background: transparent;
   color: var(--bad);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* C-7 空态数据时间行（说明宽度已在基规则改为 30em） */
@@ -2352,7 +2295,7 @@ a.recent-date:hover {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .site-nav button { white-space: nowrap; padding: 8px 12px; font-size: 15px; }
+  .site-nav button { white-space: nowrap; padding: 8px 12px; font-size: 16px; }
 }
 
 /* ==========================================================================
@@ -2366,7 +2309,7 @@ a.recent-date:hover {
    字号变化不影响命中区（summary 靠 padding 撑高，见 P2-3 / P2-4）。 */
 .chip-ext { font-size: 12px; }
 .map-half,
-.mr-comment-details { font-size: 13px; }
+.mr-comment-details { font-size: 14px; }
 
 /* P1-4.1 ≤640px 状态页签 2×2：默认视图下「待定 0」不再孤零零掉到第二行。
    不做 4 列 —— 320px 下每列 72px 放不下「已结束 230」。
@@ -2466,9 +2409,9 @@ a,
 }
 
 /* 4) 字号梯度收敛到 5 级：13 / 14 / 16 / 19 / 28（G04） */
-.ghost-btn { font-size: 13px; }
-.empty-meta { font-size: 13px; }
-.empty-title { font-size: 19px; }
+.ghost-btn { font-size: 14px; }
+.empty-meta { font-size: 14px; }
+.empty-title { font-size: 20px; }
 
 /* 5) 移动端：状态页签单行横向滚动（保留 44px 热区；320px 横向滚动不换行），
       头部两行（品牌 / 镜头页签 + 更新时间·刷新），使 DOM 顺序与视觉顺序一致。 */
@@ -2508,4 +2451,336 @@ a,
   }
   .meta { order: 3; flex: 0 0 auto; gap: 8px; }
   .toolbar { margin: 6px 0; }
+}
+
+/* ==========================================================================
+   2026-12-20 · Phase 3 落地层（Phase 1 r3 视觉 + Phase 2 r3 体验）
+   末尾追加：靠源顺序覆盖同特异性旧规则。不改类名 / 不改数据层；
+   e2e 与 tests/site.test.mjs 依赖的选择器（.match-row / .mr-detail / .tab-count /
+   .status-tab[data-status] / .event-name / a.team-link / .fav-btn[data-code] /
+   .mr-event / #match-list）一律保留。
+   ========================================================================== */
+
+/* A) 语义色：承载信息的次级文字统一 --text-2（APCA ≥75）；--muted 只留给 12px 计数 */
+.muted, .dim, .meta, .scope-note, .next-label, .next-time, .mr-meta, .mr-s,
+.mr-colon, .mr-vs, .mr-bo, .mr-rel, .mr-clock.uncertain, .mr-comment, .mr-detail,
+.day-date, .status-tab, .panel-tab, .chip-btn, .map-chip, .note, .tag, .status-chip,
+.event-stage, .site-footer, .fineprint, .list-divider, .fact-label, .team-card-meta,
+.p-name, .p-roles, .ml-when, .ml-maps, .ml-meta, .bracket-meta, .bracket-round,
+.event-status, .score-team-meta, .score-stage, .score-when, .map-row-half, .recent-date,
+.event-card-dates, .event-card-facts, .event-card-more, .event-open-link, .empty-meta,
+.empty-hint-text, .strip-more, .p-flag, .team-hero-meta, .drawer-record, .updated, .site-nav button,
+.logo-fallback, .eyebrow, .standings-table th, .prize-table th, .map-row-score {
+  color: var(--text-2);
+}
+.tab-count, .day-count { color: var(--muted); font-size: 12px; }
+/* 数据过期：文案已写「（可能已过期）」，颜色回到 --text，圆点用强调色（不靠颜色单独传达） */
+.updated[data-stale='1'] { color: var(--text); }
+.updated[data-stale='1']::before { color: var(--accent); }
+
+/* B) 「下一场」单行字幕条：标签 / 对阵 / 时间三段栅格，44px */
+.next-match {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+  background: var(--panel-2);
+  border: 0;
+  border-left: 4px solid var(--accent);
+  animation: next-fade 180ms var(--ease-1) both;
+}
+.next-label { font-size: 14px; letter-spacing: 0.12em; color: var(--text-2); }
+.next-teams {
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.next-time {
+  font-size: 14px;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* C) 页签行：状态页签 + 折叠筛选并排；工具栏收起时零高度 */
+.tabs-row { display: flex; align-items: stretch; gap: 8px; }
+.tabs-row .status-tabs { flex: 1 1 auto; min-width: 0; }
+.filter-toggle { flex: 0 0 auto; }
+.status-tabs { border-bottom: 0; }
+.status-tab { min-height: 44px; padding: 6px 12px; margin-bottom: 0; font-size: 16px; color: var(--text-2); }
+.status-tab[aria-selected='true'] { color: var(--text); }
+.tab-count { margin-left: 4px; }
+@media (max-width: 640px) {
+  .toolbar:not([data-open='1']) { display: none; }
+  .toolbar[data-open='1'] { margin: 8px 0; }
+}
+
+/* D) 日期头 / scope 行 / 行框：连续表格，只留下边框 */
+.day-header {
+  border-left: 0;
+  border-bottom: 1px solid var(--line-2);
+  padding: 3px 12px;
+  margin: 0 0 4px;
+}
+.day-title { font-size: 20px; line-height: 1.1; letter-spacing: 0.08em; }
+.day-count { border: 1px solid var(--line-2); padding: 0 8px; }
+.scope-note {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.match-rows { gap: 0; }
+.match-row {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  animation: band-in 180ms var(--ease-1) both;
+}
+
+/* E) 桌面行（≥641）：时间 56 / 等级 36 / 详情 44；左侧 row-reverse 还原镜像观感 */
+@media (min-width: 641px) {
+  /* 页头 DOM 顺序 = 品牌 → 刷新 → 镜头（窄屏「品牌+刷新 / 4 镜头」两行需要这个顺序）；
+     桌面靠 margin 把镜头推到最右，Tab 顺序与视觉仍一致。 */
+  .meta { margin-left: auto; }
+  .site-nav { margin-left: 0; }
+  .match-row {
+    grid-template-columns: 56px minmax(0, 1fr) 100px minmax(0, 1fr) 36px 44px;
+    grid-template-areas:
+      'time t1 series t2 tier detail'
+      'meta meta meta meta tier detail';
+    gap: 4px 12px;
+    padding: 4px 12px;
+    min-height: 56px;
+  }
+  .mr-side.left { flex-direction: row-reverse; }
+}
+
+/* F) 等级块：S 实心斜切块，A/B 左色条 + 中性字（字母本身仍是文字） */
+.mr-tier {
+  font-size: 20px;
+  padding: 0 8px;
+  background: var(--panel-2);
+  color: var(--text-2);
+  border-left: 4px solid var(--line-2);
+}
+.tier.tier-a { border-left-color: var(--tier-a); color: var(--text-2); }
+.tier.tier-b { border-left-color: var(--tier-b); color: var(--text-2); }
+.mr-tier.tier-s {
+  background: var(--tier-s);
+  color: var(--bg);
+  border-left-color: var(--tier-s);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+/* G) 徽章：左 2px 色条 + 12% 底色，无四边框（不撑高 meta 行） */
+.badge {
+  border: 0;
+  border-left: 2px solid currentColor;
+  padding: 0 8px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 12px;
+  color: var(--text-2);
+}
+.badge.upcoming, .badge.unknown { color: var(--text-2); }
+.badge.finished { color: var(--win); }
+.badge.walkover { color: var(--bad); }
+
+/* H) 地图芯片（桌面保留）与收藏星标：未关注星标用 --text-2 + --icon-dim 边框，
+   已关注 = 实心 ★ + 金框 + 金底（字形与颜色双编码） */
+.map-chip { border-color: var(--line-2); padding: 1px 8px; }
+.map-chip.win2 { border-color: var(--line-2); color: var(--text-2); }
+.map-chip.has-link .chip-ext { color: var(--accent); }
+.fav-btn { color: var(--text-2); border-color: var(--icon-dim); }
+.fav-btn[aria-pressed='false'] { color: var(--text-2); }
+.fav-btn[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
+
+/* I) 触控补齐：错误重试（默认态机检抓不到）与详情页返回入口 */
+.error-retry { min-height: 44px; }
+.back-link { display: inline-flex; align-items: center; min-height: 24px; }
+@media (pointer: coarse), (max-width: 768px) {
+  .back-link { min-height: 44px; }
+}
+
+/* J) 忙碌 / 禁用态：不写 opacity、不写 pointer-events（焦点必须留着） */
+[aria-busy='true'], [aria-disabled='true'] {
+  color: var(--muted);
+  border-color: var(--accent);
+  cursor: progress;
+}
+
+/* K) 单主轴：≥960 收窄到 892（内容 860），页头 / 工具栏 / 下一场 / 页签 / scope / 日期头 / 行同宽同左缘 */
+@media (min-width: 960px) {
+  .wrap { max-width: 892px; }
+}
+
+/* L) 移动（≤640）：页头两行 + 行四行栅格（194px）+ 地图块整块隐藏
+   R1 时间/比分/等级/详情 · R2 主队 · R3 客队 · R4 meta
+   行高 = padding 8+7 + 44×3 + 8×3 + R4 22 + 下边框 1 = 194 */
+@media (max-width: 640px) {
+  .site-header .wrap { flex-wrap: wrap; row-gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+  .brand { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+  .meta { order: 0; flex: 0 0 auto; gap: 8px; }
+  .site-nav { order: 0; flex: 1 0 100%; margin-left: 0; gap: 8px; overflow: visible; }
+  .site-nav button { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 16px; text-align: center; }
+  .filter-toggle { min-height: 44px; }
+  /* 页签行要让位给「筛选」：手机不显示计数，4 个页签 320/390 都完整可见（数字仍在 DOM，读屏可读） */
+  .tab-count { display: none; }
+
+  .match-row {
+    grid-template-columns: auto minmax(0, 1fr) auto 44px;
+    grid-template-areas:
+      'time series tier detail'
+      't1 t1 t1 t1'
+      't2 t2 t2 t2'
+      'meta meta meta meta';
+    gap: 8px;
+    padding: 8px 8px 7px;
+    min-height: 0;
+  }
+  .mr-time { grid-area: time; display: flex; flex-direction: row; align-items: baseline; gap: 8px; }
+  .mr-series { grid-area: series; align-self: center; justify-self: center; font-size: 28px; }
+  .mr-tier { grid-area: tier; align-self: center; justify-self: center; min-width: 30px; }
+  .mr-detail { grid-area: detail; width: 44px; height: 44px; }
+  .mr-meta { grid-area: meta; flex-wrap: nowrap; gap: 8px; padding-top: 0; border-top: 0; line-height: 22px; }
+  .mr-maps { display: none; }
+  .mr-side { flex-wrap: nowrap; gap: 8px; }
+  .mr-side.left, .mr-side.right { justify-content: flex-start; text-align: left; }
+  .mr-side.left { flex-direction: row; }
+  .mr-side.left .mr-name, .mr-side.right .mr-name { text-align: left; }
+  .mr-side .mr-name {
+    order: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mr-event { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+  .mr-event .event-stage { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .mr-badges { margin-left: auto; }
+  .day-group { margin-bottom: 8px; }
+  .day-header { margin: 0; }
+  .scope-note { margin: 0; line-height: 1.2; }
+  .mr-detail, .fav-btn, .team-link { min-height: 44px; }
+}
+
+/* M) 320：页签收内边距，4 项 + 筛选与 4 个镜头都不横滚 */
+@media (max-width: 640px) {
+  .status-tab { padding: 6px 8px; min-height: 44px; }
+  .filter-toggle { padding: 0 10px; min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .status-tab { font-size: 14px; padding: 6px 8px; min-height: 44px; }
+  .filter-toggle { font-size: 14px; padding: 0 8px; }
+}
+
+/* ==========================================================================
+   hover 一律包在 (hover: hover) and (pointer: fine)：触屏没有 hover，裸 :hover
+   在触摸设备上会「粘住」（static-audit.unsafeHoverRules 18 → 0）。
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav button:hover {
+    color: var(--text);
+  }
+  .ghost-btn:hover {
+    border-color: var(--tier-s);
+    color: var(--tier-s);
+  }
+  .fav-btn:hover::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .fav-btn:hover {
+    color: var(--tier-s);
+  }
+  .team-link:hover {
+    color: var(--tier-s);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .map-chip.has-link:hover {
+    border-color: var(--tier-s);
+    color: var(--tier-s);
+  }
+  .mr-detail:hover {
+    color: var(--tier-s);
+    border-color: var(--tier-s);
+  }
+  .more-btn:hover,
+  .toggle-btn:hover {
+    border-color: var(--tier-s);
+    color: var(--tier-s);
+  }
+  .event-open-link:hover {
+    text-decoration: underline;
+  }
+  .event-card:hover {
+    border-color: var(--tier-s);
+  }
+  .match-line:hover {
+    border-color: var(--tier-s);
+    border-bottom-width: 1px;
+  }
+  .team-card:hover {
+    border-color: var(--tier-s);
+  }
+  a.recent-date:hover {
+    color: var(--tier-s);
+    text-decoration: underline;
+  }
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  .map-row-link:hover {
+    text-decoration: underline;
+  }
+  .empty-action:hover { background: var(--tier-s); color: var(--bg); }
+  .fav-btn[aria-pressed='false']:hover { color: var(--tier-s); }
+}
+
+/* N) 详情 / 赛事 / 战队三个副视图：命中区补齐（默认态机检抓不到，用 --states 补测）
+   1) 表格与列表里的队名 / 赛事名链接：桌面 ≥24，触屏 ≥44
+   2) 参赛队标墙 .strip-item：触屏 ≥44
+   3) 近期战绩日期链接：桌面 ≥24
+   4) 单列栅格用 minmax(0,1fr)：`1fr` 的最小尺寸是 auto，320 下会被地图行撑到 341px（横向溢出） */
+@media (min-width: 769px) and (pointer: fine) {
+  a.team-link:not(.mr-name), a.recent-date { display: inline-flex; align-items: center; min-height: 24px; }
+}
+@media (pointer: coarse), (max-width: 768px) {
+  a.team-link:not(.mr-name), a.recent-date, .strip-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .strip-item { min-width: 44px; }
+}
+@media (max-width: 820px) {
+  .overview-grid, .team-body-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -187,7 +187,7 @@ function hashPath(...parts) {
 function teamAnchor(code, name, extraClass = '') {
   if (!code) return esc(name);
   const cls = extraClass ? `team-link ${extraClass}` : 'team-link';
-  return `<a class="${cls}" href="${hashPath('team', code)}">${esc(name)}</a>`;
+  return `<a class="${cls}" href="${hashPath('team', code)}" title="${esc(name)}">${esc(name)}</a>`;
 }
 
 function teamLogoFor(code) {
@@ -418,7 +418,10 @@ function updateStatusTabs(matches) {
     const key = tab.dataset.status;
     const count = tab.querySelector('.tab-count');
     if (count) count.textContent = counts[key] ?? 0;
-    tab.setAttribute('aria-selected', String(key === state.status));
+    const on = key === state.status;
+    tab.setAttribute('aria-selected', String(on));
+    // roving tabindex（APG）：组内只留 1 个 Tab 站点。
+    tab.tabIndex = on ? 0 : -1;
   });
 }
 
@@ -502,17 +505,17 @@ function matchCard(match) {
     <article class="match-row${fav ? ' is-fav' : ''}${match.status === 'finished' ? ' is-finished' : ''}"
       data-match-id="${esc(match.id)}"
       data-team-codes="${esc(match.team1.code)} ${esc(match.team2.code)}">
+      <a class="mr-detail" href="${hashPath('match', match.id)}" aria-label="查看比赛详情">›</a>
       <div class="mr-time">${time}${rel && match.status !== 'upcoming' ? `<span class="mr-rel">${rel}</span>` : ''}</div>
       ${matchSide(match.team1, 'left', d1)}
       <div class="mr-series">${series}</div>
       ${matchSide(match.team2, 'right', d2)}
+      ${tier}
       <div class="mr-meta">
         <div class="mr-event">${bo}<span class="event-name">${esc(match.tournamentName)}</span>${stage ? `<span class="event-stage">· ${esc(stage)}</span>` : ''}</div>
         <div class="mr-maps">${maps}${comment}</div>
         <div class="mr-badges">${walkover}${matchStatusBadge(match)}</div>
       </div>
-      ${tier}
-      <a class="mr-detail" href="${hashPath('match', match.id)}" aria-label="查看比赛详情">›</a>
     </article>`;
 }
 
@@ -525,11 +528,8 @@ function matchSide(team, align, result = '') {
       aria-pressed="${fav}" aria-label="${fav ? '取消关注' : '关注'} ${esc(team.name)}">${fav ? '★' : '☆'}</button>`;
   // 队名是真链接：可中键 / 新标签页 / 复制链接；与仓内 teamAnchor 同形。
   const name = teamAnchor(team.code, team.name, 'mr-name');
-  // DOM 顺序与视觉顺序一致：窄屏把队名挪到第二行时，右侧 star 必须在 name 之前，
-  // 否则 Tab 会先落到视觉上位于下一行的队名，再回到上一行的星标（WCAG 2.4.3）。
-  const inner = align === 'left'
-    ? `${star}${name}${teamLogo(logo, team.name)}`
-    : `${teamLogo(logo, team.name)}${star}${name}`;
+  // 两侧统一 logo → 队名 → 星标：Tab 顺序 = 视觉顺序（桌面左侧 row-reverse 镜像）。
+  const inner = `${teamLogo(logo, team.name)}${name}${star}`;
   const cls = `mr-side ${align}${result ? ` is-${result}` : ''}`;
   return `<div class="${cls}">${inner}</div>`;
 }
@@ -586,26 +586,26 @@ function renderNext(matches) {
     }
     box.hidden = false;
     box.innerHTML = `
-      <span class="next-label">下一场</span>
-      <span class="next-teams dim">暂无未开始的比赛</span>
-      <span class="next-time">最近一场：${esc(latest.team1.name)} vs ${esc(latest.team2.name)} — ${esc(dayLabel(Date.parse(latest.startUtc)))} ${esc(timeFmt.format(new Date(latest.startUtc)))}（北京时间）</span>`;
+      <span class="next-label">最近一场</span>
+      <span class="next-teams">${esc(latest.team1.name)} <span class="dim">vs</span> ${esc(latest.team2.name)}</span>
+      <span class="next-time">${esc(dayLabel(Date.parse(latest.startUtc)))} ${timeFmt.format(new Date(latest.startUtc))}</span>`;
     return;
   }
   box.hidden = false;
   box.innerHTML = `
-    <span class="next-label">NEXT MATCH</span>
+    <span class="next-label">NEXT</span>
     <span class="next-teams">${esc(next.team1.name)} <span class="dim">vs</span> ${esc(next.team2.name)}</span>
-    <span class="next-time">${esc(next.tournamentName)}${next.stage ? ` · ${esc(next.stage)}` : ''} — ${dayLabel(Date.parse(next.startUtc))} ${timeFmt.format(new Date(next.startUtc))}</span>`;
+    <span class="next-time">${esc(dayLabel(Date.parse(next.startUtc)))} ${timeFmt.format(new Date(next.startUtc))}</span>`;
 }
 
 function renderScopeNote(window, count) {
-  const suffix = `，共 ${count} 场。`;
+  const tail = ` · 北京时间 · 共 ${count} 场`;
   if (!window) {
-    $('scope-note').textContent = `显示全部已登记赛事的比赛；时间均为北京时间（UTC+8）；时间待定的比赛单独列出${suffix}`;
+    $('scope-note').textContent = `显示全部已登记赛事${tail}`;
     return;
   }
   const label = (key) => `${key.slice(5, 7)}/${key.slice(8, 10)}`;
-  $('scope-note').textContent = `显示 ${label(window.start)}–${label(window.end)} 的比赛（北京时间）；时间待定的比赛单独列出${suffix}`;
+  $('scope-note').textContent = `${label(window.start)}–${label(window.end)}${tail}`;
 }
 
 function renderSchedule() {
@@ -628,11 +628,20 @@ function renderSchedule() {
   const shownFinished = finished.slice(0, paged ? state.finishedLimit : finished.length);
   const visible = [...active, ...shownFinished];
 
+  const hadFocus = $('match-list').contains(document.activeElement);
   renderMatchGroups(groupMatches(active), groupMatches(shownFinished));
 
   const more = $('more-finished');
   more.hidden = !paged || finished.length <= state.finishedLimit;
   more.textContent = `显示更多（还有 ${Math.max(0, finished.length - state.finishedLimit)} 场）`;
+
+  // 收起态「筛选」显示已启用的条件数（状态可见）。
+  const nFilter = [state.query, state.tournament, state.team].filter(Boolean).length;
+  const ft = $('filter-toggle');
+  ft.textContent = nFilter ? `筛选 ${nFilter}` : '筛选';
+  ft.setAttribute('aria-label', nFilter ? `筛选，已启用 ${nFilter} 项条件` : '筛选');
+  // 重绘冲掉焦点元素时（取消关注 / 显示更多后按钮消失）焦点回到视图容器。
+  if (hadFocus) $('view-schedule').focus({ preventScroll: true });
 
   if (visible.length === 0) {
     renderEmptyState();
@@ -1207,7 +1216,10 @@ async function renderTeamsView() {
   const freshRegion = regionSelect.cloneNode(true);
   search.replaceWith(freshSearch);
   regionSelect.replaceWith(freshRegion);
-  freshSearch.addEventListener('input', renderList);
+  freshSearch.addEventListener('input', (event) => {
+    if (event.isComposing) return;
+    renderList();
+  });
   freshRegion.addEventListener('change', renderList);
   renderList();
 }
@@ -1616,8 +1628,9 @@ async function load(bustCache = false, options = {}) {
   const fromUser = Boolean(options.fromUser);
   const btn = $('refresh');
   if (fromUser && btn) {
-    // 刷新按钮进 loading：保留原标签 + 省略号，禁用防重复点击。
-    btn.disabled = true;
+    // 用 aria-disabled 而非 disabled：后者会让按钮退出 Tab 序、焦点掉到 body。
+    btn.setAttribute('aria-disabled', 'true');
+    btn.setAttribute('aria-busy', 'true');
     btn.dataset.loading = '1';
     btn.textContent = '刷新…';
   }
@@ -1661,7 +1674,8 @@ async function load(bustCache = false, options = {}) {
     $('updated').textContent = '数据不可用';
   } finally {
     if (fromUser && btn) {
-      btn.disabled = false;
+      btn.removeAttribute('aria-disabled');
+      btn.removeAttribute('aria-busy');
       delete btn.dataset.loading;
       btn.textContent = '刷新';
     }
@@ -1672,6 +1686,8 @@ async function load(bustCache = false, options = {}) {
 
 let searchTimer;
 $('search').addEventListener('input', (event) => {
+  // IME 组合期间不筛选（否则拼音候选被打断）。
+  if (event.isComposing) return;
   state.query = event.target.value.trim();
   state.finishedLimit = FINISHED_PAGE;
   clearTimeout(searchTimer);
@@ -1718,7 +1734,15 @@ $('more-finished').addEventListener('click', () => {
   renderSchedule();
 });
 
-$('refresh').addEventListener('click', () => load(true, { fromUser: true }));
+$('refresh').addEventListener('click', () => {
+  if ($('refresh').dataset.loading) return;
+  load(true, { fromUser: true });
+});
+
+// 页签横滚时焦点移到屏外页签要自动滚入（block:nearest 防纵向跳页）。
+document.querySelector('.status-tabs').addEventListener('focusin', (event) => {
+  event.target.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+});
 
 // 移动端筛选栏收起 / 展开（C-8）：默认收起为「筛选」按钮，点开展开完整筛选。
 const filterToggle = $('filter-toggle');
@@ -1847,16 +1871,17 @@ function updateFavDom(code) {
 }
 
 document.addEventListener('keydown', (event) => {
-  if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight')
-    && event.target.closest('.status-tab')) {
-    const tabs = [...document.querySelectorAll('.status-tab')];
-    const idx = tabs.indexOf(event.target.closest('.status-tab'));
-    const next = tabs[(idx + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-    if (next) {
-      event.preventDefault();
-      next.focus();
-      next.click();
-    }
+  // ←/→ 在所在 tablist 内移动并激活（状态页签 + 赛事二级页签同语义）。
+  const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+  if (!step) return;
+  const tab = event.target.closest('.status-tab, .panel-tab');
+  if (!tab) return;
+  const tabs = [...tab.parentElement.querySelectorAll('.status-tab, .panel-tab')];
+  const next = tabs[(tabs.indexOf(tab) + (step < 0 ? tabs.length - 1 : 1)) % tabs.length];
+  if (next) {
+    event.preventDefault();
+    next.focus();
+    next.click();
   }
 });
 

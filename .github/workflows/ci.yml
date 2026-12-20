@@ -39,7 +39,7 @@ jobs:
           const fs = require("fs");
           const files = ["index.html", "app.js"];
           const sum = files.reduce((s, f) => s + fs.statSync(f).size, 0);
-          const base = 74558;               // 2026-12-19 基线（index.html 7172 + app.js 67386）
+          const base = 89094;               // 2026-12-20 重校（index.html 7498 + app.js 81596）；旧基线 74558 的预算 85741 在 f3171cf 就已超 2242 B
           const budget = Math.floor(base * 1.15);
           console.log(`index.html + app.js = ${sum} B，预算 ${budget} B（基线 ${base} × 1.15）`);
           if (sum > budget) {

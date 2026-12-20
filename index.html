@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="app.css?v=1.7.0-6" />
-  <script src="app.js?v=1.7.0-6" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.8.0-1" />
+  <script src="app.js?v=1.8.0-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,16 +23,15 @@
           <p class="brand-title">赛程台</p>
         </div>
       </a>
+      <div class="meta">
+        <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据" aria-describedby="updated">刷新</button>
+      </div>
       <nav class="site-nav" aria-label="导播切镜">
         <button type="button" data-route="#/" aria-current="true">赛程</button>
         <button type="button" data-route="#/events">赛事</button>
         <button type="button" data-route="#/teams">战队</button>
         <button type="button" data-route="#/fav">关注</button>
       </nav>
-      <div class="meta">
-        <span id="updated" class="updated" role="status" aria-live="polite">正在读取数据…</span>
-        <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据">刷新</button>
-      </div>
     </div>
   </header>
 
@@ -49,7 +48,6 @@
     <!-- 镜头：赛程（含关注过滤） -->
     <section id="view-schedule" class="view" tabindex="-1" aria-label="赛程" hidden>
       <section class="toolbar" id="schedule-toolbar" aria-label="筛选">
-        <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="schedule-toolbar">筛选</button>
         <label class="field search">
           <span class="sr-only">搜索队伍或赛事</span>
           <input id="search" type="search" placeholder="搜索队伍 / 赛事…" autocomplete="off" />
@@ -71,6 +69,7 @@
 
       <div id="next" class="next-match" hidden></div>
 
+      <div class="tabs-row">
       <nav class="status-tabs" role="tablist" aria-label="按比赛状态筛选">
         <button class="status-tab" type="button" data-status="all" role="tab" aria-controls="match-list" aria-selected="true">
           全部 <span class="tab-count" data-count="all">0</span>
@@ -85,7 +84,9 @@
           待定 <span class="tab-count" data-count="unknown">0</span>
         </button>
       </nav>
-      <p id="scope-note" class="scope-note" role="status"></p>
+      <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="schedule-toolbar">筛选</button>
+      </div>
+      <p id="scope-note" class="scope-note"></p>
 
       <div id="match-list" class="match-list" role="tabpanel" aria-label="比赛列表"></div>
       <button id="more-finished" class="more-btn" type="button" hidden>显示更多</button>
@@ -141,6 +142,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <p class="updated-line"><span class="updated-label">数据</span><span id="updated" class="updated" role="status" aria-live="polite">正在读取数据…</span></p>
       <p>
         数据来源
         <a href="https://liquipedia.net/counterstrike" target="_blank" rel="noopener">Liquipedia</a>
