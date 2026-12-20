@@ -525,8 +525,8 @@ main.wrap {
 
 .mr-bo {
   flex: 0 0 auto;
-  border: 1px solid var(--line);
-  padding: 0 4px;
+  border: 0;
+  padding: 0;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-size: 12px;
   color: var(--muted);
@@ -2526,7 +2526,7 @@ a,
 .day-header {
   border-left: 0;
   border-bottom: 1px solid var(--line-2);
-  padding: 3px 12px;
+  padding: 2px 12px;
   margin: 0 0 4px;
 }
 .day-title { font-size: 20px; line-height: 1.1; letter-spacing: 0.08em; }
@@ -2671,7 +2671,7 @@ a,
   .mr-badges { margin-left: auto; }
   .day-group { margin-bottom: 8px; }
   .day-header { margin: 0; }
-  .scope-note { margin: 0; line-height: 1.2; }
+  .scope-note { margin: 0; line-height: 1.15; }
   .mr-detail, .fav-btn, .team-link { min-height: 44px; }
 }
 
