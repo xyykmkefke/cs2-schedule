@@ -70,6 +70,8 @@
   --radius-pill: 999px;
   --shadow-1: 0 1px 2px 0 color-mix(in srgb, var(--bg) 55%, transparent);
   --shadow-2: 0 8px 24px -10px color-mix(in srgb, var(--bg) 90%, transparent);
+  /* 遮罩层基底（帮助浮层等）：只做合成，不散落 #000 字面量 */
+  --scrim: #000;
   /* 字阶 5 档：硬 px，不接 --fs（接上会随 --fs 放大 10%，破 216/194 的 4px 余量） */
   --fs-12: 12px;
   --fs-14: 14px;
@@ -3520,6 +3522,8 @@ html[data-spoilers='hidden'] .map-half-val,
 html[data-spoilers='hidden'] .mr-comment { color: var(--text-2); }
 
 /* ---------- 帮助浮层（R4）：? 打开，遮罩 + 12px 圆角面板 + 焦点陷阱 ---------- */
+/* 页头帮助按钮：内容只有一个 ? 字形，必须用 min-width 撑到 44 命中区（H01） */
+.help-open { min-width: 44px; justify-content: center; }
 .help {
   position: fixed;
   inset: 0;
@@ -3533,7 +3537,7 @@ html[data-spoilers='hidden'] .mr-comment { color: var(--text-2); }
 .help-mask {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, #000 62%, transparent);
+  background: color-mix(in srgb, var(--scrim) 62%, transparent);
   animation: help-fade var(--dur-2, 200ms) ease both;
 }
 .help-panel {
