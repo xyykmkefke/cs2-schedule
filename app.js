@@ -570,11 +570,16 @@ function renderMatchGroups(groups, finishedGroups = []) {
 
 function renderNext(matches) {
   const now = Date.now();
-  const next = matches
+  const box = $('next');
+  box.className = 'next-match';
+  const eventMetaFor = (match) => (store.schedule?.tournaments ?? []).find((item) => item.id === match.tournamentId);
+  const isLiveMatch = (match) => match.status === 'live' || eventStatus(eventMetaFor(match))?.key === 'live';
+  // LIVE 优先：赛事进行中且尚未结束的场次，其次才是未来最近的 upcoming。
+  const live = matches.find((match) => match.status !== 'finished' && isLiveMatch(match));
+  const next = live ?? matches
     // 数据可能陈旧：状态仍标 upcoming 但开赛时间已过的场次不能当“下一场”。
     .filter((match) => match.status === 'upcoming' && match.startUtc && Date.parse(match.startUtc) >= now)
     .sort((a, b) => Date.parse(a.startUtc) - Date.parse(b.startUtc))[0];
-  const box = $('next');
   if (!next) {
     // 无未开始比赛时不静默消失：退化为「最近一场已结束」的锚点说明，顶部始终有主信息。
     const latest = matches
@@ -591,11 +596,17 @@ function renderNext(matches) {
       <span class="next-time">${esc(dayLabel(Date.parse(latest.startUtc)))} ${timeFmt.format(new Date(latest.startUtc))}</span>`;
     return;
   }
+  const liveNow = isLiveMatch(next);
+  const countdown = relativeLabel(next);
+  const logo1 = teamLogo(teamLogoFor(next.team1.code), next.team1.name, 'next-logo');
+  const logo2 = teamLogo(teamLogoFor(next.team2.code), next.team2.name, 'next-logo');
   box.hidden = false;
+  box.className = `next-match${liveNow ? ' next-live' : ''}`;
   box.innerHTML = `
-    <span class="next-label">NEXT</span>
-    <span class="next-teams">${esc(next.team1.name)} <span class="dim">vs</span> ${esc(next.team2.name)}</span>
-    <span class="next-time">${esc(dayLabel(Date.parse(next.startUtc)))} ${timeFmt.format(new Date(next.startUtc))}</span>`;
+    <span class="next-label">${liveNow ? '<span class="live-dot" aria-hidden="true"></span>LIVE' : 'NEXT'}</span>
+    <span class="next-teams">${logo1}${esc(next.team1.name)} <span class="dim">vs</span> ${logo2}${esc(next.team2.name)}</span>
+    <span class="next-time">${next.startUtc ? `${esc(dayLabel(Date.parse(next.startUtc)))} ${timeFmt.format(new Date(next.startUtc))}${countdown ? ` · ${esc(countdown)}` : ''}` : '时间待定'}</span>
+    <a class="next-link" href="${hashPath('match', next.id)}" aria-label="查看比赛详情"><span class="next-link-text">查看</span> →</a>`;
 }
 
 function renderScopeNote(window, count) {
@@ -690,11 +701,13 @@ function renderEmptyState() {
       : '放宽时间范围可以看到更多已登记的比赛。';
   }
   const meta = `数据时间 ${dataText} · 最近一场 ${latestText}${stale ? ' · 可能已过期' : ''}`;
+  const total = matches.length;
+  const actionText = total ? `查看全部 ${total} 场` : '清空全部筛选并切到全部';
   box.innerHTML = `
     <p class="empty-title">${esc(title)}</p>
     <p class="empty-hint-text">${esc(text)}</p>
     <p class="empty-meta">${esc(meta)}</p>
-    <button class="empty-action" type="button" data-empty-action="show-all">清空全部筛选并切到全部</button>`;
+    <button class="empty-action" type="button" data-empty-action="show-all">${esc(actionText)}</button>`;
   box.hidden = false;
 }
 

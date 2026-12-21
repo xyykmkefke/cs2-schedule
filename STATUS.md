@@ -108,3 +108,8 @@
 - 空态主按钮 `.empty-action` 文字向白提亮 60%，APCA 16px 从 Lc −62.3 → −77.3（零低阈），保持单一琥珀色相与 WCAG AA。
 - 移动端页头 row-gap 4→8px（padding 4→2px 抵消，总高不变）；`main.wrap` padding-top 4→5px 修状态页签 7→8px；热区拥挤 7→0。
 - 版本 v1.8.1 → v1.8.2（`sw.js` `CACHE = cs2-schedule-v1.8.2-1`）；`npm test` 176/176；release gate PASSED。
+
+## 2026-12-21 · 设计升级 Lead Signal（v1.8.3）
+- NEXT/最近一场升级为导播主卡：桌面 64px 双行信息（Logo / 队名 / 倒计时 / 查看），移动压成 44px 单行导播条，390 首屏仍 3 个完整行（第三行 bottom 843 ≤ 844）。
+- LIVE 由 `eventStatus()` 赛事日期窗口推导，单一琥珀；空态降为紧凑虚线卡并显示「查看全部 203 场」；桌面内容收进 1040 中轴；页脚细则折叠为 `<details>`。
+- 版本 v1.8.2 → v1.8.3（SW `cs2-schedule-v1.8.3-1`）；`npm test` 176/176；`#/?range=all` 内容态已实拍。

@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="app.css?v=1.8.2-1" />
-  <script src="app.js?v=1.8.2-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.8.3-1" />
+  <script src="app.js?v=1.8.3-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到赛程</a>
@@ -69,7 +69,7 @@
         </div>
       </section>
 
-      <div id="next" class="next-match" hidden></div>
+      <div id="next" class="next-match" aria-live="polite" hidden></div>
 
       <div class="tabs-row">
       <nav class="status-tabs" role="tablist" aria-label="按比赛状态筛选">
@@ -153,7 +153,10 @@
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
         授权使用。时间为北京时间（UTC+8）。
       </p>
-      <p class="fineprint">积分榜依据已结束比赛自动统计，非官方排名。队伍 Logo 版权归各战队所有，仅用于赛事识别。本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
+      <details class="fineprint-wrap">
+        <summary>数据与版权说明</summary>
+        <p class="fineprint">积分榜依据已结束比赛自动统计，非官方排名。队伍 Logo 版权归各战队所有，仅用于赛事识别。本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
+      </details>
     </div>
   </footer>
 
