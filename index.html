@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="app.css?v=1.8.0-1" />
-  <script src="app.js?v=1.8.0-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.8.1-1" />
+  <script src="app.js?v=1.8.1-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到赛程</a>
@@ -49,10 +49,11 @@
     <!-- 镜头：赛程（含关注过滤） -->
     <section id="view-schedule" class="view" tabindex="-1" aria-label="赛程" hidden>
       <section class="toolbar" id="schedule-toolbar" aria-label="筛选">
-        <label class="field search">
-          <span class="sr-only">搜索队伍或赛事</span>
+        <div class="field search">
+          <label class="sr-only" for="search">搜索队伍或赛事</label>
           <input id="search" type="search" placeholder="搜索队伍 / 赛事…" autocomplete="off" />
-        </label>
+          <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" title="清空搜索（Esc）" hidden>×</button>
+        </div>
         <label class="field">
           <span class="sr-only">赛事</span>
           <select id="tournament"><option value="">全部赛事</option></select>
@@ -113,10 +114,11 @@
     <!-- 镜头：战队列表 -->
     <section id="view-teams" class="view" tabindex="-1" aria-label="战队" hidden>
       <section class="toolbar" aria-label="战队筛选">
-        <label class="field search">
-          <span class="sr-only">搜索战队</span>
+        <div class="field search">
+          <label class="sr-only" for="team-search">搜索战队</label>
           <input id="team-search" type="search" placeholder="搜索战队 / 代号…" autocomplete="off" />
-        </label>
+          <button id="team-search-clear" class="search-clear" type="button" aria-label="清空搜索" title="清空搜索（Esc）" hidden>×</button>
+        </div>
         <label class="field">
           <span class="sr-only">赛区</span>
           <select id="team-region"><option value="">全部赛区</option></select>
@@ -154,6 +156,8 @@
       <p class="fineprint">积分榜依据已结束比赛自动统计，非官方排名。队伍 Logo 版权归各战队所有，仅用于赛事识别。本项目仅做赛程聚合展示，与 Valve、Liquipedia 无隶属关系。</p>
     </div>
   </footer>
+
+  <div id="toast" class="toast" aria-hidden="true" hidden></div>
 
   <noscript><p class="wrap">需要启用 JavaScript 才能查看赛程。</p></noscript>
 </body>

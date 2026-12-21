@@ -96,13 +96,18 @@ test('旧卡片样式已删除，已结束 Logo 不再套灰度滤镜', () => {
 
 /* ---------- 新视觉语言与可访问性 ---------- */
 
-test('转播包装：等级 token、斜切角、零圆角、无阴影', () => {
+test('现代克制视觉：单一琥珀强调、中性分级色、圆角层次与动效 token', () => {
   for (const token of ['--tier-s', '--tier-a', '--tier-b', '--win']) {
     assert.match(css, new RegExp(`${token}:\\s*#`), `缺少 ${token}`);
   }
-  assert.match(css, /clip-path:\s*polygon\(/, '缺少斜切角形状');
-  assert.doesNotMatch(css, /border-radius:\s*\d+px/, '仍有 px 圆角');
-  assert.doesNotMatch(css, /box-shadow:\s*(?!.*var\(--win\)|.*inset 0 -4px|.*0 4px 0)/, '出现非胜方标记的阴影');
+  // 色彩收敛：分级色与胜方不再使用绿 / 蓝 / 紫（原 --tier-a / --tier-b / --win 旧值已退役）。
+  assert.doesNotMatch(css, /#3ddc84|#9b7bd9|#4a9ee8|#8aefb8/i, '仍残留多色分级色或荧光绿');
+  // 现代层次：允许 10px 圆角 + 极浅阴影（旧宪章零圆角/无阴影已按 2026-12-21 规范放宽）。
+  assert.match(css, /--radius-l:\s*10px/, '缺少 10px 圆角 token');
+  assert.match(css, /border-radius:\s*var\(--radius-l\)/, '面板/行未使用 10px 圆角');
+  assert.match(css, /--ease:\s*cubic-bezier\(\s*\.?0?\.2\s*,\s*0\s*,\s*0\s*,\s*1\s*\)/, '缺少 --ease token');
+  assert.match(css, /--dur-1:\s*140ms/);
+  assert.match(css, /--dur-2:\s*220ms/);
   // 旧死 token 不许复活，硬编码紫色系也不许（P3-8）。
   assert.doesNotMatch(css, /--info:|--warn:/);
   assert.doesNotMatch(css, /#a78bfa|#f5a623/);

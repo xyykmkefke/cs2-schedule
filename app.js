@@ -715,14 +715,17 @@ function clearAllAndShowAll() {
   document.querySelectorAll('[data-range]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.range === 'all'));
   });
+  setSearchClear('search-clear', search);
   if (state.favOnly) {
     // 退出关注镜头并带上「全部」范围，避免回落到默认 3 天窗口仍是空。
+    showToast('已清空筛选，显示全部赛程');
     location.hash = '#/?range=all';
     return;
   }
   updateUrl();
   renderSchedule();
   refreshEventPanel();
+  showToast('已清空筛选，显示全部赛程');
 }
 
 function buildOptions(data) {
@@ -1182,6 +1185,7 @@ async function renderTeamsView() {
     + regions.map((region) => `<option value="${esc(region)}">${esc(regionLabel(region))}</option>`).join('');
 
   const renderList = () => {
+    setSearchClear('team-search-clear', $('team-search'));
     const query = $('team-search').value.trim().toLowerCase();
     const region = $('team-region').value;
     const list = teams.filter((team) => (
@@ -1218,9 +1222,12 @@ async function renderTeamsView() {
   regionSelect.replaceWith(freshRegion);
   freshSearch.addEventListener('input', (event) => {
     if (event.isComposing) return;
+    setSearchClear('team-search-clear', event.target);
     renderList();
   });
   freshRegion.addEventListener('change', renderList);
+  // 浏览器前进/后退可能恢复输入值：进入视图时同步清除按钮可见性。
+  setSearchClear('team-search-clear', freshSearch);
   renderList();
 }
 
@@ -1507,6 +1514,7 @@ function applyQuery(query) {
   }
   const search = $('search');
   if (search) search.value = state.query;
+  setSearchClear('search-clear', search);
   document.querySelectorAll('[data-range]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.range === String(state.range)));
   });
@@ -1616,6 +1624,11 @@ async function renderRoute() {
       if (target && target.isConnected) target.focus({ preventScroll: true });
       else if (node) node.focus({ preventScroll: true });
     }
+    if (focusSearchAfterRoute) {
+      focusSearchAfterRoute = false;
+      const input = $('search');
+      if (input && input.offsetParent !== null) input.focus({ preventScroll: true });
+    }
   } catch (error) {
     hideBootLoading();
     setViewError(`加载失败：${error.message}`, true);
@@ -1650,6 +1663,7 @@ async function load(bustCache = false, options = {}) {
     // generatedAt 未变说明内容完全一致（同内容会沿用旧时间戳），无需重建选项和重绘 170 场。
     if (!bustCache && previousGeneratedAt && data.generatedAt === previousGeneratedAt) {
       renderUpdated(fromUser);
+      if (fromUser) showToast('已是最新');
       return;
     }
     // 赛程内容变了：赛事详情/队伍缓存必须失效，否则长开标签页会一直用
@@ -1664,6 +1678,7 @@ async function load(bustCache = false, options = {}) {
       $('tournament').value = state.tournament;
     }
     renderUpdated(fromUser);
+    if (fromUser) showToast('已是最新');
     document.title = data.tournaments.length === 1
       ? `${data.tournaments[0].name} · CS2 赛程台`
       : 'CS2 赛程台';
@@ -1682,12 +1697,64 @@ async function load(bustCache = false, options = {}) {
   }
 }
 
+/* ---------- 现代交互：搜索清除 / `/` 聚焦 / Esc 清空失焦 / 吸顶滚动 / Toast ---------- */
+
+/** 搜索框有值时显示清除按钮（×）。 */
+function setSearchClear(clearId, input) {
+  const button = $(clearId);
+  if (button && input) button.hidden = !input.value;
+}
+
+/** 清空输入并触发既有 input 监听（筛选、计数、URL 同步都复用原逻辑）。 */
+function clearSearchInput(input) {
+  if (!input || !input.value) return;
+  input.value = '';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/** 当前可见视图里的搜索框（赛程 / 战队各一个）。 */
+function visibleSearchInput() {
+  const schedule = $('search');
+  if (schedule && schedule.offsetParent !== null) return schedule;
+  const teams = $('team-search');
+  if (teams && teams.offsetParent !== null) return teams;
+  return null;
+}
+
+let toastTimer;
+let toastHideTimer;
+/** 一句短提示，约 2s 消失；aria-hidden 视觉反馈，读屏反馈仍由 #updated / aria-label 承担。 */
+function showToast(text) {
+  const node = $('toast');
+  if (!node) return;
+  clearTimeout(toastTimer);
+  clearTimeout(toastHideTimer);
+  node.textContent = text;
+  node.dataset.leaving = '0';
+  node.hidden = true;
+  void node.offsetWidth; // 重启动画
+  node.hidden = false;
+  toastTimer = setTimeout(() => {
+    node.dataset.leaving = '1';
+    toastHideTimer = setTimeout(() => { node.hidden = true; }, 160);
+  }, 2000);
+}
+
+/** 吸顶页头滚 > 8px 后加细分隔 + 浅阴影（T6）。 */
+const siteHeader = document.querySelector('.site-header');
+function syncHeaderScrolled() {
+  if (siteHeader) siteHeader.dataset.scrolled = window.scrollY > 8 ? '1' : '0';
+}
+window.addEventListener('scroll', syncHeaderScrolled, { passive: true });
+syncHeaderScrolled();
+
 /* ---------- 事件绑定 ---------- */
 
 let searchTimer;
 $('search').addEventListener('input', (event) => {
   // IME 组合期间不筛选（否则拼音候选被打断）。
   if (event.isComposing) return;
+  setSearchClear('search-clear', event.target);
   state.query = event.target.value.trim();
   state.finishedLimit = FINISHED_PAGE;
   clearTimeout(searchTimer);
@@ -1756,6 +1823,17 @@ if (filterToggle) {
 }
 
 document.addEventListener('click', (event) => {
+  // 搜索框清除按钮（×）：清空并保留焦点在输入框。
+  const clearButton = event.target.closest('#search-clear, #team-search-clear');
+  if (clearButton) {
+    const input = $(clearButton.id === 'search-clear' ? 'search' : 'team-search');
+    if (input) {
+      clearSearchInput(input);
+      input.focus();
+    }
+    return;
+  }
+
   const routeButton = event.target.closest('.site-nav [data-route]');
   if (routeButton) {
     const target = routeButton.dataset.route;
@@ -1842,6 +1920,7 @@ document.addEventListener('click', (event) => {
         teamRegion.value = '';
         teamRegion.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      showToast('已清空赛区与搜索');
     }
     return;
   }
@@ -1870,7 +1949,36 @@ function updateFavDom(code) {
   });
 }
 
+/** `/` 从其他视图跳回赛程后，路由渲染完成再聚焦搜索框。 */
+let focusSearchAfterRoute = false;
+
 document.addEventListener('keydown', (event) => {
+  const target = event.target;
+  const typing = target instanceof HTMLElement
+    && Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+
+  // `/` 聚焦搜索（不在输入框内、不带修饰键）；其他视图先切回赛程。
+  if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const input = visibleSearchInput();
+    if (input) {
+      event.preventDefault();
+      input.focus();
+      input.select?.();
+    } else {
+      event.preventDefault();
+      focusSearchAfterRoute = true;
+      if (location.hash !== '#/') location.hash = '#/';
+    }
+    return;
+  }
+
+  // Esc：清空搜索框并失焦（无值也失焦）。
+  if (event.key === 'Escape' && target instanceof HTMLInputElement && target.type === 'search') {
+    clearSearchInput(target);
+    target.blur();
+    return;
+  }
+
   // ←/→ 在所在 tablist 内移动并激活（状态页签 + 赛事二级页签同语义）。
   const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
   if (!step) return;
