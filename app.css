@@ -3437,3 +3437,60 @@ a.map-chip { padding: 2px 8px; }
 @media (pointer: coarse), (max-width: 768px) {
   .fineprint-wrap summary { min-height: 44px; }
 }
+
+/* ==========================================================================
+   2026-12-21 · 剧透模式（html[data-spoilers="hidden"]）
+   JS 渲染时已用中性占位替换比分 / 战绩 / 名次 / 奖项；此处兜底中和胜负强调
+   与残留结果载体，确保仅凭样式也无法区分胜方。开关与提示条只在页头使用既有 token。
+   ========================================================================== */
+.spoiler-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  /* 页头首行：品牌 + 刷新 + 剧透开关（+ 常驻提示条）。390 常驻提示条出现时不换行；320 仅开启时换行。 */
+  .site-header .wrap { column-gap: 10px; }
+  .meta { gap: 6px; }
+  #refresh, #spoiler-toggle { padding-left: 7px; padding-right: 7px; min-height: 44px; }
+  .spoiler-chip { padding: 0 6px; }
+}
+@media (min-width: 821px) and (max-width: 860px) {
+  /* 820 断点上方留缓冲：常驻提示条出现后桌面一行页头仍不折行、不横向溢出 */
+  .site-header .wrap { flex-wrap: wrap; }
+  .site-nav { order: 3; width: 100%; margin-left: 0; }
+}
+
+html[data-spoilers='hidden'] .mr-s,
+html[data-spoilers='hidden'] .mr-s.win { color: var(--text-2); font-weight: 700; box-shadow: none; }
+html[data-spoilers='hidden'] .mr-side.is-win .mr-name,
+html[data-spoilers='hidden'] .mr-side.is-lose .mr-name { color: var(--text); font-weight: 700; box-shadow: none; }
+html[data-spoilers='hidden'] .map-chip.win1,
+html[data-spoilers='hidden'] .map-chip.win2 { color: var(--text-2); border-color: transparent; background: var(--panel-2); }
+html[data-spoilers='hidden'] .map-row-score.win1,
+html[data-spoilers='hidden'] .map-row-score.win2 { color: var(--text-2); font-weight: 400; }
+html[data-spoilers='hidden'] .recent-item.win .recent-result,
+html[data-spoilers='hidden'] .recent-item.loss .recent-result { color: var(--text-2); }
+html[data-spoilers='hidden'] .bracket-side.win,
+html[data-spoilers='hidden'] .bracket-side.win .bracket-score { color: var(--text-2); font-weight: 400; }
+html[data-spoilers='hidden'] .status-chip.advance,
+html[data-spoilers='hidden'] .status-chip.out { color: var(--muted); border-color: var(--line); }
+html[data-spoilers='hidden'] .award-place,
+html[data-spoilers='hidden'] .award-prize,
+html[data-spoilers='hidden'] .award-stage { color: var(--text-2); }
+/* 兜底：比分/半场/备注载体统一回中性色（JS 已不输出任何比分数字） */
+html[data-spoilers='hidden'] .score-num,
+html[data-spoilers='hidden'] .score-sep,
+html[data-spoilers='hidden'] .ml-score,
+html[data-spoilers='hidden'] .recent-score,
+html[data-spoilers='hidden'] .map-half-val,
+html[data-spoilers='hidden'] .mr-comment { color: var(--text-2); }

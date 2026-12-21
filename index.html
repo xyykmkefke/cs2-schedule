@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-spoilers="shown">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CS2 赛程台</title>
   <meta name="description" content="Counter-Strike 2 赛事赛程、比分与结果，数据来自 Liquipedia。" />
   <meta name="theme-color" content="#0c0d10" />
+  <!-- 剧透偏好先于样式与首屏结果生效，避免刷新时闪出比分 -->
+  <script>
+    try { if (localStorage.getItem('cs2.spoilers') === 'hidden') document.documentElement.dataset.spoilers = 'hidden'; } catch (error) {}
+  </script>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="app.css?v=1.8.3-1" />
-  <script src="app.js?v=1.8.3-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.8.4-1" />
+  <script src="app.js?v=1.8.4-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到赛程</a>
@@ -26,6 +30,8 @@
       </a>
       <div class="meta">
         <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据" aria-describedby="updated">刷新</button>
+        <button id="spoiler-toggle" class="ghost-btn" type="button" aria-pressed="false" title="隐藏比分、战绩与赛果">隐藏剧透</button>
+        <span id="spoiler-chip" class="spoiler-chip" hidden>剧透已隐藏</span>
       </div>
       <nav class="site-nav" aria-label="导播切镜">
         <button type="button" data-route="#/" aria-current="true">赛程</button>

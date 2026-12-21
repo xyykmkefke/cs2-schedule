@@ -6,6 +6,7 @@ const DATA_URL = 'data/schedule.json';
 const EVENTS_URL = 'data/events.json';
 const TEAMS_URL = 'data/teams.json';
 const FAV_KEY = 'cs2.favTeams';
+const SPOILER_KEY = 'cs2.spoilers';
 const TZ = 'Asia/Shanghai';
 const FINISHED_PAGE = 12;
 const RANGE_PAST_DAYS = 1;
@@ -44,8 +45,49 @@ const state = {
   eventTab: 'overview',
   stageIndex: 0,
   autoSelected: false,
+  spoilers: 'shown',
   route: { view: 'schedule', id: '', arg: '' },
 };
+
+/* ---------- 剧透模式：偏好持久化 + 全站结果脱敏 ---------- */
+
+function loadSpoilers() {
+  try {
+    return localStorage.getItem(SPOILER_KEY) === 'hidden' ? 'hidden' : 'shown';
+  } catch {
+    return 'shown';
+  }
+}
+
+function spoilersHidden() {
+  return state.spoilers === 'hidden';
+}
+
+/** 同步 html 开关、按钮 aria-pressed 与常驻提示条；不触碰 #updated 实时区。 */
+function syncSpoilerUi() {
+  const hidden = spoilersHidden();
+  document.documentElement.dataset.spoilers = state.spoilers;
+  const toggle = $('spoiler-toggle');
+  if (toggle) toggle.setAttribute('aria-pressed', String(hidden));
+  const chip = $('spoiler-chip');
+  if (chip) chip.hidden = !hidden;
+}
+
+function setSpoilers(mode, { persist = false, announce = false } = {}) {
+  state.spoilers = mode === 'hidden' ? 'hidden' : 'shown';
+  if (persist) {
+    try {
+      localStorage.setItem(SPOILER_KEY, state.spoilers);
+    } catch {
+      /* 隐私模式下忽略 */
+    }
+  }
+  syncSpoilerUi();
+  if (announce) showToast(spoilersHidden() ? '剧透已隐藏' : '剧透已显示');
+  renderRoute();
+}
+
+state.spoilers = loadSpoilers();
 
 /* ---------- 数据层：Promise 去重 + TTL + generatedAt 失效 ---------- */
 
@@ -343,6 +385,16 @@ function recentFor(code, limit = 5, excludeId = null) {
     });
 }
 
+/** 近期战绩条目的结果字段：剧透模式下比分/胜负替换为中性占位并去掉 win/loss 类。 */
+function recentResultParts(item) {
+  const hidden = spoilersHidden();
+  return {
+    cls: hidden || item.won == null ? '' : item.won ? 'win' : 'loss',
+    score: hidden ? '–:–' : `${item.own}:${item.other}`,
+    result: hidden ? '–' : item.won == null ? '—' : item.won ? '胜' : '负',
+  };
+}
+
 function findTeam(code) {
   if (!code) return null;
   const teams = store.teams?.teams ?? {};
@@ -460,6 +512,7 @@ function groupMatches(matches) {
 /** 单场比赛的记分牌行：8 列网格，胜方亮底条，等级色块在左缘。 */
 function matchCard(match) {
   const fav = favorites.has(match.team1.code) || favorites.has(match.team2.code);
+  const hidden = spoilersHidden();
   const tier = match.tier ? `<span class="tier ${tierClass(match.tier)} mr-tier">${esc(match.tier)}</span>` : '';
   const stage = [match.stage, match.round ? `第 ${match.round} 轮` : ''].filter(Boolean).join(' · ');
   const rel = relativeLabel(match);
@@ -468,7 +521,10 @@ function matchCard(match) {
     : '<span class="mr-clock uncertain">待定</span>';
   const bo = match.bestOf ? `<span class="mr-bo">BO${match.bestOf}</span>` : '';
   let series;
-  if (match.status === 'finished') {
+  if (match.status === 'finished' && hidden) {
+    // 中立占位保持比分区宽度与行高不变，且不输出胜方类与比分数字。
+    series = '<span class="mr-s">–</span><span class="mr-colon">:</span><span class="mr-s">–</span>';
+  } else if (match.status === 'finished') {
     series = `<span class="mr-s${match.winner === 0 ? ' win' : ''}">${match.score1}</span><span class="mr-colon">:</span><span class="mr-s${match.winner === 1 ? ' win' : ''}">${match.score2}</span>`;
   } else if (match.status === 'upcoming' && match.startUtc) {
     // 未开赛：比分列放「倒计时 / 开赛时间」，给记分牌一个主信息锚点，而不是一个灰色 VS。
@@ -479,6 +535,10 @@ function matchCard(match) {
   }
   const maps = match.maps.length
     ? match.maps.map((map) => {
+      if (hidden) {
+        // 与显示态同构的占位（地图芯片 + 半场折叠），宽度与行高不变；比分、胜方类与 title 提示不输出。
+        return `<span class="map-chip">${esc(map.name || '地图')} –:–</span><details class="map-half"><summary>半场</summary><span class="map-half-val">已隐藏</span></details>`;
+      }
       const cls = map.score1 > map.score2 ? 'win1' : map.score2 > map.score1 ? 'win2' : '';
       const hint = mapHalfHint(map);
       const label = `${esc(map.name || '地图')} ${map.score1}:${map.score2}`;
@@ -494,12 +554,12 @@ function matchCard(match) {
     }).join('')
     : '';
   const walkover = match.walkover ? '<span class="badge walkover">弃权</span>' : '';
-  // 备注不再单行省略：展开可读全文。
+  // 备注可能写出「forfeit map 2 at score 3-2」等结果；剧透模式下保留折叠位但内容替换为占位。
   const comment = match.comment
-    ? `<details class="mr-comment-details"><summary>备注</summary><span class="mr-comment">${esc(match.comment)}</span></details>`
+    ? `<details class="mr-comment-details"><summary>备注</summary><span class="mr-comment">${hidden ? '已隐藏' : esc(match.comment)}</span></details>`
     : '';
-  const d1 = match.status === 'finished' && match.winner != null ? (match.winner === 0 ? 'win' : 'lose') : '';
-  const d2 = match.status === 'finished' && match.winner != null ? (match.winner === 1 ? 'win' : 'lose') : '';
+  const d1 = !hidden && match.status === 'finished' && match.winner != null ? (match.winner === 0 ? 'win' : 'lose') : '';
+  const d2 = !hidden && match.status === 'finished' && match.winner != null ? (match.winner === 1 ? 'win' : 'lose') : '';
 
   return `
     <article class="match-row${fav ? ' is-fav' : ''}${match.status === 'finished' ? ' is-finished' : ''}"
@@ -973,19 +1033,24 @@ function stageTabs(stages, activeIndex) {
 }
 
 function renderStandingsTable(stage) {
-  const rows = stage?.standings?.rows ?? [];
-  if (rows.length === 0) return '<p class="muted">该阶段暂无已结束的比赛。</p>';
+  const hidden = spoilersHidden();
+  const source = stage?.standings?.rows ?? [];
+  if (source.length === 0) return '<p class="muted">该阶段暂无已结束的比赛。</p>';
+  // 剧透模式下按队名重排，避免原始排名顺序泄露晋级/淘汰关系。
+  const rows = hidden
+    ? [...source].sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? ''), 'zh-CN'))
+    : source;
   return `
     <div class="table-wrap"><table class="standings-table">
       <thead><tr><th>#</th><th>队伍</th><th>胜-负</th><th>地图</th><th>状态</th></tr></thead>
       <tbody>${rows.map((row) => {
     const cls = row.status === '晋级' ? 'advance' : row.status === '淘汰' ? 'out' : 'pending';
     return `<tr>
-        <td class="rank">${row.rank}</td>
+        <td class="rank">${hidden ? '–' : row.rank}</td>
         <td class="standings-team">${teamAnchor(row.code, row.name)}</td>
-        <td class="record">${row.wins}-${row.losses}</td>
-        <td class="maptally">${row.mapWins}-${row.mapLosses}</td>
-        <td><span class="status-chip ${cls}">${esc(row.status)}</span></td>
+        <td class="record">${hidden ? '–' : `${row.wins}-${row.losses}`}</td>
+        <td class="maptally">${hidden ? '–' : `${row.mapWins}-${row.mapLosses}`}</td>
+        <td><span class="status-chip ${hidden ? 'pending' : cls}">${hidden ? '–' : esc(row.status)}</span></td>
       </tr>`;
   }).join('')}</tbody>
     </table></div>
@@ -995,6 +1060,7 @@ function renderStandingsTable(stage) {
 function renderBracket(stage) {
   const bracket = stage?.bracket;
   if (!bracket) return '<p class="muted">暂无淘汰赛对阵。</p>';
+  const hidden = spoilersHidden();
   return `<div class="bracket-scroll"><div class="bracket">${bracket.rounds.map((round) => `
     <div class="bracket-col">
       <h4 class="bracket-round">${esc(round.name)}</h4>
@@ -1008,8 +1074,8 @@ function renderBracket(stage) {
       ? `<a href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV</a>`
       : '';
     return `<div class="bracket-match">
-          <div class="bracket-side${match.winner === 0 ? ' win' : ''}"><span>${esc(match.team1Name)}</span><span class="bracket-score">${finished ? match.score1 : '–'}</span></div>
-          <div class="bracket-side${match.winner === 1 ? ' win' : ''}"><span>${esc(match.team2Name)}</span><span class="bracket-score">${finished ? match.score2 : '–'}</span></div>
+          <div class="bracket-side${!hidden && match.winner === 0 ? ' win' : ''}"><span>${esc(match.team1Name)}</span><span class="bracket-score">${!hidden && finished ? match.score1 : '–'}</span></div>
+          <div class="bracket-side${!hidden && match.winner === 1 ? ' win' : ''}"><span>${esc(match.team2Name)}</span><span class="bracket-score">${!hidden && finished ? match.score2 : '–'}</span></div>
           <div class="bracket-meta">${esc(when)}${match.bestOf ? ` · BO${match.bestOf}` : ''} ${hltv}</div>
         </div>`;
   }).join('')}
@@ -1030,25 +1096,28 @@ function renderPrizes(prizes) {
 function renderPlacements(event) {
   const rows = event.placements ?? [];
   if (rows.length === 0) return '<p class="muted">暂无奖金归属数据。</p>';
+  const hidden = spoilersHidden();
   const placed = rows.filter((row) => row.place != null).length;
   return `
     <div class="table-wrap"><table class="standings-table awards-table">
       <thead><tr><th>名次</th><th>队伍</th><th>奖金</th><th>阶段</th></tr></thead>
       <tbody>${rows.map((row) => `
         <tr class="${row.place == null ? 'is-pending' : ''}">
-          <td class="award-place">${esc(row.placeLabel)}</td>
+          <td class="award-place">${hidden ? '–' : esc(row.placeLabel)}</td>
           <td class="standings-team">${teamAnchor(row.code, row.name)}</td>
-          <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td>
-          <td class="award-stage">${row.stage ? esc(row.stage) : (row.place == null ? '待定' : '')}</td>
+          <td class="award-prize">${hidden ? '–' : row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td>
+          <td class="award-stage">${hidden ? '–' : row.stage ? esc(row.stage) : (row.place == null ? '待定' : '')}</td>
         </tr>`).join('')}</tbody>
     </table></div>
-    <p class="note">已推导 ${placed} / ${rows.length} 支队伍的名次：依据已结束的淘汰赛对阵反推，再按奖金分配表匹配；未结束或瑞士轮淘汰的队伍显示「待定」。</p>`;
+    <p class="note">${hidden ? '剧透已隐藏：名次、奖金归属与阶段已脱敏。' : `已推导 ${placed} / ${rows.length} 支队伍的名次：依据已结束的淘汰赛对阵反推，再按奖金分配表匹配；未结束或瑞士轮淘汰的队伍显示「待定」。`}</p>`;
 }
 
 function matchLine(match) {
-  const teams = `<span class="ml-names">${esc(match.team1.name)} <span class="ml-score">${match.status === 'finished' ? `${match.score1} : ${match.score2}` : 'vs'}</span> ${esc(match.team2.name)}</span>`;
+  const hidden = spoilersHidden();
+  const lineScore = hidden ? (match.status === 'finished' ? '– : –' : 'vs') : match.status === 'finished' ? `${match.score1} : ${match.score2}` : 'vs';
+  const teams = `<span class="ml-names">${esc(match.team1.name)} <span class="ml-score">${lineScore}</span> ${esc(match.team2.name)}</span>`;
   const maps = (match.maps ?? []).length
-    ? `<span class="ml-maps">${match.maps.map((map) => `${esc(map.name)} ${map.score1}:${map.score2}`).join(' · ')}</span>`
+    ? `<span class="ml-maps">${match.maps.map((map) => (hidden ? esc(map.name) : `${esc(map.name)} ${map.score1}:${map.score2}`)).join(' · ')}</span>`
     : '';
   return `
     <a class="match-line${match.status === 'finished' ? ' is-finished' : ''}" href="${hashPath('match', match.id)}">
@@ -1130,7 +1199,10 @@ function renderEventData(event) {
       else row.losses += 1;
     }
   }
-  const rows = [...records.values()].sort((a, b) => b.wins - a.wins || a.losses - b.losses || a.name.localeCompare(b.name));
+  const hidden = spoilersHidden();
+  const rows = [...records.values()].sort(hidden
+    ? (a, b) => a.name.localeCompare(b.name, 'zh-CN')
+    : (a, b) => b.wins - a.wins || a.losses - b.losses || a.name.localeCompare(b.name));
   return `
     <div class="overview-grid">
       <section class="detail-section">
@@ -1144,8 +1216,8 @@ function renderEventData(event) {
           <tbody>${rows.map((row) => {
     const played = row.wins + row.losses;
     return `<tr><td class="standings-team">${teamAnchor(row.code, row.name)}</td>
-              <td class="record">${row.wins}-${row.losses}</td>
-              <td class="maptally">${played ? Math.round((row.wins / played) * 100) : 0}%</td></tr>`;
+              <td class="record">${hidden ? '–' : `${row.wins}-${row.losses}`}</td>
+              <td class="maptally">${hidden ? '–' : `${played ? Math.round((row.wins / played) * 100) : 0}%`}</td></tr>`;
   }).join('')}</tbody>
         </table></div>` : '<p class="muted">暂无已结束比赛。</p>'}
         <h3 class="detail-title">奖金分配</h3>
@@ -1199,6 +1271,7 @@ async function renderTeamsView() {
 
   const renderList = () => {
     setSearchClear('team-search-clear', $('team-search'));
+    const hidden = spoilersHidden();
     const query = $('team-search').value.trim().toLowerCase();
     const region = $('team-region').value;
     const list = teams.filter((team) => (
@@ -1216,7 +1289,7 @@ async function renderTeamsView() {
             <span class="team-card-name">${esc(team.name)}</span>
             <span class="team-card-meta">${esc(regionLabel(regionKey(team.region)) || '赛区待定')}${roster ? ` · ${roster} 人阵容` : ''}</span>
           </span>
-          <span class="team-card-record">${record.total ? `${record.wins}-${record.losses}` : '—'}</span>
+          <span class="team-card-record">${hidden ? '–' : record.total ? `${record.wins}-${record.losses}` : '—'}</span>
         </a>`;
     }).join('') : `<div class="empty-state wide-empty">
       <p class="empty-title">没有符合条件的战队</p>
@@ -1280,6 +1353,7 @@ async function renderTeamView(code) {
   const team = findTeam(code);
   if (!team) throw new Error('未找到该战队');
   const teamCode = team.code;
+  const hidden = spoilersHidden();
   // 社交/官网链接走协议白名单，避免数据被污染时 javascript: 伪协议写入 href。
   const twitterUrl = safeLink(team.twitter);
   const websiteUrl = safeLink(team.website?.url);
@@ -1302,7 +1376,7 @@ async function renderTeamView(code) {
           <p class="team-hero-meta">${esc([regionLabel(regionKey(team.region)), team.location, team.location2].filter(Boolean).filter((item, index, list) => list.indexOf(item) === index).join(' · ') || '暂无地区信息')}</p>
           <div class="event-facts">
             ${team.created ? fact('成立', team.created) : ''}
-            ${record.total ? fact('近期战绩', `${record.wins} 胜 ${record.losses} 负`) : ''}
+            ${record.total ? fact('近期战绩', hidden ? '已隐藏' : `${record.wins} 胜 ${record.losses} 负`) : ''}
             ${team.coaches?.length ? fact('教练', team.coaches.join(' / ')) : ''}
           </div>
           <div class="hero-actions">
@@ -1333,26 +1407,29 @@ async function renderTeamView(code) {
       }).join('')}</ul>
       <p class="note">缩写：左侧两字母是国籍（ISO 3166-1，悬停看国名）；角色 IGL 指挥 · Stand-in 替补 · Loan 租借 · Trial 试训。</p>` : '<p class="muted">暂无阵容信息。</p>'}
       <h3 class="detail-title">近期比赛</h3>
-      ${recent.length ? `<ul class="recent-list">${recent.map((item) => `
-        <li class="recent-item ${item.won == null ? '' : item.won ? 'win' : 'loss'}">
+      ${recent.length ? `<ul class="recent-list">${recent.map((item) => {
+    const part = recentResultParts(item);
+    return `
+        <li class="recent-item ${part.cls}">
           <a class="recent-date" href="${hashPath('match', item.id)}">${item.ms ? shortFmt.format(new Date(item.ms)) : '—'}</a>
           <span class="recent-opp">vs ${esc(item.opponent)}</span>
-          <span class="recent-score">${item.own}:${item.other}</span>
-          <span class="recent-result">${item.won == null ? '—' : item.won ? '胜' : '负'}</span>
-        </li>`).join('')}</ul>` : '<p class="muted">暂无已结束比赛。</p>'}
+          <span class="recent-score">${part.score}</span>
+          <span class="recent-result">${part.result}</span>
+        </li>`;
+  }).join('')}</ul>` : '<p class="muted">暂无已结束比赛。</p>'}
     </section>
     <aside class="detail-section">
       <h3 class="detail-title">赛事表现</h3>
       ${standings.length ? standings.map((item) => `
         <p class="drawer-record">${esc(item.event.name)} · ${esc(item.stage.name)}：
-          <strong>#${item.row.rank}</strong> · ${esc(item.row.status)}</p>`).join('') : emptyHint('暂无赛事排名', '这支队伍还没有进入任何已结束的赛事排名。')}
+          <strong>${hidden ? '–' : `#${item.row.rank}`}</strong> · ${hidden ? '已隐藏' : esc(item.row.status)}</p>`).join('') : emptyHint('暂无赛事排名', '这支队伍还没有进入任何已结束的赛事排名。')}
       <h3 class="detail-title">历史名次</h3>
       ${honors.length ? `<div class="table-wrap"><table class="standings-table">
         <thead><tr><th>名次</th><th>赛事</th><th>奖金</th></tr></thead>
         <tbody>${honors.map(({ event, row }) => `
-          <tr><td class="award-place">${esc(row.placeLabel)}</td>
+          <tr><td class="award-place">${hidden ? '–' : esc(row.placeLabel)}</td>
             <td><a class="team-link" href="${hashPath('event', event.id)}">${esc(event.name)}</a></td>
-            <td class="award-prize">${row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td></tr>`).join('')}</tbody>
+            <td class="award-prize">${hidden ? '–' : row.prizeUsd != null ? formatUsd(row.prizeUsd) : '—'}</td></tr>`).join('')}</tbody>
       </table></div>` : emptyHint('暂无历史名次', '该队暂无已产生的赛事名次。')}
       <p class="note">名次依据已结束的淘汰赛对阵推导；未产生结果时显示为空。</p>
     </aside>`;
@@ -1363,26 +1440,31 @@ async function renderTeamView(code) {
 function recordText(code) {
   if (!code) return '';
   const record = recordFor(code);
-  return record.total ? `${record.wins} 胜 ${record.losses} 负` : '暂无战绩';
+  if (!record.total) return '暂无战绩';
+  return spoilersHidden() ? '战绩已隐藏' : `${record.wins} 胜 ${record.losses} 负`;
 }
 
 function recordBlock(code, name, excludeId) {
   if (!code) return '';
+  const hidden = spoilersHidden();
   const record = recordFor(code);
   const recent = recentFor(code, 5, excludeId);
   return `
     <div class="record-block">
       <div class="record-block-head">
         <h4>${teamAnchor(code, name)}</h4>
-        <span>${record.wins} 胜 ${record.losses} 负</span>
+        <span>${hidden ? '战绩已隐藏' : `${record.wins} 胜 ${record.losses} 负`}</span>
       </div>
-      ${recent.length ? `<ul class="recent-list">${recent.map((item) => `
-        <li class="recent-item ${item.won == null ? '' : item.won ? 'win' : 'loss'}">
+      ${recent.length ? `<ul class="recent-list">${recent.map((item) => {
+    const part = recentResultParts(item);
+    return `
+        <li class="recent-item ${part.cls}">
           <span class="recent-date">${item.ms ? shortFmt.format(new Date(item.ms)) : '—'}</span>
           <span class="recent-opp">vs ${esc(item.opponent)}</span>
-          <span class="recent-score">${item.own}:${item.other}</span>
-          <span class="recent-result">${item.won == null ? '—' : item.won ? '胜' : '负'}</span>
-        </li>`).join('')}</ul>` : '<p class="muted">暂无近期战绩。</p>'}
+          <span class="recent-score">${part.score}</span>
+          <span class="recent-result">${part.result}</span>
+        </li>`;
+  }).join('')}</ul>` : '<p class="muted">暂无近期战绩。</p>'}
     </div>`;
 }
 
@@ -1393,10 +1475,13 @@ async function renderMatchView(id) {
   if (!match) throw new Error('未找到该场比赛');
   const eventId = match.tournamentId || '';
   const eventName = match.tournamentName || eventId;
+  const hidden = spoilersHidden();
 
-  const score = match.status === 'finished'
-    ? `<span class="score-num">${match.score1}</span><span class="score-sep">:</span><span class="score-num">${match.score2}</span>`
-    : '<span class="score-vs">VS</span>';
+  const score = hidden && match.status === 'finished'
+    ? '<span class="score-num">–</span><span class="score-sep">:</span><span class="score-num">–</span>'
+    : match.status === 'finished'
+      ? `<span class="score-num">${match.score1}</span><span class="score-sep">:</span><span class="score-num">${match.score2}</span>`
+      : '<span class="score-vs">VS</span>';
   const liquipedia = safeLink(match.pageUrl);
   $('match-hero').innerHTML = `
     <section class="event-panel">
@@ -1422,7 +1507,7 @@ async function renderMatchView(id) {
           <div class="score-team-meta">${recordText(match.team2.code)}</div>
         </div>
       </div>
-      ${match.comment ? `<p class="match-comment">备注：${esc(match.comment)}</p>` : ''}
+      ${match.comment && !hidden ? `<p class="match-comment">备注：${esc(match.comment)}</p>` : ''}
       ${match.walkover ? '<p class="match-comment">本场判定为弃权。</p>' : ''}
       <div class="hero-actions">
         ${match.hltv ? `<a class="ghost-btn" href="https://www.hltv.org/matches/${encodeURIComponent(match.hltv)}" target="_blank" rel="noopener">HLTV 比赛页</a>` : ''}
@@ -1432,11 +1517,12 @@ async function renderMatchView(id) {
 
   const maps = (match.maps ?? []).map((map) => {
     const url = mapStatsUrl(map);
+    const mapCls = !hidden && map.score1 > map.score2 ? ' win1' : !hidden && map.score2 > map.score1 ? ' win2' : '';
     return `
       <div class="map-row">
         <span class="map-row-name">${esc(map.name || '地图')}</span>
-        <span class="map-row-score${map.score1 > map.score2 ? ' win1' : map.score2 > map.score1 ? ' win2' : ''}">${map.score1} : ${map.score2}</span>
-        <span class="map-row-half">${esc(mapHalfHint(map) || '半场数据待补')}</span>
+        <span class="map-row-score${mapCls}">${hidden ? '– : –' : `${map.score1} : ${map.score2}`}</span>
+        <span class="map-row-half">${esc(hidden ? '半场数据已隐藏' : (mapHalfHint(map) || '半场数据待补'))}</span>
         ${url ? `<a class="map-row-link" href="${url}" target="_blank" rel="noopener">HLTV 单图数据</a>` : '<span class="map-row-link muted">暂无单图数据</span>'}
       </div>`;
   }).join('');
@@ -1819,6 +1905,10 @@ $('refresh').addEventListener('click', () => {
   load(true, { fromUser: true });
 });
 
+$('spoiler-toggle').addEventListener('click', () => {
+  setSpoilers(spoilersHidden() ? 'shown' : 'hidden', { persist: true, announce: true });
+});
+
 // 页签横滚时焦点移到屏外页签要自动滚入（block:nearest 防纵向跳页）。
 document.querySelector('.status-tabs').addEventListener('focusin', (event) => {
   event.target.scrollIntoView({ inline: 'nearest', block: 'nearest' });
@@ -2022,6 +2112,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+syncSpoilerUi();
 load();
 setInterval(() => {
   // 后台标签页不刷新：避免不可见页面每 10 分钟重拉数据、重建 170 场 DOM。
