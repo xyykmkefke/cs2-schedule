@@ -2788,3 +2788,26 @@ a,
 
 /* O) APCA 残余：页脚外链颜色提到 --text-2（panel-2 上 Lc≈78），只改 color，不改字号/布局/下划线/命中区 */
 .site-footer a { color: var(--text-2); }
+
+/* P) 跳过导航链接（WCAG 2.4.1）：平时移出视口，键盘聚焦时才显现 */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 80;
+  padding: 8px 12px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  transform: translateY(-200%);
+  transition: transform 140ms ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--win);
+  outline-offset: 2px;
+}
