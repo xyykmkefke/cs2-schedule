@@ -2973,6 +2973,8 @@ button:disabled, [disabled] { color: var(--muted); border-color: var(--line); cu
   border-radius: var(--radius-m);
   background: var(--panel-2);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* 7) 日期头 / 分组 / 列表容器：去掉转播式色块与斜切，改安静的分组标题 + 圆角列表 */
@@ -3243,12 +3245,24 @@ a.map-chip { padding: 2px 8px; }
   .event-card:hover .event-card-more { color: var(--accent); }
 }
 
-/* 16) 移动（≤640）：触屏清除按钮 44px、空态紧凑、吸顶阴影收敛（最后一块 640 必须含 44px 命中区） */
+/* 16) 移动（≤640）：紧凑首屏（390 首屏 3 个完整行）+ 触屏清除按钮 44px + 吸顶阴影收敛。
+   只压页头间距 / 主区上边距 / 最近一场下边距 / scope 行高 / 日期头（单行 19px、margin 0 0 2px）/ 组间距；
+   行高 193–194 与全部 44px 命中区不动。桌面 / 平板（≥641）保持宽松。
+   最后一块 640 必须含 44px 命中区。 */
 @media (max-width: 640px) {
-  html { scroll-padding-top: 120px; }
+  html { scroll-padding-top: 108px; }
+  .site-header .wrap { padding-top: 4px; padding-bottom: 4px; row-gap: 4px; }
+  main.wrap { padding-top: 4px; }
+  .next-match { margin-bottom: 4px; }
+  /* 320：收紧横向内边距给「筛选 1」留位，同时用 min-width 守住 44×44 命中区 */
+  .status-tab { padding: 6px 6px; min-width: 44px; }
+  .scope-note { line-height: 15px; }
+  .day-header { margin: 0 0 2px; padding: 0 2px; }
+  .day-title { line-height: 18px; }
+  .day-group { margin-bottom: 2px; }
   .empty-state { padding: 20px 16px; gap: 8px; }
   .search-clear { right: 0; width: 44px; height: 44px; min-height: 44px; font-size: 20px; }
   .field input[type='search'] { padding-right: 46px; min-height: 44px; }
   .site-header[data-scrolled='1'] { box-shadow: var(--shadow-1); }
-  .mr-detail, .fav-btn, .team-link { min-height: 44px; }
+  .mr-detail, .fav-btn, .team-link, .filter-toggle { min-height: 44px; }
 }
