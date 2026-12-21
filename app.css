@@ -2473,7 +2473,8 @@ a,
 .logo-fallback, .eyebrow, .standings-table th, .prize-table th, .map-row-score {
   color: var(--text-2);
 }
-.tab-count, .day-count { color: var(--muted); font-size: 12px; }
+.tab-count { color: var(--muted); font-size: 12px; }
+.day-count { color: var(--text-2); font-size: 12px; }
 /* 数据过期：文案已写「（可能已过期）」，颜色回到 --text，圆点用强调色（不靠颜色单独传达） */
 .updated[data-stale='1'] { color: var(--text); }
 .updated[data-stale='1']::before { color: var(--accent); }
@@ -2591,7 +2592,7 @@ a,
   color: var(--text-2);
 }
 .badge.upcoming, .badge.unknown { color: var(--text-2); }
-.badge.finished { color: var(--win); }
+.badge.finished { color: #8aefb8; }
 .badge.walkover { color: var(--bad); }
 
 /* H) 地图芯片（桌面保留）与收藏星标：未关注星标用 --text-2 + --icon-dim 边框，
@@ -2784,3 +2785,6 @@ a,
 @media (max-width: 820px) {
   .overview-grid, .team-body-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* O) APCA 残余：页脚外链颜色提到 --text-2（panel-2 上 Lc≈78），只改 color，不改字号/布局/下划线/命中区 */
+.site-footer a { color: var(--text-2); }
