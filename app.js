@@ -1678,6 +1678,42 @@ function setViewError(message, retry = false) {
 /* 焦点管理（C-6）：记录每个视图离开时的焦点元素，返回时归还。 */
 const focusByView = new Map();
 
+/** 视图名（读屏播报用）：详情为「进入〈视图名〉」，列表为「已进入〈名〉」。 */
+const VIEW_NAMES = {
+  schedule: '赛程',
+  fav: '关注',
+  events: '赛事',
+  event: '赛事详情',
+  teams: '战队',
+  team: '战队档案',
+  match: '比赛详情',
+};
+
+/** 前进式路由的父视图：命中即视为「返回」，让 focusByView 归还优先，不抢焦点。 */
+const VIEW_PARENT = { event: 'events', team: 'teams', match: 'schedule' };
+
+let lastAnnounce = '';
+/** 独立于 #updated 的路由播报区（role=status）。同句需先清空再写入，读屏才会重读。 */
+function announce(message) {
+  const node = $('resultLive');
+  if (!node || !message || message === lastAnnounce) return;
+  lastAnnounce = message;
+  node.textContent = '';
+  node.textContent = message;
+}
+
+/** 前进到新视图时的焦点目标：优先视图标题（tabindex=-1），否则视图容器。 */
+function routeFocusTarget(panel) {
+  const root = $(`view-${panel}`);
+  if (!root) return null;
+  const title = root.querySelector('.view-title');
+  if (title) {
+    if (!title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1');
+    return title;
+  }
+  return root;
+}
+
 function hideBootLoading() {
   const boot = $('boot-loading');
   if (boot) boot.hidden = true;
@@ -1716,12 +1752,22 @@ async function renderRoute() {
       await renderMatchView(id);
     }
     hideBootLoading();
-    // 切到新视图后把焦点移入新视图（优先归还到之前记住的焦点元素，否则聚焦视图容器）。
-    if (prevView !== view) {
-      const target = focusByView.get(`view-${panel}`);
-      const node = $(`view-${panel}`);
-      if (target && target.isConnected) target.focus({ preventScroll: true });
-      else if (node) node.focus({ preventScroll: true });
+    // 路由焦点与播报：
+    // - 首屏初始化（prevView === null）不抢焦点；
+    // - 返回（子 → 父）时优先归还 focusByView 记录的焦点元素，不播报、不抢焦点；
+    // - 前进 / 横向切镜：聚焦新视图标题（或容器）并播报「已进入〈视图名〉」。
+    if (prevView === null) {
+      /* initial load：保持焦点在 body，避免首屏自动抢焦点 */
+    } else if (prevView !== view) {
+      const remembered = focusByView.get(`view-${panel}`);
+      const isReturn = !!VIEW_PARENT[prevView];
+      if (isReturn && remembered && remembered.isConnected) {
+        remembered.focus({ preventScroll: true });
+      } else {
+        const target = routeFocusTarget(panel);
+        if (target) target.focus({ preventScroll: true });
+        announce(`已进入${VIEW_NAMES[view] ?? '新视图'}`);
+      }
     }
     if (focusSearchAfterRoute) {
       focusSearchAfterRoute = false;
@@ -1822,12 +1868,18 @@ function visibleSearchInput() {
 
 let toastTimer;
 let toastHideTimer;
-/** 一句短提示，约 2s 消失；aria-hidden 视觉反馈，读屏反馈仍由 #updated / aria-label 承担。 */
-function showToast(text) {
+/**
+ * 一句短提示，约 2s 消失。toast 现在是 role=status 实时区，操作结果（剧透/复制/清空筛选）可被读屏听到；
+ * 若文案已被页脚 #updated（数据状态）播报过，则本次只做视觉反馈（临时 aria-hidden），避免同一动作双播。
+ */
+function showToast(text, options = {}) {
   const node = $('toast');
   if (!node) return;
+  const updatedText = $('updated')?.textContent ?? '';
+  const duplicate = options.announce === false || (!!updatedText && updatedText.includes(text));
   clearTimeout(toastTimer);
   clearTimeout(toastHideTimer);
+  node.setAttribute('aria-hidden', duplicate ? 'true' : 'false');
   node.textContent = text;
   node.dataset.leaving = '0';
   node.hidden = true;

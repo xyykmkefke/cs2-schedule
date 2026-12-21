@@ -119,3 +119,10 @@
 - 隐藏范围：系列/地图比分、半场、近期战绩、对阵图、积分榜/战绩/排名、奖金归属、比赛备注中的比分、胜者高亮与晋级/淘汰状态；JS 重渲染 + CSS 单一开关双保险，最近一场 fallback 不泄比分。
 - 日期条因 390×844 第三行 843px 硬约束未发布（保留 1px 余量）。
 - 版本 v1.8.3 → v1.8.4（SW `cs2-schedule-v1.8.4-1`）；`npm test` 183/183；`a11y --check` 0 违规。
+
+## 2026-12-21 · R4-D 收口：路由焦点与播报 / toast 可读屏 / 空态实线 / toolbar 归位（v1.8.5）
+- 路由焦点与播报：`renderRoute` 前进式（子视图/横向切镜）聚焦新视图标题 `.view-title`（补 `tabindex="-1"`，比赛详情无可见标题则回退视图容器）并写入独立实时区 `#resultLive`（`role=status aria-live=polite`）播「已进入〈视图名〉」；返回（`VIEW_PARENT`：event→events、team→teams、match→schedule）仍优先走 `focusByView` 归还，不抢焦点；首屏初始化（`prevView === null`）不聚焦。
+- toast 对读屏生效：`#toast` 由 `aria-hidden` 改为 `role="status" aria-live="polite"`，视觉仍 2s 消失；与页脚 `#updated` 去重——文案若已被数据状态播报（如「已是最新」）则本次临时 `aria-hidden="true"`，只做视觉反馈，避免同一动作双播。
+- 空态去虚线：`.empty-state` 与 `#empty.empty-state` 的 `dashed` 改为 `1px solid var(--line)` + 浅底 `var(--panel)`，尺寸/内容不变。
+- toolbar 桌面归位：≥900px 下 `#schedule-toolbar` 单行不换行，搜索占余量、两个下拉限宽 172px、`3天/7天/全部` 以 `margin-left:auto` 靠右同基线（实测 1024/1440 四个子项 top 均为 80）；≤640 网格布局与 390 首屏 3 行（行底 432/649/843 ≤844）不变。
+- 版本 v1.8.4 → v1.8.5（SW `cs2-schedule-v1.8.5-1`）；`npm test` 183/183；`audit-rules` 四视口无 <12px 文字、无 <24px 桌面热区、无横向溢出；键盘进入战队详情后 `activeElement` 为 `h2.view-title`（2px 焦点环），`#resultLive` = 「已进入战队档案」。
