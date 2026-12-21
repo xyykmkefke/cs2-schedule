@@ -227,3 +227,14 @@ test('PWA 图标包含 PNG，尺寸与 manifest 一致', () => {
   }
   assert.equal(pngSize('icon-180.png'), '180x180');
 });
+
+test('日期浮层：fixed 覆盖层 + 不拦截点击 + 随包版本发布', () => {
+  assert.match(index, /id="datebar"[^>]*aria-hidden="true"/, '缺少 #datebar 元素或未标记 aria-hidden');
+  const rule = /\.datebar\s*\{([^}]*)\}/.exec(css);
+  assert.ok(rule, '缺少 .datebar 规则');
+  assert.match(rule[1], /position:\s*fixed/, '浮层必须 fixed，不能占流');
+  assert.match(rule[1], /pointer-events:\s*none/, '浮层不得拦截点击');
+  assert.match(rule[1], /z-index:/, '浮层需要明确层级');
+  assert.match(appJs, /datebar/, 'app.js 未接入浮层控制');
+  assert.match(appJs, /scrollY/, 'app.js 未按滚动驱动浮层');
+});
