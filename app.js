@@ -1891,6 +1891,53 @@ function showToast(text, options = {}) {
   }, 2000);
 }
 
+/* ---------- 帮助浮层（R4）：? 打开，Esc / 点遮罩 / 关闭按钮关闭 ---------- */
+let helpLastFocus = null;
+
+/** Tab / Shift+Tab 在帮助浮层内循环，避免焦点跑到背后的列表。 */
+function trapHelpFocus(event) {
+  const panel = document.querySelector('#help .help-panel');
+  if (!panel) return;
+  const focusables = panel.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  );
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function openHelp() {
+  const overlay = $('help');
+  if (!overlay || !overlay.hidden) return;
+  helpLastFocus = document.activeElement;
+  // 锁滚：补滚动条宽度，避免打开瞬间页面横向抖动。
+  const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.overflow = 'hidden';
+  if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+  overlay.hidden = false;
+  overlay.querySelector('.help-panel')?.focus();
+}
+
+function closeHelp() {
+  const overlay = $('help');
+  if (!overlay || overlay.hidden) return;
+  overlay.hidden = true;
+  document.body.style.overflow = '';
+  document.body.style.paddingRight = '';
+  // 归还焦点：优先回触发元素，节点已移除 / 落在 body 时回页头 ? 按钮。
+  const back = helpLastFocus;
+  helpLastFocus = null;
+  if (back && back !== document.body && back.isConnected && typeof back.focus === 'function') back.focus();
+  else $('help-open')?.focus();
+}
+
 /** 吸顶页头滚 > 8px 后加细分隔 + 浅阴影（T6）。 */
 const siteHeader = document.querySelector('.site-header');
 function syncHeaderScrolled() {
@@ -1959,6 +2006,13 @@ $('refresh').addEventListener('click', () => {
 
 $('spoiler-toggle').addEventListener('click', () => {
   setSpoilers(spoilersHidden() ? 'shown' : 'hidden', { persist: true, announce: true });
+});
+
+// 帮助浮层（R4）：页头 ? 按钮 / 关闭按钮 / 点遮罩关闭。
+$('help-open')?.addEventListener('click', openHelp);
+$('help-close')?.addEventListener('click', closeHelp);
+$('help')?.addEventListener('click', (event) => {
+  if (event.target.closest('[data-help-close]')) closeHelp();
 });
 
 // 页签横滚时焦点移到屏外页签要自动滚入（block:nearest 防纵向跳页）。
@@ -2112,6 +2166,17 @@ document.addEventListener('keydown', (event) => {
   const typing = target instanceof HTMLElement
     && Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
 
+  // 帮助浮层置顶（Esc 链最上层）：开着时 Esc / ? 关闭，Tab 在浮层内循环，其余按键吞掉。
+  if (!($('help')?.hidden ?? true)) {
+    if (event.key === 'Escape' || event.key === '?') {
+      event.preventDefault();
+      closeHelp();
+    } else if (event.key === 'Tab') {
+      trapHelpFocus(event);
+    }
+    return;
+  }
+
   // `/` 聚焦搜索（不在输入框内、不带修饰键）；其他视图先切回赛程。
   if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
     const input = visibleSearchInput();
@@ -2127,10 +2192,21 @@ document.addEventListener('keydown', (event) => {
     return;
   }
 
-  // Esc：清空搜索框并失焦（无值也失焦）。
+  // `?` 打开帮助（非输入态、无修饰键）；输入框内输入问号因 typing 为 true 不触发。
+  if (event.key === '?' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    openHelp();
+    return;
+  }
+
+  // Esc：搜索框有词先清空并保持焦点（便于续输），无词才失焦。
   if (event.key === 'Escape' && target instanceof HTMLInputElement && target.type === 'search') {
-    clearSearchInput(target);
-    target.blur();
+    if (target.value) {
+      clearSearchInput(target);
+      target.focus();
+    } else {
+      target.blur();
+    }
     return;
   }
 

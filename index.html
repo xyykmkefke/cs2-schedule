@@ -14,8 +14,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="app.css?v=1.8.5-1" />
-  <script src="app.js?v=1.8.5-1" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.8.5-2" />
+  <script src="app.js?v=1.8.5-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到赛程</a>
@@ -31,6 +31,7 @@
       <div class="meta">
         <button id="refresh" class="ghost-btn" type="button" title="重新获取最新数据" aria-describedby="updated">刷新</button>
         <button id="spoiler-toggle" class="ghost-btn" type="button" aria-pressed="false" title="隐藏比分、战绩与赛果">隐藏剧透</button>
+        <button id="help-open" class="ghost-btn help-open" type="button" aria-haspopup="dialog" aria-controls="help" title="帮助与快捷键（?）" aria-label="帮助与快捷键">?</button>
         <span id="spoiler-chip" class="spoiler-chip" hidden>剧透已隐藏</span>
       </div>
       <nav class="site-nav" aria-label="导播切镜">
@@ -169,6 +170,41 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 帮助浮层（R4 契约）：? 打开，Esc / 点遮罩 / 关闭按钮关闭；焦点陷阱 + 锁滚 + 归还焦点由 app.js 处理。 -->
+  <div id="help" class="help" hidden>
+    <div class="help-mask" data-help-close></div>
+    <div class="help-panel" role="dialog" aria-modal="true" aria-labelledby="help-title" tabindex="-1">
+      <div class="help-head">
+        <h2 id="help-title" class="help-title">帮助与快捷键</h2>
+        <button id="help-close" class="help-close" type="button" aria-label="关闭帮助" title="关闭（Esc）">×</button>
+      </div>
+      <div class="help-body">
+        <section class="help-sec">
+          <h3 class="help-h">快捷键</h3>
+          <dl class="help-list">
+            <dt><kbd>/</kbd></dt><dd>聚焦搜索框（赛程 / 战队视图通用）</dd>
+            <dt><kbd>?</kbd></dt><dd>打开本帮助（输入框内输入问号不会触发）</dd>
+            <dt><kbd>Esc</kbd></dt><dd>搜索框有词先清空（保持焦点便于续输），无词则失焦；打开帮助时关闭帮助</dd>
+            <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>在状态页签 / 赛事二级页签间移动并切换</dd>
+          </dl>
+        </section>
+        <section class="help-sec">
+          <h3 class="help-h">关键术语</h3>
+          <dl class="help-list">
+            <dt>剧透模式</dt><dd>隐藏比分、战绩与赛果，避免提前剧透；偏好会记住，只影响显示不影响数据。</dd>
+            <dt>关注（收藏）</dt><dd>标星战队后，其比赛在赛程中优先显示，可在「关注」镜头集中查看。</dd>
+            <dt>时间范围</dt><dd>赛程按 3 天 / 7 天 / 全部切换，只改展示窗口、不改数据。</dd>
+            <dt>等级 S / A / B</dt><dd>赛事分级：S 级规格最高，颜色 S 金 / A 紫 / B 蓝，用于快速识别赛事量级。</dd>
+          </dl>
+        </section>
+        <section class="help-sec">
+          <h3 class="help-h">数据来源</h3>
+          <p class="help-note">赛程与比分来自 <a href="https://liquipedia.net/counterstrike" target="_blank" rel="noopener">Liquipedia</a>，依 CC BY-SA 3.0 授权，时间为北京时间（UTC+8）。积分榜依据已结束比赛自动统计，非官方排名。本项目仅做赛程聚合，与 Valve、Liquipedia 无隶属关系。</p>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <noscript><p class="wrap">需要启用 JavaScript 才能查看赛程。</p></noscript>
 </body>
