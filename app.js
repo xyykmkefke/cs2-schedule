@@ -599,15 +599,22 @@ function groupsHtml(groups) {
     const first = group.matches.find((match) => match.startUtc);
     let title;
     let date = '';
+    let barLabel;
     if (group.key === 'tbd' || !first) {
       title = '时间待定';
+      barLabel = `时间待定 · ${group.matches.length} 场`;
     } else {
       const ms = Date.parse(first.startUtc);
       title = dayLabel(ms);
       if (['今天', '明天', '昨天'].includes(title)) date = dayDateHtml(ms);
+      // 浮层文案：相对日（今天/明天/昨天）补上具体日期，其余用「M/D 周X」并留一个词间距。
+      const dayText = ['今天', '明天', '昨天'].includes(title)
+        ? `${title} ${shortFmt.format(new Date(ms))}`
+        : `${shortFmt.format(new Date(ms))} ${weekFmt.format(new Date(ms))}`;
+      barLabel = `${dayText} · ${group.matches.length} 场`;
     }
     return `
-      <section class="day-group">
+      <section class="day-group" data-datebar-label="${esc(barLabel)}">
         <h2 class="day-header"><span class="day-title">${esc(title)}</span>
           ${date}
           <span class="day-count">${group.matches.length} 场</span>
@@ -720,6 +727,8 @@ function renderSchedule() {
     $('empty').hidden = true;
     $('empty').innerHTML = '';
   }
+  // 内容重渲染后，浮层文案/显隐可能需要跟着刷新（保持滚动位置时立即重算）。
+  if (typeof updateDatebar === 'function') updateDatebar();
 }
 
 /** 空态按「为什么是 0」分支：关注为空 / 状态筛选 / 搜索赛事队伍筛选 / 范围无比赛（并提示数据时间与最近一场）。 */
@@ -1943,8 +1952,53 @@ const siteHeader = document.querySelector('.site-header');
 function syncHeaderScrolled() {
   if (siteHeader) siteHeader.dataset.scrolled = window.scrollY > 8 ? '1' : '0';
 }
+
+/* ---------- 滚动日期浮层（R5-D）：不占流、pointer-events:none、纯视觉 ---------- */
+const datebar = $('datebar');
+const datebarLabel = $('datebar-label');
+let datebarRaf = 0;
+let datebarShown = false;
+let datebarText = '';
+
+/** 依据当前滚动位置决定浮层显隐与文案；只在 frame 内读一次布局，避免抖动。 */
+function updateDatebar() {
+  datebarRaf = 0;
+  if (!datebar) return;
+  // 单测用极简 DOM stub（无 getBoundingClientRect / style），这里全部做能力守卫。
+  const canMeasure = (node) => node && typeof node.getBoundingClientRect === 'function';
+  const headerH = canMeasure(siteHeader) ? siteHeader.getBoundingClientRect().height : 0;
+  const view = $('view-schedule');
+  const groups = view && !view.hidden && typeof view.querySelectorAll === 'function'
+    ? view.querySelectorAll('.day-group') : null;
+  const active = Boolean(groups && groups.length);
+  const shouldShow = active && window.scrollY > headerH + 24;
+  if (!shouldShow) {
+    if (datebarShown) { datebar.dataset.on = '0'; datebarShown = false; }
+    return;
+  }
+  // 浮层贴页头下沿固定；用 --datebar-top 让 CSS 跟随页头高度（含安全区）。
+  datebar.style.setProperty('--datebar-top', `${headerH}px`);
+  // 当前组 = 跨过「页头 + 浮层高度」这条线的那个日组；越过全部则保留最后一组。
+  const line = headerH + (datebar.offsetHeight || 24) + 6;
+  let current = groups[0];
+  for (const g of groups) {
+    if (canMeasure(g) && g.getBoundingClientRect().top <= line) current = g; else break;
+  }
+  const text = current.dataset?.datebarLabel || '';
+  if (text !== datebarText) { datebarLabel.textContent = text; datebarText = text; }
+  if (!datebarShown) { datebar.dataset.on = '1'; datebarShown = true; }
+}
+
+function scheduleDatebar() {
+  if (datebarRaf) return;
+  datebarRaf = requestAnimationFrame(updateDatebar);
+}
+
 window.addEventListener('scroll', syncHeaderScrolled, { passive: true });
+window.addEventListener('scroll', scheduleDatebar, { passive: true });
+window.addEventListener('resize', scheduleDatebar, { passive: true });
 syncHeaderScrolled();
+updateDatebar();
 
 /* ---------- 事件绑定 ---------- */
 

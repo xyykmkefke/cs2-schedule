@@ -131,3 +131,11 @@
 - 新增 `?` 帮助浮层（页头 `#help-open`）：快捷键（`/`、`?`、Esc、←→）、术语（剧透模式 / 关注 / 时间范围 / 等级 S·A·B）、数据来源；12px 圆角 + 遮罩 + Esc/点遮罩关闭 + 焦点陷阱 + 锁滚 + 归还焦点。
 - `#help-open` 用 `min-width:44px` 撑满触控命中区（H01 清零，四视口 `<44=0`）；遮罩色改走 `--scrim` token（G04 清零）。
 - toast 普通 2000ms；Esc「有值清空并保持焦点、无值失焦」；缓存 `v1.8.5-1 → -2`。
+
+## 2026-12-21 · R5-D 滚动日期浮层（不占流）
+- 新增 `#datebar`（`position: fixed`、`pointer-events:none`、`aria-hidden="true"`）：滚动 > 页头高 + 24px 淡入（140ms `--dur-1`），回到顶部或切到非赛程镜头 / 空态时隐藏；内容滚动时按「跨过页头下沿的日组」更新文案（`12/13 周日 · 5 场`，相对日补具体日期）。
+- 不占流、不推内容：`fixed` + 指针穿透，`#match-list .match-row` 的 rect 不受影响——390×844 首屏三行行底仍 432 / 649 / **843 ≤ 844**，控制区 197 ≤ 216 不变。
+- 层级 `z-index:30`（低于 toast 70 / 帮助浮层 80、高于内容）；单行高 24px（≤28）、半透明 `--panel-3` 92% + `backdrop-filter` + 1px `--line-2` 边 + 药丸圆角，全部走 token 无新增硬编码色；`prefers-reduced-motion` 下 `transition:none` 直接显隐。
+- a11y：取 `aria-hidden="true"`（纯视觉辅助，日组标题 `h2` 已在视口内由读屏读取，避免滚动时重复播报）；`pointer-events:none` 不拦截点击（`elementFromPoint` 实测穿透到行内队名链接）。
+- 验证：`npm test` 183/183；`audit-rules` 四视口 `<12px=0`、移动 `<44=0`、无横向溢出；CDP 实测滚动 600 → 浮层 `data-on=1` 可见、文案 `12/13 周日 · 5 场`、第三行 bottom 843、`elementFromPoint` 未被拦截；截图 `frontend-opt/evidence/audit-round3-20261221/r5d/`。
+- 注：本轮未改 `?v=` 与 SW `CACHE`（按任务仅提交功能，未升版）；上线前应随下一个版本号一并 bump 以便老用户刷新到新脚本。

@@ -2879,6 +2879,46 @@ button:disabled, [disabled] { color: var(--muted); border-color: var(--line); cu
   border-bottom-color: var(--line-2);
   box-shadow: var(--shadow-2);
 }
+
+/* 滚动日期浮层（R5-D）：fixed 不占流、指针穿透；z 低于 toast(70)/help(80)、高于内容。
+   --datebar-top 由 app.js 按页头高度写入，紧贴页头下沿。 */
+.datebar {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--datebar-top, 0px) + env(safe-area-inset-top) + 4px);
+  transform: translate(-50%, -4px);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100vw - 24px);
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--panel-3) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.datebar[data-on='1'] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.datebar-label { overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) {
+  .datebar { transition: none; transform: translate(-50%, 0); }
+}
 .brand-mark { border-width: 1px; border-radius: var(--radius-m); padding: 5px 8px; }
 .site-nav button {
   font-family: inherit;

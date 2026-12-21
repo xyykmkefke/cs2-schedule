@@ -43,6 +43,9 @@
     </div>
   </header>
 
+  <!-- 滚动日期浮层（R5-D）：不占流、不拦截点击；纯视觉辅助，内容已由各日组 h2 播报，故 aria-hidden。 -->
+  <div id="datebar" class="datebar" aria-hidden="true"><span id="datebar-label" class="datebar-label"></span></div>
+
   <main class="wrap" id="main" tabindex="-1">
     <h1 class="sr-only">CS2 赛程台</h1>
     <!-- 路由切换播报：与页脚 #updated 数据刷新分开，避免同一动作双播 -->
