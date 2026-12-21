@@ -126,3 +126,8 @@
 - 空态去虚线：`.empty-state` 与 `#empty.empty-state` 的 `dashed` 改为 `1px solid var(--line)` + 浅底 `var(--panel)`，尺寸/内容不变。
 - toolbar 桌面归位：≥900px 下 `#schedule-toolbar` 单行不换行，搜索占余量、两个下拉限宽 172px、`3天/7天/全部` 以 `margin-left:auto` 靠右同基线（实测 1024/1440 四个子项 top 均为 80）；≤640 网格布局与 390 首屏 3 行（行底 432/649/843 ≤844）不变。
 - 版本 v1.8.4 → v1.8.5（SW `cs2-schedule-v1.8.5-1`）；`npm test` 183/183；`audit-rules` 四视口无 <12px 文字、无 <24px 桌面热区、无横向溢出；键盘进入战队详情后 `activeElement` 为 `h2.view-title`（2px 焦点环），`#resultLive` = 「已进入战队档案」。
+
+## 2026-12-21 · R4-G 契约对齐：? 帮助浮层 / toast 时长 / Esc 语义（v1.8.5）
+- 新增 `?` 帮助浮层（页头 `#help-open`）：快捷键（`/`、`?`、Esc、←→）、术语（剧透模式 / 关注 / 时间范围 / 等级 S·A·B）、数据来源；12px 圆角 + 遮罩 + Esc/点遮罩关闭 + 焦点陷阱 + 锁滚 + 归还焦点。
+- `#help-open` 用 `min-width:44px` 撑满触控命中区（H01 清零，四视口 `<44=0`）；遮罩色改走 `--scrim` token（G04 清零）。
+- toast 普通 2000ms；Esc「有值清空并保持焦点、无值失焦」；缓存 `v1.8.5-1 → -2`。
