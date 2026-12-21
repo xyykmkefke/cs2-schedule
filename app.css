@@ -3256,10 +3256,10 @@ a.map-chip { padding: 2px 8px; }
   .next-match { margin-bottom: 4px; }
   /* 320：收紧横向内边距给「筛选 1」留位，同时用 min-width 守住 44×44 命中区 */
   .status-tab { padding: 6px 6px; min-width: 44px; }
-  .scope-note { line-height: 15px; }
+  .scope-note { line-height: 18px; margin-bottom: 1px; }
   .day-header { margin: 0 0 2px; padding: 0 2px; }
   .day-title { line-height: 18px; }
-  .day-group { margin-bottom: 2px; }
+  .day-group { margin-bottom: 0; }
   .empty-state { padding: 20px 16px; gap: 8px; }
   .search-clear { right: 0; width: 44px; height: 44px; min-height: 44px; font-size: 20px; }
   .field input[type='search'] { padding-right: 46px; min-height: 44px; }
