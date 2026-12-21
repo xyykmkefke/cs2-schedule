@@ -3150,7 +3150,8 @@ a.map-chip { padding: 2px 8px; }
   border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
   border-radius: var(--radius-m);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  /* APCA 16px 需 |Lc|≥75：原 var(--accent) 在该底上仅 -62.3；向白色提亮保持单一琥珀色相（≈41°），Lc≈-77.3，WCAG AA≈9.9:1 */
+  color: color-mix(in srgb, var(--accent) 60%, white);
   font-weight: 600;
   letter-spacing: 0;
   padding: 0 18px;
@@ -3251,8 +3252,9 @@ a.map-chip { padding: 2px 8px; }
    最后一块 640 必须含 44px 命中区。 */
 @media (max-width: 640px) {
   html { scroll-padding-top: 108px; }
-  .site-header .wrap { padding-top: 4px; padding-bottom: 4px; row-gap: 4px; }
-  main.wrap { padding-top: 4px; }
+  /* H06：品牌行↔镜头行行距 4→8px；上下 padding 4→2px 抵消，页头总高仍 100px，390 首屏三行不变，44px 命中区不动 */
+  .site-header .wrap { padding-top: 2px; padding-bottom: 2px; row-gap: 8px; }
+  main.wrap { padding-top: 5px; } /* H06：页头镜头行→状态页签 7→8px；首屏三行仍 ≤844 */
   .next-match { margin-bottom: 4px; }
   /* 320：收紧横向内边距给「筛选 1」留位，同时用 min-width 守住 44×44 命中区 */
   .status-tab { padding: 6px 6px; min-width: 44px; }

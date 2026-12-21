@@ -103,3 +103,8 @@
 - 交互基线（T1–T12）：四态统一（hover 提亮 + 边界强化、active `scale(.98)`、`:focus-visible` 2px 琥珀、禁用 / 忙碌弱色）；搜索框加清除按钮（有值时出现，44px）、`/` 聚焦搜索（其他视图先切回赛程）、Esc 清空并失焦；视图 / 赛事二级页签 / 筛选结果 140ms 淡入；页头吸顶且滚动 > 8px 加细分隔 + 浅阴影；空态 / 骨架屏改克制居中；新增 2s Toast（刷新完成、清空筛选，`aria-hidden` 视觉反馈，读屏仍走 `#updated`）。**本项目无 modal/drawer/sheet**，T4 不适用。
 - 硬数值（390×844，`#/?range=all`）：控制区 216 → **197**（≤216）、页头 101、行高 **193–194**、**首屏完整 3 行**（234–427 / 452–646 / 646–840 ≤ 844）；≤640 只做移动紧凑：页头 padding 4 / row-gap 4、`main` padding-top 4、「最近一场」margin-bottom 4、scope-note 行高 15、日期头单行 19px + `margin 0 0 2px`、组间 margin 2；桌面 / 平板（≥641）保持宽松。320 控制区 **197**（≤240）、「筛选」按钮 `white-space: nowrap` 宽 46px 单行（「筛选 1」时 58px，页签 `min-width: 44px`、padding 6 → 222px 不横滚、不挤掉）、无横向溢出、4 镜头 / 4 页签完整可见；触屏命中 <44 = 0、桌面 <24 = 0、任何字 <12 = 0。
 - 版本 v1.8.0 → v1.8.1（`.pwa-kit/bump.mjs`，`sw.js` `CACHE = cs2-schedule-v1.8.1-1`）；`npm test` 176/176。
+
+## 2026-12-21 · 接手全修补丁（v1.8.2）
+- 空态主按钮 `.empty-action` 文字向白提亮 60%，APCA 16px 从 Lc −62.3 → −77.3（零低阈），保持单一琥珀色相与 WCAG AA。
+- 移动端页头 row-gap 4→8px（padding 4→2px 抵消，总高不变）；`main.wrap` padding-top 4→5px 修状态页签 7→8px；热区拥挤 7→0。
+- 版本 v1.8.1 → v1.8.2（`sw.js` `CACHE = cs2-schedule-v1.8.2-1`）；`npm test` 176/176；release gate PASSED。
