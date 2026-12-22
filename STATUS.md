@@ -139,3 +139,10 @@
 - a11y：取 `aria-hidden="true"`（纯视觉辅助，日组标题 `h2` 已在视口内由读屏读取，避免滚动时重复播报）；`pointer-events:none` 不拦截点击（`elementFromPoint` 实测穿透到行内队名链接）。
 - 验证：`npm test` 183/183；`audit-rules` 四视口 `<12px=0`、移动 `<44=0`、无横向溢出；CDP 实测滚动 600 → 浮层 `data-on=1` 可见、文案 `12/13 周日 · 5 场`、第三行 bottom 843、`elementFromPoint` 未被拦截；截图 `frontend-opt/evidence/audit-round3-20261221/r5d/`。
 - 注：本轮未改 `?v=` 与 SW `CACHE`（按任务仅提交功能，未升版）；上线前应随下一个版本号一并 bump 以便老用户刷新到新脚本。
+
+## 2026-12-22 · R6 复查修正：日期浮层改为日期头自身 sticky
+
+- **复查发现**：R5 的 fixed 浮层在滚动时压住首行队名（半透明叠字）；滚到分节边界时还会与列表自带的日期头出现「双日期」重影。
+- **修正**：删除 `#datebar` 浮层（元素 / CSS / 控制器全部移除），改由现有 `.day-header` 自身 `position:sticky` 吸顶——`top` 取页头实测高（`--sticky-top`，CSS 兜底 101/61），实底 `var(--bg)`，`z-index:20`。零新增元素、零滚动文案计算。
+- **实测 390×844**：滚动 600 后 `.day-header` top=101（=页头高）、h=19、`rgb(12,13,16)` 实底，视口内两个日期头分属不同组（无重叠）；首屏三行与初始布局不变；`elementFromPoint(195,115)` 命中日期头本身（表头语义，不拦截行内链接）。
+- **验证**：`npm test` 184/184（断言改为 sticky + 实底 + 浮层已移除）；`audit-rules` 四视口 `<12px=0`、移动 `<44=0`、无横向溢出；截图 `frontend-opt/evidence/audit-round3-20261221/r6/cs2-sticky-m390.png`。

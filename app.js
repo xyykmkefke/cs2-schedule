@@ -1953,52 +1953,28 @@ function syncHeaderScrolled() {
   if (siteHeader) siteHeader.dataset.scrolled = window.scrollY > 8 ? '1' : '0';
 }
 
-/* ---------- 滚动日期浮层（R5-D）：不占流、pointer-events:none、纯视觉 ---------- */
-const datebar = $('datebar');
-const datebarLabel = $('datebar-label');
-let datebarRaf = 0;
-let datebarShown = false;
-let datebarText = '';
+/* ---------- 日期头吸顶（R6 取代 R5 浮层）：sticky 复用现有 .day-header，不新增浮层、不叠字 ---------- */
+let stickyTopRaf = 0;
 
-/** 依据当前滚动位置决定浮层显隐与文案；只在 frame 内读一次布局，避免抖动。 */
-function updateDatebar() {
-  datebarRaf = 0;
-  if (!datebar) return;
-  // 单测用极简 DOM stub（无 getBoundingClientRect / style），这里全部做能力守卫。
-  const canMeasure = (node) => node && typeof node.getBoundingClientRect === 'function';
-  const headerH = canMeasure(siteHeader) ? siteHeader.getBoundingClientRect().height : 0;
-  const view = $('view-schedule');
-  const groups = view && !view.hidden && typeof view.querySelectorAll === 'function'
-    ? view.querySelectorAll('.day-group') : null;
-  const active = Boolean(groups && groups.length);
-  const shouldShow = active && window.scrollY > headerH + 24;
-  if (!shouldShow) {
-    if (datebarShown) { datebar.dataset.on = '0'; datebarShown = false; }
-    return;
-  }
-  // 浮层贴页头下沿固定；用 --datebar-top 让 CSS 跟随页头高度（含安全区）。
-  datebar.style.setProperty('--datebar-top', `${headerH}px`);
-  // 当前组 = 跨过「页头 + 浮层高度」这条线的那个日组；越过全部则保留最后一组。
-  const line = headerH + (datebar.offsetHeight || 24) + 6;
-  let current = groups[0];
-  for (const g of groups) {
-    if (canMeasure(g) && g.getBoundingClientRect().top <= line) current = g; else break;
-  }
-  const text = current.dataset?.datebarLabel || '';
-  if (text !== datebarText) { datebarLabel.textContent = text; datebarText = text; }
-  if (!datebarShown) { datebar.dataset.on = '1'; datebarShown = true; }
+/** 把页头实测高度写进 --sticky-top，让 .day-header 的 sticky top 跟随吸顶页头。 */
+function syncStickyTop() {
+  stickyTopRaf = 0;
+  if (!siteHeader || typeof siteHeader.getBoundingClientRect !== 'function') return;
+  const h = siteHeader.getBoundingClientRect().height;
+  if (h > 0) document.documentElement.style.setProperty('--sticky-top', `${Math.round(h)}px`);
 }
 
-function scheduleDatebar() {
-  if (datebarRaf) return;
-  datebarRaf = requestAnimationFrame(updateDatebar);
+function scheduleStickyTop() {
+  if (stickyTopRaf) return;
+  stickyTopRaf = requestAnimationFrame(syncStickyTop);
 }
 
 window.addEventListener('scroll', syncHeaderScrolled, { passive: true });
-window.addEventListener('scroll', scheduleDatebar, { passive: true });
-window.addEventListener('resize', scheduleDatebar, { passive: true });
+window.addEventListener('scroll', scheduleStickyTop, { passive: true });
+window.addEventListener('resize', scheduleStickyTop, { passive: true });
+window.addEventListener('load', scheduleStickyTop);
 syncHeaderScrolled();
-updateDatebar();
+syncStickyTop();
 
 /* ---------- 事件绑定 ---------- */
 

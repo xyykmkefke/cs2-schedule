@@ -2880,45 +2880,8 @@ button:disabled, [disabled] { color: var(--muted); border-color: var(--line); cu
   box-shadow: var(--shadow-2);
 }
 
-/* 滚动日期浮层（R5-D）：fixed 不占流、指针穿透；z 低于 toast(70)/help(80)、高于内容。
-   --datebar-top 由 app.js 按页头高度写入，紧贴页头下沿。 */
-.datebar {
-  position: fixed;
-  left: 50%;
-  top: calc(var(--datebar-top, 0px) + env(safe-area-inset-top) + 4px);
-  transform: translate(-50%, -4px);
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  max-width: calc(100vw - 24px);
-  height: 24px;
-  padding: 0 12px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--panel-3) 92%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--text-2);
-  font-size: var(--fs-12);
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: var(--shadow-1);
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
-}
-.datebar[data-on='1'] {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-.datebar-label { overflow: hidden; text-overflow: ellipsis; }
-@media (prefers-reduced-motion: reduce) {
-  .datebar { transition: none; transform: translate(-50%, 0); }
-}
+/* 滚动日期指示（R6）：改由 .day-header 自身 position:sticky 承担（见下方追加层），
+   R5 的 fixed 浮层已删除——它会在滚动时压住首行队名，且与分节日期头出现「双日期」重影。 */
 .brand-mark { border-width: 1px; border-radius: var(--radius-m); padding: 5px 8px; }
 .site-nav button {
   font-family: inherit;
@@ -3021,11 +2984,20 @@ button:disabled, [disabled] { color: var(--muted); border-color: var(--line); cu
 
 /* 7) 日期头 / 分组 / 列表容器：去掉转播式色块与斜切，改安静的分组标题 + 圆角列表 */
 .day-header {
-  background: transparent;
+  /* R6：日期头自身吸顶（取代 R5 浮层）——原元素占位不变，滚动时贴在页头下沿，
+     实底避免与行内容叠字，组切换时上一条自然被推走（无双日期重影）。 */
+  position: sticky;
+  top: var(--sticky-top, 101px);
+  z-index: 20;
+  background: var(--bg);
   border-left: 0;
   border-bottom: 1px solid var(--line);
   padding: 2px 4px;
   align-items: center;
+}
+
+@media (min-width: 641px) {
+  .day-header { top: var(--sticky-top, 61px); }
 }
 .day-title {
   font-family: inherit;
