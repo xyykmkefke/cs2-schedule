@@ -14,8 +14,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="app.css?v=1.8.6-2" />
-  <script src="app.js?v=1.8.6-2" defer></script>
+  <link rel="stylesheet" href="app.css?v=1.8.6-3" />
+  <script src="app.js?v=1.8.6-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到赛程</a>
@@ -42,6 +42,9 @@
       </nav>
     </div>
   </header>
+
+  <!-- 数据陈旧轻量横幅：数据 > 6 小时未更新时由 app.js 显示，提示「数据 X 前更新（可能过期）」。 -->
+  <p id="stale-banner" class="stale-banner" hidden></p>
 
   <!-- 滚动日期浮层（R5-D）：不占流、不拦截点击；纯视觉辅助，内容已由各日组 h2 播报，故 aria-hidden。 -->
 

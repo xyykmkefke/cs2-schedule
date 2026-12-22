@@ -63,12 +63,18 @@ function spoilersHidden() {
   return state.spoilers === 'hidden';
 }
 
-/** 同步 html 开关、按钮 aria-pressed 与常驻提示条；不触碰 #updated 实时区。 */
+/** 同步 html 开关、按钮文案 / aria-pressed 与常驻提示条；不触碰 #updated 实时区。
+ *  按钮文案随状态给出「下一步动作」：显示态 →「隐藏剧透」，隐藏态 →「显示比分」，
+ *  避免按钮上「隐藏剧透」与旁边 chip「剧透已隐藏」一个写动作一个写状态、指向含糊。 */
 function syncSpoilerUi() {
   const hidden = spoilersHidden();
   document.documentElement.dataset.spoilers = state.spoilers;
   const toggle = $('spoiler-toggle');
-  if (toggle) toggle.setAttribute('aria-pressed', String(hidden));
+  if (toggle) {
+    toggle.setAttribute('aria-pressed', String(hidden));
+    toggle.textContent = hidden ? '显示比分' : '隐藏剧透';
+    toggle.title = hidden ? '显示比分、战绩与赛果' : '隐藏比分、战绩与赛果';
+  }
   const chip = $('spoiler-chip');
   if (chip) chip.hidden = !hidden;
 }
@@ -280,6 +286,67 @@ function relativeLabel(match) {
   const hours = Math.round(minutes / 60);
   if (hours < 48) return `${hours} 小时后`;
   return '';
+}
+
+/** 过去时间的相对表述：用于「最近一场」旁标注「8 天前」，而非只给绝对日期。 */
+function relativePastLabel(ms) {
+  if (!ms) return '';
+  const diff = Date.now() - ms;
+  if (diff <= 0) return '';
+  const minutes = Math.round(diff / 60000);
+  if (minutes < 1) return '刚刚';
+  if (minutes < 60) return `${minutes} 分钟前`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} 小时前`;
+  return `${Math.floor(hours / 24)} 天前`;
+}
+
+/* ---------- 数据时效：页脚 / 空态 / 陈旧横幅共用同一套口径 ---------- */
+
+const STALE_HOURS = 6;
+
+/** 数据最后更新时间与陈旧判定；页脚、空态、横幅都从这里取，杜绝「6 小时」vs「47 小时」两套说法。 */
+function dataUpdatedInfo() {
+  const data = store.schedule;
+  if (!data?.generatedAt) return null;
+  const ms = Date.parse(data.generatedAt);
+  if (!Number.isFinite(ms)) return null;
+  const diffMs = Math.max(0, Date.now() - ms);
+  const minutes = Math.round(diffMs / 60000);
+  return {
+    ms,
+    minutes,
+    hours: diffMs / 3600000,
+    stale: diffMs > STALE_HOURS * 3600 * 1000,
+    clock: `${shortFmt.format(new Date(ms))} ${timeFmt.format(new Date(ms))}`,
+  };
+}
+
+/** 「约 47 小时前」形态的相对时长文案（不含「更新」二字，供多处拼接复用）。
+ *  数据时效统一以「分钟 / 小时」表述（不复用「天」，与「数据最后更新：X（约 N 小时前）」口径一致）。 */
+function ageText(info) {
+  if (!info) return '未知';
+  if (info.minutes < 1) return '刚刚';
+  if (info.minutes < 60) return `${info.minutes} 分钟前`;
+  return `${Math.floor(info.minutes / 60)} 小时前`;
+}
+
+/** 数据陈旧时给一条轻量提示（固定在屏幕底部，pointer-events:none 不挡交互）。
+ *  约 9s 后自动淡出，避免长期盖住下方内容；每次数据重载 / 回到前台会重新给出。 */
+let staleBannerTimer = 0;
+function renderStaleBanner() {
+  const el = $('stale-banner');
+  if (!el) return;
+  clearTimeout(staleBannerTimer);
+  const info = dataUpdatedInfo();
+  if (!info || !info.stale) {
+    el.hidden = true;
+    el.textContent = '';
+    return;
+  }
+  el.hidden = false;
+  el.textContent = `数据 ${ageText(info)}更新（可能过期）`;
+  staleBannerTimer = setTimeout(() => { el.hidden = true; }, 9000);
 }
 
 function statusBadge(matchOrStatus) {
@@ -657,10 +724,11 @@ function renderNext(matches) {
       return;
     }
     box.hidden = false;
+    const relPast = relativePastLabel(Date.parse(latest.startUtc));
     box.innerHTML = `
       <span class="next-label">最近一场</span>
       <span class="next-teams">${esc(latest.team1.name)} <span class="dim">vs</span> ${esc(latest.team2.name)}</span>
-      <span class="next-time">${esc(dayLabel(Date.parse(latest.startUtc)))} ${timeFmt.format(new Date(latest.startUtc))}</span>`;
+      <span class="next-time">${esc(dayLabel(Date.parse(latest.startUtc)))} ${timeFmt.format(new Date(latest.startUtc))}${relPast ? ` · ${esc(relPast)}` : ''}</span>`;
     return;
   }
   const liveNow = isLiveMatch(next);
@@ -736,14 +804,13 @@ function renderEmptyState() {
   const box = $('empty');
   const data = store.schedule;
   const matches = data?.matches ?? [];
-  const generatedMs = data?.generatedAt ? Date.parse(data.generatedAt) : null;
-  const stale = generatedMs != null && (Date.now() - generatedMs > 6 * 3600 * 1000);
+  const info = dataUpdatedInfo();
+  const stale = info?.stale ?? false;
   const latest = matches
     .filter((match) => match.startUtc)
     .sort((a, b) => Date.parse(b.startUtc) - Date.parse(a.startUtc))[0];
-  const dataText = generatedMs != null
-    ? `${shortFmt.format(new Date(generatedMs))} ${timeFmt.format(new Date(generatedMs))}`
-    : '未知';
+  const dataText = info ? info.clock : '未知';
+  const ageLine = info ? `（约 ${ageText(info)}）` : '';
   const latestText = latest
     ? `${latest.team1.name} vs ${latest.team2.name}（${shortFmt.format(new Date(Date.parse(latest.startUtc)))}）`
     : '暂无';
@@ -766,10 +833,10 @@ function renderEmptyState() {
   } else {
     title = '这个时间范围内还没有比赛';
     text = stale
-      ? `数据最后一次更新是 ${dataText}（已超过 6 小时），展示窗口内没有比赛，这多半是数据抓取停了，不是你选错了范围。`
+      ? `数据最后更新：${dataText}${ageLine}，展示窗口内没有比赛，这多半是数据抓取停了，不是你选错了范围。`
       : '放宽时间范围可以看到更多已登记的比赛。';
   }
-  const meta = `数据时间 ${dataText} · 最近一场 ${latestText}${stale ? ' · 可能已过期' : ''}`;
+  const meta = `数据最后更新：${dataText}${ageLine} · 最近一场 ${latestText}${stale ? ' · 可能已过期' : ''}`;
   const total = matches.length;
   const actionText = total ? `查看全部 ${total} 场` : '清空全部筛选并切到全部';
   box.innerHTML = `
@@ -831,24 +898,23 @@ function buildOptions(data) {
 }
 
 function renderUpdated(fresh = false) {
-  if (!store.schedule?.generatedAt) return;
-  const dataMs = Date.parse(store.schedule.generatedAt);
-  const freshText = `${shortFmt.format(new Date(dataMs))} ${timeFmt.format(new Date(dataMs))}`;
-  if (fresh) {
-    // 用户点「刷新」后必有明确反馈：已是最新 + 数据时间。
-    $('updated').dataset.stale = '0';
-    $('updated').textContent = `已是最新（数据时间 ${freshText}）`;
+  const info = dataUpdatedInfo();
+  if (!info) {
+    renderStaleBanner();
     return;
   }
-  const diff = Date.now() - dataMs;
-  const minutes = Math.max(0, Math.round(diff / 60000));
-  let label;
-  if (minutes < 1) label = '刚刚更新';
-  else if (minutes < 60) label = `${minutes} 分钟前更新`;
-  else label = `${Math.round(minutes / 60)} 小时前更新`;
-  const stale = minutes > 360;
-  $('updated').dataset.stale = stale ? '1' : '0';
-  $('updated').textContent = stale ? `${label}（可能已过期）` : label;
+  const node = $('updated');
+  if (fresh) {
+    // 用户点「刷新」后必有明确反馈：已是最新 + 数据时间。
+    node.dataset.stale = '0';
+    node.textContent = `已是最新（数据时间 ${info.clock}）`;
+    renderStaleBanner();
+    return;
+  }
+  node.dataset.stale = info.stale ? '1' : '0';
+  // 统一口径：绝对时间 + 相对时长，陈旧时补「可能已过期」，与空态、横幅一致。
+  node.textContent = `最后更新：${info.clock}（约 ${ageText(info)}）${info.stale ? '（可能已过期）' : ''}`;
+  renderStaleBanner();
 }
 
 /* ---------- 赛程镜头内嵌的赛事详情面板 ---------- */
@@ -990,9 +1056,10 @@ function fact(label, value) {
   return `<div class="fact"><span class="fact-label">${esc(label)}</span><span class="fact-value">${esc(value)}</span></div>`;
 }
 
-function renderEventHero(event, summary) {
+function renderEventHero(event, summary, id) {
   const meta = event.meta ?? summary;
   $('event-hero').innerHTML = `
+    ${backBarHtml('event', id ?? event.id ?? '')}
     <section class="event-panel">
       <div class="event-head">
         <div class="event-title-line">
@@ -1243,7 +1310,7 @@ async function renderEventView(id) {
   const event = events.tournaments[id];
   const summary = schedule.tournaments?.find((item) => item.id === id) ?? event;
 
-  renderEventHero(event, summary);
+  renderEventHero(event, summary, id);
 
   const tabs = [['overview', '概览'], ['matches', '赛程'], ['data', '数据']];
   if (!['overview', 'matches', 'data'].includes(state.eventTab)) state.eventTab = 'overview';
@@ -1376,6 +1443,7 @@ async function renderTeamView(code) {
   }
 
   $('team-hero').innerHTML = `
+    ${backBarHtml('team', teamCode)}
     <section class="event-panel">
       <div class="team-hero">
         ${teamLogo(team.logoPath ?? schedule.teams?.[teamCode]?.logoPath, team.name, 'team-hero-logo')}
@@ -1493,10 +1561,10 @@ async function renderMatchView(id) {
       : '<span class="score-vs">VS</span>';
   const liquipedia = safeLink(match.pageUrl);
   $('match-hero').innerHTML = `
+    ${backBarHtml('match', match.id)}
     <section class="event-panel">
       <div class="match-hero-top">
         <h2 class="sr-only">${esc(match.team1.name)} vs ${esc(match.team2.name)}</h2>
-        <a class="back-link" href="${eventId ? hashPath('event', eventId) : '#/'}">${eventId ? `← ${esc(eventName)}` : '← 返回赛程'}</a>
         <span class="match-hero-tags">${statusBadge(match)}${match.bestOf ? `<span class="bo-tag">BO${match.bestOf}</span>` : ''}</span>
       </div>
       <div class="scoreboard">
@@ -1561,6 +1629,143 @@ async function renderMatchView(id) {
 /* ---------- 路由 ---------- */
 
 const VIEWS = ['schedule', 'fav', 'events', 'event', 'teams', 'team', 'match'];
+
+/* ---------- 前进 / 返回的滚动与来源记录 ----------
+   目标：前进进入详情（match / event / team）时滚到顶部；返回（含浏览器返回）还原来源列表的滚动位置。
+   机制：给每个历史条目在 history.state 里存单调递增的 __idx 与稳定键 __k；滚动位置存内存 Map（键→scrollY）。
+   方向判定不依赖 popstate（headless 下 location.hash 前进也可能触发 popstate，不可靠）：
+   - 目标条目已有 __idx 且小于当前 idx → 视为「返回」，还原该条目记录的滚动位；
+   - 否则视为「前进」（全新条目 __idx=currentIdx+1），进详情滚顶，并记录来源视图 __from 供返回按钮使用。 */
+let currentEntryKey = null;
+let currentIdx = -1;
+let entrySeq = 0;
+let routedOnce = false;
+const scrollMemory = new Map();
+
+function isDetailView(view) {
+  return view === 'match' || view === 'event' || view === 'team';
+}
+
+/** 渲染前规划本次路由：判定前进/返回、给 history 条目打点、记录来源与离开视图的滚动位置。 */
+function planRouteEntry({ prevRoute, leavingScrollY, viewChanged, view, id }) {
+  const leavingKey = currentEntryKey;
+  const st = typeof history !== 'undefined' ? history.state : null;
+  const hasStamp = st && typeof st === 'object' && typeof st.__idx === 'number';
+
+  // 首屏：给入口条目打 __idx=0；深链进详情直接置顶，此时没有 in-app 上一页，不记录来源。
+  if (!routedOnce) {
+    routedOnce = true;
+    const key = `e${++entrySeq}`;
+    try { history.replaceState({ ...(st && typeof st === 'object' ? st : {}), __k: key, __idx: 0 }, ''); } catch { /* ignore */ }
+    currentEntryKey = key;
+    currentIdx = 0;
+    return { isBack: false, restoreY: null, scrollTop: isDetailView(view) };
+  }
+
+  // 同路由重渲染（剧透切换 / 数据轮询刷新）：不滚动、不改来源，避免把用户顶回顶部。
+  if (!viewChanged) {
+    if (st && typeof st === 'object' && typeof st.__k === 'string') currentEntryKey = st.__k;
+    return { isBack: false, restoreY: null, scrollTop: false };
+  }
+
+  if (hasStamp) {
+    const idx = st.__idx;
+    const key = typeof st.__k === 'string' ? st.__k : `e${++entrySeq}`;
+    if (idx < currentIdx) {
+      // 返回：还原目标列表条目的滚动位。
+      currentEntryKey = key;
+      currentIdx = idx;
+      return { isBack: true, restoreY: scrollMemory.has(key) ? scrollMemory.get(key) : null, scrollTop: false };
+    }
+    // 前进到已访问过的条目：按前进处理（滚顶），保留原 __idx 不破坏历史语义。
+    if (leavingKey) scrollMemory.set(leavingKey, leavingScrollY);
+    currentEntryKey = key;
+    currentIdx = idx;
+    return { isBack: false, restoreY: null, scrollTop: isDetailView(view) };
+  }
+
+  // 全新条目：前进。写 __idx / __k，详情条目再记录来源视图与「可返回」标记。
+  const idx = currentIdx + 1;
+  const key = `e${++entrySeq}`;
+  const fromInApp = Boolean(prevRoute.view) && (prevRoute.view !== view || prevRoute.id !== id);
+  const isDetail = isDetailView(view);
+  try {
+    history.replaceState({
+      ...(st && typeof st === 'object' ? st : {}),
+      __k: key,
+      __idx: idx,
+      __from: isDetail && fromInApp ? { view: prevRoute.view, id: prevRoute.id } : null,
+      __back: isDetail && fromInApp,
+    }, '');
+  } catch { /* ignore */ }
+  if (leavingKey) scrollMemory.set(leavingKey, leavingScrollY);
+  currentEntryKey = key;
+  currentIdx = idx;
+  return { isBack: false, restoreY: null, scrollTop: isDetail };
+}
+
+/** 渲染完成后应用滚动：返回还原、前进进详情滚顶。 */
+function applyRouteScroll(plan) {
+  if (!plan) return;
+  if (plan.isBack) {
+    if (typeof plan.restoreY === 'number') window.scrollTo(0, plan.restoreY);
+    return;
+  }
+  if (plan.scrollTop) window.scrollTo(0, 0);
+}
+
+/** 视图 / id → 规范 hash（用于返回链接的兜底 href）。 */
+function routeHref(view, id = '') {
+  switch (view) {
+    case 'fav': return '#/fav';
+    case 'events': return '#/events';
+    case 'teams': return '#/teams';
+    case 'event': return hashPath('event', id);
+    case 'team': return hashPath('team', id);
+    case 'match': return hashPath('match', id);
+    default: return '#/';
+  }
+}
+
+const SOURCE_LABELS = {
+  schedule: '返回赛程',
+  fav: '返回赛程',
+  events: '返回赛事',
+  event: '返回赛事',
+  teams: '返回战队',
+  team: '返回战队',
+  match: '返回比赛',
+};
+const DETAIL_PARENT = {
+  event: { label: '返回赛事', href: '#/events' },
+  team: { label: '返回战队', href: '#/teams' },
+  match: { label: '返回赛程', href: '#/' },
+};
+
+/** 详情页返回按钮的来源、文案与动作：优先用历史记录的 __from，否则退回默认父视图。 */
+function backInfo(view, id) {
+  const st = typeof history !== 'undefined' ? history.state : null;
+  const from = st && typeof st === 'object' ? st.__from : null;
+  if (from && from.view) {
+    return {
+      label: SOURCE_LABELS[from.view] ?? DETAIL_PARENT[view]?.label ?? '返回',
+      href: routeHref(from.view, from.id),
+      action: st.__back ? 'back' : 'link',
+    };
+  }
+  if (view === 'match') {
+    const match = (store.schedule?.matches ?? []).find((item) => item.id === id);
+    if (match?.tournamentId) return { label: '返回赛事', href: hashPath('event', match.tournamentId), action: 'link' };
+  }
+  const parent = DETAIL_PARENT[view];
+  return { label: parent?.label ?? '返回', href: parent?.href ?? '#/', action: 'link' };
+}
+
+/** 详情页顶部固定返回栏（sticky，滚动时始终可见）。 */
+function backBarHtml(view, id) {
+  const info = backInfo(view, id);
+  return `<nav class="detail-backbar" aria-label="返回导航"><a class="back-link" href="${esc(info.href)}" data-back="${info.action === 'back' ? '1' : '0'}">← ${esc(info.label)}</a></nav>`;
+}
 
 function decodeRoutePart(part) {
   try {
@@ -1642,7 +1847,8 @@ function updateUrl() {
   const qs = params.toString();
   const base = route.view === 'fav' ? '#/fav' : '#/';
   const next = qs ? `${base}?${qs}` : base;
-  if (location.hash !== next) history.replaceState(null, '', next);
+  // 保留 history.state（含滚动条目键 __k），否则筛选变化会丢掉返回时的位置锚点。
+  if (location.hash !== next) history.replaceState(history.state, '', next);
 }
 
 function showView(name) {
@@ -1736,9 +1942,18 @@ async function renderRoute() {
     const host = active.closest('.view');
     if (host) focusByView.set(host.id, active);
   }
+  // 滚动 / 来源：在 DOM 渲染前先采集离开视图的位置与路由差异。
   const prevView = state.route?.view ?? null;
+  const prevRoute = { ...state.route };
+  const leavingScrollY = window.scrollY;
   state.route = parseRoute();
   const { view, id } = state.route;
+  const viewChanged = prevView === null
+    || prevRoute.view !== state.route.view
+    || prevRoute.id !== state.route.id
+    || prevRoute.arg !== state.route.arg;
+  // 渲染前规划：给 history 条目打点、记录来源（供详情返回按钮）与前进/返回方向。
+  const navPlan = planRouteEntry({ prevRoute, leavingScrollY, viewChanged, view, id });
   const panel = view === 'fav' ? 'schedule' : view;
   showView(view);
   setViewError('');
@@ -1783,6 +1998,7 @@ async function renderRoute() {
       const input = $('search');
       if (input && input.offsetParent !== null) input.focus({ preventScroll: true });
     }
+    applyRouteScroll(navPlan);
   } catch (error) {
     hideBootLoading();
     setViewError(`加载失败：${error.message}`, true);
@@ -2070,6 +2286,16 @@ document.addEventListener('click', (event) => {
       clearSearchInput(input);
       input.focus();
     }
+    return;
+  }
+
+  // 详情页返回按钮：来自 in-app 上一页时用 history.back() 以还原滚动位置；
+  // 深链直进（无 in-app 来源）时退化为普通链接跳转。修饰键 / 中键保留默认（新标签打开）。
+  const backLink = event.target.closest('a.back-link[data-back]');
+  if (backLink && backLink.dataset.back === '1'
+      && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    history.back();
     return;
   }
 

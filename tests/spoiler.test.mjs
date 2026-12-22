@@ -25,18 +25,18 @@ test('剧透偏好先于样式生效：html 默认 shown，head 内联脚本在�
   assert.match(appJs, /document\.documentElement\.dataset\.spoilers = state\.spoilers;/);
 });
 
-test('#spoiler-toggle 在 .meta 内（不在 site-nav），固定标签/aria-pressed/常驻提示条齐全', () => {
+test('#spoiler-toggle 在 .meta 内（不在 site-nav），动作文案随状态切换/aria-pressed/常驻提示条齐全', () => {
   const meta = index.slice(index.indexOf('<div class="meta">'), index.indexOf('</div>', index.indexOf('<div class="meta">')));
   assert.match(meta, /id="refresh"/);
   assert.match(meta, /id="spoiler-toggle"[^>]*aria-pressed="false"[^>]*>隐藏剧透<\/button>/);
   assert.match(meta, /id="spoiler-chip"[^>]*hidden[^>]*>剧透已隐藏<\/span>/);
   const nav = index.slice(index.indexOf('class="site-nav"'), index.indexOf('</nav>'));
   assert.ok(!nav.includes('spoiler'), '剧透开关不应放进 site-nav');
-  // 固定标签：切换时不改写按钮文案。
+  // 行为：按钮文案给出「下一步动作」，状态则由 aria-pressed + chip 表达（状态 vs 动作不再含糊）。
   assert.match(appJs, /function setSpoilers\(/);
   assert.match(appJs, /toggle\.setAttribute\('aria-pressed', String\(hidden\)\)/);
+  assert.match(appJs, /toggle\.textContent = hidden \? '显示比分' : '隐藏剧透'/);
   assert.match(appJs, /chip\.hidden = !hidden/);
-  assert.doesNotMatch(appJs, /spoiler-toggle'\)\.textContent\s*=/);
   // 44px 触屏目标 + 焦点环沿用既有基线，仅使用现有 token。
   assert.match(css, /#refresh, #spoiler-toggle \{[^}]*min-height:\s*44px/);
   assert.match(css, /\.spoiler-chip \{[^}]*color:\s*var\(--text\)/);
@@ -168,6 +168,7 @@ test('剧透开关：默认显示比分，点击隐藏并写入 cs2.spoilers，�
   assert.equal(vm.runInContext('state.spoilers', first.ctx), 'shown');
   assert.equal(first.document.documentElement.dataset.spoilers, 'shown');
   assert.equal(first.el('spoiler-toggle').getAttribute('aria-pressed'), 'false');
+  assert.equal(first.el('spoiler-toggle').textContent, '隐藏剧透', '显示态下按钮给出「隐藏剧透」动作');
   assert.equal(first.el('spoiler-chip').hidden, true);
 
   await clickToggle(first);
@@ -175,7 +176,7 @@ test('剧透开关：默认显示比分，点击隐藏并写入 cs2.spoilers，�
   assert.equal(storage['cs2.spoilers'], 'hidden');
   assert.equal(first.document.documentElement.dataset.spoilers, 'hidden');
   assert.equal(first.el('spoiler-toggle').getAttribute('aria-pressed'), 'true');
-  assert.equal(first.el('spoiler-toggle').textContent, '', '按钮文案由 HTML 固定，不被脚本改写');
+  assert.equal(first.el('spoiler-toggle').textContent, '显示比分', '隐藏态下按钮给出「显示比分」动作');
   assert.equal(first.el('spoiler-chip').hidden, false);
   assert.equal(first.el('toast').textContent, '剧透已隐藏');
 
@@ -184,12 +185,14 @@ test('剧透开关：默认显示比分，点击隐藏并写入 cs2.spoilers，�
   assert.equal(vm.runInContext('state.spoilers', second.ctx), 'hidden');
   assert.equal(second.document.documentElement.dataset.spoilers, 'hidden');
   assert.equal(second.el('spoiler-toggle').getAttribute('aria-pressed'), 'true');
+  assert.equal(second.el('spoiler-toggle').textContent, '显示比分');
   assert.equal(second.el('spoiler-chip').hidden, false);
 
   await clickToggle(second);
   assert.equal(storage['cs2.spoilers'], 'shown');
   assert.equal(second.document.documentElement.dataset.spoilers, 'shown');
   assert.equal(second.el('spoiler-toggle').getAttribute('aria-pressed'), 'false');
+  assert.equal(second.el('spoiler-toggle').textContent, '隐藏剧透');
   assert.equal(second.el('spoiler-chip').hidden, true);
   assert.equal(second.el('toast').textContent, '剧透已显示');
 });

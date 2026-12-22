@@ -237,3 +237,50 @@ test('日期头吸顶：sticky 复用 .day-header + 实底，R5 浮层已移除'
   assert.doesNotMatch(index, /id="datebar"/, 'R5 浮层元素应已移除');
   assert.match(appJs, /--sticky-top/, 'app.js 未写入 --sticky-top');
 });
+
+/* ---------- R7：详情返回栈 / 滚顶 / 剧透文案 / 数据时效 ---------- */
+
+test('进详情滚顶 + 返回还原：history.state.__idx 判方向，详情返回栏按来源取名', () => {
+  // 方向判定不依赖 popstate（headless 下 location.hash 前进也可能触发），用条目 __idx 单调计数。
+  assert.match(appJs, /function planRouteEntry\(/);
+  assert.match(appJs, /function applyRouteScroll\(/);
+  assert.match(appJs, /__idx/);
+  assert.doesNotMatch(appJs, /window\.addEventListener\('popstate'/, '方向判定不应绑定 popstate');
+  // 前进进详情滚到顶部，返回还原记录位。
+  assert.match(appJs, /if \(plan\.scrollTop\) window\.scrollTo\(0,\s*0\)/);
+  assert.match(appJs, /plan\.isBack/);
+  assert.match(appJs, /scrollMemory/);
+  // 详情返回栏：按来源视图给「返回赛程 / 返回赛事 / 返回战队」，渲染时读 history.state.__from。
+  assert.match(appJs, /function backBarHtml\(/);
+  assert.match(appJs, /返回赛程/);
+  assert.match(appJs, /返回赛事/);
+  assert.match(appJs, /返回战队/);
+  assert.match(appJs, /class="detail-backbar"/);
+  // 三个详情页都挂返回栏。
+  for (const call of ["backBarHtml('event'", "backBarHtml('team'", "backBarHtml('match'"]) {
+    assert.ok(appJs.includes(call), `详情页未挂返回栏：${call}`);
+  }
+  const barRule = css.slice(css.indexOf('.detail-backbar {'));
+  assert.match(barRule, /position:\s*sticky/);
+});
+
+test('数据时效统一口径：页脚 / 空态 / 陈旧提示共用 dataUpdatedInfo，横幅不占首屏流内高度', () => {
+  assert.match(appJs, /function dataUpdatedInfo\(/);
+  assert.match(appJs, /function ageText\(/);
+  assert.match(appJs, /function renderStaleBanner\(/);
+  assert.match(appJs, /STALE_HOURS\s*=\s*6/);
+  // 页脚与空态都走同一函数，不再出现「已超过 6 小时」这类独立口径。
+  assert.doesNotMatch(appJs, /已超过 6 小时/);
+  assert.match(appJs, /最后更新：\$\{info\.clock\}（约 \$\{ageText\(info\)\}）/);
+  // 陈旧提示用固定定位，避免把 390 首屏内容顶出屏；且不拦截交互。
+  const staleRule = css.slice(css.indexOf('.stale-banner {'));
+  assert.match(staleRule.slice(0, 700), /position:\s*fixed/);
+  assert.match(staleRule.slice(0, 700), /pointer-events:\s*none/);
+  assert.ok(index.includes('id="stale-banner"'), '缺少陈旧提示容器');
+});
+
+test('最近一场标注相对时间（如「8 天前」）', () => {
+  assert.match(appJs, /function relativePastLabel\(/);
+  assert.match(appJs, /天前/);
+  assert.match(appJs, /relPast/);
+});
