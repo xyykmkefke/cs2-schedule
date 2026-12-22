@@ -1610,6 +1610,13 @@ main.wrap {
   pointer-events: none;
 }
 
+/* 底部通知栈：toast 可见时（body.has-toast）把陈旧横幅上移到 toast 之上，垂直堆叠不叠字。
+   toast 底距 16px、陈旧横幅底距 12px，两者都 fixed 居中；横幅上移到 toast 顶部 + 8px。
+   层级：横幅 45 < toast 70 < 帮助浮层 80。--toast-h 由 app.js 实测写入，无 toast 时回落到 40px。 */
+body.has-toast .stale-banner {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--toast-h, 40px) + 8px);
+}
+
 .stale-banner::before {
   content: '⚠';
   margin-right: 8px;
@@ -3591,9 +3598,22 @@ a.map-chip { padding: 2px 8px; }
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   background: color-mix(in srgb, var(--accent) 10%, var(--panel-2));
 }
+/* 陈旧态可见说明：不再只靠琥珀色（触屏无 hover，title 读不到），追加极短文字「· 数据旧」。 */
+.data-badge .db-stale {
+  margin-left: 4px;
+  font-weight: 700;
+}
 @media (max-width: 360px) {
   /* 320 极窄：省去时间，只留「截至 12/20」，防横向溢出 */
   .data-badge .db-time { display: none; }
+  /* 文字「· 数据旧」在 320 放不下 → 改用 ⚠ 图标 + title，仍不溢出、不加高。 */
+  .data-badge .db-stale { display: none; }
+  .data-badge[data-stale='1']::after {
+    content: '⚠';
+    margin-left: 3px;
+    font-size: 11px;
+    line-height: 1;
+  }
 }
 @media (max-width: 640px) {
   /* 页头首行：品牌 + 刷新 + 剧透开关（+ 常驻提示条）。390 常驻提示条出现时不换行；320 仅开启时换行。 */
@@ -3634,8 +3654,22 @@ html[data-spoilers='hidden'] .map-half-val,
 html[data-spoilers='hidden'] .mr-comment { color: var(--text-2); }
 
 /* ---------- 帮助浮层（R4）：? 打开，遮罩 + 12px 圆角面板 + 焦点陷阱 ---------- */
-/* 页头帮助按钮：内容只有一个 ? 字形，必须用 min-width 撑到 44 命中区（H01） */
-.help-open { min-width: 44px; justify-content: center; }
+/* 页头帮助按钮：内容只有一个 ? 字形，必须用 min-width 撑到 44 命中区（H01）。
+   右下角叠一枚极小的「Aa」角标，暗示帮助里有字号设置（字号入口不易被发现的补救）——
+   绝对定位不占按钮宽/高，故 320 页头仍 101px、不新增按钮、不溢出。 */
+.help-open { min-width: 44px; position: relative; justify-content: center; }
+.help-open-aa {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--accent);
+  pointer-events: none;
+}
 .help {
   position: fixed;
   inset: 0;

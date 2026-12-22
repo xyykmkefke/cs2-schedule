@@ -429,7 +429,9 @@ function renderDataBadge() {
   el.hidden = false;
   el.dataset.stale = info.stale ? '1' : '0';
   // 单段连续文本：窄屏只隐藏时间片（.db-time），避免出现「12/20 14:2512/20」这类重复。
-  el.innerHTML = `截至 ${esc(info.dateShort)}<span class="db-time"> ${esc(info.timeShort)}</span>`;
+  // 陈旧态追加极短可见说明「· 数据旧」（触屏无 hover，title 读不到）；≤360 改 ⚠ 图标防溢出。
+  el.innerHTML = `截至 ${esc(info.dateShort)}<span class="db-time"> ${esc(info.timeShort)}</span>`
+    + (info.stale ? '<span class="db-stale">· 数据旧</span>' : '');
   el.title = `数据最后更新 ${info.clock}（约 ${ageText(info)}）· 来源 Liquipedia（CC BY-SA）`;
 }
 
@@ -2167,6 +2169,22 @@ function visibleSearchInput() {
 
 let toastTimer;
 let toastHideTimer;
+
+/** 底部通知栈：toast 与陈旧横幅都用 fixed 底部居中，同时出现会叠字。
+ *  toast 可见时给 <body> 挂 has-toast 并用实测高度写 --toast-h，让 CSS 把陈旧横幅上移到
+ *  toast 之上（8px 间距）；不占文档流、不改首屏几何。toast 隐藏即摘除，横幅回落原位。 */
+function syncToastStack(visible) {
+  const body = document.body;
+  if (!body) return;
+  if (visible) {
+    const node = $('toast');
+    const h = node ? node.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--toast-h', `${Math.round(h)}px`);
+    body.classList.add('has-toast');
+  } else {
+    body.classList.remove('has-toast');
+  }
+}
 /**
  * 一句短提示，约 2s 消失。toast 现在是 role=status 实时区，操作结果（剧透/复制/清空筛选）可被读屏听到；
  * 若文案已被页脚 #updated（数据状态）播报过，则本次只做视觉反馈（临时 aria-hidden），避免同一动作双播。
@@ -2194,6 +2212,7 @@ function showToast(text, options = {}) {
     btn.addEventListener('click', () => {
       node.dataset.leaving = '1';
       node.hidden = true;
+      syncToastStack(false);
       action.fn();
     });
     node.appendChild(btn);
@@ -2204,9 +2223,10 @@ function showToast(text, options = {}) {
   node.hidden = true;
   void node.offsetWidth; // 重启动画
   node.hidden = false;
+  syncToastStack(true);
   toastTimer = setTimeout(() => {
     node.dataset.leaving = '1';
-    toastHideTimer = setTimeout(() => { node.hidden = true; }, 160);
+    toastHideTimer = setTimeout(() => { node.hidden = true; syncToastStack(false); }, 160);
   }, hasAction ? 8000 : 2000);
 }
 

@@ -173,3 +173,15 @@
 - **实测复核（`#/?range=all`，headless Edge，本次脚本 `fs-copy-verify.mjs`）**：移动 390 标准=大：三行高度 193/194/194、行底 **432 / 649 / 843**、`.tabs-row` 底 **198**，全部不变；桌面 1440 标准→大：行底 414/544/635 → **416/551/644**（**+2 / +7 / +9px**）、行高 90/88/91 → 92/93/93，与文案「桌面端每行略增高」一致。
 - **验证**：`npm test` 187/187；`audit-rules` 四视口 `<12px=0`、移动 `<44=0`、桌面 `<24px=0`、`overflowX=false` 不变。截图 `frontend-opt/evidence/userpov-20261222/fix-fs-copy/{m390-help-fs.png,d1440-help-fs.png}`。
 - 注：纯文案改动，不动 `?v=` / SW `CACHE` / 版本号影响面；上线随下一版本号一并 bump。
+
+## 2026-12-22 · 复检修复（R10 recheck3）：底部通知叠字 / 字号入口 / 陈旧徽标可见说明
+
+- **P0 底部两条通知叠字（截图实证）**：`#toast`（新版本就绪·刷新，底部 16px、z=70）与陈旧横幅 `#stale-banner`（底部 12px、z=45）都是 `fixed` 底部居中，同时出现时**位置重合、字压字**。改为**通知栈**：`showToast` 可见时给 `<body>` 挂 `has-toast` 并用实测高度写 `--toast-h`，CSS 让横幅上移到 toast 顶部之上 `bottom: calc(16px + env(safe-area) + var(--toast-h) + 8px)`；toast 隐藏即摘除，横幅回落原位。**均 `fixed`、不占文档流、不动首屏几何**。层级不变：横幅 45 < toast 70 < 帮助浮层 80。
+  - 实测（headless Edge，stub `registration.waiting` + 派发 `updatefound`，数据本身 56h 过期，`getBoundingClientRect`）：`overlap=false`；390 toast top 783.8 / stale bottom 762（净间距 ~22px）；320 toast top 764.2 / stale bottom 742（~22px）。截图 `evidence/recheck3-20261222/r10-cs2/stack-{390,320}.png`。
+- **P1 字号设置难发现**：字号档原仅藏在 `?` 帮助浮层内，冷启动可见字号控件 0。320 页头 meta 已占 172/可用 292（刷新 44 + 剧透 72 + ? 44 + 间距），**加不下第 5 个按钮** → 选**方案 b**：`?` 按钮 `aria-label`/`title` 改为「帮助与快捷键（含字号设置）」，并在按钮右下角叠一枚 `Aa` 角标（`position:absolute`，不占宽高）。实测 320/390/1440 点 `?` 均打开帮助且 `.fs-opt` 字号控件可见；页头高度 **101 / 101 / 79**（320/390/1440）不变，无横向溢出。
+  - 角标字号取 **12px**（设计守则「任何可见文字 ≥12px」硬门槛；试过 9px 会被 `audit-rules` 记为 `<12px=1`，已回调 12px → `<12px=0`）。
+- **P2 陈旧徽标只靠颜色（触屏无 hover）**：`data-badge` 琥珀态（`data-stale=1`）追加可见短文字「· 数据旧」（`.db-stale`，`font-weight:700`）；`≤360` 放不下文字则改 `⚠` 图标（`::after`）+ `title`，仍不溢出、不加页头高。实测 390 徽标「截至 12/20 14:25 · 数据旧」right=374（16px 边距，`docScrollW=390` 无溢出）；320「截至 12/20 ⚠」right=304（无溢出）。
+- **几何复测（390×844，`#/?range=all`，headless Edge）**：页头 **101**；前三行行底 **432 / 649 / 843 ≤ 844**；控制区 `.tabs-row` 底 **198 ≤ 216**；`docScrollW=clientW`。**带 toast 与不带 toast 两态几何完全一致**（fixed 通知不占流）。320 页头 101、无横向溢出。
+- **验证**：`NODE_OPTIONS= npm test` **187/187**；`audit-rules` 四视口（1280/1024/390/320）`<12px=0`、移动 `<44=0`、桌面 `<24=0`、`overflowX=false`。截图 `frontend-opt/evidence/recheck3-20261222/r10-cs2/`。
+- 注：本轮未改 `?v=` 与 SW `CACHE`、未升版（按任务仅提交功能）；上线前随下一版本号一并 bump。
+
