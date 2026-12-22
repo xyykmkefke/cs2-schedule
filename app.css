@@ -1606,7 +1606,7 @@ main.wrap {
   border: 1px solid var(--tier-s);
   border-left-width: 6px;
   border-radius: var(--radius-l);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--scrim) 35%, transparent);
   pointer-events: none;
 }
 
