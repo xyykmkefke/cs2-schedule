@@ -10,6 +10,10 @@
   <script>
     try { if (localStorage.getItem('cs2.spoilers') === 'hidden') document.documentElement.dataset.spoilers = 'hidden'; } catch (error) {}
   </script>
+  <!-- 字号档先于样式生效，避免刷新时字号跳变（大档只放大次要/正文与队名、时间，比分与行高不动） -->
+  <script>
+    try { if (localStorage.getItem('cs2.fontScale') === 'lg') document.documentElement.dataset.fs = 'lg'; } catch (error) {}
+  </script>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-180.png" />
@@ -34,12 +38,15 @@
         <button id="help-open" class="ghost-btn help-open" type="button" aria-haspopup="dialog" aria-controls="help" title="帮助与快捷键（?）" aria-label="帮助与快捷键">?</button>
         <span id="spoiler-chip" class="spoiler-chip" hidden>剧透已隐藏</span>
       </div>
-      <nav class="site-nav" aria-label="导播切镜">
-        <button type="button" data-route="#/" aria-current="true">赛程</button>
-        <button type="button" data-route="#/events">赛事</button>
-        <button type="button" data-route="#/teams">战队</button>
-        <button type="button" data-route="#/fav">关注</button>
-      </nav>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="导播切镜">
+          <button type="button" data-route="#/" aria-current="true">赛程</button>
+          <button type="button" data-route="#/events">赛事</button>
+          <button type="button" data-route="#/teams">战队</button>
+          <button type="button" data-route="#/fav">关注</button>
+        </nav>
+        <span id="data-badge" class="data-badge" hidden></span>
+      </div>
     </div>
   </header>
 
@@ -193,6 +200,14 @@
             <dt><kbd>Esc</kbd></dt><dd>搜索框有词先清空（保持焦点便于续输），无词则失焦；打开帮助时关闭帮助</dd>
             <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>在状态页签 / 赛事二级页签间移动并切换</dd>
           </dl>
+        </section>
+        <section class="help-sec">
+          <h3 class="help-h">字号</h3>
+          <div class="font-scale" role="group" aria-label="字号">
+            <button type="button" class="fs-opt" data-fs="std" aria-pressed="true">标准</button>
+            <button type="button" class="fs-opt" data-fs="lg" aria-pressed="false">大</button>
+          </div>
+          <p class="help-note" title="放大队名、赛事名、时间与次行文字；比分不变。手机端行高不变，桌面端每行约增高 2–9px。偏好会记住。">放大队名、赛事名与时间的字号；比分不变。手机端行高不变，桌面端每行略增高。偏好会记住。</p>
         </section>
         <section class="help-sec">
           <h3 class="help-h">关键术语</h3>

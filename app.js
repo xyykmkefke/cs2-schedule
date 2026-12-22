@@ -7,6 +7,7 @@ const EVENTS_URL = 'data/events.json';
 const TEAMS_URL = 'data/teams.json';
 const FAV_KEY = 'cs2.favTeams';
 const SPOILER_KEY = 'cs2.spoilers';
+const FONT_KEY = 'cs2.fontScale';
 const TZ = 'Asia/Shanghai';
 const FINISHED_PAGE = 12;
 const RANGE_PAST_DAYS = 1;
@@ -111,6 +112,47 @@ function setSpoilers(mode, { persist = false, announce = false } = {}) {
 }
 
 state.spoilers = loadSpoilers();
+
+/* ---------- 字号档：标准 / 大，偏好持久化 ---------- */
+/* 大档只由 CSS（html[data-fs='lg']）放大次要/正文与队名、时间，比分与行高不动；
+   切换是纯样式、不重建 DOM，故不改动滚动与焦点。写失败复用 __cs2StoreWarned 的一次性提示。 */
+
+function loadFontScale() {
+  try {
+    return localStorage.getItem(FONT_KEY) === 'lg' ? 'lg' : 'std';
+  } catch {
+    return 'std';
+  }
+}
+
+function applyFontScale(mode) {
+  const next = mode === 'lg' ? 'lg' : 'std';
+  document.documentElement.dataset.fs = next;
+  document.querySelectorAll('.fs-opt').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.fs === next));
+  });
+}
+
+function setFontScale(mode, { persist = false, announce = false } = {}) {
+  const next = mode === 'lg' ? 'lg' : 'std';
+  let storeFailed = false;
+  if (persist) {
+    try {
+      localStorage.setItem(FONT_KEY, next);
+    } catch (e) {
+      storeFailed = true; // 隐私模式 / 配额满
+    }
+  }
+  applyFontScale(next);
+  const label = next === 'lg' ? '字号已调大' : '字号已恢复标准';
+  const WARN = '浏览器未允许保存偏好，本次设置可能不会记住';
+  if (storeFailed && !window.__cs2StoreWarned) {
+    window.__cs2StoreWarned = true;
+    showToast(announce ? label + ' · ' + WARN : WARN);
+  } else if (announce) {
+    showToast(label);
+  }
+}
 
 /* ---------- 数据层：Promise 去重 + TTL + generatedAt 失效 ---------- */
 
@@ -340,6 +382,8 @@ function dataUpdatedInfo() {
     hours: diffMs / 3600000,
     stale: diffMs > STALE_HOURS * 3600 * 1000,
     clock: `${shortFmt.format(new Date(ms))} ${timeFmt.format(new Date(ms))}`,
+    dateShort: shortFmt.format(new Date(ms)),
+    timeShort: timeFmt.format(new Date(ms)),
   };
 }
 
@@ -368,6 +412,25 @@ function renderStaleBanner() {
   el.hidden = false;
   el.textContent = `数据 ${ageText(info)}更新（可能过期）`;
   staleBannerTimer = setTimeout(() => { el.hidden = true; }, 9000);
+}
+
+/** 顶栏常驻时效微徽标：与页脚 / 空态 / 横幅共用 dataUpdatedInfo + ageText，杜绝两套口径。
+ *  文案短「截至 12/20 14:25」，title 给全称（含来源授权）；新鲜中性、>6h 转琥珀（data-stale）。 */
+function renderDataBadge() {
+  const el = $('data-badge');
+  if (!el) return;
+  const info = dataUpdatedInfo();
+  if (!info) {
+    el.hidden = true;
+    el.textContent = '';
+    el.removeAttribute('title');
+    return;
+  }
+  el.hidden = false;
+  el.dataset.stale = info.stale ? '1' : '0';
+  // 单段连续文本：窄屏只隐藏时间片（.db-time），避免出现「12/20 14:2512/20」这类重复。
+  el.innerHTML = `截至 ${esc(info.dateShort)}<span class="db-time"> ${esc(info.timeShort)}</span>`;
+  el.title = `数据最后更新 ${info.clock}（约 ${ageText(info)}）· 来源 Liquipedia（CC BY-SA）`;
 }
 
 function statusBadge(matchOrStatus) {
@@ -820,21 +883,12 @@ function renderSchedule() {
   if (typeof updateDatebar === 'function') updateDatebar();
 }
 
-/** 空态按「为什么是 0」分支：关注为空 / 状态筛选 / 搜索赛事队伍筛选 / 范围无比赛（并提示数据时间与最近一场）。 */
+/** 空态按「为什么是 0」分支：关注为空 / 状态筛选 / 搜索赛事队伍筛选 / 范围无比赛。
+ *  时效信息已由顶栏微徽标与页脚常驻承载，空态不再复述更新时间，只解释「为什么没比赛」并给下一步。 */
 function renderEmptyState() {
   const box = $('empty');
   const data = store.schedule;
   const matches = data?.matches ?? [];
-  const info = dataUpdatedInfo();
-  const stale = info?.stale ?? false;
-  const latest = matches
-    .filter((match) => match.startUtc)
-    .sort((a, b) => Date.parse(b.startUtc) - Date.parse(a.startUtc))[0];
-  const dataText = info ? info.clock : '未知';
-  const ageLine = info ? `（约 ${ageText(info)}）` : '';
-  const latestText = latest
-    ? `${latest.team1.name} vs ${latest.team2.name}（${shortFmt.format(new Date(Date.parse(latest.startUtc)))}）`
-    : '暂无';
   const hasFilter = Boolean(state.query || state.tournament || state.team);
 
   let title;
@@ -853,17 +907,13 @@ function renderEmptyState() {
     text = '当前搜索 / 赛事 / 队伍筛选下没有比赛。清空筛选并切到「全部」即可恢复完整赛程。';
   } else {
     title = '这个时间范围内还没有比赛';
-    text = stale
-      ? `数据最后更新：${dataText}${ageLine}，展示窗口内没有比赛，这多半是数据抓取停了，不是你选错了范围。`
-      : '放宽时间范围可以看到更多已登记的比赛。';
+    text = '放宽时间范围，或点下方按钮查看全部已登记的比赛。';
   }
-  const meta = `数据最后更新：${dataText}${ageLine} · 最近一场 ${latestText}${stale ? ' · 可能已过期' : ''}`;
   const total = matches.length;
   const actionText = total ? `查看全部 ${total} 场` : '清空全部筛选并切到全部';
   box.innerHTML = `
     <p class="empty-title">${esc(title)}</p>
     <p class="empty-hint-text">${esc(text)}</p>
-    <p class="empty-meta">${esc(meta)}</p>
     <button class="empty-action" type="button" data-empty-action="show-all">${esc(actionText)}</button>`;
   box.hidden = false;
 }
@@ -922,6 +972,7 @@ function renderUpdated(fresh = false) {
   const info = dataUpdatedInfo();
   if (!info) {
     renderStaleBanner();
+    renderDataBadge();
     return;
   }
   const node = $('updated');
@@ -930,12 +981,14 @@ function renderUpdated(fresh = false) {
     node.dataset.stale = '0';
     node.textContent = `已是最新（数据时间 ${info.clock}）`;
     renderStaleBanner();
+    renderDataBadge();
     return;
   }
   node.dataset.stale = info.stale ? '1' : '0';
   // 统一口径：绝对时间 + 相对时长，陈旧时补「可能已过期」，与空态、横幅一致。
   node.textContent = `最后更新：${info.clock}（约 ${ageText(info)}）${info.stale ? '（可能已过期）' : ''}`;
   renderStaleBanner();
+  renderDataBadge();
 }
 
 /* ---------- 赛程镜头内嵌的赛事详情面板 ---------- */
@@ -2302,6 +2355,11 @@ $('help')?.addEventListener('click', (event) => {
   if (event.target.closest('[data-help-close]')) closeHelp();
 });
 
+// 字号档分段：标准 / 大，点击即生效并持久化（写失败弹一次性提示）。
+document.querySelectorAll('.fs-opt').forEach((btn) => {
+  btn.addEventListener('click', () => setFontScale(btn.dataset.fs, { persist: true, announce: true }));
+});
+
 // 页签横滚时焦点移到屏外页签要自动滚入（block:nearest 防纵向跳页）。
 document.querySelector('.status-tabs').addEventListener('focusin', (event) => {
   event.target.scrollIntoView({ inline: 'nearest', block: 'nearest' });
@@ -2565,6 +2623,7 @@ if (navigator.storage && navigator.storage.persisted && navigator.storage.persis
 }
 
 syncSpoilerUi();
+applyFontScale(loadFontScale());
 load();
 setInterval(() => {
   // 后台标签页不刷新：避免不可见页面每 10 分钟重拉数据、重建 170 场 DOM。
