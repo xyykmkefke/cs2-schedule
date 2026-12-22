@@ -81,15 +81,32 @@ function syncSpoilerUi() {
 
 function setSpoilers(mode, { persist = false, announce = false } = {}) {
   state.spoilers = mode === 'hidden' ? 'hidden' : 'shown';
+  // 写失败不在这里单独弹提示：announce 紧随其后会把它同 tick 顶掉（等于静默失败）。
+  // 先记下失败，等结尾播 announce 时并成一条「动作 + 未保存」合并文案，只弹一次。
+  let storeFailed = false;
   if (persist) {
     try {
       localStorage.setItem(SPOILER_KEY, state.spoilers);
-    } catch {
-      /* 隐私模式下忽略 */
+    } catch (e) {
+      storeFailed = true; // 隐私模式 / 配额满
     }
   }
   syncSpoilerUi();
-  if (announce) showToast(spoilersHidden() ? '剧透已隐藏' : '剧透已显示');
+  const label = spoilersHidden() ? '剧透已隐藏' : '剧透已显示';
+  const WARN = '浏览器未允许保存偏好，本次设置可能不会记住';
+  if (announce) {
+    if (storeFailed && !window.__cs2StoreWarned) {
+      // 首次失败：合并成一条，既确认动作又提醒没记住；__cs2StoreWarned 保证整个会话只提示一次。
+      window.__cs2StoreWarned = true;
+      showToast(label + ' · ' + WARN);
+    } else {
+      showToast(label);
+    }
+  } else if (storeFailed && !window.__cs2StoreWarned) {
+    // 非 announce 的程序内 persist 调用：同样只提示一次
+    window.__cs2StoreWarned = true;
+    showToast(WARN);
+  }
   renderRoute();
 }
 
@@ -185,8 +202,12 @@ function loadFavorites() {
 function saveFavorites() {
   try {
     localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
-  } catch {
-    /* 隐私模式下忽略 */
+  } catch (e) {
+    // 隐私模式 / 配额满时写失败：收藏偏好会悄无声息丢失。只在第一次失败时提示一次。
+    if (!window.__cs2StoreWarned) {
+      window.__cs2StoreWarned = true;
+      showToast('浏览器未允许保存偏好，本次设置可能不会记住');
+    }
   }
 }
 
@@ -2105,7 +2126,27 @@ function showToast(text, options = {}) {
   clearTimeout(toastTimer);
   clearTimeout(toastHideTimer);
   node.setAttribute('aria-hidden', duplicate ? 'true' : 'false');
-  node.textContent = text;
+  // 可选动作按钮（如「新版本已就绪 · 刷新」）。无 action 时行为与旧版完全一致。
+  const action = options.action;
+  const hasAction = action && action.label && typeof action.fn === 'function';
+  if (hasAction) {
+    node.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = text;
+    node.appendChild(span);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-act';
+    btn.textContent = action.label;
+    btn.addEventListener('click', () => {
+      node.dataset.leaving = '1';
+      node.hidden = true;
+      action.fn();
+    });
+    node.appendChild(btn);
+  } else {
+    node.textContent = text;
+  }
   node.dataset.leaving = '0';
   node.hidden = true;
   void node.offsetWidth; // 重启动画
@@ -2113,7 +2154,7 @@ function showToast(text, options = {}) {
   toastTimer = setTimeout(() => {
     node.dataset.leaving = '1';
     toastHideTimer = setTimeout(() => { node.hidden = true; }, 160);
-  }, 2000);
+  }, hasAction ? 8000 : 2000);
 }
 
 /* ---------- 帮助浮层（R4）：? 打开，Esc / 点遮罩 / 关闭按钮关闭 ---------- */
@@ -2491,9 +2532,36 @@ window.addEventListener('hashchange', () => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-      .then((registration) => registration.update())
+      .then((registration) => {
+        registration.update();
+        // SW 里用了 skipWaiting，新版本装好后会进入 waiting；页面不提示的话用户
+        // 会被悄悄卡在旧版本。监听「注册前已 waiting」与「updatefound → installed」，
+        // 弹带「刷新」的提示，同一 waiting worker 只提示一次，不自动 reload。
+        let announcedFor = null;
+        const announceUpdate = (worker) => {
+          if (!worker || announcedFor === worker) return;
+          announcedFor = worker;
+          showToast('新版本已就绪', { action: { label: '刷新', fn: () => location.reload() } });
+        };
+        if (registration.waiting && navigator.serviceWorker.controller) announceUpdate(registration.waiting);
+        registration.addEventListener('updatefound', () => {
+          const next = registration.installing;
+          if (!next) return;
+          next.addEventListener('statechange', () => {
+            if (next.state === 'installed' && navigator.serviceWorker.controller) announceUpdate(next);
+          });
+        });
+      })
       .catch(() => {});
   });
+}
+
+// 申请持久存储：cs2 只有偏好（低价值），但仍申请一次，避免清理浏览器数据时偏好被清空。
+// 幂等、静默、不阻塞首屏，不弹窗打扰；状态行省略。
+if (navigator.storage && navigator.storage.persisted && navigator.storage.persist) {
+  navigator.storage.persisted()
+    .then((ok) => (ok ? true : navigator.storage.persist()))
+    .catch(() => {});
 }
 
 syncSpoilerUi();

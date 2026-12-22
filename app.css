@@ -3259,6 +3259,20 @@ a.map-chip { padding: 2px 8px; }
   animation: toast-in var(--dur-2) var(--ease) both;
 }
 .toast[data-leaving='1'] { opacity: 0; transform: translate(-50%, 6px); }
+/* toast 内可点动作按钮（如「刷新」）：toast 整体 pointer-events:none，按钮需单独放开 */
+.toast-act {
+  pointer-events: auto;
+  margin-left: 10px;
+  padding: 3px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #1a1d24;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
 @keyframes toast-in {
   from { opacity: 0; transform: translate(-50%, 8px); }
   to { opacity: 1; transform: translate(-50%, 0); }
