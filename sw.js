@@ -33,9 +33,14 @@ self.addEventListener('install', (event) => {
           throw new Error(`核心资源预缓存失败 ${coreFailed.length}/${CORE.length}`);
         }
         if (failed.length) console.warn(`预缓存失败 ${failed.length}/${SHELL.length} 项，其余资源运行时补齐`);
-      })
-      .then(() => self.skipWaiting()),
+      }),
   );
+});
+
+// 新版本装好后停在 waiting，等页面点「刷新」再接管：避免用户正在筛选/看比赛时被强换版，
+// 换版后旧页面按 ?v=旧版本号请求的脚本已被 activate 清掉，会直接 404。
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -106,11 +111,34 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 页面导航带 ?id= 等查询串时按 pathname 命中预缓存的页面外壳；
+  // 页面导航：网络优先，1.5s 内没回来先给缓存外壳，拿到新 HTML 后按 pathname 回写。
+  // 旧实现是 cache-first：发版后新 JS 已换、HTML 还是旧的，壳页与资源版本错配会直接报错。
+  if (request.mode === 'navigate') {
+    // 带 ?id= 等查询串时按 pathname 命中预缓存的页面外壳，hash 路由共用同一个外壳。
+    const shellKey = `${url.origin}${url.pathname}`;
+    event.respondWith(
+      caches.match(shellKey).then((cached) => {
+        const network = fetch(request).then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            event.waitUntil(caches.open(CACHE).then((cache) => cache.put(shellKey, copy)).catch(() => {}));
+            return response;
+          }
+          // 部署中/回滚时的 502/404 不应盖掉可用的离线壳
+          return cached || response;
+        }).catch(() => cached || caches.match('./index.html').then((shell) => shell
+          || new Response('', { status: 504, statusText: 'Offline' })));
+        if (!cached) return network;
+        const timer = new Promise((resolve) => setTimeout(() => resolve(cached), 1500));
+        return Promise.race([network, timer]);
+      }),
+    );
+    return;
+  }
+
   // 其他资源（尤其 ?v=）保持精确匹配，避免旧版本脚本被错误命中。
-  const matchKey = request.mode === 'navigate' ? `${url.origin}${url.pathname}` : request;
   event.respondWith(
-    caches.match(matchKey).then((cached) => cached ?? fetch(request).then((response) => {
+    caches.match(request).then((cached) => cached ?? fetch(request).then((response) => {
       if (response.ok) {
         const copy = response.clone();
         event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {}));

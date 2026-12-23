@@ -119,6 +119,9 @@ function createSwHarness(network) {
     URL,
     Response,
     console,
+    // SW 里 1.5s 网络竞速用到 setTimeout：vm 沙箱补上浏览器全局，否则导航分支直接 ReferenceError
+    setTimeout,
+    clearTimeout,
     fetch: (...args) => current(...args),
   });
   return {

@@ -3689,7 +3689,9 @@ html[data-spoilers='hidden'] .mr-comment { color: var(--text-2); }
 .help-panel {
   position: relative;
   width: min(560px, 100%);
+  /* v5.6：86vh 在移动端是地址栏收起时的大视口，浮层会比可见区高，底部按钮被推出屏幕。 */
   max-height: min(86vh, 720px);
+  max-height: min(86dvh, 720px);
   display: flex;
   flex-direction: column;
   background: var(--panel);

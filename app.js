@@ -12,8 +12,10 @@ const TZ = 'Asia/Shanghai';
 const FINISHED_PAGE = 12;
 const RANGE_PAST_DAYS = 1;
 const RANGE_FUTURE_DAYS = 3;
-/** 赛程时间窗：默认昨天的后 3 天，可切到 7 天或全部。 */
+/** 赛程时间窗：默认昨天的后 3 天，可切到「今天 / 7 天 / 全部」。
+ *  0 = 今天（只看当天，past/future 均为 0）；默认值仍是 3，旧链接 range=3/7/all 照常解析。 */
 const RANGE_PRESETS = {
+  0: { past: 0, future: 0 },
   3: { past: RANGE_PAST_DAYS, future: RANGE_FUTURE_DAYS },
   7: { past: RANGE_PAST_DAYS, future: 7 },
   all: null,
@@ -840,6 +842,19 @@ function renderScopeNote(window, count) {
   $('scope-note').textContent = `${label(window.start)}–${label(window.end)}${tail}`;
 }
 
+let lastResultAnnounceSig = '';
+/** 筛选 / 搜索 / 状态页签变化后播报结果数（WCAG 4.1.3）：复用已有路由播报区 #resultLive。
+ *  只在「条件变了」时写，首屏不念；同条件重渲染（关注切换、显示更多）不重复播报。 */
+function announceResultSet(count) {
+  const window = scheduleWindow();
+  const sig = [state.query, state.tournament, state.team, state.status, window?.start ?? '', window?.end ?? ''].join('|');
+  if (sig === lastResultAnnounceSig) return;
+  const firstRender = !lastResultAnnounceSig;
+  lastResultAnnounceSig = sig;
+  if (firstRender) return;
+  announce(count === 0 ? '没有符合条件的比赛' : `共 ${count} 场`);
+}
+
 function renderSchedule() {
   const data = store.schedule;
   if (!data) return;
@@ -859,6 +874,7 @@ function renderSchedule() {
   const paged = state.status === 'all' || state.status === 'finished';
   const shownFinished = finished.slice(0, paged ? state.finishedLimit : finished.length);
   const visible = [...active, ...shownFinished];
+  announceResultSet(visible.length);
 
   const hadFocus = $('match-list').contains(document.activeElement);
   renderMatchGroups(groupMatches(active), groupMatches(shownFinished));
@@ -886,7 +902,7 @@ function renderSchedule() {
 }
 
 /** 空态按「为什么是 0」分支：关注为空 / 状态筛选 / 搜索赛事队伍筛选 / 范围无比赛。
- *  时效信息已由顶栏微徽标与页脚常驻承载，空态不再复述更新时间，只解释「为什么没比赛」并给下一步。 */
+ *  「范围无比赛」分支会先判数据时效：数据未覆盖当前时间窗时归因到数据，而不是默认「这段时间没比赛」。 */
 function renderEmptyState() {
   const box = $('empty');
   const data = store.schedule;
@@ -908,8 +924,18 @@ function renderEmptyState() {
     title = '没有符合筛选的比赛';
     text = '当前搜索 / 赛事 / 队伍筛选下没有比赛。清空筛选并切到「全部」即可恢复完整赛程。';
   } else {
-    title = '这个时间范围内还没有比赛';
-    text = '放宽时间范围，或点下方按钮查看全部已登记的比赛。';
+    // 先判数据时效：数据末次更新日早于当前时间窗起点时，「0 场」是「没采集到」而非「真没比赛」，
+    // 文案归因到数据本身，避免把「数据没覆盖」误说成「这段时间没比赛」。时效信息复用 dataUpdatedInfo/ageText。
+    const win = scheduleWindow();
+    const info = dataUpdatedInfo();
+    const dataCoversWindow = !win || !info || dayKey(info.ms) >= win.start;
+    if (!dataCoversWindow) {
+      title = `数据只更新到 ${info.dateShort}`;
+      text = `这段时间的比赛还没采集到（数据 ${ageText(info)}更新）。可以查看全部已登记比赛，或放宽时间范围。`;
+    } else {
+      title = '这个时间范围内还没有比赛';
+      text = '放宽时间范围，或点下方按钮查看全部已登记的比赛。';
+    }
   }
   const total = matches.length;
   const actionText = total ? `查看全部 ${total} 场` : '清空全部筛选并切到全部';
@@ -2608,18 +2634,34 @@ window.addEventListener('hashchange', () => {
 });
 
 if ('serviceWorker' in navigator) {
+  // 首次安装时 clients.claim() 也会触发 controllerchange：那不是「更新」，不能刷新。
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloadedForUpdate = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloadedForUpdate) return;
+    reloadedForUpdate = true;
+    location.reload();
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
       .then((registration) => {
         registration.update();
-        // SW 里用了 skipWaiting，新版本装好后会进入 waiting；页面不提示的话用户
-        // 会被悄悄卡在旧版本。监听「注册前已 waiting」与「updatefound → installed」，
-        // 弹带「刷新」的提示，同一 waiting worker 只提示一次，不自动 reload。
+        // SW 不自动 skipWaiting：新版本装好后停在 waiting，由这里提示，用户点「刷新」才接管。
+        // 监听「注册前已 waiting」与「updatefound → installed」，同一 waiting worker 只提示一次。
         let announcedFor = null;
         const announceUpdate = (worker) => {
           if (!worker || announcedFor === worker) return;
           announcedFor = worker;
-          showToast('新版本已就绪', { action: { label: '刷新', fn: () => location.reload() } });
+          showToast('新版本已就绪', {
+            action: {
+              label: '刷新',
+              // 先让新 SW 接管，controllerchange 里统一 reload（一次性标志防刷新循环）
+              fn: () => {
+                announcedFor = null;
+                worker.postMessage({ type: 'SKIP_WAITING' });
+              },
+            },
+          });
         };
         if (registration.waiting && navigator.serviceWorker.controller) announceUpdate(registration.waiting);
         registration.addEventListener('updatefound', () => {
@@ -2628,6 +2670,11 @@ if ('serviceWorker' in navigator) {
           next.addEventListener('statechange', () => {
             if (next.state === 'installed' && navigator.serviceWorker.controller) announceUpdate(next);
           });
+        });
+        // 长驻标签页：回到前台且联网时主动查一次更新，否则可能整周都停在旧版本。
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible' || navigator.onLine === false) return;
+          registration.update().catch(() => {});
         });
       })
       .catch(() => {});
