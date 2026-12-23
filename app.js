@@ -2465,8 +2465,14 @@ document.addEventListener('click', (event) => {
   if (favButton) {
     const code = favButton.dataset.code;
     if (!code) return;
-    if (favorites.has(code)) favorites.delete(code);
-    else favorites.add(code);
+    const had = favorites.has(code);
+    if (had) {
+      favorites.delete(code);
+      trashPut(code);
+    } else {
+      favorites.add(code);
+      trashDrop(code);
+    }
     saveFavorites();
     // 不整页重绘：就地更新星标与行高亮，键盘焦点不丢（原整表 innerHTML 重建会销毁按钮）。
     updateFavDom(code);
@@ -2474,6 +2480,20 @@ document.addEventListener('click', (event) => {
       // 关注镜头下增删会改变集合本身，必须重排。
       renderSchedule();
     }
+    // 8s 撤销窗（其余四仓统一口径）：取消关注可撤销，加入也可撤销
+    showToast(had ? ('已取消关注 ' + code) : ('已关注 ' + code), {
+      action: {
+        label: '撤销',
+        fn: () => {
+          if (had) { favorites.add(code); trashDrop(code); }
+          else { favorites.delete(code); }
+          saveFavorites();
+          updateFavDom(code);
+          if (state.favOnly) renderSchedule();
+          trashRender();
+        },
+      },
+    });
     return;
   }
 
@@ -2696,3 +2716,128 @@ setInterval(() => {
   // 后台标签页不刷新：避免不可见页面每 10 分钟重拉数据、重建 170 场 DOM。
   if (!document.hidden) load(false);
 }, 10 * 60 * 1000);
+
+// ---- 回收站（本机保留 7 天，跨刷新可恢复）----
+const TRASH_KEY = 'cs2.trashTeams';
+const TRASH_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+function trashLoad() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TRASH_KEY) ?? '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch { return {}; }
+}
+let trashMap = trashLoad();
+function trashPersist() {
+  try { localStorage.setItem(TRASH_KEY, JSON.stringify(trashMap)); } catch {}
+  trashSyncBadges();
+}
+function trashPrune() {
+  const now = Date.now();
+  let changed = false;
+  for (const k of Object.keys(trashMap)) {
+    const it = trashMap[k];
+    if (!it || !it.deletedAt || now - it.deletedAt > TRASH_KEEP_MS) { delete trashMap[k]; changed = true; }
+  }
+  if (changed) trashPersist();
+  return changed;
+}
+function trashPut(code) {
+  trashMap[String(code)] = { deletedAt: Date.now() };
+  trashPersist();
+}
+function trashDrop(code) {
+  if (!trashMap[String(code)]) return;
+  delete trashMap[String(code)];
+  trashPersist();
+}
+function trashRestore(code) {
+  code = String(code);
+  if (!trashMap[code]) return false;
+  favorites.add(code);
+  delete trashMap[code];
+  saveFavorites();
+  trashPersist();
+  updateFavDom(code);
+  if (state.favOnly) renderSchedule();
+  trashRender();
+  showToast('已从回收站恢复关注：' + code);
+  return true;
+}
+function trashSyncBadges() {
+  const n = Object.keys(trashMap).length;
+  document.querySelectorAll('[data-trash-open]').forEach((el) => { el.textContent = '回收站（' + n + '）'; });
+}
+function trashRender() {
+  trashPrune();
+  const box = document.getElementById('trashList');
+  if (!box) return;
+  const keys = Object.keys(trashMap).sort((a, b) => trashMap[b].deletedAt - trashMap[a].deletedAt);
+  if (!keys.length) {
+    box.innerHTML = '<p style="margin:8px 0;opacity:.75">回收站为空。取消关注的战队会在本机保留 7 天，可在刷新后到这里恢复。</p>';
+    return;
+  }
+  box.innerHTML = keys.map((k) => {
+    const left = Math.max(0, Math.ceil((trashMap[k].deletedAt + TRASH_KEEP_MS - Date.now()) / 86400000));
+    const safe = String(k).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.25)">' +
+      '<span>' + safe + ' <small>剩余 ' + left + ' 天</small></span>' +
+      '<button type="button" class="ghost-btn" data-trash-restore="' + safe + '">恢复</button></div>';
+  }).join('');
+}
+function trashOpen() {
+  const ov = document.getElementById('trashOverlay');
+  if (!ov) return;
+  ov.hidden = false;
+  ov.style.display = 'flex';
+  trashRender();
+  trashSyncBadges();
+  const c = document.getElementById('trashClose');
+  if (c) c.focus();
+}
+function trashClose() {
+  const ov = document.getElementById('trashOverlay');
+  if (!ov) return;
+  ov.hidden = true;
+  ov.style.display = 'none';
+}
+function trashInit() {
+  if (document.getElementById('trashOverlay')) return;
+  const ov = document.createElement('div');
+  ov.id = 'trashOverlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-label', '回收站');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;';
+  ov.hidden = true;
+  ov.style.display = 'none';
+  ov.innerHTML = '<div style="max-width:560px;width:100%;max-height:70vh;overflow:auto;background:#15181f;color:#e8eaf0;border:1px solid #3a3f4b;padding:16px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><b>回收站（本机保留 7 天）</b>' +
+    '<button type="button" class="ghost-btn" id="trashClose">关闭</button></div>' +
+    '<div id="trashList"></div></div>';
+  document.body.appendChild(ov);
+  const meta = document.querySelector('header .meta');
+  if (meta) {
+    const b = document.createElement('button');
+    b.id = 'trash-open';
+    b.className = 'ghost-btn';
+    b.type = 'button';
+    b.setAttribute('data-trash-open', '1');
+    b.title = '回收站（本机保留 7 天，可恢复取消关注的战队）';
+    meta.insertBefore(b, meta.firstChild);
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-trash-open]')) { trashOpen(); return; }
+    if (t.closest('#trashClose') || t === ov) { trashClose(); return; }
+    const rb = t.closest('[data-trash-restore]');
+    if (rb) { trashRestore(rb.getAttribute('data-trash-restore')); return; }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && ov.style.display !== 'none') trashClose();
+  });
+  trashPrune();
+  trashSyncBadges();
+  window.__cs2Trash = { open: trashOpen, close: trashClose, restore: trashRestore, count: () => Object.keys(trashMap).length };
+}
+trashInit();

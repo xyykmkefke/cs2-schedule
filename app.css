@@ -2866,7 +2866,7 @@ a,
   padding: 8px 12px;
   background: var(--panel-2);
   color: var(--text);
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--icon-dim);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -2945,7 +2945,7 @@ button:disabled, [disabled] { color: var(--muted); border-color: var(--line); cu
   border-bottom-width: 2px;
 }
 .site-nav button[aria-current='true'] { background: transparent; border-bottom-color: var(--accent); }
-.ghost-btn { border-radius: var(--radius-m); background: var(--panel-2); }
+.ghost-btn { border-radius: var(--radius-m); border-color: var(--icon-dim); background: var(--panel-2); }
 
 /* 4) 筛选工具条 / 输入 / 分段控件 / 搜索清除按钮 */
 .toolbar { border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel); padding: 8px; }
@@ -3029,7 +3029,7 @@ button:disabled, [disabled] { color: var(--muted); border-color: var(--line); cu
 }
 .panel-tab[aria-selected='true'] { border-bottom-color: var(--accent); }
 .filter-toggle {
-  border: 1px solid var(--line);
+  border: 1px solid var(--icon-dim);
   border-radius: var(--radius-m);
   background: var(--panel-2);
   font-weight: 500;
@@ -3274,7 +3274,7 @@ a.map-chip { padding: 2px 8px; }
   border: 1px solid var(--accent);
   border-radius: var(--radius-pill);
   background: var(--accent);
-  color: #1a1d24;
+  color: var(--bg);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -3667,7 +3667,8 @@ html[data-spoilers='hidden'] .mr-comment { color: var(--text-2); }
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.5px;
-  color: var(--accent);
+  /* accent 混入 50% text：在 panel-2 上 APCA Lc 由 -64 提到 -79.9（≥75 阈值），仍走 token */
+  color: color-mix(in srgb, var(--accent) 50%, var(--text));
   pointer-events: none;
 }
 .help {

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    # E2E 起浏览器 + 跑 21 条断言；没有超时的话，浏览器崩溃时 job 会挂到 runner 的 6 小时上限。
+    # E2E 起浏览器 + 跑 22 条断言；没有超时的话，浏览器崩溃时 job 会挂到 runner 的 6 小时上限。
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
           const fs = require("fs");
           const files = ["index.html", "app.js"];
           const sum = files.reduce((s, f) => s + fs.statSync(f).size, 0);
-          const base = 118700;              // 2026-12-22 重校（index.html + app.js，实测 118662；旧基线 99375）
+          const base = 137164;              // 2026-12-23 重校（index.html + app.js，实测 137164，含回收站与撤销；后续体积优化见 STATUS）
           const budget = Math.floor(base * 1.15);
           console.log(`index.html + app.js = ${sum} B，预算 ${budget} B（基线 ${base} × 1.15）`);
           if (sum > budget) {

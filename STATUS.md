@@ -185,3 +185,12 @@
 - **验证**：`NODE_OPTIONS= npm test` **187/187**；`audit-rules` 四视口（1280/1024/390/320）`<12px=0`、移动 `<44=0`、桌面 `<24=0`、`overflowX=false`。截图 `frontend-opt/evidence/recheck3-20261222/r10-cs2/`。
 - 注：本轮未改 `?v=` 与 SW `CACHE`、未升版（按任务仅提交功能）；上线前随下一版本号一并 bump。
 
+## 收尾轮（2026-12-23）
+
+- 当前版本 **1.8.6**，HEAD 见 git log；SW 缓存 `cs2-schedule-v1.8.6-3`。
+- **P2 清理**：非文本对比 5/17 → 全部 ≥3:1（skip-link、refresh/spoiler/help/filter 边框）、APCA `.help-open-aa` Lc −64 修复、硬编码色 `.toast-act` 改用 token。
+- **关注操作 8s 撤销**：关注/取消关注均出 toast 撤销窗（与其余四仓统一）。
+- **跨刷新回收站**：取消关注的战队写入本机 `cs2.trashTeams`（保留 7 天），头部新增「回收站（N）」入口，浮层内可恢复；不参与导出/云同步。
+- **体积预算重校（后续优化）**：`index.html + app.js` 137,164 B，CI 基线重校为 137,164 × 1.15 ≈ 157,738 B；后续体积优化记待办。
+- **CI 口径**：`ci.yml` 注释 22 条断言；`sync.yml` Node 20 → 22 与 `ci.yml` 统一。
+- 门禁：`npm test` 187/187、`npm run e2e` 22/0、`a11y --check` 0 violation。
