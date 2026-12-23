@@ -10,6 +10,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   computeStandings,
@@ -398,19 +399,24 @@ export async function writeAll(files, rename = fs.rename) {
     try {
       if (await fs.readFile(target, 'utf8') === contents) continue;
     } catch { /* 目标不存在或不可读时按新文件写 */ }
-    const tmp = `${target}.tmp`;
+    // 固定 .tmp/.bak 名会撞上上次崩溃的残留或并发运行，回滚时可能覆盖甚至删掉旧数据。
+    const suffix = `${process.pid}-${randomUUID()}`;
+    const tmp = `${target}.tmp-${suffix}`;
     await fs.writeFile(tmp, contents, 'utf8');
-    staged.push({ tmp, target });
+    staged.push({ tmp, target, suffix });
   }
   const done = [];
   try {
-    for (const { tmp, target } of staged) {
+    for (const { tmp, target, suffix } of staged) {
       let backup = null;
       try {
-        await rename(target, `${target}.bak`);
-        backup = `${target}.bak`;
+        // 目标存在才备份；唯一 bak 名避免把上轮残留的 .bak 覆盖掉。
+        if (await pathExists(target)) {
+          backup = `${target}.bak-${suffix}`;
+          await rename(target, backup);
+        }
       } catch {
-        backup = null; // 首次写盘，没有旧文件可备份
+        backup = null;
       }
       done.push({ target, backup });
       await rename(tmp, target);
@@ -419,8 +425,14 @@ export async function writeAll(files, rename = fs.rename) {
     // 任一文件替换失败时回滚已替换（含刚备份）的文件，避免混合代际产物。
     for (const { target, backup } of done.reverse()) {
       try {
-        if (backup) await rename(backup, target);
-        else await fs.unlink(target);
+        if (backup) {
+          // 有备份就优先恢复旧数据：目标存在时先清掉半成品，再放回备份。
+          if (await pathExists(target)) await fs.unlink(target);
+          await rename(backup, target);
+        } else if (await pathExists(target)) {
+          // 没有备份说明目标原本不存在，只删本次可能落下的半成品；不在则绝不动手。
+          await fs.unlink(target);
+        }
       } catch { /* 尽力回滚 */ }
     }
     for (const { tmp } of staged) {
@@ -490,7 +502,8 @@ export async function downloadFile(url, target, fetchImpl = fetch) {
   const buffer = Buffer.from(await res.arrayBuffer());
   if (buffer.length > LOGO_MAX_BYTES) throw new Error(`图片超过大小上限：${buffer.length}`);
   if (buffer.length < 100) throw new Error('图片内容过小');
-  const tmp = `${target}.tmp`;
+  // 唯一 tmp 名：并发/残留的 .tmp 不会互相覆盖，避免把半张图片 rename 成正式 Logo。
+  const tmp = `${target}.tmp-${process.pid}-${randomUUID()}`;
   try {
     await fs.writeFile(tmp, buffer);
     await fs.rename(tmp, target);
@@ -517,6 +530,27 @@ async function fileExists(relativePath) {
     return true;
   } catch {
     return false;
+  }
+}
+
+/** 路径是否存在（writeAll 回滚前用，避免把旧数据当半成品删掉）。 */
+async function pathExists(file) {
+  try {
+    await fs.access(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Liquipedia 返回的部分批次失败/限流不能静默当成功：直接抛错阻断本轮落盘。
+ * 限流错误必须带「HTTP 429」，让 main 的 catch 按退出码 2 处理（软失败、只告警）。
+ */
+function assertFetchHealthy(pageTexts, label) {
+  if (pageTexts?.rateLimited) throw new Error(`HTTP 429（${label}被限流，部分批次未返回）`);
+  if (pageTexts?.fetchFailures > 0) {
+    throw new Error(`${label}抓取失败：${pageTexts.fetchFailures} 个批次未返回`);
   }
 }
 
@@ -676,6 +710,8 @@ async function main() {
     for (const stage of tournament.stages) titles.add(stage.page);
   }
   const pageTexts = await client.getWikitexts([...titles]);
+  // 部分批次失败/限流时不能继续用缓存拼出「成功」产物。
+  assertFetchHealthy(pageTexts, '赛事页面');
 
   const missingPages = new Set();
   const records = [];
@@ -689,6 +725,11 @@ async function main() {
     skipped += collected.skipped;
     for (const code of collected.codes) allCodes.add(code);
     records.push(collected.record);
+  }
+  // 缺页（404/改名/批次失败）此前会整份沿用缓存，stableGeneratedAt 又不推进，
+  // workflow 看到「无变化」就把告警 issue 关了。缺页必须作为失败退出，绝不写产物。
+  if (missingPages.size) {
+    throw new Error(`页面缺失：${[...missingPages].join('、')}；拒绝沿用缓存提交`);
   }
   if (skipped) console.log(`已跳过 ${skipped} 条空占位赛程`);
 
@@ -959,6 +1000,9 @@ async function main() {
   // 本轮是否真正重抓了队伍页：重抓后必须续期 TTL，否则内容稳定化会冻结
   // generatedAt，7 天后每轮都判定过期、永久全量重抓。
   let teamsRefetched = false;
+  // 队伍/Logo 抓取的失败标记要穿过下面的兜底 catch，不能在这里被 warn 吞掉。
+  let fetchRateLimited = false;
+  let fetchFailed = null;
   if (cachedTeams && cacheFresh && cacheComplete) {
     teamsData = cachedTeams;
   } else if (participantNames.size === 0) {
@@ -967,6 +1011,10 @@ async function main() {
   } else {
     try {
       const teamTexts = await client.getWikitexts([...teamPageNames]);
+      if (teamTexts.rateLimited) fetchRateLimited = true;
+      if (teamTexts.fetchFailures > 0) {
+        fetchFailed = `队伍页面抓取失败：${teamTexts.fetchFailures} 个批次未返回`;
+      }
       const teams = {};
       const images = [];
       for (const name of teamPageNames) {
@@ -1009,7 +1057,9 @@ async function main() {
       if (images.length) {
         try {
           imageUrls = await client.getImageUrls(images);
+          if (imageUrls.rateLimited) fetchRateLimited = true;
         } catch (error) {
+          if (/HTTP 429/.test(error.message)) fetchRateLimited = true;
           console.warn(`队伍 Logo 地址获取失败，保留文字徽标：${error.message}`);
         }
       }
@@ -1046,10 +1096,15 @@ async function main() {
       teamsData = { generatedAt: new Date(now).toISOString(), source: SOURCE, teams };
       teamsRefetched = true;
     } catch (error) {
+      if (/HTTP 429/.test(error.message)) fetchRateLimited = true;
+      if (!fetchFailed) fetchFailed = `队伍信息刷新失败：${error.message}`;
       console.warn(`队伍信息刷新失败，沿用旧缓存：${error.message}`);
       teamsData = cachedTeams ?? { generatedAt: new Date(now).toISOString(), source: SOURCE, teams: {} };
     }
   }
+  // 限流/批次失败必须让本轮整体失败，而不是拿缓存拼出「无变化」的成功产物。
+  if (fetchRateLimited) throw new Error('HTTP 429（队伍/Logo 抓取被限流）');
+  if (fetchFailed) throw new Error(fetchFailed);
 
   // 把本地 Logo 路径一并写进首屏与赛事详情，前端无需额外查找。
   for (const [code, info] of Object.entries(schedule.teams)) {
@@ -1145,7 +1200,7 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error) => {
-    const rateLimited = /HTTP 429/.test(error.message);
+    const rateLimited = error.rateLimited === true || /HTTP 429/.test(error.message ?? '');
     if (TOLERANT || rateLimited) {
       console.warn(`抓取失败，保留上一次数据：${error.message}`);
       // 退出码 2：被 Liquipedia 限流，属于软失败；CI 只告警、不标红、不提交。

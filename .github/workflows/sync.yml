@@ -34,7 +34,8 @@ jobs:
         id: auto_add
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
-            node scripts/auto-add.mjs --apply || true
+            # 发现/配置写入失败必须让本轮失败并告警，不能吞掉错误后当作成功继续。
+            node scripts/auto-add.mjs --apply
             echo "auto_added=1" >> "$GITHUB_OUTPUT"
             echo "已完成赛事发现"
           else
@@ -57,7 +58,13 @@ jobs:
             echo "Liquipedia 限流，保留旧数据并告警"
             exit 0
           fi
-          exit "$code"
+          if [ "$code" != "0" ]; then
+            echo "抓取失败（退出码 $code），保留旧数据并告警"
+            exit "$code"
+          fi
+          # 只有 fetch 完全成功（无缺页/无部分批次失败）才标记可关闭告警；
+          # 失败但沿用缓存、「无变化」的场景绝不走到这里，issue 必须保留。
+          echo "complete=1" >> "$GITHUB_OUTPUT"
 
       - name: 有变更才提交
         if: steps.fetch.outputs.rate_limited != '1'
@@ -91,7 +98,7 @@ jobs:
           fi
 
       - name: 恢复后关闭告警
-        if: success() && steps.fetch.outputs.rate_limited != '1'
+        if: success() && steps.fetch.outputs.complete == '1' && steps.fetch.outputs.rate_limited != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

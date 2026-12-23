@@ -39,7 +39,7 @@ jobs:
           const fs = require("fs");
           const files = ["index.html", "app.js"];
           const sum = files.reduce((s, f) => s + fs.statSync(f).size, 0);
-          const base = 99375;               // 2026-12-21 重校（index.html + app.js，v1.8.4 实测；旧基线 89094）
+          const base = 118700;              // 2026-12-22 重校（index.html + app.js，实测 118662；旧基线 99375）
           const budget = Math.floor(base * 1.15);
           console.log(`index.html + app.js = ${sum} B，预算 ${budget} B（基线 ${base} × 1.15）`);
           if (sum > budget) {

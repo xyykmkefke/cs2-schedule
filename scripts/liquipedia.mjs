@@ -30,11 +30,13 @@ export class LiquipediaClient {
     this.minIntervalMs = minIntervalMs;
     this.retries = retries;
     this.lastRequestAt = 0;
+    // 按请求「完成」时间节流：长请求期间不能让下一条插队，否则实际并发超限。
+    this.lastRequestDoneAt = 0;
     this.lastParseAt = 0;
   }
 
   async #throttle() {
-    const wait = this.lastRequestAt + this.minIntervalMs - Date.now();
+    const wait = this.lastRequestDoneAt + this.minIntervalMs - Date.now();
     if (wait > 0) await sleep(wait);
     this.lastRequestAt = Date.now();
   }
@@ -57,8 +59,9 @@ export class LiquipediaClient {
         this.lastParseAt = Date.now();
       }
       await this.#throttle();
+      let res;
       try {
-        const res = usePost
+        res = usePost
           ? await fetch(`${url.origin}${url.pathname}`, {
             method: 'POST',
             headers: {
@@ -73,6 +76,11 @@ export class LiquipediaClient {
             headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
           });
+      } finally {
+        // 无论成功/失败，都从请求真正返回时开始计算下一条的最小间隔。
+        this.lastRequestDoneAt = Date.now();
+      }
+      try {
         if (res.status === 429) {
           // 数据中心 IP 常被限流；优先遵守 Retry-After，否则指数退避。
           const retryAfter = Number(res.headers.get('retry-after'));
@@ -128,6 +136,7 @@ export class LiquipediaClient {
     const map = new Map();
     const batches = Math.ceil(titles.length / 40);
     let failedBatches = 0;
+    let rateLimited = false;
     let lastBatchError = null;
     for (let i = 0; i < titles.length; i += 40) {
       const batch = titles.slice(i, i + 40);
@@ -174,10 +183,16 @@ export class LiquipediaClient {
         // 单批失败不丢弃此前批次已解析的页面；全部批次失败时仍然报错。
         failedBatches += 1;
         lastBatchError = error;
+        // 限流是软失败，必须单独标记，让上游按退出码 2 处理而不是当成功。
+        if (/HTTP 429|ratelimited|too many requests/i.test(error.message ?? '')) rateLimited = true;
         console.warn(`wikitext 批次失败（${batch.length} 个标题）：${error.message}`);
       }
     }
     if (batches > 0 && failedBatches === batches) throw lastBatchError;
+    // 部分失败不能静默当成功：把失败批次数与限流标记回传给调用方，由 fetch 决定退出码。
+    // 作为 Map 的附加属性，不改变既有迭代/取值语义。
+    map.fetchFailures = failedBatches;
+    map.rateLimited = rateLimited;
     return map;
   }
 
@@ -281,6 +296,7 @@ export class LiquipediaClient {
   async getImageUrls(filenames) {
     const unique = [...new Set(filenames.filter(Boolean))];
     const result = new Map();
+    let rateLimited = false;
     if (unique.length === 0) return result;
 
     const fileKey = (name) => String(name).replace(/^File:/i, '').replace(/_/g, ' ').toLowerCase();
@@ -324,9 +340,11 @@ export class LiquipediaClient {
         }
       } catch (error) {
         // 单批失败不丢弃其他批次已解析的 Logo URL。
+        if (/HTTP 429|ratelimited|too many requests/i.test(error.message ?? '')) rateLimited = true;
         console.warn(`图片批次失败（${batch.length} 个文件）：${error.message}`);
       }
     }
+    result.rateLimited = rateLimited;
     return result;
   }
 }
