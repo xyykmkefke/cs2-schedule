@@ -1,6 +1,6 @@
 # cs2-schedule
 
-Counter-Strike 2 赛事赛程与比分 PWA。数据来自 Liquipedia，构建期抓取为静态 JSON，前端零依赖。
+Counter-Strike 2 赛事赛程与比分 PWA。数据来自 Liquipedia，构建期抓取为静态 JSON，前端运行时零框架依赖。
 
 - 线上地址：https://xyykmkefke.github.io/cs2-schedule/
 - 状态：见 [STATUS.md](STATUS.md)
@@ -48,12 +48,13 @@ v1.4 参考 5E 的「列表负责找、详情负责看」逻辑，把单页拆�
 - v1.6.3 运维与体验：首页可切换 3 天 / 7 天 / 全部时间窗；抓取失败会开 issue 告警并且不提交新配置；队伍名解析加 30 天本地缓存，只解析新队伍；各子页面显示数据更新时间。
 - v1.6.4 赛程列表把未结束与已结束分区展示：中间加宽分隔条并标注「已结束的比赛」，已结束行降低字重与队标饱和度。
 - v1.6.5 Service Worker 旧缓存清理加前缀限制：同源还部署着其他站点，只清 `cs2-schedule-` 前缀的缓存，不再删除同源其他项目的离线缓存。
+- v1.8.x 现代改版与交互补齐：视觉从「12px 斜切/零圆角」升级为 10px 圆角 + 单一琥珀强调色（`prefers-reduced-motion` 全量降级）；新增「今天」时间档、全局剧透开关、字号档（标准/大）、关注操作 8s 撤销、跨刷新回收站（取消关注的战队本机保留 7 天可恢复，头部「回收站（N）」入口）；Service Worker 新版本就绪提示与偏好写入失败提示；补齐 `npm run e2e`（22 条断言）与 `scripts/a11y.mjs --check`（axe-core，0 violation）门禁。
 
 ## 依赖与运行环境
 
-- Node.js >= 20（使用全局 `fetch`，无第三方依赖）
+- Node.js >= 20（使用全局 `fetch`；CI 使用 Node 22，`sync.yml` 已统一）
 - 任意现代浏览器（支持 ES2020、Intl、Service Worker）
-- 无构建步骤，`npm install` 不需要
+- 无构建步骤；运行时不需要 `npm install`。跑测试 / e2e / a11y 需 `npm ci`（devDependencies：`axe-core`、`@fontsource/barlow-condensed`）
 
 ## 运行方式
 
@@ -110,4 +111,4 @@ npm run preview
 ## 日期
 
 - 创建：2026-11-29
-- 最后更新：2026-12-11（v1.7.0，单页转播台改版）
+- 最后更新：2026-12-23（v1.8.6，现代改版 + 回收站/撤销/e2e/a11y）
