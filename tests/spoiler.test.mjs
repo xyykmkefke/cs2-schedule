@@ -150,8 +150,8 @@ const schedule = readJson('data/schedule.json');
 const events = readJson('data/events.json');
 const teams = readJson('data/teams.json');
 
-function seed(env) {
-  env.ctx.__seed = { schedule, events, teams };
+function seed(env, data) {
+  env.ctx.__seed = data || { schedule, events, teams };
   vm.runInContext(`(() => {
     store.schedule = __seed.schedule;
     store.events = __seed.events;
@@ -268,10 +268,14 @@ test('隐藏剧透：积分榜 / 淘汰赛 / 奖项 / 赛事数据 / 近期战�
 });
 
 test('隐藏剧透：比赛详情与战队档案渲染不含比分/战绩/名次/奖项', async () => {
+  // 不依赖实时数据里恰好存在「带备注的已结束比赛」（data/ 由定时任务刷新、勿手改）；
+  // 取一场真实「已结束且有地图明细」的比赛，合成一条会泄露比分的备注来测隐藏逻辑。
+  const base = schedule.matches.find((item) => item.status === 'finished' && item.maps?.length);
+  assert.ok(base, '测试数据缺少已结束且有地图明细的比赛');
+  const match = { ...base, comment: '赛后备注：2:1 取胜，MVP 见分晓' };
+  const sched = { ...schedule, matches: schedule.matches.map((item) => (item.id === base.id ? match : item)) };
   const env = boot({ 'cs2.spoilers': 'hidden' });
-  seed(env);
-  const match = schedule.matches.find((item) => item.status === 'finished' && item.maps?.length && item.comment);
-  assert.ok(match, '测试数据缺少带备注的已结束比赛');
+  seed(env, { schedule: sched, events, teams });
   env.ctx.__id = match.id;
   await vm.runInContext('renderMatchView(__id)', env.ctx);
   const hero = env.el('match-hero').innerHTML;
