@@ -229,6 +229,8 @@ async function writeConfig(config, tournaments) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error) => {
     console.error(`自动登记失败：${error.message}`);
-    process.exitCode = 1;
+    // 与 fetch.mjs 口径一致：Liquipedia 限流（HTTP 429）属外部暂时性限流，
+    // 用退出码 2 表示「软失败/可重试」，由 sync.yml 软跳过（下一轮重试），不判红、也不吞真实错误。
+    process.exitCode = /HTTP 429/.test(String(error.message)) ? 2 : 1;
   });
 }
