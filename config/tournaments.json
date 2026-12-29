@@ -29,19 +29,6 @@
           "format": "bracket"
         }
       ]
-    },
-    {
-      "id": "cct-europe-2026-series-16",
-      "name": "CCT Europe 2026 Series #16",
-      "eventPage": "CCT/2026/Europe/Series_16",
-      "tier": "B",
-      "auto": true,
-      "stages": [
-        {
-          "page": "CCT/2026/Europe/Series_16",
-          "name": "Main Event"
-        }
-      ]
     }
   ]
 }
